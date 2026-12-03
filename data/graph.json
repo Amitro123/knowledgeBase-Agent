@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T16:16:17+00:00",
+  "generated_at": "2026-12-03T19:16:05+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -116,6 +116,14 @@
       "topic_count": 3
     },
     {
+      "id": "branch:observability",
+      "type": "branch",
+      "label": "Observability",
+      "slug": "observability",
+      "count": 2,
+      "topic_count": 2
+    },
+    {
       "id": "branch:trends",
       "type": "branch",
       "label": "Trends",
@@ -136,14 +144,6 @@
       "type": "branch",
       "label": "Infrastructure",
       "slug": "infrastructure",
-      "count": 1,
-      "topic_count": 1
-    },
-    {
-      "id": "branch:observability",
-      "type": "branch",
-      "label": "Observability",
-      "slug": "observability",
       "count": 1,
       "topic_count": 1
     },
@@ -480,6 +480,13 @@
       "id": "topic:observability/ai-sre",
       "type": "topic",
       "label": "ai sre",
+      "branch": "branch:observability",
+      "count": 1
+    },
+    {
+      "id": "topic:observability/opentelemetry",
+      "type": "topic",
+      "label": "opentelemetry",
       "branch": "branch:observability",
       "count": 1
     },
@@ -2106,6 +2113,23 @@
     {
       "id": "resource:182",
       "type": "resource",
+      "label": "CtrlSpice / otel-desktop-viewer",
+      "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
+      "github_repo": "CtrlSpice/otel-desktop-viewer",
+      "summary": "A local OpenTelemetry desktop app for traces, metrics, and logs, with a collector, DuckDB, UI, and CLI.",
+      "notes": "~1.4k stars, Apache-2.0, TypeScript, last commit Dec 2026. Packages an OTel Collector, DuckDB, a desktop UI, and a queryable CLI into one local install. brew install --cask otel-desktop-viewer (after brew tap ctrlspice/otel-desktop-viewer). Also Docker and GitHub Releases.",
+      "added_at": "2026-12-03",
+      "date_source": "sheet",
+      "branches": [
+        "observability"
+      ],
+      "topics": [
+        "opentelemetry"
+      ]
+    },
+    {
+      "id": "resource:183",
+      "type": "resource",
       "label": "respanai / respan-gateway",
       "url": "https://github.com/respanai/respan-gateway",
       "github_repo": "respanai/respan-gateway",
@@ -2121,7 +2145,7 @@
       ]
     },
     {
-      "id": "resource:183",
+      "id": "resource:184",
       "type": "resource",
       "label": "Pi — earendil-works",
       "url": "https://github.com/earendil-works/pi",
@@ -2138,7 +2162,7 @@
       ]
     },
     {
-      "id": "resource:184",
+      "id": "resource:185",
       "type": "resource",
       "label": "coldteadotai / abide",
       "url": "https://github.com/coldteadotai/abide",
@@ -2155,7 +2179,7 @@
       ]
     },
     {
-      "id": "resource:185",
+      "id": "resource:186",
       "type": "resource",
       "label": "Clearailhc / clearai-dsh",
       "url": "https://github.com/Clearailhc/clearai-dsh",
@@ -2172,7 +2196,7 @@
       ]
     },
     {
-      "id": "resource:186",
+      "id": "resource:187",
       "type": "resource",
       "label": "mvschwarz / openrig",
       "url": "https://github.com/mvschwarz/openrig",
@@ -2189,7 +2213,7 @@
       ]
     },
     {
-      "id": "resource:187",
+      "id": "resource:188",
       "type": "resource",
       "label": "SWE-agent / mini-swe-agent",
       "url": "https://github.com/swe-agent/mini-swe-agent",
@@ -2206,7 +2230,7 @@
       ]
     },
     {
-      "id": "resource:188",
+      "id": "resource:189",
       "type": "resource",
       "label": "Picrew / awesome-agent-harness",
       "url": "https://github.com/Picrew/awesome-agent-harness",
@@ -2220,23 +2244,6 @@
       ],
       "topics": [
         "agent harness"
-      ]
-    },
-    {
-      "id": "resource:189",
-      "type": "resource",
-      "label": "pg-jev / realZachi",
-      "url": "https://github.com/realZachi/pg-jev",
-      "github_repo": "realZachi/pg-jev",
-      "summary": "PostgreSQL extension that lets you filter, rank, and classify rows with plain-language conditions. Each row is judged by TypeSafe's Jev, a System One model that returns calibrated probabilities instead of generated text, with no index, embeddings, or vector column.",
-      "notes": "472 GitHub stars. License: PostgreSQL License. Language: Shell. Needs PostgreSQL 14–17 with plpython3u, a superuser, and a TypeSafe API key; row contents are sent to the TypeSafe API.",
-      "added_at": "2026-10-03",
-      "date_source": "sheet",
-      "branches": [
-        "jev"
-      ],
-      "topics": [
-        "postgres extension"
       ]
     },
     {
@@ -2258,6 +2265,23 @@
     },
     {
       "id": "resource:190",
+      "type": "resource",
+      "label": "pg-jev / realZachi",
+      "url": "https://github.com/realZachi/pg-jev",
+      "github_repo": "realZachi/pg-jev",
+      "summary": "PostgreSQL extension that lets you filter, rank, and classify rows with plain-language conditions. Each row is judged by TypeSafe's Jev, a System One model that returns calibrated probabilities instead of generated text, with no index, embeddings, or vector column.",
+      "notes": "472 GitHub stars. License: PostgreSQL License. Language: Shell. Needs PostgreSQL 14–17 with plpython3u, a superuser, and a TypeSafe API key; row contents are sent to the TypeSafe API.",
+      "added_at": "2026-10-03",
+      "date_source": "sheet",
+      "branches": [
+        "jev"
+      ],
+      "topics": [
+        "postgres extension"
+      ]
+    },
+    {
+      "id": "resource:191",
       "type": "resource",
       "label": "extend-hq / jevbox",
       "url": "https://github.com/extend-hq/jevbox",
@@ -5010,24 +5034,29 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "branch:observability",
+      "target": "topic:observability/opentelemetry",
+      "type": "HAS_TOPIC"
+    },
+    {
+      "source": "topic:observability/opentelemetry",
+      "target": "resource:182",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:infrastructure",
       "target": "topic:infrastructure/llm-gateways",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:infrastructure/llm-gateways",
-      "target": "resource:182",
+      "target": "resource:183",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "branch:harness",
       "target": "topic:harness/agent-harness",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:harness/agent-harness",
-      "target": "resource:183",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:harness/agent-harness",
@@ -5055,13 +5084,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:harness/agent-harness",
+      "target": "resource:189",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:jev",
       "target": "topic:jev/postgres-extension",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:jev/postgres-extension",
-      "target": "resource:189",
+      "target": "resource:190",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5071,7 +5105,7 @@
     },
     {
       "source": "topic:jev/document-library",
-      "target": "resource:190",
+      "target": "resource:191",
       "type": "HAS_RESOURCE"
     }
   ]
