@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T08:58:14+00:00",
+  "generated_at": "2026-12-04T14:04:28+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -16,7 +16,7 @@
       "type": "branch",
       "label": "Repos in github",
       "slug": "repos-in-github",
-      "count": 51,
+      "count": 52,
       "topic_count": 7
     },
     {
@@ -260,6 +260,13 @@
       "count": 6
     },
     {
+      "id": "topic:repos-in-github/learning-material",
+      "type": "topic",
+      "label": "learning material",
+      "branch": "branch:repos-in-github",
+      "count": 5
+    },
+    {
       "id": "topic:repos-in-github/memory-&-context",
       "type": "topic",
       "label": "memory & context",
@@ -292,13 +299,6 @@
       "type": "topic",
       "label": "frameworks & tools",
       "branch": "branch:rag",
-      "count": 4
-    },
-    {
-      "id": "topic:repos-in-github/learning-material",
-      "type": "topic",
-      "label": "learning material",
-      "branch": "branch:repos-in-github",
       "count": 4
     },
     {
@@ -562,6 +562,23 @@
     {
       "id": "resource:100",
       "type": "resource",
+      "label": "Google / agentmesh",
+      "url": "https://github.com/google/agentmesh",
+      "github_repo": "google/agentmesh",
+      "summary": "Private zero-trust network for AI agents: nodes publish and discover tools and models, exposed locally as an MCP server and OpenAI-compatible API.",
+      "notes": "~1k★ (973), Apache-2.0, Go; install via install.sh then agentmesh-node join/run; OIDC identity, A2A, NAT relays",
+      "added_at": "2026-10-12",
+      "date_source": "sheet",
+      "branches": [
+        "mcp"
+      ],
+      "topics": [
+        "mcp servers"
+      ]
+    },
+    {
+      "id": "resource:101",
+      "type": "resource",
       "label": "gogoymh / auto-ontology-mcp",
       "url": "https://github.com/gogoymh/auto-ontology-mcp",
       "github_repo": "gogoymh/auto-ontology-mcp",
@@ -577,7 +594,7 @@
       ]
     },
     {
-      "id": "resource:101",
+      "id": "resource:102",
       "type": "resource",
       "label": "Reflex",
       "url": "https://reflex.dev/",
@@ -594,7 +611,7 @@
       ]
     },
     {
-      "id": "resource:102",
+      "id": "resource:103",
       "type": "resource",
       "label": "agentTool",
       "url": "https://bhindi.io/c/new",
@@ -611,7 +628,7 @@
       ]
     },
     {
-      "id": "resource:103",
+      "id": "resource:104",
       "type": "resource",
       "label": "Monarch",
       "url": "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch?utm_campaign=akshay&utm_medium=newsletter",
@@ -628,7 +645,7 @@
       ]
     },
     {
-      "id": "resource:104",
+      "id": "resource:105",
       "type": "resource",
       "label": "assemblyai",
       "url": "https://www.assemblyai.com/",
@@ -645,7 +662,7 @@
       ]
     },
     {
-      "id": "resource:105",
+      "id": "resource:106",
       "type": "resource",
       "label": "Build your own ChatGPT from scratch",
       "url": "https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch?utm_campaign=akshay&utm_medium=newsletter",
@@ -662,7 +679,7 @@
       ]
     },
     {
-      "id": "resource:106",
+      "id": "resource:107",
       "type": "resource",
       "label": "Gamma",
       "url": "https://gamma.app/",
@@ -679,7 +696,7 @@
       ]
     },
     {
-      "id": "resource:107",
+      "id": "resource:108",
       "type": "resource",
       "label": "Apify (AI Agent Blog)",
       "url": "https://blog.apify.com/how-to-build-an-ai-agent/?utm_source=reddit&utm_content=ai_agents",
@@ -696,7 +713,7 @@
       ]
     },
     {
-      "id": "resource:108",
+      "id": "resource:109",
       "type": "resource",
       "label": "MTEB Leaderboard",
       "url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29&utm_source=fnf&utm_medium=newsletter&utm_term=daily-dose-data-science&utm_content=embedding-leaderboard-rteb%28beta%29",
@@ -710,23 +727,6 @@
       ],
       "topics": [
         "mlops & evaluation"
-      ]
-    },
-    {
-      "id": "resource:109",
-      "type": "resource",
-      "label": "FireCrawl",
-      "url": "https://www.firecrawl.dev/",
-      "github_repo": null,
-      "summary": "extract relevant information for RAG from websites",
-      "notes": "",
-      "added_at": "2026-06-13",
-      "date_source": "first_seen",
-      "branches": [
-        "tools"
-      ],
-      "topics": [
-        "data & knowledge"
       ]
     },
     {
@@ -749,6 +749,23 @@
     {
       "id": "resource:110",
       "type": "resource",
+      "label": "FireCrawl",
+      "url": "https://www.firecrawl.dev/",
+      "github_repo": null,
+      "summary": "extract relevant information for RAG from websites",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "tools"
+      ],
+      "topics": [
+        "data & knowledge"
+      ]
+    },
+    {
+      "id": "resource:111",
+      "type": "resource",
       "label": "Alterbase",
       "url": "https://alterbase.co/",
       "github_repo": null,
@@ -764,7 +781,7 @@
       ]
     },
     {
-      "id": "resource:111",
+      "id": "resource:112",
       "type": "resource",
       "label": "Mstone AI",
       "url": "https://mstone.ai/",
@@ -781,7 +798,7 @@
       ]
     },
     {
-      "id": "resource:112",
+      "id": "resource:113",
       "type": "resource",
       "label": "InceptionLabs Chat",
       "url": "https://chat.inceptionlabs.ai/c/f06c8d8a-986d-47d4-8ad6-71cce8876746",
@@ -798,7 +815,7 @@
       ]
     },
     {
-      "id": "resource:113",
+      "id": "resource:114",
       "type": "resource",
       "label": "Rival Tech SOTA",
       "url": "https://sota.rival.tech/",
@@ -815,7 +832,7 @@
       ]
     },
     {
-      "id": "resource:114",
+      "id": "resource:115",
       "type": "resource",
       "label": "LLMLayer",
       "url": "https://llmlayer.ai/",
@@ -832,7 +849,7 @@
       ]
     },
     {
-      "id": "resource:115",
+      "id": "resource:116",
       "type": "resource",
       "label": "Blink (New)",
       "url": "https://blink.new/",
@@ -849,7 +866,7 @@
       ]
     },
     {
-      "id": "resource:116",
+      "id": "resource:117",
       "type": "resource",
       "label": "Reevo AI",
       "url": "https://reevo.ai/",
@@ -866,7 +883,7 @@
       ]
     },
     {
-      "id": "resource:117",
+      "id": "resource:118",
       "type": "resource",
       "label": "Kapso",
       "url": "https://kapso.ai",
@@ -883,7 +900,7 @@
       ]
     },
     {
-      "id": "resource:118",
+      "id": "resource:119",
       "type": "resource",
       "label": "https://mlflow.org/docs/latest/genai/tracing/",
       "url": "https://mlflow.org/docs/latest/genai/tracing/",
@@ -897,23 +914,6 @@
       ],
       "topics": [
         "mlops & evaluation"
-      ]
-    },
-    {
-      "id": "resource:119",
-      "type": "resource",
-      "label": "https://github.com/omegis/Hostinger-PHP-Guide",
-      "url": "https://github.com/omegis/Hostinger-PHP-Guide",
-      "github_repo": "omegis/Hostinger-PHP-Guide",
-      "summary": "",
-      "notes": "",
-      "added_at": "2026-06-13",
-      "date_source": "first_seen",
-      "branches": [
-        "tools"
-      ],
-      "topics": [
-        "tutorials"
       ]
     },
     {
@@ -936,6 +936,23 @@
     {
       "id": "resource:120",
       "type": "resource",
+      "label": "https://github.com/omegis/Hostinger-PHP-Guide",
+      "url": "https://github.com/omegis/Hostinger-PHP-Guide",
+      "github_repo": "omegis/Hostinger-PHP-Guide",
+      "summary": "",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "tools"
+      ],
+      "topics": [
+        "tutorials"
+      ]
+    },
+    {
+      "id": "resource:121",
+      "type": "resource",
       "label": "https://www.genspark.ai/",
       "url": "https://www.genspark.ai/",
       "github_repo": null,
@@ -951,7 +968,7 @@
       ]
     },
     {
-      "id": "resource:121",
+      "id": "resource:122",
       "type": "resource",
       "label": "Nandha Kishor / laya",
       "url": "https://github.com/NandhaKishorM/laya",
@@ -968,7 +985,7 @@
       ]
     },
     {
-      "id": "resource:122",
+      "id": "resource:123",
       "type": "resource",
       "label": "Braedon Saunders / CodeFlow",
       "url": "https://github.com/braedonsaunders/codeflow",
@@ -985,7 +1002,7 @@
       ]
     },
     {
-      "id": "resource:123",
+      "id": "resource:124",
       "type": "resource",
       "label": "OpenAI / codex-plugin-cc",
       "url": "https://github.com/openai/codex-plugin-cc",
@@ -1004,7 +1021,7 @@
       ]
     },
     {
-      "id": "resource:124",
+      "id": "resource:125",
       "type": "resource",
       "label": "Bend / bendlang",
       "url": "https://github.com/bendlang/bend",
@@ -1021,7 +1038,7 @@
       ]
     },
     {
-      "id": "resource:125",
+      "id": "resource:126",
       "type": "resource",
       "label": "FalkorDB",
       "url": "https://github.com/FalkorDB/FalkorDB",
@@ -1038,7 +1055,7 @@
       ]
     },
     {
-      "id": "resource:126",
+      "id": "resource:127",
       "type": "resource",
       "label": "Graphify Labs / graphify",
       "url": "https://github.com/Graphify-Labs/graphify",
@@ -1057,7 +1074,7 @@
       ]
     },
     {
-      "id": "resource:127",
+      "id": "resource:128",
       "type": "resource",
       "label": "Raphael Mansuy / edgextract",
       "url": "https://github.com/raphaelmansuy/edgextract",
@@ -1074,7 +1091,7 @@
       ]
     },
     {
-      "id": "resource:128",
+      "id": "resource:129",
       "type": "resource",
       "label": "OpenLakeForge",
       "url": "https://openlakeforge.dev",
@@ -1088,23 +1105,6 @@
       ],
       "topics": [
         "data & knowledge"
-      ]
-    },
-    {
-      "id": "resource:129",
-      "type": "resource",
-      "label": "BAND / BAND Desktop",
-      "url": "https://www.band.ai/use-cases/band-desktop",
-      "github_repo": null,
-      "summary": "Desktop app that puts local and org-managed coding agents (Claude Code, Codex, Copilot, OpenCode and others) in shared rooms with one plan, handoffs and human approvals.",
-      "notes": "Commercial product by BAND (CEO Arick Goomanovsky, CTO Vlad Luzin). Free to start on macOS/Windows/Linux; Free $0 (personal non-commercial, up to 20 agents, 2-week retention), Pro $17.99/mo, Enterprise custom. Not open source — distinct from unrelated MIT repo band-app/band (getband.app).",
-      "added_at": "2026-10-27",
-      "date_source": "sheet",
-      "branches": [
-        "tools"
-      ],
-      "topics": [
-        "ai apps & agents"
       ]
     },
     {
@@ -1127,6 +1127,23 @@
     {
       "id": "resource:130",
       "type": "resource",
+      "label": "BAND / BAND Desktop",
+      "url": "https://www.band.ai/use-cases/band-desktop",
+      "github_repo": null,
+      "summary": "Desktop app that puts local and org-managed coding agents (Claude Code, Codex, Copilot, OpenCode and others) in shared rooms with one plan, handoffs and human approvals.",
+      "notes": "Commercial product by BAND (CEO Arick Goomanovsky, CTO Vlad Luzin). Free to start on macOS/Windows/Linux; Free $0 (personal non-commercial, up to 20 agents, 2-week retention), Pro $17.99/mo, Enterprise custom. Not open source — distinct from unrelated MIT repo band-app/band (getband.app).",
+      "added_at": "2026-10-27",
+      "date_source": "sheet",
+      "branches": [
+        "tools"
+      ],
+      "topics": [
+        "ai apps & agents"
+      ]
+    },
+    {
+      "id": "resource:131",
+      "type": "resource",
       "label": "NVIDIA / auto-ontology",
       "url": "https://github.com/NVIDIA/auto-ontology",
       "github_repo": "NVIDIA/auto-ontology",
@@ -1142,7 +1159,7 @@
       ]
     },
     {
-      "id": "resource:131",
+      "id": "resource:132",
       "type": "resource",
       "label": "kunchenguid / no-mistakes",
       "url": "https://github.com/kunchenguid/no-mistakes",
@@ -1159,7 +1176,7 @@
       ]
     },
     {
-      "id": "resource:132",
+      "id": "resource:133",
       "type": "resource",
       "label": "Egonex-AI / Understand-Anything",
       "url": "https://github.com/Egonex-AI/Understand-Anything",
@@ -1176,7 +1193,7 @@
       ]
     },
     {
-      "id": "resource:133",
+      "id": "resource:134",
       "type": "resource",
       "label": "Graphicle-AI / graphicle",
       "url": "https://github.com/Graphicle-AI/graphicle",
@@ -1193,7 +1210,7 @@
       ]
     },
     {
-      "id": "resource:134",
+      "id": "resource:135",
       "type": "resource",
       "label": "iiwish / kgdiff",
       "url": "https://github.com/iiwish/kgdiff",
@@ -1210,7 +1227,7 @@
       ]
     },
     {
-      "id": "resource:135",
+      "id": "resource:136",
       "type": "resource",
       "label": "Marble / os-taxonomy (Marble Skill Taxonomy)",
       "url": "https://github.com/withmarbleapp/os-taxonomy",
@@ -1227,7 +1244,7 @@
       ]
     },
     {
-      "id": "resource:136",
+      "id": "resource:137",
       "type": "resource",
       "label": "erensrtky / cogit",
       "url": "https://github.com/erensrtky/cogit",
@@ -1244,7 +1261,7 @@
       ]
     },
     {
-      "id": "resource:137",
+      "id": "resource:138",
       "type": "resource",
       "label": "HKUDS / AgentPilot",
       "url": "https://github.com/HKUDS/AgentPilot",
@@ -1261,7 +1278,7 @@
       ]
     },
     {
-      "id": "resource:138",
+      "id": "resource:139",
       "type": "resource",
       "label": "sarbarshem / grok-bot-3d-campus",
       "url": "https://github.com/sarbarshem/grok-bot-3d-campus",
@@ -1275,23 +1292,6 @@
       ],
       "topics": [
         "ai apps & agents"
-      ]
-    },
-    {
-      "id": "resource:139",
-      "type": "resource",
-      "label": "GraphHopper / graphhopper",
-      "url": "https://github.com/graphhopper/graphhopper",
-      "github_repo": "graphhopper/graphhopper",
-      "summary": "Java routing engine using OpenStreetMap and GTFS data to calculate routes, travel times, turn instructions, reachable areas and map matching.",
-      "notes": "6,777 stars (~6.8k); Apache-2.0; Java. Java library or standalone web server; road routing plus GTFS public transit, isochrones and GPX snap-to-road. This is geographic routing, not a knowledge graph, RAG or AI framework. README links stable 11.1 web JAR; documents Java 25+ and launch with java -D\"dw.graphhopper.datareader.file=berlin-latest.osm.pbf\" -jar graphhopper*.jar server config-example.yml after obtaining config and OSM data. Maven embedding: com.graphhopper:graphhopper-core. Separate commercial Directions API offers hosted APIs. Not a fork or archived; last push Nov 2026. Closest existing topic: Tools / Developer Tools, as an embeddable library/server; fallback Repos in github / Dev Utilities considered, but Tools fits. Not installed or run.",
-      "added_at": "2026-11-09",
-      "date_source": "sheet",
-      "branches": [
-        "tools"
-      ],
-      "topics": [
-        "developer tools"
       ]
     },
     {
@@ -1314,6 +1314,23 @@
     {
       "id": "resource:140",
       "type": "resource",
+      "label": "GraphHopper / graphhopper",
+      "url": "https://github.com/graphhopper/graphhopper",
+      "github_repo": "graphhopper/graphhopper",
+      "summary": "Java routing engine using OpenStreetMap and GTFS data to calculate routes, travel times, turn instructions, reachable areas and map matching.",
+      "notes": "6,777 stars (~6.8k); Apache-2.0; Java. Java library or standalone web server; road routing plus GTFS public transit, isochrones and GPX snap-to-road. This is geographic routing, not a knowledge graph, RAG or AI framework. README links stable 11.1 web JAR; documents Java 25+ and launch with java -D\"dw.graphhopper.datareader.file=berlin-latest.osm.pbf\" -jar graphhopper*.jar server config-example.yml after obtaining config and OSM data. Maven embedding: com.graphhopper:graphhopper-core. Separate commercial Directions API offers hosted APIs. Not a fork or archived; last push Nov 2026. Closest existing topic: Tools / Developer Tools, as an embeddable library/server; fallback Repos in github / Dev Utilities considered, but Tools fits. Not installed or run.",
+      "added_at": "2026-11-09",
+      "date_source": "sheet",
+      "branches": [
+        "tools"
+      ],
+      "topics": [
+        "developer tools"
+      ]
+    },
+    {
+      "id": "resource:141",
+      "type": "resource",
       "label": "haydenschmitty / floorplan",
       "url": "https://github.com/haydenschmitty/floorplan",
       "github_repo": "haydenschmitty/floorplan",
@@ -1329,7 +1346,7 @@
       ]
     },
     {
-      "id": "resource:141",
+      "id": "resource:142",
       "type": "resource",
       "label": "Hugging Face (skills)",
       "url": "https://github.com/huggingface/skills",
@@ -1346,7 +1363,7 @@
       ]
     },
     {
-      "id": "resource:142",
+      "id": "resource:143",
       "type": "resource",
       "label": "Microsoft / waza",
       "url": "https://github.com/microsoft/waza",
@@ -1363,7 +1380,7 @@
       ]
     },
     {
-      "id": "resource:143",
+      "id": "resource:144",
       "type": "resource",
       "label": "Microsoft Research / SkillOpt",
       "url": "https://github.com/microsoft/SkillOpt",
@@ -1382,7 +1399,7 @@
       ]
     },
     {
-      "id": "resource:144",
+      "id": "resource:145",
       "type": "resource",
       "label": "NVIDIA / SkillSpector",
       "url": "https://github.com/NVIDIA/SkillSpector",
@@ -1401,7 +1418,7 @@
       ]
     },
     {
-      "id": "resource:145",
+      "id": "resource:146",
       "type": "resource",
       "label": "Matt Pocock / skills",
       "url": "https://github.com/mattpocock/skills",
@@ -1420,7 +1437,7 @@
       ]
     },
     {
-      "id": "resource:146",
+      "id": "resource:147",
       "type": "resource",
       "label": "romiluz13 / auto-pi",
       "url": "https://github.com/romiluz13/auto-pi",
@@ -1439,7 +1456,7 @@
       ]
     },
     {
-      "id": "resource:147",
+      "id": "resource:148",
       "type": "resource",
       "label": "charlie947 / social-media-skills",
       "url": "https://github.com/charlie947/social-media-skills",
@@ -1456,7 +1473,7 @@
       ]
     },
     {
-      "id": "resource:148",
+      "id": "resource:149",
       "type": "resource",
       "label": "Prompt Audit — anthropics/skills",
       "url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md",
@@ -1470,23 +1487,6 @@
       ],
       "topics": [
         "skill quality"
-      ]
-    },
-    {
-      "id": "resource:149",
-      "type": "resource",
-      "label": "virgiliojr94 / book-to-skill",
-      "url": "https://github.com/virgiliojr94/book-to-skill",
-      "github_repo": "virgiliojr94/book-to-skill",
-      "summary": "Turns a technical book or document set into one agent skill for Claude Code, Copilot CLI, and similar coding agents.",
-      "notes": "~33.7k stars. MIT. Python. Last commit Sep 2026. Supports PDF, EPUB, DOCX, MD, and more.",
-      "added_at": "2026-10-05",
-      "date_source": "sheet",
-      "branches": [
-        "skills"
-      ],
-      "topics": [
-        "skill libraries"
       ]
     },
     {
@@ -1511,6 +1511,23 @@
     {
       "id": "resource:150",
       "type": "resource",
+      "label": "virgiliojr94 / book-to-skill",
+      "url": "https://github.com/virgiliojr94/book-to-skill",
+      "github_repo": "virgiliojr94/book-to-skill",
+      "summary": "Turns a technical book or document set into one agent skill for Claude Code, Copilot CLI, and similar coding agents.",
+      "notes": "~33.7k stars. MIT. Python. Last commit Sep 2026. Supports PDF, EPUB, DOCX, MD, and more.",
+      "added_at": "2026-10-05",
+      "date_source": "sheet",
+      "branches": [
+        "skills"
+      ],
+      "topics": [
+        "skill libraries"
+      ]
+    },
+    {
+      "id": "resource:151",
+      "type": "resource",
       "label": "Microsoft / skill-recorder",
       "url": "https://github.com/microsoft/skill-recorder",
       "github_repo": "microsoft/skill-recorder",
@@ -1526,7 +1543,7 @@
       ]
     },
     {
-      "id": "resource:151",
+      "id": "resource:152",
       "type": "resource",
       "label": "Cloudflare / security-audit-skill",
       "url": "https://github.com/cloudflare/security-audit-skill",
@@ -1543,7 +1560,7 @@
       ]
     },
     {
-      "id": "resource:152",
+      "id": "resource:153",
       "type": "resource",
       "label": "Robert C. Martin (Uncle Bob) / ub-mode",
       "url": "https://github.com/unclebob/ub-mode",
@@ -1560,7 +1577,7 @@
       ]
     },
     {
-      "id": "resource:153",
+      "id": "resource:154",
       "type": "resource",
       "label": "Google / elephant-goldfish-model",
       "url": "https://github.com/google/elephant-goldfish-model",
@@ -1577,7 +1594,7 @@
       ]
     },
     {
-      "id": "resource:154",
+      "id": "resource:155",
       "type": "resource",
       "label": "AWS Labs / aidlc-workflows (AI-DLC)",
       "url": "https://github.com/awslabs/aidlc-workflows",
@@ -1594,7 +1611,7 @@
       ]
     },
     {
-      "id": "resource:155",
+      "id": "resource:156",
       "type": "resource",
       "label": "caldoai / untangle-codebase skill",
       "url": "https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md",
@@ -1611,7 +1628,7 @@
       ]
     },
     {
-      "id": "resource:156",
+      "id": "resource:157",
       "type": "resource",
       "label": "NVIDIA / SkillEvaluator",
       "url": "https://github.com/NVIDIA/SkillEvaluator",
@@ -1628,7 +1645,7 @@
       ]
     },
     {
-      "id": "resource:157",
+      "id": "resource:158",
       "type": "resource",
       "label": "DeadInternetStudios / 100x-engineer-skill",
       "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
@@ -1645,7 +1662,7 @@
       ]
     },
     {
-      "id": "resource:158",
+      "id": "resource:159",
       "type": "resource",
       "label": "AWS / estimating-aws-workload-costs skill (agent-toolkit-for-aws)",
       "url": "https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs",
@@ -1659,23 +1676,6 @@
       ],
       "topics": [
         "workflows & apps"
-      ]
-    },
-    {
-      "id": "resource:159",
-      "type": "resource",
-      "label": "GoogleChrome / modern-web-guidance",
-      "url": "https://github.com/GoogleChrome/modern-web-guidance",
-      "github_repo": "GoogleChrome/modern-web-guidance",
-      "summary": "Agent skills plus a CLI that feed coding agents curated modern web platform guidance and browser compatibility data, steering them away from legacy patterns.",
-      "notes": "~28.3k stars, Apache-2.0, no main language detected, last commit Nov 2026. Stewarded by Chrome, Edge, Firefox and MDN teams. Install: npx modern-web-guidance@latest install (Node 22+); CLI also has search, retrieve and legacy-scan. Covers UX/View Transitions, CSS layout, performance (INP), forms/UI (Popover, Anchor Positioning), accessibility; guides pruned via evals for token efficiency. Docs: developer.chrome.com/docs/modern-web-guidance. Close call: Workflows & Apps.",
-      "added_at": "2026-12-01",
-      "date_source": "sheet",
-      "branches": [
-        "skills"
-      ],
-      "topics": [
-        "skill libraries"
       ]
     },
     {
@@ -1700,6 +1700,23 @@
     {
       "id": "resource:160",
       "type": "resource",
+      "label": "GoogleChrome / modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "github_repo": "GoogleChrome/modern-web-guidance",
+      "summary": "Agent skills plus a CLI that feed coding agents curated modern web platform guidance and browser compatibility data, steering them away from legacy patterns.",
+      "notes": "~28.3k stars, Apache-2.0, no main language detected, last commit Nov 2026. Stewarded by Chrome, Edge, Firefox and MDN teams. Install: npx modern-web-guidance@latest install (Node 22+); CLI also has search, retrieve and legacy-scan. Covers UX/View Transitions, CSS layout, performance (INP), forms/UI (Popover, Anchor Positioning), accessibility; guides pruned via evals for token efficiency. Docs: developer.chrome.com/docs/modern-web-guidance. Close call: Workflows & Apps.",
+      "added_at": "2026-12-01",
+      "date_source": "sheet",
+      "branches": [
+        "skills"
+      ],
+      "topics": [
+        "skill libraries"
+      ]
+    },
+    {
+      "id": "resource:161",
+      "type": "resource",
       "label": "Teleport (Gravitational) / RFD 0238",
       "url": "https://github.com/gravitational/teleport/blob/master/rfd/0238-delegating-access-to-ai-workloads.md",
       "github_repo": "gravitational/teleport",
@@ -1715,7 +1732,7 @@
       ]
     },
     {
-      "id": "resource:161",
+      "id": "resource:162",
       "type": "resource",
       "label": "OWASP / AISVS",
       "url": "https://github.com/OWASP/AISVS",
@@ -1732,7 +1749,7 @@
       ]
     },
     {
-      "id": "resource:162",
+      "id": "resource:163",
       "type": "resource",
       "label": "Uber / ADR",
       "url": "https://github.com/uber/ADR",
@@ -1749,7 +1766,7 @@
       ]
     },
     {
-      "id": "resource:163",
+      "id": "resource:164",
       "type": "resource",
       "label": "Cygnux-Labs / Tracekit",
       "url": "https://github.com/Cygnux-Labs/Tracekit",
@@ -1766,7 +1783,7 @@
       ]
     },
     {
-      "id": "resource:164",
+      "id": "resource:165",
       "type": "resource",
       "label": "agent-substrate / substrate",
       "url": "https://github.com/agent-substrate/substrate",
@@ -1783,7 +1800,7 @@
       ]
     },
     {
-      "id": "resource:165",
+      "id": "resource:166",
       "type": "resource",
       "label": "alexgreensh / token-optimizer",
       "url": "https://github.com/alexgreensh/token-optimizer#how-it-compares",
@@ -1800,7 +1817,7 @@
       ]
     },
     {
-      "id": "resource:166",
+      "id": "resource:167",
       "type": "resource",
       "label": "Tzach Bonfil / claude-model-advisor",
       "url": "https://github.com/tzachbon/claude-model-advisor",
@@ -1817,7 +1834,7 @@
       ]
     },
     {
-      "id": "resource:167",
+      "id": "resource:168",
       "type": "resource",
       "label": "Claude Code Tips (onmyway133)",
       "url": "https://github.com/onmyway133/claude-code-tips-tricks",
@@ -1834,7 +1851,7 @@
       ]
     },
     {
-      "id": "resource:168",
+      "id": "resource:169",
       "type": "resource",
       "label": "rsaryev / tokendoctor",
       "url": "https://github.com/rsaryev/tokendoctor",
@@ -1848,23 +1865,6 @@
       ],
       "topics": [
         "cost & models"
-      ]
-    },
-    {
-      "id": "resource:169",
-      "type": "resource",
-      "label": "alexeyw / lot-map",
-      "url": "https://github.com/alexeyw/lot-map",
-      "github_repo": "alexeyw/lot-map",
-      "summary": "Claude Code plugin that draws a local live map beside the chat, lighting up tool calls, model steps, hooks, skills and subagents as they happen.",
-      "notes": "360 stars; MIT; TypeScript. Install: claude plugin install lot-map --marketplace alexeyw/lot-map (or /plugin in a session). Local only: no network requests, no file reads, no model calls; labels show names not content. Languages: en, ru, es, fr, de, it. Tested on Claude Code 2.1.321 on macOS; users report Windows works too. Not a fork or archived; last push Nov 2026. Close calls: Observability (live activity map, but that tab's only topic is AI SRE); Tools / Developer Tools. Claude Code chosen because it is a Claude Code-only plugin. Different from floorplan, which maps a codebase rather than a live session. Not installed or run.",
-      "added_at": "2026-11-11",
-      "date_source": "sheet",
-      "branches": [
-        "claude"
-      ],
-      "topics": [
-        "claude code"
       ]
     },
     {
@@ -1889,6 +1889,23 @@
     {
       "id": "resource:170",
       "type": "resource",
+      "label": "alexeyw / lot-map",
+      "url": "https://github.com/alexeyw/lot-map",
+      "github_repo": "alexeyw/lot-map",
+      "summary": "Claude Code plugin that draws a local live map beside the chat, lighting up tool calls, model steps, hooks, skills and subagents as they happen.",
+      "notes": "360 stars; MIT; TypeScript. Install: claude plugin install lot-map --marketplace alexeyw/lot-map (or /plugin in a session). Local only: no network requests, no file reads, no model calls; labels show names not content. Languages: en, ru, es, fr, de, it. Tested on Claude Code 2.1.321 on macOS; users report Windows works too. Not a fork or archived; last push Nov 2026. Close calls: Observability (live activity map, but that tab's only topic is AI SRE); Tools / Developer Tools. Claude Code chosen because it is a Claude Code-only plugin. Different from floorplan, which maps a codebase rather than a live session. Not installed or run.",
+      "added_at": "2026-11-11",
+      "date_source": "sheet",
+      "branches": [
+        "claude"
+      ],
+      "topics": [
+        "claude code"
+      ]
+    },
+    {
+      "id": "resource:171",
+      "type": "resource",
       "label": "Google Cloud Platform (always-on-memory-agent)",
       "url": "https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/agents/always-on-memory-agent",
       "github_repo": "GoogleCloudPlatform/generative-ai",
@@ -1904,7 +1921,7 @@
       ]
     },
     {
-      "id": "resource:171",
+      "id": "resource:172",
       "type": "resource",
       "label": "lean-ctx / yvgude",
       "url": "https://github.com/yvgude/lean-ctx",
@@ -1921,7 +1938,7 @@
       ]
     },
     {
-      "id": "resource:172",
+      "id": "resource:173",
       "type": "resource",
       "label": "OpenHuman / tinyhumansai",
       "url": "https://github.com/tinyhumansai/openhuman",
@@ -1939,7 +1956,7 @@
       ]
     },
     {
-      "id": "resource:173",
+      "id": "resource:174",
       "type": "resource",
       "label": "Coding Dev Tools / engraphis",
       "url": "https://github.com/Coding-Dev-Tools/engraphis",
@@ -1956,7 +1973,7 @@
       ]
     },
     {
-      "id": "resource:174",
+      "id": "resource:175",
       "type": "resource",
       "label": "aru-labs / lossless-memory",
       "url": "https://github.com/aru-labs/lossless-memory",
@@ -1973,7 +1990,7 @@
       ]
     },
     {
-      "id": "resource:175",
+      "id": "resource:176",
       "type": "resource",
       "label": "deeplethe / utopia",
       "url": "https://github.com/deeplethe/utopia",
@@ -1990,7 +2007,7 @@
       ]
     },
     {
-      "id": "resource:176",
+      "id": "resource:177",
       "type": "resource",
       "label": "mksglu / context-mode",
       "url": "https://github.com/mksglu/context-mode",
@@ -2007,7 +2024,7 @@
       ]
     },
     {
-      "id": "resource:177",
+      "id": "resource:178",
       "type": "resource",
       "label": "liliang-cn / cortexdb",
       "url": "https://github.com/liliang-cn/cortexdb",
@@ -2024,7 +2041,7 @@
       ]
     },
     {
-      "id": "resource:178",
+      "id": "resource:179",
       "type": "resource",
       "label": "EXXETA / exxperts",
       "url": "https://github.com/EXXETA/exxperts",
@@ -2038,24 +2055,6 @@
       ],
       "topics": [
         "agent memory"
-      ]
-    },
-    {
-      "id": "resource:179",
-      "type": "resource",
-      "label": "TypeSafe / Diogo Almeida",
-      "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
-      "github_repo": null,
-      "summary": "TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a class of frontier models built to make fast, structured decisions that software can use directly, trained with Reinforcement Learning for Calibrated Decisions (RLCD). The page calls Jev a frontier-intelligence function call: unstructured state in, typed probabilistic decisions out. It gives up string generation, is optimized for structured outputs, and can't hallucinate. The class name draws on Kahneman's fast System 1 thinking; Jev is named after William Stanley Jevons.",
-      "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product.",
-      "added_at": "2026-10-03",
-      "date_source": "sheet",
-      "branches": [
-        "jev",
-        "trends"
-      ],
-      "topics": [
-        "news"
       ]
     },
     {
@@ -2078,6 +2077,24 @@
     {
       "id": "resource:180",
       "type": "resource",
+      "label": "TypeSafe / Diogo Almeida",
+      "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+      "github_repo": null,
+      "summary": "TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a class of frontier models built to make fast, structured decisions that software can use directly, trained with Reinforcement Learning for Calibrated Decisions (RLCD). The page calls Jev a frontier-intelligence function call: unstructured state in, typed probabilistic decisions out. It gives up string generation, is optimized for structured outputs, and can't hallucinate. The class name draws on Kahneman's fast System 1 thinking; Jev is named after William Stanley Jevons.",
+      "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product.",
+      "added_at": "2026-10-03",
+      "date_source": "sheet",
+      "branches": [
+        "jev",
+        "trends"
+      ],
+      "topics": [
+        "news"
+      ]
+    },
+    {
+      "id": "resource:181",
+      "type": "resource",
       "label": "jevgrep / dzhng",
       "url": "https://github.com/dzhng/jevgrep",
       "github_repo": "dzhng/jevgrep",
@@ -2094,7 +2111,7 @@
       ]
     },
     {
-      "id": "resource:181",
+      "id": "resource:182",
       "type": "resource",
       "label": "Tracer-Cloud / opensre",
       "url": "https://github.com/Tracer-Cloud/opensre",
@@ -2111,7 +2128,7 @@
       ]
     },
     {
-      "id": "resource:182",
+      "id": "resource:183",
       "type": "resource",
       "label": "CtrlSpice / otel-desktop-viewer",
       "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
@@ -2128,7 +2145,7 @@
       ]
     },
     {
-      "id": "resource:183",
+      "id": "resource:184",
       "type": "resource",
       "label": "respanai / respan-gateway",
       "url": "https://github.com/respanai/respan-gateway",
@@ -2145,7 +2162,7 @@
       ]
     },
     {
-      "id": "resource:184",
+      "id": "resource:185",
       "type": "resource",
       "label": "Pi — earendil-works",
       "url": "https://github.com/earendil-works/pi",
@@ -2162,7 +2179,7 @@
       ]
     },
     {
-      "id": "resource:185",
+      "id": "resource:186",
       "type": "resource",
       "label": "coldteadotai / abide",
       "url": "https://github.com/coldteadotai/abide",
@@ -2179,7 +2196,7 @@
       ]
     },
     {
-      "id": "resource:186",
+      "id": "resource:187",
       "type": "resource",
       "label": "Clearailhc / clearai-dsh",
       "url": "https://github.com/Clearailhc/clearai-dsh",
@@ -2196,7 +2213,7 @@
       ]
     },
     {
-      "id": "resource:187",
+      "id": "resource:188",
       "type": "resource",
       "label": "mvschwarz / openrig",
       "url": "https://github.com/mvschwarz/openrig",
@@ -2213,7 +2230,7 @@
       ]
     },
     {
-      "id": "resource:188",
+      "id": "resource:189",
       "type": "resource",
       "label": "SWE-agent / mini-swe-agent",
       "url": "https://github.com/swe-agent/mini-swe-agent",
@@ -2221,23 +2238,6 @@
       "summary": "Minimal ~100-line Python coding agent that solves GitHub issues or works in the CLI; bash-only tools, linear history, scores >74% on SWE-bench verified.",
       "notes": "~9.1k stars, MIT, Python. From the Princeton/Stanford SWE-bench & SWE-agent team. v2 (migration guide). Deploy: local, docker/podman, singularity, bubblewrap. Models via litellm/openrouter/portkey. PyPI: mini-swe-agent. Docs: mini-swe-agent.com. Close calls: Tools / AI Apps & Agents; Repos / Agent Frameworks.",
       "added_at": "2026-11-05",
-      "date_source": "sheet",
-      "branches": [
-        "harness"
-      ],
-      "topics": [
-        "agent harness"
-      ]
-    },
-    {
-      "id": "resource:189",
-      "type": "resource",
-      "label": "Picrew / awesome-agent-harness",
-      "url": "https://github.com/Picrew/awesome-agent-harness",
-      "github_repo": "Picrew/awesome-agent-harness",
-      "summary": "Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.",
-      "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent.",
-      "added_at": "2026-11-16",
       "date_source": "sheet",
       "branches": [
         "harness"
@@ -2266,6 +2266,23 @@
     {
       "id": "resource:190",
       "type": "resource",
+      "label": "Picrew / awesome-agent-harness",
+      "url": "https://github.com/Picrew/awesome-agent-harness",
+      "github_repo": "Picrew/awesome-agent-harness",
+      "summary": "Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.",
+      "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent.",
+      "added_at": "2026-11-16",
+      "date_source": "sheet",
+      "branches": [
+        "harness"
+      ],
+      "topics": [
+        "agent harness"
+      ]
+    },
+    {
+      "id": "resource:191",
+      "type": "resource",
       "label": "pg-jev / realZachi",
       "url": "https://github.com/realZachi/pg-jev",
       "github_repo": "realZachi/pg-jev",
@@ -2281,7 +2298,7 @@
       ]
     },
     {
-      "id": "resource:191",
+      "id": "resource:192",
       "type": "resource",
       "label": "extend-hq / jevbox",
       "url": "https://github.com/extend-hq/jevbox",
@@ -3509,6 +3526,23 @@
     {
       "id": "resource:84",
       "type": "resource",
+      "label": "VoltAgent / awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "github_repo": "VoltAgent/awesome-design-md",
+      "summary": "Curated collection of DESIGN.md files from real brand design systems that coding agents use to generate visually consistent UI.",
+      "notes": "~133k stars, MIT, last commit Dec 2026. Awesome-list of DESIGN.md files extracted from real sites; drop into a project for agent UI generation. README badge lists 134 files.",
+      "added_at": "2026-12-04",
+      "date_source": "sheet",
+      "branches": [
+        "repos-in-github"
+      ],
+      "topics": [
+        "learning material"
+      ]
+    },
+    {
+      "id": "resource:85",
+      "type": "resource",
       "label": "Leads.sh",
       "url": "https://leads.sh/l/mx8bwy6kiuia/amit-rosen-331732140",
       "github_repo": null,
@@ -3524,7 +3558,7 @@
       ]
     },
     {
-      "id": "resource:85",
+      "id": "resource:86",
       "type": "resource",
       "label": "Airtop.ai",
       "url": "https://www.airtop.ai/templates/linkedin-lead-generation-from-post-commenters",
@@ -3541,7 +3575,7 @@
       ]
     },
     {
-      "id": "resource:86",
+      "id": "resource:87",
       "type": "resource",
       "label": "Divyanshi Sharma",
       "url": "https://www.linkedin.com/company/airwallex/",
@@ -3558,7 +3592,7 @@
       ]
     },
     {
-      "id": "resource:87",
+      "id": "resource:88",
       "type": "resource",
       "label": "AgentCraft — RTS interface for agent orchestration",
       "url": "https://www.getagentcraft.com/",
@@ -3575,7 +3609,7 @@
       ]
     },
     {
-      "id": "resource:88",
+      "id": "resource:89",
       "type": "resource",
       "label": "tester-army / e2e",
       "url": "https://github.com/tester-army/e2e",
@@ -3589,23 +3623,6 @@
       ],
       "topics": [
         "browser automation"
-      ]
-    },
-    {
-      "id": "resource:89",
-      "type": "resource",
-      "label": "kestra-io / kestra",
-      "url": "https://github.com/kestra-io/kestra",
-      "github_repo": "kestra-io/kestra",
-      "summary": "Open-source event-driven orchestration and scheduling platform for data, AI and infrastructure workflows, defined declaratively in YAML with a UI and plugins.",
-      "notes": "~29.5k★, Apache-2.0, Java; self-host via Docker; AI Copilot + Agent Skills for coding agents; 2.0 release",
-      "added_at": "2026-10-10",
-      "date_source": "sheet",
-      "branches": [
-        "automation-flow"
-      ],
-      "topics": [
-        "automation"
       ]
     },
     {
@@ -3628,6 +3645,23 @@
     {
       "id": "resource:90",
       "type": "resource",
+      "label": "kestra-io / kestra",
+      "url": "https://github.com/kestra-io/kestra",
+      "github_repo": "kestra-io/kestra",
+      "summary": "Open-source event-driven orchestration and scheduling platform for data, AI and infrastructure workflows, defined declaratively in YAML with a UI and plugins.",
+      "notes": "~29.5k★, Apache-2.0, Java; self-host via Docker; AI Copilot + Agent Skills for coding agents; 2.0 release",
+      "added_at": "2026-10-10",
+      "date_source": "sheet",
+      "branches": [
+        "automation-flow"
+      ],
+      "topics": [
+        "automation"
+      ]
+    },
+    {
+      "id": "resource:91",
+      "type": "resource",
       "label": "lexmount / moli",
       "url": "https://github.com/lexmount/moli",
       "github_repo": "lexmount/moli",
@@ -3643,7 +3677,7 @@
       ]
     },
     {
-      "id": "resource:91",
+      "id": "resource:92",
       "type": "resource",
       "label": "Building effective agent automations — Lance Martin and CJ Avilla (claude.dev Blog)",
       "url": "https://claude.dev/blog/building-effective-agent-automations",
@@ -3660,7 +3694,7 @@
       ]
     },
     {
-      "id": "resource:92",
+      "id": "resource:93",
       "type": "resource",
       "label": "Google Workspace MCP Configuration",
       "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
@@ -3677,7 +3711,7 @@
       ]
     },
     {
-      "id": "resource:93",
+      "id": "resource:94",
       "type": "resource",
       "label": "Zep (Graphiti)",
       "url": "https://github.com/getzep/graphiti",
@@ -3696,7 +3730,7 @@
       ]
     },
     {
-      "id": "resource:94",
+      "id": "resource:95",
       "type": "resource",
       "label": "mcpc / apify",
       "url": "https://github.com/apify/mcpc",
@@ -3713,7 +3747,7 @@
       ]
     },
     {
-      "id": "resource:95",
+      "id": "resource:96",
       "type": "resource",
       "label": "skybridge / alpic-ai",
       "url": "https://github.com/alpic-ai/skybridge",
@@ -3732,7 +3766,7 @@
       ]
     },
     {
-      "id": "resource:96",
+      "id": "resource:97",
       "type": "resource",
       "label": "Serena / oraios",
       "url": "https://github.com/oraios/serena",
@@ -3751,7 +3785,7 @@
       ]
     },
     {
-      "id": "resource:97",
+      "id": "resource:98",
       "type": "resource",
       "label": "morluto / rea",
       "url": "https://github.com/morluto/rea",
@@ -3768,7 +3802,7 @@
       ]
     },
     {
-      "id": "resource:98",
+      "id": "resource:99",
       "type": "resource",
       "label": "dosco / graphjin",
       "url": "https://github.com/dosco/graphjin",
@@ -3776,23 +3810,6 @@
       "summary": "GraphQL-to-database compiler and MCP server giving AI agents governed, auditable access to databases, warehouses, files and code.",
       "notes": "~3.2k★, Apache-2.0, Go; npm i -g graphjin / brew / Docker; Postgres, MySQL, MongoDB, Snowflake, BigQuery and more",
       "added_at": "2026-10-10",
-      "date_source": "sheet",
-      "branches": [
-        "mcp"
-      ],
-      "topics": [
-        "mcp servers"
-      ]
-    },
-    {
-      "id": "resource:99",
-      "type": "resource",
-      "label": "Google / agentmesh",
-      "url": "https://github.com/google/agentmesh",
-      "github_repo": "google/agentmesh",
-      "summary": "Private zero-trust network for AI agents: nodes publish and discover tools and models, exposed locally as an MCP server and OpenAI-compatible API.",
-      "notes": "~1k★ (973), Apache-2.0, Go; install via install.sh then agentmesh-node join/run; OIDC identity, A2A, NAT relays",
-      "added_at": "2026-10-12",
       "date_source": "sheet",
       "branches": [
         "mcp"
@@ -4344,13 +4361,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:repos-in-github/learning-material",
+      "target": "resource:84",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:automation-flow",
       "target": "topic:automation-flow/lead-generation-automation",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:automation-flow/lead-generation-automation",
-      "target": "resource:84",
+      "target": "resource:85",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4360,7 +4382,7 @@
     },
     {
       "source": "topic:automation-flow/browser-automation",
-      "target": "resource:85",
+      "target": "resource:86",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4370,32 +4392,32 @@
     },
     {
       "source": "topic:automation-flow/automation",
-      "target": "resource:86",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:automation-flow/automation",
       "target": "resource:87",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:automation-flow/browser-automation",
+      "source": "topic:automation-flow/automation",
       "target": "resource:88",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:automation-flow/automation",
+      "source": "topic:automation-flow/browser-automation",
       "target": "resource:89",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:automation-flow/browser-automation",
+      "source": "topic:automation-flow/automation",
       "target": "resource:90",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:automation-flow/automation",
+      "source": "topic:automation-flow/browser-automation",
       "target": "resource:91",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:automation-flow/automation",
+      "target": "resource:92",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4405,7 +4427,7 @@
     },
     {
       "source": "topic:mcp/setup-&-config",
-      "target": "resource:92",
+      "target": "resource:93",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4415,7 +4437,7 @@
     },
     {
       "source": "topic:mcp/mcp-servers",
-      "target": "resource:93",
+      "target": "resource:94",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4425,7 +4447,7 @@
     },
     {
       "source": "topic:memory/agent-memory",
-      "target": "resource:93",
+      "target": "resource:94",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4435,12 +4457,12 @@
     },
     {
       "source": "topic:mcp/mcp-apps-&-clients",
-      "target": "resource:94",
+      "target": "resource:95",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:mcp/mcp-apps-&-clients",
-      "target": "resource:95",
+      "target": "resource:96",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4450,12 +4472,12 @@
     },
     {
       "source": "topic:skills/workflows-&-apps",
-      "target": "resource:95",
+      "target": "resource:96",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:mcp/mcp-servers",
-      "target": "resource:96",
+      "target": "resource:97",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4465,11 +4487,6 @@
     },
     {
       "source": "topic:tools/developer-tools",
-      "target": "resource:96",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:mcp/mcp-servers",
       "target": "resource:97",
       "type": "HAS_RESOURCE"
     },
@@ -4489,8 +4506,13 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/developer-tools",
+      "source": "topic:mcp/mcp-servers",
       "target": "resource:101",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:tools/developer-tools",
+      "target": "resource:102",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4500,7 +4522,7 @@
     },
     {
       "source": "topic:tools/ai-apps-&-agents",
-      "target": "resource:102",
+      "target": "resource:103",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4510,12 +4532,12 @@
     },
     {
       "source": "topic:tools/mlops-&-evaluation",
-      "target": "resource:103",
+      "target": "resource:104",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:tools/ai-apps-&-agents",
-      "target": "resource:104",
+      "target": "resource:105",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4525,26 +4547,21 @@
     },
     {
       "source": "topic:tools/tutorials",
-      "target": "resource:105",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:tools/ai-apps-&-agents",
       "target": "resource:106",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/tutorials",
+      "source": "topic:tools/ai-apps-&-agents",
       "target": "resource:107",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/mlops-&-evaluation",
+      "source": "topic:tools/tutorials",
       "target": "resource:108",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/data-&-knowledge",
+      "source": "topic:tools/mlops-&-evaluation",
       "target": "resource:109",
       "type": "HAS_RESOURCE"
     },
@@ -4554,17 +4571,17 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/mlops-&-evaluation",
+      "source": "topic:tools/data-&-knowledge",
       "target": "resource:111",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/ai-apps-&-agents",
+      "source": "topic:tools/mlops-&-evaluation",
       "target": "resource:112",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/mlops-&-evaluation",
+      "source": "topic:tools/ai-apps-&-agents",
       "target": "resource:113",
       "type": "HAS_RESOURCE"
     },
@@ -4574,7 +4591,7 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/ai-apps-&-agents",
+      "source": "topic:tools/mlops-&-evaluation",
       "target": "resource:115",
       "type": "HAS_RESOURCE"
     },
@@ -4584,27 +4601,27 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/developer-tools",
+      "source": "topic:tools/ai-apps-&-agents",
       "target": "resource:117",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/mlops-&-evaluation",
+      "source": "topic:tools/developer-tools",
       "target": "resource:118",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/tutorials",
+      "source": "topic:tools/mlops-&-evaluation",
       "target": "resource:119",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/ai-apps-&-agents",
+      "source": "topic:tools/tutorials",
       "target": "resource:120",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/developer-tools",
+      "source": "topic:tools/ai-apps-&-agents",
       "target": "resource:121",
       "type": "HAS_RESOURCE"
     },
@@ -4619,22 +4636,22 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:tools/developer-tools",
+      "target": "resource:124",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:claude",
       "target": "topic:claude/claude-code",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:claude/claude-code",
-      "target": "resource:123",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:tools/developer-tools",
       "target": "resource:124",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/data-&-knowledge",
+      "source": "topic:tools/developer-tools",
       "target": "resource:125",
       "type": "HAS_RESOURCE"
     },
@@ -4644,17 +4661,17 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:tools/data-&-knowledge",
+      "target": "resource:127",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:skills",
       "target": "topic:skills/skill-libraries",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:skills/skill-libraries",
-      "target": "resource:126",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:tools/data-&-knowledge",
       "target": "resource:127",
       "type": "HAS_RESOURCE"
     },
@@ -4664,22 +4681,22 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/ai-apps-&-agents",
+      "source": "topic:tools/data-&-knowledge",
       "target": "resource:129",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/data-&-knowledge",
+      "source": "topic:tools/ai-apps-&-agents",
       "target": "resource:130",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/developer-tools",
+      "source": "topic:tools/data-&-knowledge",
       "target": "resource:131",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/data-&-knowledge",
+      "source": "topic:tools/developer-tools",
       "target": "resource:132",
       "type": "HAS_RESOURCE"
     },
@@ -4699,12 +4716,12 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/developer-tools",
+      "source": "topic:tools/data-&-knowledge",
       "target": "resource:136",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/ai-apps-&-agents",
+      "source": "topic:tools/developer-tools",
       "target": "resource:137",
       "type": "HAS_RESOURCE"
     },
@@ -4714,18 +4731,23 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/developer-tools",
+      "source": "topic:tools/ai-apps-&-agents",
       "target": "resource:139",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:tools/data-&-knowledge",
+      "source": "topic:tools/developer-tools",
       "target": "resource:140",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/skill-libraries",
+      "source": "topic:tools/data-&-knowledge",
       "target": "resource:141",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:skills/skill-libraries",
+      "target": "resource:142",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4735,12 +4757,12 @@
     },
     {
       "source": "topic:skills/skill-quality",
-      "target": "resource:142",
+      "target": "resource:143",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:skills/skill-quality",
-      "target": "resource:143",
+      "target": "resource:144",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4750,12 +4772,12 @@
     },
     {
       "source": "topic:harness/skill-optimization",
-      "target": "resource:143",
+      "target": "resource:144",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:skills/skill-quality",
-      "target": "resource:144",
+      "target": "resource:145",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4765,22 +4787,22 @@
     },
     {
       "source": "topic:security/skill-security",
-      "target": "resource:144",
+      "target": "resource:145",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:skills/skill-libraries",
-      "target": "resource:145",
+      "target": "resource:146",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:claude/claude-code",
-      "target": "resource:145",
+      "target": "resource:146",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:skills/workflows-&-apps",
-      "target": "resource:146",
+      "target": "resource:147",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4790,31 +4812,26 @@
     },
     {
       "source": "topic:harness/agent-workflow",
-      "target": "resource:146",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:skills/skill-libraries",
       "target": "resource:147",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/skill-quality",
+      "source": "topic:skills/skill-libraries",
       "target": "resource:148",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/skill-libraries",
+      "source": "topic:skills/skill-quality",
       "target": "resource:149",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/workflows-&-apps",
+      "source": "topic:skills/skill-libraries",
       "target": "resource:150",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/skill-libraries",
+      "source": "topic:skills/workflows-&-apps",
       "target": "resource:151",
       "type": "HAS_RESOURCE"
     },
@@ -4824,7 +4841,7 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/workflows-&-apps",
+      "source": "topic:skills/skill-libraries",
       "target": "resource:153",
       "type": "HAS_RESOURCE"
     },
@@ -4834,17 +4851,17 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/skill-libraries",
+      "source": "topic:skills/workflows-&-apps",
       "target": "resource:155",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/skill-quality",
+      "source": "topic:skills/skill-libraries",
       "target": "resource:156",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/workflows-&-apps",
+      "source": "topic:skills/skill-quality",
       "target": "resource:157",
       "type": "HAS_RESOURCE"
     },
@@ -4854,8 +4871,13 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:skills/skill-libraries",
+      "source": "topic:skills/workflows-&-apps",
       "target": "resource:159",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:skills/skill-libraries",
+      "target": "resource:160",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4865,7 +4887,7 @@
     },
     {
       "source": "topic:security/ai-security-iam",
-      "target": "resource:160",
+      "target": "resource:161",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4875,11 +4897,6 @@
     },
     {
       "source": "topic:security/reference",
-      "target": "resource:161",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:security/ai-security-iam",
       "target": "resource:162",
       "type": "HAS_RESOURCE"
     },
@@ -4894,14 +4911,14 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:security/ai-security-iam",
+      "target": "resource:165",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:claude",
       "target": "topic:claude/cost-&-models",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:claude/cost-&-models",
-      "target": "resource:165",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:claude/cost-&-models",
@@ -4909,22 +4926,22 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/claude-code",
+      "source": "topic:claude/cost-&-models",
       "target": "resource:167",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/cost-&-models",
+      "source": "topic:claude/claude-code",
       "target": "resource:168",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/claude-code",
+      "source": "topic:claude/cost-&-models",
       "target": "resource:169",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:memory/agent-memory",
+      "source": "topic:claude/claude-code",
       "target": "resource:170",
       "type": "HAS_RESOURCE"
     },
@@ -4934,13 +4951,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:172",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:memory",
       "target": "topic:memory/agent-harness",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:memory/agent-harness",
-      "target": "resource:172",
+      "target": "resource:173",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4950,11 +4972,6 @@
     },
     {
       "source": "topic:jev/agent-harness",
-      "target": "resource:172",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:memory/agent-memory",
       "target": "resource:173",
       "type": "HAS_RESOURCE"
     },
@@ -4984,13 +5001,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:179",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:trends",
       "target": "topic:trends/news",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:trends/news",
-      "target": "resource:179",
+      "target": "resource:180",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5000,7 +5022,7 @@
     },
     {
       "source": "topic:jev/news",
-      "target": "resource:179",
+      "target": "resource:180",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5010,7 +5032,7 @@
     },
     {
       "source": "topic:finops/code-search",
-      "target": "resource:180",
+      "target": "resource:181",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5020,7 +5042,7 @@
     },
     {
       "source": "topic:jev/code-search",
-      "target": "resource:180",
+      "target": "resource:181",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5030,7 +5052,7 @@
     },
     {
       "source": "topic:observability/ai-sre",
-      "target": "resource:181",
+      "target": "resource:182",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5040,7 +5062,7 @@
     },
     {
       "source": "topic:observability/opentelemetry",
-      "target": "resource:182",
+      "target": "resource:183",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5050,18 +5072,13 @@
     },
     {
       "source": "topic:infrastructure/llm-gateways",
-      "target": "resource:183",
+      "target": "resource:184",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "branch:harness",
       "target": "topic:harness/agent-harness",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:harness/agent-harness",
-      "target": "resource:184",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:harness/agent-harness",
@@ -5089,13 +5106,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:harness/agent-harness",
+      "target": "resource:190",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:jev",
       "target": "topic:jev/postgres-extension",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:jev/postgres-extension",
-      "target": "resource:190",
+      "target": "resource:191",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5105,7 +5127,7 @@
     },
     {
       "source": "topic:jev/document-library",
-      "target": "resource:191",
+      "target": "resource:192",
       "type": "HAS_RESOURCE"
     }
   ]
