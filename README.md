@@ -101,7 +101,7 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 
 ## MCP Server
 
-A read-only MCP server (`scripts/mcp_server.py`, needs `mcp>=2.0`) exposes the knowledge base as tools for Claude / Cursor:
+A read-only MCP server (`scripts/mcp_server.py`, needs `pip install -r scripts/requirements-mcp.txt`) exposes the knowledge base as tools for Claude / Cursor. Claude Code opened in this repository picks it up from `.mcp.json` (it asks before enabling a project server):
 
 - `query_kb(question)` — keyword-search resources
 - `get_resource(resource_id)` — fetch one resource by ID
@@ -116,6 +116,15 @@ A read-only MCP server (`scripts/mcp_server.py`, needs `mcp>=2.0`) exposes the k
 The branch tools read `data/graph.json`, so the agent navigates the same structure the page draws, and node ids shown on the page work as `get_node` arguments.
 
 The server never writes data. Run it via stdio or set `MCP_TRANSPORT=streamable-http` for HTTP.
+
+## Dependencies
+
+Direct dependencies are pinned to exact versions in `scripts/requirements*.txt`, and Dependabot proposes updates. The sync job, which holds the Google secret and pushes to `main`, installs from `scripts/requirements-sheets.lock` with `--require-hashes`, so every package, transitive ones included, must match a recorded hash. After changing `requirements-sheets.txt`, regenerate the lock:
+
+```sh
+cd scripts
+pip-compile --generate-hashes --allow-unsafe --strip-extras -o requirements-sheets.lock requirements-sheets.txt
+```
 
 ## Setup — Sync Configuration
 

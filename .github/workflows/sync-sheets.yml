@@ -27,7 +27,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r scripts/requirements-sheets.txt
+        # Exact versions and hashes for every package: this job holds the Google secret and can push.
+        run: pip install --require-hashes -r scripts/requirements-sheets.lock
 
       - name: Run sync script
         env:
