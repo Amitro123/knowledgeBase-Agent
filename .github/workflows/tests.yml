@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/tests.yml"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: >
+          pip install -r scripts/requirements.txt -r scripts/requirements-sheets.txt
+          -r scripts/requirements-mcp.txt pytest
+      - run: python -m pytest -q
+        working-directory: scripts
+
+  # The sync job installs from requirements-sheets.lock; tests install from the .txt. A pin
+  # changed in the .txt (by hand or by Dependabot) without regenerating the lock would pass here
+  # and break only the next sync. pip-compile keeps existing pins, so the lock changes only when
+  # the .txt does.
+  sheets-lock-current:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: pip install pip-tools==7.7.0
+      - run: >
+          pip-compile -q --allow-unsafe --generate-hashes --strip-extras
+          --output-file=requirements-sheets.lock requirements-sheets.txt
+        working-directory: scripts
+      - name: Fail if the lock is out of date
+        run: |
+          git diff --exit-code -- scripts/requirements-sheets.lock || {
+            echo "::error::scripts/requirements-sheets.lock does not match requirements-sheets.txt; run the pip-compile command in its header and commit the result."
+            exit 1
+          }

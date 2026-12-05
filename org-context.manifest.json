@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "component": "knowledgebase-agent",
+  "role": "knowledge-base",
+  "capabilities": [
+    {
+      "id": "kb-mcp-server",
+      "summary": "Read-only MCP server that lets an agent search and walk the link knowledge base",
+      "responsibility": "Serve data/resources.json and data/graph.json over stdio MCP: keyword search, tags, branches, topics, graph nodes and GitHub repos. Never writes to the data or the sheet.",
+      "entrypoints": [
+        {"path": "scripts/mcp_server.py", "symbol": "query_kb"},
+        {"path": "scripts/mcp_server.py", "symbol": "get_resource"},
+        {"path": "scripts/mcp_server.py", "symbol": "search_tags"},
+        {"path": "scripts/mcp_server.py", "symbol": "get_tag"},
+        {"path": "scripts/mcp_server.py", "symbol": "list_branches"},
+        {"path": "scripts/mcp_server.py", "symbol": "get_branch"},
+        {"path": "scripts/mcp_server.py", "symbol": "find_topic"},
+        {"path": "scripts/mcp_server.py", "symbol": "get_node"},
+        {"path": "scripts/mcp_server.py", "symbol": "list_github_repos"}
+      ],
+      "references": ["README.md", "scripts/requirements-mcp.txt", "scripts/test_mcp_server.py"],
+      "out_of_scope": ["Write to the Google Sheet or data files", "Fetch or verify the linked pages"]
+    },
+    {
+      "id": "sheet-sync",
+      "summary": "Rebuild the knowledge base from the Google Sheet on a schedule",
+      "responsibility": "Full rebuild of data/resources.json from every sheet tab (the sheet is the source of truth), URL deduplication with merged tags, first-seen dates; run by the sync-sheets GitHub Action every 30 minutes.",
+      "entrypoints": [
+        {"path": "scripts/sync_sheets.py", "symbol": "main"},
+        {"path": ".github/workflows/sync-sheets.yml"}
+      ],
+      "references": ["scripts/requirements-sheets.txt", "scripts/test_sync_sheets.py", "data/first_seen.json"],
+      "out_of_scope": ["Edit the Google Sheet"]
+    },
+    {
+      "id": "graph-build",
+      "summary": "Build the branch, topic and resource graph shared by the web viewer and the MCP server",
+      "responsibility": "Turn data/resources.json into data/graph.json: one branch per sheet tab, topics from the Category column, one resource per URL.",
+      "entrypoints": [
+        {"path": "scripts/build_graph.py", "symbol": "build_graph"}
+      ],
+      "references": ["data/graph.json", "scripts/test_build_graph.py"]
+    },
+    {
+      "id": "link-health",
+      "summary": "Find dead links in the knowledge base and pre-check a link before adding it",
+      "responsibility": "check_links reports dead links (404/410, deleted Google Drive files) after each sync without blocking it; check_link cleans a URL, finds existing rows for it and lists the topics of every tab.",
+      "entrypoints": [
+        {"path": "scripts/check_links.py", "symbol": "check_all"},
+        {"path": "scripts/check_link.py", "symbol": "check"}
+      ],
+      "references": ["scripts/test_check_links.py", "scripts/test_check_link.py"]
+    },
+    {
+      "id": "inbox-capture",
+      "summary": "Turn Obsidian inbox notes into knowledge-base entries enriched by an LLM",
+      "responsibility": "Read markdown notes from inbox/, enrich each URL through OpenRouter (needs OPENROUTER_API_KEY), and append entries not already in data/resources.json. Notes are never modified.",
+      "entrypoints": [
+        {"path": "scripts/capture.py", "symbol": "main"}
+      ],
+      "references": ["scripts/requirements.txt"],
+      "out_of_scope": ["Delete or edit inbox notes"]
+    },
+    {
+      "id": "graph-viewer",
+      "summary": "Static GitHub Pages site that draws the knowledge base as an interactive graph",
+      "responsibility": "Render data/graph.json in the browser: branch clusters, search, GitHub-repos filter and a details panel with the node ids the MCP tools use.",
+      "entrypoints": [
+        {"path": "index.html"}
+      ],
+      "references": ["README.md", "data/graph.json"]
+    }
+  ]
+}
