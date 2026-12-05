@@ -126,6 +126,11 @@ cd scripts
 pip-compile --generate-hashes --allow-unsafe --strip-extras -o requirements-sheets.lock requirements-sheets.txt
 ```
 
+The `sheets-lock-current` CI job runs that command and fails when the committed lock differs, so a
+pin changed without a new lock is caught on the pull request instead of in the next sync. A
+Dependabot PR that bumps `requirements-sheets.txt` fails it too: regenerate the lock on that branch
+(the command above, with Python 3.13 and `pip-tools==7.7.0`) before merging.
+
 ## Setup — Sync Configuration
 
 ### 1. Create a Google Cloud Service Account
