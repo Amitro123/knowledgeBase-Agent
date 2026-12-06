@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T15:11:25+00:00",
+  "generated_at": "2026-12-06T20:44:00+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -76,6 +76,14 @@
       "topic_count": 3
     },
     {
+      "id": "branch:security",
+      "type": "branch",
+      "label": "Security",
+      "slug": "security",
+      "count": 8,
+      "topic_count": 3
+    },
+    {
       "id": "branch:claude",
       "type": "branch",
       "label": "Claude",
@@ -88,14 +96,6 @@
       "type": "branch",
       "label": "RAG",
       "slug": "rag",
-      "count": 7,
-      "topic_count": 3
-    },
-    {
-      "id": "branch:security",
-      "type": "branch",
-      "label": "Security",
-      "slug": "security",
       "count": 7,
       "topic_count": 3
     },
@@ -253,6 +253,13 @@
       "count": 6
     },
     {
+      "id": "topic:security/ai-security-iam",
+      "type": "topic",
+      "label": "ai security / iam",
+      "branch": "branch:security",
+      "count": 6
+    },
+    {
       "id": "topic:tools/mlops-&-evaluation",
       "type": "topic",
       "label": "mlops & evaluation",
@@ -271,13 +278,6 @@
       "type": "topic",
       "label": "memory & context",
       "branch": "branch:repos-in-github",
-      "count": 5
-    },
-    {
-      "id": "topic:security/ai-security-iam",
-      "type": "topic",
-      "label": "ai security / iam",
-      "branch": "branch:security",
       "count": 5
     },
     {
@@ -1819,6 +1819,23 @@
     {
       "id": "resource:167",
       "type": "resource",
+      "label": "ThreatDefence / agentic-attack-detections",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "github_repo": "ThreatDefence/agentic-attack-detections",
+      "summary": "Open-source detection rules, hunting queries and IOCs for spotting attacks run by AI agent pentest frameworks, in KQL, Sigma, Suricata, Zeek, YARA and STIX.",
+      "notes": "~1.3k stars, MIT, Python. Blue-team content: covers 60+ agentic attack frameworks (PentAGI, HexStrike, Strix, Agent Zero...), framework-agnostic AI-agent behavior rules, 1,800+ sourced indicators, Sentinel/Defender XDR deploy template, Splunk/Elastic packs, WAF rules. Last commit Dec 2026.",
+      "added_at": "2026-12-06",
+      "date_source": "sheet",
+      "branches": [
+        "security"
+      ],
+      "topics": [
+        "ai security / iam"
+      ]
+    },
+    {
+      "id": "resource:168",
+      "type": "resource",
       "label": "alexgreensh / token-optimizer",
       "url": "https://github.com/alexgreensh/token-optimizer#how-it-compares",
       "github_repo": "alexgreensh/token-optimizer",
@@ -1834,7 +1851,7 @@
       ]
     },
     {
-      "id": "resource:168",
+      "id": "resource:169",
       "type": "resource",
       "label": "Tzach Bonfil / claude-model-advisor",
       "url": "https://github.com/tzachbon/claude-model-advisor",
@@ -1848,23 +1865,6 @@
       ],
       "topics": [
         "cost & models"
-      ]
-    },
-    {
-      "id": "resource:169",
-      "type": "resource",
-      "label": "Claude Code Tips (onmyway133)",
-      "url": "https://github.com/onmyway133/claude-code-tips-tricks",
-      "github_repo": "onmyway133/claude-code-tips-tricks",
-      "summary": "Collection of onmyway133's favorite Claude Code tips, grouped into short notes on sessions, commands, agents, skills, MCP, prompts, hooks, workflow, and context. It is a curated tip list with examples and reference links, not a step-by-step course.",
-      "notes": "102 GitHub stars. No license file. No primary language (Markdown and images only). Practical note: the tree is README, CONTRIBUTING, images, and a few tip markdown files; it discusses skills and MCP but does not ship agent skill packages.",
-      "added_at": "2026-10-03",
-      "date_source": "sheet",
-      "branches": [
-        "claude"
-      ],
-      "topics": [
-        "claude code"
       ]
     },
     {
@@ -1889,6 +1889,23 @@
     {
       "id": "resource:170",
       "type": "resource",
+      "label": "Claude Code Tips (onmyway133)",
+      "url": "https://github.com/onmyway133/claude-code-tips-tricks",
+      "github_repo": "onmyway133/claude-code-tips-tricks",
+      "summary": "Collection of onmyway133's favorite Claude Code tips, grouped into short notes on sessions, commands, agents, skills, MCP, prompts, hooks, workflow, and context. It is a curated tip list with examples and reference links, not a step-by-step course.",
+      "notes": "102 GitHub stars. No license file. No primary language (Markdown and images only). Practical note: the tree is README, CONTRIBUTING, images, and a few tip markdown files; it discusses skills and MCP but does not ship agent skill packages.",
+      "added_at": "2026-10-03",
+      "date_source": "sheet",
+      "branches": [
+        "claude"
+      ],
+      "topics": [
+        "claude code"
+      ]
+    },
+    {
+      "id": "resource:171",
+      "type": "resource",
       "label": "rsaryev / tokendoctor",
       "url": "https://github.com/rsaryev/tokendoctor",
       "github_repo": "rsaryev/tokendoctor",
@@ -1904,7 +1921,7 @@
       ]
     },
     {
-      "id": "resource:171",
+      "id": "resource:172",
       "type": "resource",
       "label": "alexeyw / lot-map",
       "url": "https://github.com/alexeyw/lot-map",
@@ -1921,7 +1938,7 @@
       ]
     },
     {
-      "id": "resource:172",
+      "id": "resource:173",
       "type": "resource",
       "label": "Google Cloud Platform (always-on-memory-agent)",
       "url": "https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/agents/always-on-memory-agent",
@@ -1938,7 +1955,7 @@
       ]
     },
     {
-      "id": "resource:173",
+      "id": "resource:174",
       "type": "resource",
       "label": "lean-ctx / yvgude",
       "url": "https://github.com/yvgude/lean-ctx",
@@ -1955,7 +1972,7 @@
       ]
     },
     {
-      "id": "resource:174",
+      "id": "resource:175",
       "type": "resource",
       "label": "OpenHuman / tinyhumansai",
       "url": "https://github.com/tinyhumansai/openhuman",
@@ -1973,7 +1990,7 @@
       ]
     },
     {
-      "id": "resource:175",
+      "id": "resource:176",
       "type": "resource",
       "label": "Coding Dev Tools / engraphis",
       "url": "https://github.com/Coding-Dev-Tools/engraphis",
@@ -1990,7 +2007,7 @@
       ]
     },
     {
-      "id": "resource:176",
+      "id": "resource:177",
       "type": "resource",
       "label": "aru-labs / lossless-memory",
       "url": "https://github.com/aru-labs/lossless-memory",
@@ -2007,7 +2024,7 @@
       ]
     },
     {
-      "id": "resource:177",
+      "id": "resource:178",
       "type": "resource",
       "label": "deeplethe / utopia",
       "url": "https://github.com/deeplethe/utopia",
@@ -2024,7 +2041,7 @@
       ]
     },
     {
-      "id": "resource:178",
+      "id": "resource:179",
       "type": "resource",
       "label": "mksglu / context-mode",
       "url": "https://github.com/mksglu/context-mode",
@@ -2032,23 +2049,6 @@
       "summary": "MCP server and hooks that keep raw tool output out of coding agents' context and restore session state after compaction via SQLite FTS5 search.",
       "notes": "~25.8k★, Elastic License 2.0 (ELv2), TypeScript; Claude Code: /plugin marketplace add mksglu/context-mode; supports 17 platforms",
       "added_at": "2026-10-09",
-      "date_source": "sheet",
-      "branches": [
-        "memory"
-      ],
-      "topics": [
-        "agent memory"
-      ]
-    },
-    {
-      "id": "resource:179",
-      "type": "resource",
-      "label": "liliang-cn / cortexdb",
-      "url": "https://github.com/liliang-cn/cortexdb",
-      "github_repo": "liliang-cn/cortexdb",
-      "summary": "Embedded pure-Go agent memory and knowledge graph in one SQLite file, with vectors, RAG, SPARQL/Cypher and MCP tools; no embedding model required.",
-      "notes": "~300★ (304), MIT, Go; go get github.com/liliang-cn/cortexdb/v2 or Claude Code/Codex plugin; optional gRPC shared-brain server",
-      "added_at": "2026-10-13",
       "date_source": "sheet",
       "branches": [
         "memory"
@@ -2077,6 +2077,23 @@
     {
       "id": "resource:180",
       "type": "resource",
+      "label": "liliang-cn / cortexdb",
+      "url": "https://github.com/liliang-cn/cortexdb",
+      "github_repo": "liliang-cn/cortexdb",
+      "summary": "Embedded pure-Go agent memory and knowledge graph in one SQLite file, with vectors, RAG, SPARQL/Cypher and MCP tools; no embedding model required.",
+      "notes": "~300★ (304), MIT, Go; go get github.com/liliang-cn/cortexdb/v2 or Claude Code/Codex plugin; optional gRPC shared-brain server",
+      "added_at": "2026-10-13",
+      "date_source": "sheet",
+      "branches": [
+        "memory"
+      ],
+      "topics": [
+        "agent memory"
+      ]
+    },
+    {
+      "id": "resource:181",
+      "type": "resource",
       "label": "EXXETA / exxperts",
       "url": "https://github.com/EXXETA/exxperts",
       "github_repo": "EXXETA/exxperts",
@@ -2092,7 +2109,7 @@
       ]
     },
     {
-      "id": "resource:181",
+      "id": "resource:182",
       "type": "resource",
       "label": "TypeSafe / Diogo Almeida",
       "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
@@ -2110,7 +2127,7 @@
       ]
     },
     {
-      "id": "resource:182",
+      "id": "resource:183",
       "type": "resource",
       "label": "jevgrep / dzhng",
       "url": "https://github.com/dzhng/jevgrep",
@@ -2128,7 +2145,7 @@
       ]
     },
     {
-      "id": "resource:183",
+      "id": "resource:184",
       "type": "resource",
       "label": "Tracer-Cloud / opensre",
       "url": "https://github.com/Tracer-Cloud/opensre",
@@ -2145,7 +2162,7 @@
       ]
     },
     {
-      "id": "resource:184",
+      "id": "resource:185",
       "type": "resource",
       "label": "CtrlSpice / otel-desktop-viewer",
       "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
@@ -2162,7 +2179,7 @@
       ]
     },
     {
-      "id": "resource:185",
+      "id": "resource:186",
       "type": "resource",
       "label": "respanai / respan-gateway",
       "url": "https://github.com/respanai/respan-gateway",
@@ -2179,7 +2196,7 @@
       ]
     },
     {
-      "id": "resource:186",
+      "id": "resource:187",
       "type": "resource",
       "label": "Pi — earendil-works",
       "url": "https://github.com/earendil-works/pi",
@@ -2196,7 +2213,7 @@
       ]
     },
     {
-      "id": "resource:187",
+      "id": "resource:188",
       "type": "resource",
       "label": "coldteadotai / abide",
       "url": "https://github.com/coldteadotai/abide",
@@ -2213,7 +2230,7 @@
       ]
     },
     {
-      "id": "resource:188",
+      "id": "resource:189",
       "type": "resource",
       "label": "Clearailhc / clearai-dsh",
       "url": "https://github.com/Clearailhc/clearai-dsh",
@@ -2221,23 +2238,6 @@
       "summary": "DeepSeek Harness plugin that grows a domain ontology through an epistemic loop of question, test, evidence, and conclusion.",
       "notes": "~1.3k stars. Apache-2.0. JavaScript. Last commit Oct 2026. Install: dsh plugin add clearai-dsh.",
       "added_at": "2026-10-05",
-      "date_source": "sheet",
-      "branches": [
-        "harness"
-      ],
-      "topics": [
-        "agent harness"
-      ]
-    },
-    {
-      "id": "resource:189",
-      "type": "resource",
-      "label": "mvschwarz / openrig",
-      "url": "https://github.com/mvschwarz/openrig",
-      "github_repo": "mvschwarz/openrig",
-      "summary": "CLI for defining persistent multi-agent teams of Claude Code and Codex in YAML, run in tmux with roles, shared context and a lead agent.",
-      "notes": "~6k★, Apache-2.0, TypeScript; npm i -g @openrig/cli; needs Node 22/24 + tmux (macOS/Linux/WSL2)",
-      "added_at": "2026-10-08",
       "date_source": "sheet",
       "branches": [
         "harness"
@@ -2266,6 +2266,23 @@
     {
       "id": "resource:190",
       "type": "resource",
+      "label": "mvschwarz / openrig",
+      "url": "https://github.com/mvschwarz/openrig",
+      "github_repo": "mvschwarz/openrig",
+      "summary": "CLI for defining persistent multi-agent teams of Claude Code and Codex in YAML, run in tmux with roles, shared context and a lead agent.",
+      "notes": "~6k★, Apache-2.0, TypeScript; npm i -g @openrig/cli; needs Node 22/24 + tmux (macOS/Linux/WSL2)",
+      "added_at": "2026-10-08",
+      "date_source": "sheet",
+      "branches": [
+        "harness"
+      ],
+      "topics": [
+        "agent harness"
+      ]
+    },
+    {
+      "id": "resource:191",
+      "type": "resource",
       "label": "SWE-agent / mini-swe-agent",
       "url": "https://github.com/swe-agent/mini-swe-agent",
       "github_repo": "swe-agent/mini-swe-agent",
@@ -2281,7 +2298,7 @@
       ]
     },
     {
-      "id": "resource:191",
+      "id": "resource:192",
       "type": "resource",
       "label": "Picrew / awesome-agent-harness",
       "url": "https://github.com/Picrew/awesome-agent-harness",
@@ -2298,7 +2315,7 @@
       ]
     },
     {
-      "id": "resource:192",
+      "id": "resource:193",
       "type": "resource",
       "label": "pg-jev / realZachi",
       "url": "https://github.com/realZachi/pg-jev",
@@ -2315,7 +2332,7 @@
       ]
     },
     {
-      "id": "resource:193",
+      "id": "resource:194",
       "type": "resource",
       "label": "extend-hq / jevbox",
       "url": "https://github.com/extend-hq/jevbox",
@@ -4938,14 +4955,14 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:security/ai-security-iam",
+      "target": "resource:167",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:claude",
       "target": "topic:claude/cost-&-models",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:claude/cost-&-models",
-      "target": "resource:167",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:claude/cost-&-models",
@@ -4953,22 +4970,22 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/claude-code",
+      "source": "topic:claude/cost-&-models",
       "target": "resource:169",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/cost-&-models",
+      "source": "topic:claude/claude-code",
       "target": "resource:170",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/claude-code",
+      "source": "topic:claude/cost-&-models",
       "target": "resource:171",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:memory/agent-memory",
+      "source": "topic:claude/claude-code",
       "target": "resource:172",
       "type": "HAS_RESOURCE"
     },
@@ -4978,13 +4995,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:174",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:memory",
       "target": "topic:memory/agent-harness",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:memory/agent-harness",
-      "target": "resource:174",
+      "target": "resource:175",
       "type": "HAS_RESOURCE"
     },
     {
@@ -4994,11 +5016,6 @@
     },
     {
       "source": "topic:jev/agent-harness",
-      "target": "resource:174",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:memory/agent-memory",
       "target": "resource:175",
       "type": "HAS_RESOURCE"
     },
@@ -5028,13 +5045,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:181",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:trends",
       "target": "topic:trends/news",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:trends/news",
-      "target": "resource:181",
+      "target": "resource:182",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5044,7 +5066,7 @@
     },
     {
       "source": "topic:jev/news",
-      "target": "resource:181",
+      "target": "resource:182",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5054,7 +5076,7 @@
     },
     {
       "source": "topic:finops/code-search",
-      "target": "resource:182",
+      "target": "resource:183",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5064,7 +5086,7 @@
     },
     {
       "source": "topic:jev/code-search",
-      "target": "resource:182",
+      "target": "resource:183",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5074,7 +5096,7 @@
     },
     {
       "source": "topic:observability/ai-sre",
-      "target": "resource:183",
+      "target": "resource:184",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5084,7 +5106,7 @@
     },
     {
       "source": "topic:observability/opentelemetry",
-      "target": "resource:184",
+      "target": "resource:185",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5094,18 +5116,13 @@
     },
     {
       "source": "topic:infrastructure/llm-gateways",
-      "target": "resource:185",
+      "target": "resource:186",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "branch:harness",
       "target": "topic:harness/agent-harness",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:harness/agent-harness",
-      "target": "resource:186",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:harness/agent-harness",
@@ -5133,13 +5150,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:harness/agent-harness",
+      "target": "resource:192",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:jev",
       "target": "topic:jev/postgres-extension",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:jev/postgres-extension",
-      "target": "resource:192",
+      "target": "resource:193",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5149,7 +5171,7 @@
     },
     {
       "source": "topic:jev/document-library",
-      "target": "resource:193",
+      "target": "resource:194",
       "type": "HAS_RESOURCE"
     }
   ]
