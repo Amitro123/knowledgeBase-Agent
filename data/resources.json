@@ -1165,7 +1165,7 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "~18k stars, Apache-2.0, Python, last commit 2026-11. Framework for on-policy customer-service/CX agents (guidelines, self-checking responses), managed from Claude Code or similar; bring your own model."
   },
   {
     "id": 53,
