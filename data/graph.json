@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T19:59:49+00:00",
+  "generated_at": "2026-12-11T06:43:47+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -76,20 +76,20 @@
       "topic_count": 3
     },
     {
+      "id": "branch:claude",
+      "type": "branch",
+      "label": "Claude",
+      "slug": "claude",
+      "count": 8,
+      "topic_count": 2
+    },
+    {
       "id": "branch:security",
       "type": "branch",
       "label": "Security",
       "slug": "security",
       "count": 8,
       "topic_count": 3
-    },
-    {
-      "id": "branch:claude",
-      "type": "branch",
-      "label": "Claude",
-      "slug": "claude",
-      "count": 7,
-      "topic_count": 2
     },
     {
       "id": "branch:rag",
@@ -267,6 +267,13 @@
       "count": 6
     },
     {
+      "id": "topic:claude/claude-code",
+      "type": "topic",
+      "label": "claude code",
+      "branch": "branch:claude",
+      "count": 5
+    },
+    {
       "id": "topic:repos-in-github/learning-material",
       "type": "topic",
       "label": "learning material",
@@ -292,13 +299,6 @@
       "type": "topic",
       "label": "automation",
       "branch": "branch:automation-flow",
-      "count": 4
-    },
-    {
-      "id": "topic:claude/claude-code",
-      "type": "topic",
-      "label": "claude code",
-      "branch": "branch:claude",
       "count": 4
     },
     {
@@ -1957,6 +1957,23 @@
     {
       "id": "resource:174",
       "type": "resource",
+      "label": "sidharthrajaram / walle",
+      "url": "https://github.com/sidharthrajaram/walle",
+      "github_repo": "sidharthrajaram/walle",
+      "summary": "Local macOS CLI, skill and menu bar app that finds and safely deletes disk clutter left by Claude Code and Codex.",
+      "notes": "~590 stars; MIT; Swift; macOS 13+. Last commit Dec 2026. Cleans agent leftovers (undo snapshots, half-written git packs, /tmp scratch clones, old worktrees) using your own Claude Code or Codex, no third-party service. Remembers keep-rules (walle note, WALLE.md), checks every 10 min, skips in-use/recent/unpushed files. Commands: walle scan / review / clean. Install: curl install.sh | bash. Close calls: Skills / Workflows & Apps; Repos in github / Dev Utilities. Not installed or run.",
+      "added_at": "2026-12-11",
+      "date_source": "sheet",
+      "branches": [
+        "claude"
+      ],
+      "topics": [
+        "claude code"
+      ]
+    },
+    {
+      "id": "resource:175",
+      "type": "resource",
       "label": "Google Cloud Platform (always-on-memory-agent)",
       "url": "https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/agents/always-on-memory-agent",
       "github_repo": "GoogleCloudPlatform/generative-ai",
@@ -1972,7 +1989,7 @@
       ]
     },
     {
-      "id": "resource:175",
+      "id": "resource:176",
       "type": "resource",
       "label": "lean-ctx / yvgude",
       "url": "https://github.com/yvgude/lean-ctx",
@@ -1989,7 +2006,7 @@
       ]
     },
     {
-      "id": "resource:176",
+      "id": "resource:177",
       "type": "resource",
       "label": "OpenHuman / tinyhumansai",
       "url": "https://github.com/tinyhumansai/openhuman",
@@ -2007,7 +2024,7 @@
       ]
     },
     {
-      "id": "resource:177",
+      "id": "resource:178",
       "type": "resource",
       "label": "Coding Dev Tools / engraphis",
       "url": "https://github.com/Coding-Dev-Tools/engraphis",
@@ -2024,7 +2041,7 @@
       ]
     },
     {
-      "id": "resource:178",
+      "id": "resource:179",
       "type": "resource",
       "label": "aru-labs / lossless-memory",
       "url": "https://github.com/aru-labs/lossless-memory",
@@ -2032,23 +2049,6 @@
       "summary": "Local lossless long-term memory for a personal AI: keeps every conversation line with timestamps, never summarizes, and searches by time first.",
       "notes": "138 stars, MIT, Python. Last commit Sep 2026. Not archived.",
       "added_at": "2026-10-05",
-      "date_source": "sheet",
-      "branches": [
-        "memory"
-      ],
-      "topics": [
-        "agent memory"
-      ]
-    },
-    {
-      "id": "resource:179",
-      "type": "resource",
-      "label": "deeplethe / utopia",
-      "url": "https://github.com/deeplethe/utopia",
-      "github_repo": "deeplethe/utopia",
-      "summary": "Self-hosted enterprise world model: a bitemporal knowledge graph with ontology, GraphRAG, and agent memory on PostgreSQL.",
-      "notes": "~8.1k stars. Apache-2.0. Rust. Last commit Oct 2026. Topics: agent-memory, graphrag, temporal knowledge graph.",
-      "added_at": "2026-10-07",
       "date_source": "sheet",
       "branches": [
         "memory"
@@ -2077,6 +2077,23 @@
     {
       "id": "resource:180",
       "type": "resource",
+      "label": "deeplethe / utopia",
+      "url": "https://github.com/deeplethe/utopia",
+      "github_repo": "deeplethe/utopia",
+      "summary": "Self-hosted enterprise world model: a bitemporal knowledge graph with ontology, GraphRAG, and agent memory on PostgreSQL.",
+      "notes": "~8.1k stars. Apache-2.0. Rust. Last commit Oct 2026. Topics: agent-memory, graphrag, temporal knowledge graph.",
+      "added_at": "2026-10-07",
+      "date_source": "sheet",
+      "branches": [
+        "memory"
+      ],
+      "topics": [
+        "agent memory"
+      ]
+    },
+    {
+      "id": "resource:181",
+      "type": "resource",
       "label": "mksglu / context-mode",
       "url": "https://github.com/mksglu/context-mode",
       "github_repo": "mksglu/context-mode",
@@ -2092,7 +2109,7 @@
       ]
     },
     {
-      "id": "resource:181",
+      "id": "resource:182",
       "type": "resource",
       "label": "liliang-cn / cortexdb",
       "url": "https://github.com/liliang-cn/cortexdb",
@@ -2109,7 +2126,7 @@
       ]
     },
     {
-      "id": "resource:182",
+      "id": "resource:183",
       "type": "resource",
       "label": "EXXETA / exxperts",
       "url": "https://github.com/EXXETA/exxperts",
@@ -2126,7 +2143,7 @@
       ]
     },
     {
-      "id": "resource:183",
+      "id": "resource:184",
       "type": "resource",
       "label": "TypeSafe / Diogo Almeida",
       "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
@@ -2144,7 +2161,7 @@
       ]
     },
     {
-      "id": "resource:184",
+      "id": "resource:185",
       "type": "resource",
       "label": "jevgrep / dzhng",
       "url": "https://github.com/dzhng/jevgrep",
@@ -2162,7 +2179,7 @@
       ]
     },
     {
-      "id": "resource:185",
+      "id": "resource:186",
       "type": "resource",
       "label": "Tracer-Cloud / opensre",
       "url": "https://github.com/Tracer-Cloud/opensre",
@@ -2179,7 +2196,7 @@
       ]
     },
     {
-      "id": "resource:186",
+      "id": "resource:187",
       "type": "resource",
       "label": "CtrlSpice / otel-desktop-viewer",
       "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
@@ -2196,7 +2213,7 @@
       ]
     },
     {
-      "id": "resource:187",
+      "id": "resource:188",
       "type": "resource",
       "label": "respanai / respan-gateway",
       "url": "https://github.com/respanai/respan-gateway",
@@ -2213,7 +2230,7 @@
       ]
     },
     {
-      "id": "resource:188",
+      "id": "resource:189",
       "type": "resource",
       "label": "Pi — earendil-works",
       "url": "https://github.com/earendil-works/pi",
@@ -2221,23 +2238,6 @@
       "summary": "Pi is a minimal, extensible agent harness that you can customize with extensions, skills, prompt templates, and themes. It ships a unified multi-provider LLM API, an agent runtime, a terminal UI, and an interactive coding-agent CLI.",
       "notes": "112062 GitHub stars. License: MIT. Language: TypeScript. README says Pi requires Node.js 22.19 or newer and does not include a built-in permission system, so it runs with the permissions of the user and process that launched it.",
       "added_at": "2026-10-03",
-      "date_source": "sheet",
-      "branches": [
-        "harness"
-      ],
-      "topics": [
-        "agent harness"
-      ]
-    },
-    {
-      "id": "resource:189",
-      "type": "resource",
-      "label": "coldteadotai / abide",
-      "url": "https://github.com/coldteadotai/abide",
-      "github_repo": "coldteadotai/abide",
-      "summary": "Abide hooks Claude Code, Codex, OpenCode, and Pi, and uses TypeSafe's Jev to check each edit against project rules so the agent can repair breaks.",
-      "notes": "539 stars. MIT. TypeScript. Last commit October 2026 (v0.0.8). Not archived. Changed lines go to TypeSafe under your API key.",
-      "added_at": "2026-10-05",
       "date_source": "sheet",
       "branches": [
         "harness"
@@ -2266,6 +2266,23 @@
     {
       "id": "resource:190",
       "type": "resource",
+      "label": "coldteadotai / abide",
+      "url": "https://github.com/coldteadotai/abide",
+      "github_repo": "coldteadotai/abide",
+      "summary": "Abide hooks Claude Code, Codex, OpenCode, and Pi, and uses TypeSafe's Jev to check each edit against project rules so the agent can repair breaks.",
+      "notes": "539 stars. MIT. TypeScript. Last commit October 2026 (v0.0.8). Not archived. Changed lines go to TypeSafe under your API key.",
+      "added_at": "2026-10-05",
+      "date_source": "sheet",
+      "branches": [
+        "harness"
+      ],
+      "topics": [
+        "agent harness"
+      ]
+    },
+    {
+      "id": "resource:191",
+      "type": "resource",
       "label": "Clearailhc / clearai-dsh",
       "url": "https://github.com/Clearailhc/clearai-dsh",
       "github_repo": "Clearailhc/clearai-dsh",
@@ -2281,7 +2298,7 @@
       ]
     },
     {
-      "id": "resource:191",
+      "id": "resource:192",
       "type": "resource",
       "label": "mvschwarz / openrig",
       "url": "https://github.com/mvschwarz/openrig",
@@ -2298,7 +2315,7 @@
       ]
     },
     {
-      "id": "resource:192",
+      "id": "resource:193",
       "type": "resource",
       "label": "SWE-agent / mini-swe-agent",
       "url": "https://github.com/swe-agent/mini-swe-agent",
@@ -2315,7 +2332,7 @@
       ]
     },
     {
-      "id": "resource:193",
+      "id": "resource:194",
       "type": "resource",
       "label": "Picrew / awesome-agent-harness",
       "url": "https://github.com/Picrew/awesome-agent-harness",
@@ -2332,7 +2349,7 @@
       ]
     },
     {
-      "id": "resource:194",
+      "id": "resource:195",
       "type": "resource",
       "label": "pg-jev / realZachi",
       "url": "https://github.com/realZachi/pg-jev",
@@ -2349,7 +2366,7 @@
       ]
     },
     {
-      "id": "resource:195",
+      "id": "resource:196",
       "type": "resource",
       "label": "extend-hq / jevbox",
       "url": "https://github.com/extend-hq/jevbox",
@@ -5012,7 +5029,7 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:memory/agent-memory",
+      "source": "topic:claude/claude-code",
       "target": "resource:174",
       "type": "HAS_RESOURCE"
     },
@@ -5022,13 +5039,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:176",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:memory",
       "target": "topic:memory/agent-harness",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:memory/agent-harness",
-      "target": "resource:176",
+      "target": "resource:177",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5038,11 +5060,6 @@
     },
     {
       "source": "topic:jev/agent-harness",
-      "target": "resource:176",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:memory/agent-memory",
       "target": "resource:177",
       "type": "HAS_RESOURCE"
     },
@@ -5072,13 +5089,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:183",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:trends",
       "target": "topic:trends/news",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:trends/news",
-      "target": "resource:183",
+      "target": "resource:184",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5088,7 +5110,7 @@
     },
     {
       "source": "topic:jev/news",
-      "target": "resource:183",
+      "target": "resource:184",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5098,7 +5120,7 @@
     },
     {
       "source": "topic:finops/code-search",
-      "target": "resource:184",
+      "target": "resource:185",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5108,7 +5130,7 @@
     },
     {
       "source": "topic:jev/code-search",
-      "target": "resource:184",
+      "target": "resource:185",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5118,7 +5140,7 @@
     },
     {
       "source": "topic:observability/ai-sre",
-      "target": "resource:185",
+      "target": "resource:186",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5128,7 +5150,7 @@
     },
     {
       "source": "topic:observability/opentelemetry",
-      "target": "resource:186",
+      "target": "resource:187",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5138,18 +5160,13 @@
     },
     {
       "source": "topic:infrastructure/llm-gateways",
-      "target": "resource:187",
+      "target": "resource:188",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "branch:harness",
       "target": "topic:harness/agent-harness",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:harness/agent-harness",
-      "target": "resource:188",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:harness/agent-harness",
@@ -5177,13 +5194,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:harness/agent-harness",
+      "target": "resource:194",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:jev",
       "target": "topic:jev/postgres-extension",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:jev/postgres-extension",
-      "target": "resource:194",
+      "target": "resource:195",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5193,7 +5215,7 @@
     },
     {
       "source": "topic:jev/document-library",
-      "target": "resource:195",
+      "target": "resource:196",
       "type": "HAS_RESOURCE"
     }
   ]
