@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T19:15:54+00:00",
+  "generated_at": "2026-12-12T22:22:25+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -40,7 +40,7 @@
       "type": "branch",
       "label": "Skills",
       "slug": "skills",
-      "count": 21,
+      "count": 22,
       "topic_count": 3
     },
     {
@@ -204,6 +204,13 @@
       "count": 8
     },
     {
+      "id": "topic:skills/workflows-&-apps",
+      "type": "topic",
+      "label": "workflows & apps",
+      "branch": "branch:skills",
+      "count": 8
+    },
+    {
       "id": "topic:learning/rag-&-retrieval",
       "type": "topic",
       "label": "rag & retrieval",
@@ -215,13 +222,6 @@
       "type": "topic",
       "label": "llm infrastructure",
       "branch": "branch:repos-in-github",
-      "count": 7
-    },
-    {
-      "id": "topic:skills/workflows-&-apps",
-      "type": "topic",
-      "label": "workflows & apps",
-      "branch": "branch:skills",
       "count": 7
     },
     {
@@ -1789,6 +1789,23 @@
     {
       "id": "resource:165",
       "type": "resource",
+      "label": "tt-a1i / archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "github_repo": "tt-a1i/archify",
+      "summary": "Agent skill for Claude Code, Codex, Cursor and others that turns ideas, plans or codebases into interactive HTML diagrams and one-page explanations.",
+      "notes": "~109k stars. Apache-2.0. JavaScript. Last commit Dec 2026 (v3.3.5). 10 diagram types (Mermaid-based), Architecture Diagnosis, story walkthroughs with 1080p video, PR/MR walkthroughs. Listed on skills.sh (README claims 200K+ installs). Site: archify.si. Useful for visualizing system architecture and explaining repos/PRs.",
+      "added_at": "2026-12-13",
+      "date_source": "sheet",
+      "branches": [
+        "skills"
+      ],
+      "topics": [
+        "workflows & apps"
+      ]
+    },
+    {
+      "id": "resource:166",
+      "type": "resource",
       "label": "Teleport (Gravitational) / RFD 0238",
       "url": "https://github.com/gravitational/teleport/blob/master/rfd/0238-delegating-access-to-ai-workloads.md",
       "github_repo": "gravitational/teleport",
@@ -1804,7 +1821,7 @@
       ]
     },
     {
-      "id": "resource:166",
+      "id": "resource:167",
       "type": "resource",
       "label": "OWASP / AISVS",
       "url": "https://github.com/OWASP/AISVS",
@@ -1821,7 +1838,7 @@
       ]
     },
     {
-      "id": "resource:167",
+      "id": "resource:168",
       "type": "resource",
       "label": "Uber / ADR",
       "url": "https://github.com/uber/ADR",
@@ -1838,7 +1855,7 @@
       ]
     },
     {
-      "id": "resource:168",
+      "id": "resource:169",
       "type": "resource",
       "label": "Cygnux-Labs / Tracekit",
       "url": "https://github.com/Cygnux-Labs/Tracekit",
@@ -1846,23 +1863,6 @@
       "summary": "Tamper-evident flight recorder for AI agents: policy-checks each tool call before it runs and signs calls into a hash-chained, offline-verifiable log.",
       "notes": "~170★ (172), MIT, Python (TS verifier too); try: uvx --from tracekit-ai tracekit demo --server (PyPI package is tracekit-ai, not tracekit); claims 25 agents/frameworks supported, <1 ms per call",
       "added_at": "2026-10-25",
-      "date_source": "sheet",
-      "branches": [
-        "security"
-      ],
-      "topics": [
-        "ai security / iam"
-      ]
-    },
-    {
-      "id": "resource:169",
-      "type": "resource",
-      "label": "agent-substrate / substrate",
-      "url": "https://github.com/agent-substrate/substrate",
-      "github_repo": "agent-substrate/substrate",
-      "summary": "Zero-trust Kubernetes runtime that runs untrusted agents in gVisor or microVM sandboxes, with per-agent identity, mediated networking and snapshot-based suspend and resume.",
-      "notes": "7,958 stars (~8k); Apache-2.0; Go; CNCF-tagged. Site: ate.dev. Maps many stateful actors onto a smaller pool of warm worker pods and snapshots idle ones; README claims resume under 500ms and 500+ activations per second (vendor claims, not verified). Per-actor SPIFFE X.509 identity, egress gateway can mint per-actor JWTs, credentials kept from untrusted code. Low-opinion runtime, not an agent SDK; plain Linux containers not supported. Not a fork or archived; last push Nov 2026. Close calls: Harness / Agent Harness (it is a runtime); Infrastructure (only topic there is LLM Gateways); Repos / LLM Infrastructure. Security chosen because sandboxing and identity are its core. Related: Teleport RFD 0238 and Uber ADR in the same topic. Not installed or run.",
-      "added_at": "2026-11-20",
       "date_source": "sheet",
       "branches": [
         "security"
@@ -1893,6 +1893,23 @@
     {
       "id": "resource:170",
       "type": "resource",
+      "label": "agent-substrate / substrate",
+      "url": "https://github.com/agent-substrate/substrate",
+      "github_repo": "agent-substrate/substrate",
+      "summary": "Zero-trust Kubernetes runtime that runs untrusted agents in gVisor or microVM sandboxes, with per-agent identity, mediated networking and snapshot-based suspend and resume.",
+      "notes": "7,958 stars (~8k); Apache-2.0; Go; CNCF-tagged. Site: ate.dev. Maps many stateful actors onto a smaller pool of warm worker pods and snapshots idle ones; README claims resume under 500ms and 500+ activations per second (vendor claims, not verified). Per-actor SPIFFE X.509 identity, egress gateway can mint per-actor JWTs, credentials kept from untrusted code. Low-opinion runtime, not an agent SDK; plain Linux containers not supported. Not a fork or archived; last push Nov 2026. Close calls: Harness / Agent Harness (it is a runtime); Infrastructure (only topic there is LLM Gateways); Repos / LLM Infrastructure. Security chosen because sandboxing and identity are its core. Related: Teleport RFD 0238 and Uber ADR in the same topic. Not installed or run.",
+      "added_at": "2026-11-20",
+      "date_source": "sheet",
+      "branches": [
+        "security"
+      ],
+      "topics": [
+        "ai security / iam"
+      ]
+    },
+    {
+      "id": "resource:171",
+      "type": "resource",
       "label": "microsoft / agent-governance-toolkit",
       "url": "https://github.com/microsoft/agent-governance-toolkit",
       "github_repo": "microsoft/agent-governance-toolkit",
@@ -1908,7 +1925,7 @@
       ]
     },
     {
-      "id": "resource:171",
+      "id": "resource:172",
       "type": "resource",
       "label": "ThreatDefence / agentic-attack-detections",
       "url": "https://github.com/ThreatDefence/agentic-attack-detections",
@@ -1925,7 +1942,7 @@
       ]
     },
     {
-      "id": "resource:172",
+      "id": "resource:173",
       "type": "resource",
       "label": "alexgreensh / token-optimizer",
       "url": "https://github.com/alexgreensh/token-optimizer#how-it-compares",
@@ -1942,7 +1959,7 @@
       ]
     },
     {
-      "id": "resource:173",
+      "id": "resource:174",
       "type": "resource",
       "label": "Tzach Bonfil / claude-model-advisor",
       "url": "https://github.com/tzachbon/claude-model-advisor",
@@ -1959,7 +1976,7 @@
       ]
     },
     {
-      "id": "resource:174",
+      "id": "resource:175",
       "type": "resource",
       "label": "Claude Code Tips (onmyway133)",
       "url": "https://github.com/onmyway133/claude-code-tips-tricks",
@@ -1976,7 +1993,7 @@
       ]
     },
     {
-      "id": "resource:175",
+      "id": "resource:176",
       "type": "resource",
       "label": "rsaryev / tokendoctor",
       "url": "https://github.com/rsaryev/tokendoctor",
@@ -1993,7 +2010,7 @@
       ]
     },
     {
-      "id": "resource:176",
+      "id": "resource:177",
       "type": "resource",
       "label": "alexeyw / lot-map",
       "url": "https://github.com/alexeyw/lot-map",
@@ -2010,7 +2027,7 @@
       ]
     },
     {
-      "id": "resource:177",
+      "id": "resource:178",
       "type": "resource",
       "label": "sidharthrajaram / walle",
       "url": "https://github.com/sidharthrajaram/walle",
@@ -2027,7 +2044,7 @@
       ]
     },
     {
-      "id": "resource:178",
+      "id": "resource:179",
       "type": "resource",
       "label": "Google Cloud Platform (always-on-memory-agent)",
       "url": "https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/agents/always-on-memory-agent",
@@ -2036,23 +2053,6 @@
       "notes": "Memory management for Gemini agents",
       "added_at": "2026-06-13",
       "date_source": "first_seen",
-      "branches": [
-        "memory"
-      ],
-      "topics": [
-        "agent memory"
-      ]
-    },
-    {
-      "id": "resource:179",
-      "type": "resource",
-      "label": "lean-ctx / yvgude",
-      "url": "https://github.com/yvgude/lean-ctx",
-      "github_repo": "yvgude/lean-ctx",
-      "summary": "Lightweight, agentic context manager for LLMs optimized for managing token windows over long tasks without losing context structure.",
-      "notes": "כלי קליל לניהול זיכרון (Context Management) לסוכני AI מבוססי פייתון ו-CLI. רלוונטי לניהול משימות ארוכות כדי לא לדרוס חלונות טוקנים.",
-      "added_at": "2026-05-23",
-      "date_source": "sheet",
       "branches": [
         "memory"
       ],
@@ -2080,6 +2080,23 @@
     {
       "id": "resource:180",
       "type": "resource",
+      "label": "lean-ctx / yvgude",
+      "url": "https://github.com/yvgude/lean-ctx",
+      "github_repo": "yvgude/lean-ctx",
+      "summary": "Lightweight, agentic context manager for LLMs optimized for managing token windows over long tasks without losing context structure.",
+      "notes": "כלי קליל לניהול זיכרון (Context Management) לסוכני AI מבוססי פייתון ו-CLI. רלוונטי לניהול משימות ארוכות כדי לא לדרוס חלונות טוקנים.",
+      "added_at": "2026-05-23",
+      "date_source": "sheet",
+      "branches": [
+        "memory"
+      ],
+      "topics": [
+        "agent memory"
+      ]
+    },
+    {
+      "id": "resource:181",
+      "type": "resource",
       "label": "OpenHuman / tinyhumansai",
       "url": "https://github.com/tinyhumansai/openhuman",
       "github_repo": "tinyhumansai/openhuman",
@@ -2096,7 +2113,7 @@
       ]
     },
     {
-      "id": "resource:181",
+      "id": "resource:182",
       "type": "resource",
       "label": "Coding Dev Tools / engraphis",
       "url": "https://github.com/Coding-Dev-Tools/engraphis",
@@ -2113,7 +2130,7 @@
       ]
     },
     {
-      "id": "resource:182",
+      "id": "resource:183",
       "type": "resource",
       "label": "aru-labs / lossless-memory",
       "url": "https://github.com/aru-labs/lossless-memory",
@@ -2130,7 +2147,7 @@
       ]
     },
     {
-      "id": "resource:183",
+      "id": "resource:184",
       "type": "resource",
       "label": "deeplethe / utopia",
       "url": "https://github.com/deeplethe/utopia",
@@ -2147,7 +2164,7 @@
       ]
     },
     {
-      "id": "resource:184",
+      "id": "resource:185",
       "type": "resource",
       "label": "mksglu / context-mode",
       "url": "https://github.com/mksglu/context-mode",
@@ -2164,7 +2181,7 @@
       ]
     },
     {
-      "id": "resource:185",
+      "id": "resource:186",
       "type": "resource",
       "label": "liliang-cn / cortexdb",
       "url": "https://github.com/liliang-cn/cortexdb",
@@ -2181,7 +2198,7 @@
       ]
     },
     {
-      "id": "resource:186",
+      "id": "resource:187",
       "type": "resource",
       "label": "EXXETA / exxperts",
       "url": "https://github.com/EXXETA/exxperts",
@@ -2198,7 +2215,7 @@
       ]
     },
     {
-      "id": "resource:187",
+      "id": "resource:188",
       "type": "resource",
       "label": "TypeSafe / Diogo Almeida",
       "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
@@ -2216,7 +2233,7 @@
       ]
     },
     {
-      "id": "resource:188",
+      "id": "resource:189",
       "type": "resource",
       "label": "jevgrep / dzhng",
       "url": "https://github.com/dzhng/jevgrep",
@@ -2231,23 +2248,6 @@
       ],
       "topics": [
         "code search"
-      ]
-    },
-    {
-      "id": "resource:189",
-      "type": "resource",
-      "label": "Tracer-Cloud / opensre",
-      "url": "https://github.com/Tracer-Cloud/opensre",
-      "github_repo": "Tracer-Cloud/opensre",
-      "summary": "Open-source framework for AI SRE agents that connect to existing observability tools and run production incident workflows.",
-      "notes": "~11.5k stars. Apache-2.0. Python. Last commit Oct 2026. Public alpha.",
-      "added_at": "2026-10-07",
-      "date_source": "sheet",
-      "branches": [
-        "observability"
-      ],
-      "topics": [
-        "ai sre"
       ]
     },
     {
@@ -2270,6 +2270,23 @@
     {
       "id": "resource:190",
       "type": "resource",
+      "label": "Tracer-Cloud / opensre",
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "github_repo": "Tracer-Cloud/opensre",
+      "summary": "Open-source framework for AI SRE agents that connect to existing observability tools and run production incident workflows.",
+      "notes": "~11.5k stars. Apache-2.0. Python. Last commit Oct 2026. Public alpha.",
+      "added_at": "2026-10-07",
+      "date_source": "sheet",
+      "branches": [
+        "observability"
+      ],
+      "topics": [
+        "ai sre"
+      ]
+    },
+    {
+      "id": "resource:191",
+      "type": "resource",
       "label": "CtrlSpice / otel-desktop-viewer",
       "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
       "github_repo": "CtrlSpice/otel-desktop-viewer",
@@ -2285,7 +2302,7 @@
       ]
     },
     {
-      "id": "resource:191",
+      "id": "resource:192",
       "type": "resource",
       "label": "respanai / respan-gateway",
       "url": "https://github.com/respanai/respan-gateway",
@@ -2302,7 +2319,7 @@
       ]
     },
     {
-      "id": "resource:192",
+      "id": "resource:193",
       "type": "resource",
       "label": "Pi — earendil-works",
       "url": "https://github.com/earendil-works/pi",
@@ -2319,7 +2336,7 @@
       ]
     },
     {
-      "id": "resource:193",
+      "id": "resource:194",
       "type": "resource",
       "label": "coldteadotai / abide",
       "url": "https://github.com/coldteadotai/abide",
@@ -2336,7 +2353,7 @@
       ]
     },
     {
-      "id": "resource:194",
+      "id": "resource:195",
       "type": "resource",
       "label": "Clearailhc / clearai-dsh",
       "url": "https://github.com/Clearailhc/clearai-dsh",
@@ -2353,7 +2370,7 @@
       ]
     },
     {
-      "id": "resource:195",
+      "id": "resource:196",
       "type": "resource",
       "label": "mvschwarz / openrig",
       "url": "https://github.com/mvschwarz/openrig",
@@ -2370,7 +2387,7 @@
       ]
     },
     {
-      "id": "resource:196",
+      "id": "resource:197",
       "type": "resource",
       "label": "SWE-agent / mini-swe-agent",
       "url": "https://github.com/swe-agent/mini-swe-agent",
@@ -2387,7 +2404,7 @@
       ]
     },
     {
-      "id": "resource:197",
+      "id": "resource:198",
       "type": "resource",
       "label": "Picrew / awesome-agent-harness",
       "url": "https://github.com/Picrew/awesome-agent-harness",
@@ -2404,7 +2421,7 @@
       ]
     },
     {
-      "id": "resource:198",
+      "id": "resource:199",
       "type": "resource",
       "label": "pg-jev / realZachi",
       "url": "https://github.com/realZachi/pg-jev",
@@ -2418,23 +2435,6 @@
       ],
       "topics": [
         "postgres extension"
-      ]
-    },
-    {
-      "id": "resource:199",
-      "type": "resource",
-      "label": "extend-hq / jevbox",
-      "url": "https://github.com/extend-hq/jevbox",
-      "github_repo": "extend-hq/jevbox",
-      "summary": "Permission-aware document library that searches with JEV and answers source-grounded questions through an AI chat.",
-      "notes": "640 stars. TypeScript. Last commit Oct 2026. Local stack: Node, pnpm, Postgres, SpiceDB. License field is NOASSERTION.",
-      "added_at": "2026-10-06",
-      "date_source": "sheet",
-      "branches": [
-        "jev"
-      ],
-      "topics": [
-        "document library"
       ]
     },
     {
@@ -2469,6 +2469,23 @@
       ],
       "topics": [
         "rag & retrieval"
+      ]
+    },
+    {
+      "id": "resource:200",
+      "type": "resource",
+      "label": "extend-hq / jevbox",
+      "url": "https://github.com/extend-hq/jevbox",
+      "github_repo": "extend-hq/jevbox",
+      "summary": "Permission-aware document library that searches with JEV and answers source-grounded questions through an AI chat.",
+      "notes": "640 stars. TypeScript. Last commit Oct 2026. Local stack: Node, pnpm, Postgres, SpiceDB. License field is NOASSERTION.",
+      "added_at": "2026-10-06",
+      "date_source": "sheet",
+      "branches": [
+        "jev"
+      ],
+      "topics": [
+        "document library"
       ]
     },
     {
@@ -5020,13 +5037,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:skills/workflows-&-apps",
+      "target": "resource:165",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:security",
       "target": "topic:security/ai-security-iam",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:security/ai-security-iam",
-      "target": "resource:165",
+      "target": "resource:166",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5036,11 +5058,6 @@
     },
     {
       "source": "topic:security/reference",
-      "target": "resource:166",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:security/ai-security-iam",
       "target": "resource:167",
       "type": "HAS_RESOURCE"
     },
@@ -5065,14 +5082,14 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:security/ai-security-iam",
+      "target": "resource:172",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:claude",
       "target": "topic:claude/cost-&-models",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:claude/cost-&-models",
-      "target": "resource:172",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:claude/cost-&-models",
@@ -5080,17 +5097,17 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/claude-code",
+      "source": "topic:claude/cost-&-models",
       "target": "resource:174",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/cost-&-models",
+      "source": "topic:claude/claude-code",
       "target": "resource:175",
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:claude/claude-code",
+      "source": "topic:claude/cost-&-models",
       "target": "resource:176",
       "type": "HAS_RESOURCE"
     },
@@ -5100,7 +5117,7 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "topic:memory/agent-memory",
+      "source": "topic:claude/claude-code",
       "target": "resource:178",
       "type": "HAS_RESOURCE"
     },
@@ -5110,13 +5127,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:180",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:memory",
       "target": "topic:memory/agent-harness",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:memory/agent-harness",
-      "target": "resource:180",
+      "target": "resource:181",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5126,11 +5148,6 @@
     },
     {
       "source": "topic:jev/agent-harness",
-      "target": "resource:180",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:memory/agent-memory",
       "target": "resource:181",
       "type": "HAS_RESOURCE"
     },
@@ -5160,13 +5177,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:187",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:trends",
       "target": "topic:trends/news",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:trends/news",
-      "target": "resource:187",
+      "target": "resource:188",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5176,7 +5198,7 @@
     },
     {
       "source": "topic:jev/news",
-      "target": "resource:187",
+      "target": "resource:188",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5186,7 +5208,7 @@
     },
     {
       "source": "topic:finops/code-search",
-      "target": "resource:188",
+      "target": "resource:189",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5196,7 +5218,7 @@
     },
     {
       "source": "topic:jev/code-search",
-      "target": "resource:188",
+      "target": "resource:189",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5206,7 +5228,7 @@
     },
     {
       "source": "topic:observability/ai-sre",
-      "target": "resource:189",
+      "target": "resource:190",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5216,7 +5238,7 @@
     },
     {
       "source": "topic:observability/opentelemetry",
-      "target": "resource:190",
+      "target": "resource:191",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5226,18 +5248,13 @@
     },
     {
       "source": "topic:infrastructure/llm-gateways",
-      "target": "resource:191",
+      "target": "resource:192",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "branch:harness",
       "target": "topic:harness/agent-harness",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:harness/agent-harness",
-      "target": "resource:192",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:harness/agent-harness",
@@ -5265,13 +5282,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:harness/agent-harness",
+      "target": "resource:198",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:jev",
       "target": "topic:jev/postgres-extension",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:jev/postgres-extension",
-      "target": "resource:198",
+      "target": "resource:199",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5281,7 +5303,7 @@
     },
     {
       "source": "topic:jev/document-library",
-      "target": "resource:199",
+      "target": "resource:200",
       "type": "HAS_RESOURCE"
     }
   ]
