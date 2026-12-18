@@ -8,3 +8,7 @@ updates:
     directory: /scripts
     schedule:
       interval: weekly
+    groups:
+      google-python:
+        patterns:
+          - "google-*"

@@ -1,0 +1,67 @@
+name: Regenerate sheets lock for Dependabot PRs
+
+# pull_request_target so the workflow gets a write token that can push to the
+# Dependabot PR branch.  Only the *base* branch copy of this file runs, and we
+# only check out the PR ref to regenerate a deterministic lock file — no
+# untrusted code is executed.
+on:
+  pull_request_target:
+    paths:
+      - "scripts/requirements-sheets.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-lock:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - run: pip install pip-tools==7.7.0
+
+      - name: Regenerate lock
+        working-directory: scripts
+        run: >
+          pip-compile -q --allow-unsafe --generate-hashes --strip-extras
+          --output-file=requirements-sheets.lock requirements-sheets.txt
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/requirements-sheets.lock
+          if git diff --cached --quiet; then
+            echo "Lock file already up to date."
+          else
+            git commit -m "chore: regenerate requirements-sheets.lock"
+            git push
+          fi
+
+# ── Limitation ──────────────────────────────────────────────────────────
+#
+# Pushes made with the built-in GITHUB_TOKEN do not re-trigger workflows
+# (GitHub's anti-cascade rule).  After this job pushes the refreshed lock
+# the CI "tests" workflow will NOT re-run automatically.
+#
+# Mitigations included in this repo:
+#
+#   • dependabot.yml groups google-api-python-client and google-auth so
+#     they arrive as a single PR with *both* pins updated, reducing the
+#     chance of a partial bump.
+#
+# Acceptable workarounds when you need CI to re-run:
+#
+#   1. Close and reopen the PR (easiest).
+#   2. Push an empty commit:  git commit --allow-empty -m "retrigger CI"
+#   3. Use a Personal Access Token (PAT) or a GitHub App token instead of
+#      GITHUB_TOKEN — that *does* retrigger workflows but is a bigger
+#      security surface.
