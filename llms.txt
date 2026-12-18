@@ -1,0 +1,100 @@
+# Amit's AI Knowledge Base
+
+> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet every 30 minutes. 202 resources across 17 branches.
+
+## Links
+
+- [Interactive graph (GitHub Pages)](https://amitro123.github.io/knowledgeBase-Agent/)
+- [resources.json (all resources)](https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json)
+- [graph.json (branch/topic/resource graph)](https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/graph.json)
+- [llms-full.txt (every resource listed)](https://amitro123.github.io/knowledgeBase-Agent/llms-full.txt)
+
+## Branches and Topics
+
+### Repos in github (55 resources)
+- agent frameworks (16)
+- data & rag (13)
+- llm infrastructure (7)
+- dev utilities (6)
+- learning material (5)
+- memory & context (5)
+- classic ml (3)
+
+### Tools (42 resources)
+- data & knowledge (13)
+- ai apps & agents (10)
+- developer tools (10)
+- mlops & evaluation (6)
+- tutorials (3)
+
+### Learning (24 resources)
+- agents & context (9)
+- rag & retrieval (7)
+- llms & training (6)
+- productivity (2)
+
+### Skills (22 resources)
+- skill libraries (9)
+- workflows & apps (8)
+- skill quality (5)
+
+### Memory (12 resources)
+- agent memory (10)
+- agent harness (1)
+- reference (1)
+
+### Harness (9 resources)
+- agent harness (6)
+- agent workflow (1)
+- skill optimization (1)
+- tutorial (1)
+
+### MCP (9 resources)
+- mcp servers (6)
+- mcp apps & clients (2)
+- setup & config (1)
+
+### Automation flow (8 resources)
+- automation (4)
+- browser automation (3)
+- lead generation / automation (1)
+
+### Claude (8 resources)
+- claude code (5)
+- cost & models (3)
+
+### Security (8 resources)
+- ai security / iam (6)
+- reference (1)
+- skill security (1)
+
+### RAG (7 resources)
+- frameworks & tools (4)
+- guides (2)
+- vector databases (1)
+
+### Jev (5 resources)
+- agent harness (1)
+- code search (1)
+- document library (1)
+- news (1)
+- postgres extension (1)
+
+### AI Solutions-linkedin (3 resources)
+- ai agents / context (1)
+- evaluation (1)
+- llm architecture (1)
+
+### Observability (2 resources)
+- ai sre (1)
+- opentelemetry (1)
+
+### Trends (2 resources)
+- news (1)
+- research (1)
+
+### FinOps (1 resources)
+- code search (1)
+
+### Infrastructure (1 resources)
+- llm gateways (1)

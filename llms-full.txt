@@ -1,0 +1,417 @@
+# Amit's AI Knowledge Base — Full Resource Listing
+
+> 202 resources. Each entry: title — url — one-line summary.
+
+## Repos in github
+
+### agent frameworks
+
+- tools — https://github.com/strands-agents/tools — A model-driven approach to building AI agents in just a few lines of code.
+- atomic-agents — https://github.com/BrainBlend-AI/atomic-agents — Lightweight framework for building LLM agents.
+- spec-kit — https://github.com/github/spec-kit — A spec kit for Github.
+- deepagents — https://github.com/langchain-ai/deepagents.git — Deep agents and machine learning.
+- rogue — https://github.com/qualifire-dev/rogue.git — A quality agent tool.
+- xpander.ai — https://github.com/xpander-ai/xpander.ai — A tool for expanding AI capabilities.
+- parlant — https://github.com/emcie-co/parlant — A Python library for creating and testing LLM agents.
+- agent-api-cookiecutter — https://github.com/neural-maze/agent-api-cookiecutter — A cookiecutter template for quickly starting agent API projects.
+- agentic-context-engine — https://github.com/kayba-ai/agentic-context-engine?tab=readme-ov-file#-the-seahorse-emoji-challenge — An agentic context engine framework.
+- ai_agents_az — https://github.com/gyoridavid/ai_agents_az.git — AI agents and machine learning resources.
+- web-browsing-agent — https://github.com/patchy631/ai-engineering-hub/tree/main/web-browsing-agent — Resources for a web-browsing agent.
+- 500-AI-Agents-Projects — https://github.com/ashishpatel26/500-AI-Agents-Projects — Collection of AI agent projects.
+- antigravity skills — https://github.com/vudovn/antigravity-kit
+- Claw-Code — https://github.com/instructkr/claw-code — A Python implementation of Claude's computer use / agentic coding capabilities, enabling LLMs to interact with environm…
+- HarnessRouter / harnessrouter — https://github.com/HarnessRouter/harnessrouter — שכבת תשתית self-hosted שמאחדת harnesses של סוכנים (Codex, Claude Code, Hermes, PI, DSH ועוד) תחת API אחד תואם OpenAI Re…
+- NVIDIA-NeMo / labs-OO-Agents — https://github.com/NVIDIA-NeMo/labs-OO-Agents — Model-agnostic Python framework (NOOA) where an agent is a Python class: fields are state, methods are tools, docstring…
+
+### data & rag
+
+- markitdown — https://github.com/microsoft/markitdown — Markdown for use with LLMs and related text analysis pipelines.
+- LEANN — https://github.com/yichuan-w/LEANN — The smallest vector index in the world. RAG Everything with LEANN!
+- tensorlake — https://github.com/tensorlakeai/tensorlake — Document Ingestion API and serverless platform for building data processing and orchestration APIs.
+- toon — https://github.com/johannschopplich/toon?utm_source=tldrai — Tools for creating and working with vector embeddings.
+- pixeltable — https://github.com/pixeltable/pixeltable — A fast, easy-to-use, serverless data management system for LLMs.
+- milvus — https://github.com/milvus-io/milvus — A vector database for massive-scale vector embedding search.
+- airweave — https://github.com/airweave-ai/airweave — A framework for building and running AI workflows.
+- https://github.com/OpenDCAI/DataFlow — https://github.com/OpenDCAI/DataFlow
+- agentic-stack / codejunkie99 — https://github.com/codejunkie99/agentic-stack — Portable AI agent architecture, cross-platform compatibility with various AI coding tools (Claude Code, Cursor, Hermes).
+- cocoindex / cocoindex-io — https://github.com/cocoindex-io/cocoindex — Incremental engine for long horizon agents.
+- fabio-rovai / open-ontologies — https://github.com/fabio-rovai/open-ontologies — Rust tool that plans, applies, and rolls back production ontology changes with a blast-radius report and re-checkable p…
+- gogoymh / ontology-anything — https://github.com/gogoymh/ontology-anything — Rust CLI and HTTP/gRPC service that extracts schema-grounded entities and relations with provenance from text, document…
+- gogoymh / meta-ontology-lean — https://github.com/gogoymh/meta-ontology-lean — Lean 4 tool that reads ontologies in several schema notations and formally checks proposed mappings between them, flagg…
+
+### llm infrastructure
+
+- deepeval — https://github.com/confident-ai/deepeval — The LLM Evaluation Framework.
+- vllm — https://github.com/vllm-project/vllm — An open-source LLM serving engine.
+- pipeshub-ai — https://github.com/pipeshub-ai/pipeshub-ai — AI/ML platform tools.
+- LMCache — https://github.com/LMCache/LMCache — A multi-stage caching solution for LLM inference.
+- mindsdb — https://github.com/mindsdb/mindsdb?tab=readme-ov-file — The platform for you to easily use, manage and deploy generative AI.
+- kiru — https://github.com/bitswired/kiru — Python library for building and deploying production-ready LLM pipelines.
+- https://github.com/maximhq/bifrost — https://github.com/maximhq/bifrost — Bifrost הוא AI Gateway (או LLM Proxy) מהיר במיוחד שנכתב ב-Go.
+
+### dev utilities
+
+- FastAPIPreset — https://github.com/Iwlj4s/FastAPIPreset — A preset for quickly starting a FastAPI project.
+- https://github.com/coleam00/habit-tracker/tree/workshop — https://github.com/coleam00/habit-tracker/tree/workshop
+- https://github.com/jd/tenacity — https://github.com/jd/tenacity — Retrying library for Python
+- GitHub - baldiga/hebrew-writer — https://github.com/baldiga/Hebrew-writer — The first Hebrew-native writing skill for Claude Code. Passes all AI detectors. Fools native Israelis. 7-layer system w…
+- https://github.com/googleworkspace/cli — https://github.com/googleworkspace/cli
+- JCodesMore / ai-website-cloner-template — https://github.com/JCodesMore/ai-website-cloner-template — Next.js template that lets an AI coding agent recreate a website from a URL as a clean React app.
+
+### learning material
+
+- aie-book — https://github.com/chiphuyen/aie-book — Book: Designing and building AI-powered systems.
+- ai-engineering-hub — https://github.com/patchy631/ai-engineering-hub — Resources and examples for AI engineering.
+- llms-from-scratch — https://github.com/rasbt/llms-from-scratch — Implementing LLMs from scratch.
+- https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course — https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course
+- VoltAgent / awesome-design-md — https://github.com/VoltAgent/awesome-design-md — Curated collection of DESIGN.md files from real brand design systems that coding agents use to generate visually consis…
+
+### memory & context
+
+- context7 — https://github.com/upstash/context7 — In-memory key/value store
+- Context-Engineering — https://github.com/davidkimai/Context-Engineering — Resources for Context Engineering.
+- memori — https://github.com/GibsonAI/memori — A framework for building LLM-powered memory-aware systems.
+- https://github.com/topoteretes/cognee — https://github.com/topoteretes/cognee
+- Context Ontology Accelerator / AWS — https://github.com/aws/context-ontology-accelerator — An open-source semantic context accelerator for AWS that combines knowledge graphs, formal ontologies, and rule-based s…
+
+### classic ml
+
+- xgboost — https://github.com/dmlc/xgboost — Optimized distributed gradient boosting library.
+- catboost — https://github.com/catboost/catboost — CatBoost models in production
+- LightGBM — https://github.com/microsoft/LightGBM — Gradient boosting framework that uses tree-based learning algorithms.
+
+## Tools
+
+### data & knowledge
+
+- run-llama / liteparse — https://github.com/run-llama/liteparse — Standalone open-source document parser (Rust) for fast local spatial text parsing with bounding boxes, without propriet…
+- FireCrawl — https://www.firecrawl.dev/ — extract relevant information for RAG from websites
+- Alterbase — https://alterbase.co/ — AI-powered knowledge management.
+- FalkorDB — https://github.com/FalkorDB/FalkorDB — FalkorDB is an ultra-fast, multi-tenant graph database that stores graphs as sparse adjacency matrices (GraphBLAS) and …
+- Graphify Labs / graphify — https://github.com/Graphify-Labs/graphify — Turn any codebase (plus docs, SQL schemas, configs, and PDFs) into a queryable knowledge graph via local deterministic …
+- Raphael Mansuy / edgextract — https://github.com/raphaelmansuy/edgextract — Turns markdown into a knowledge graph using an ontology you write and a local yes/no decision model.
+- OpenLakeForge — https://openlakeforge.dev — Self-hosted open-source lakehouse for small data teams: one olf CLI deploys dlt, Iceberg, dbt, Trino, Dagster and more …
+- NVIDIA / auto-ontology — https://github.com/NVIDIA/auto-ontology — Python framework that builds an ontology/semantic catalog from enterprise metadata and exposes it to agents via MCP, CL…
+- Egonex-AI / Understand-Anything — https://github.com/Egonex-AI/Understand-Anything — Coding-agent plugin that builds an interactive knowledge graph of a codebase or LLM wiki, with search, guided tours and…
+- Graphicle-AI / graphicle — https://github.com/Graphicle-AI/graphicle — Local Rust tool that builds a code graph plus memory of docs, decisions and past agent sessions, served to coding agent…
+- iiwish / kgdiff — https://github.com/iiwish/kgdiff — Semantic visual diff and review tool for knowledge graphs (RDF, OBO, JSON) that classifies changes like renames, merges…
+- Marble / os-taxonomy (Marble Skill Taxonomy) — https://github.com/withmarbleapp/os-taxonomy — Open JSON dataset mapping what primary-school children learn as 1,861 micro-topics linked by 4,003 prerequisite edges a…
+- haydenschmitty / floorplan — https://github.com/haydenschmitty/floorplan — Claude Code and Codex plugin that draws an interactive plain-English map of an app, showing parts, files, requests and …
+
+### ai apps & agents
+
+- agentTool — https://bhindi.io/c/new — No-code agent creation.
+- assemblyai — https://www.assemblyai.com/ — The best way to build Voice AI apps
+- Gamma — https://gamma.app/ — Create beautiful and engaging presentations and documents.
+- InceptionLabs Chat — https://chat.inceptionlabs.ai/c/f06c8d8a-986d-47d4-8ad6-71cce8876746 — AI Chat/Agent development environment.
+- Blink (New) — https://blink.new/ — https://www.youtube.com/watch?v=Dov9mREvnYk
+- Reevo AI — https://reevo.ai/ — Automated AI agent for specific tasks.
+- https://www.genspark.ai/ — https://www.genspark.ai/
+- BAND / BAND Desktop — https://www.band.ai/use-cases/band-desktop — Desktop app that puts local and org-managed coding agents (Claude Code, Codex, Copilot, OpenCode and others) in shared …
+- HKUDS / AgentPilot — https://github.com/HKUDS/AgentPilot — 9B strategy model that guides coding agents on what to try next, allocating trial budget from past successes and failur…
+- sarbarshem / grok-bot-3d-campus — https://github.com/sarbarshem/grok-bot-3d-campus — 3D dashboard demo for Grok Bot teams, showing agents, tasks, approvals, schedules and usage in virtual rooms with simul…
+
+### developer tools
+
+- Serena / oraios — https://github.com/oraios/serena — Serena is an MCP toolkit that gives coding agents IDE-like semantic code retrieval, editing, refactoring, and debugging…
+- Reflex — https://reflex.dev/ — Build web apps in pure Python.
+- Kapso — https://kapso.ai
+- Nandha Kishor / laya — https://github.com/NandhaKishorM/laya — מנוע החלטות System 1 לא-אוטורגרסיבי: תשובות typed (choice, score, noul) ב-forward pass אחד, כ-33ms, ב-100+ שפות. Router…
+- Braedon Saunders / CodeFlow — https://github.com/braedonsaunders/codeflow — מפה אינטראקטיבית של ארכיטקטורת ריפו: תלויות, blast radius, בעלות לפי git, סריקת סודות, דפוסים וציון בריאות. רץ בדפדפן, …
+- OpenAI / codex-plugin-cc — https://github.com/openai/codex-plugin-cc — OpenAI's Apache-2.0 Claude Code plugin that runs Codex code reviews and delegated tasks through the local Codex CLI.
+- Bend / bendlang — https://github.com/bendlang/bend — Bend 2 is a parallel programming language that uses laws and proofs so the compiler can block AI mistakes, and it compi…
+- kunchenguid / no-mistakes — https://github.com/kunchenguid/no-mistakes — Local git proxy remote: git push no-mistakes runs an AI review, test, lint and docs pipeline in a disposable worktree, …
+- erensrtky / cogit — https://github.com/erensrtky/cogit — Claude Code plugin that records each agent message as a thought commit and links code commits to the decisions behind t…
+- GraphHopper / graphhopper — https://github.com/graphhopper/graphhopper — Java routing engine using OpenStreetMap and GTFS data to calculate routes, travel times, turn instructions, reachable a…
+
+### mlops & evaluation
+
+- Monarch — https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch?utm_campaign=akshay&utm_medium=newsletter — אימון אינטראקטיבי של מודל Llama
+- MTEB Leaderboard — https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29&utm_source=fnf&utm_medium=newsletter&utm_term=daily-dose-data-science&utm_content=embedding-leaderboard-rteb%28beta%29 — Massive Text Embedding Benchmark leaderboard.
+- Mstone AI — https://mstone.ai/ — LLM operations and observability platform.
+- Rival Tech SOTA — https://sota.rival.tech/ — Leaderboard for State-of-the-Art models.
+- LLMLayer — https://llmlayer.ai/ — Build and deploy LLMs with ease.
+- https://mlflow.org/docs/latest/genai/tracing/ — https://mlflow.org/docs/latest/genai/tracing/
+
+### tutorials
+
+- Build your own ChatGPT from scratch — https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch?utm_campaign=akshay&utm_medium=newsletter — Build your own ChatGPT from scratch
+- Apify (AI Agent Blog) — https://blog.apify.com/how-to-build-an-ai-agent/?utm_source=reddit&utm_content=ai_agents — Guide on how to build an AI agent.
+- https://github.com/omegis/Hostinger-PHP-Guide — https://github.com/omegis/Hostinger-PHP-Guide
+
+## Learning
+
+### agents & context
+
+- Context Engineering: Sessions & Memory — https://drive.google.com/file/d/1JW6Q_wwvBjMz9xzOtTldFfPiF7BrdEeQ/view — Shared Document/Resource
+- Tool Calling from Scratch to Production — https://www.decodingai.com/p/tool-calling-from-scratch-to-production — Tool Calling Implementation
+- Microsoft Multi-Agent Reference Architecture — https://microsoft.github.io/multi-agent-reference-architecture/docs/reference-architecture/Reference-Architecture.html — Agent Architecture Design
+- Miguel Otero Pedrido — https://lnkd.in/dnt-ngJp — This post describes a four-week hands-on course on building an AI Agent Call Center from scratch, covering real-time au…
+- Build faster AI memory with Cognee and Redis — https://redis.io/blog/build-faster-ai-memory-with-cognee-and-redis/ — Build faster AI memory with Cognee and Redis
+- Learn Harness Engineering — walkinglabs — https://github.com/walkinglabs/learn-harness-engineering — Project-based course by walkinglabs (14 lectures, 8 projects) on harness engineering: designing the environment, instru…
+- Sumanth077 / Hands-On-AI-Engineering — https://github.com/Sumanth077/Hands-On-AI-Engineering — Curated collection of runnable AI projects with code and setup: AI agents, multi-agent workflows, RAG pipelines, OCR an…
+- How to Evaluate AI Agents: Benchmarks and Regression Tests — Paul Iusztin (Decoding AI) — https://www.decodingai.com/p/evaluate-ai-agents-benchmarks-regression-tests — Course lesson on building a custom eval harness for a coding agent: sandboxed benchmark tasks with hidden verifiers, pl…
+- Introducing Unity Ontology: the open, governed context layer for enterprise AI — Matei Zaharia, Patrick Wendell et al. (Databricks) — https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai — Databricks announcement of Unity Ontology, a governed, open-source business-context layer in Unity Catalog that any MCP…
+
+### rag & retrieval
+
+- Deep Dive on Vector Databases — https://www.dailydoseofds.com/a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases/ — Vector Databases Explained
+- Microsoft RAG-Time — https://github.com/microsoft/rag-time — RAG Framework and Examples
+- LangGraph RAG Agentic — https://www.leanware.co/insights/langgraph-rag-agentic — Agentic RAG with LangGraph
+- Connect FireCrawl as Search — https://apix-drive.com/en/help/how-to-connect-firecrawl-as-search — FireCrawl Integration/Help
+- Bharath S. — https://www.linkedin.com/posts/bharath-s-54b166104_ontologies-are-still-underused-in-rag-and-share-7518294432257830912-korF — LinkedIn post arguing that ontologies (RDF, OWL, SHACL) complement property graphs in RAG by defining meaning, rules an…
+- Foundations of RAG systems (RAG crash course, Part 1) — Akshay Pachaar (Daily Dose of Data Science) — https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-1-with-implementations — Beginner crash course part 1 explaining why RAG is needed, how vector databases fit in, and the step-by-step RAG workfl…
+- Build a Knowledge Graph from Meeting Notes with Neo4j — Linghua Jin (CocoIndex) — https://cocoindex.io/blogs/meeting-notes-graph — Tutorial building a self-updating Neo4j graph of meetings, people and tasks from Markdown meeting notes, using CocoInde…
+
+### llms & training
+
+- Anurag(Anu) Karuparti — https://lnkd.in/esF52fm5 — This post explains the step-by-step internal process of how large language models (LLMs) like ChatGPT generate response…
+- Unsloth Integration — https://huggingface.co/docs/trl/unsloth_integration — how to train Unsloth models
+- Building Reliable LLM Batch Processing — https://theneuralmaze.substack.com/p/building-reliable-llm-batch-processing — Building Reliable LLM Batch Processing Systems
+- FineEnvs / Adithya S Kolavi et al. (Hugging Face, Liquid AI) — https://huggingface.co/spaces/FineEnvs/multi-harness-rl — The ultimate guide to multi-harness RL: אותו מודל מתנהג אחרת בכל agent harness. המדריך מראה איך לאמן מודלים פתוחים ב-RL…
+- Andrej Karpathy (LLM Wiki) — https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f — Idea file for a personal knowledge base: an LLM incrementally maintains a persistent, interlinked markdown wiki (summar…
+- The Complete Guide to LLM Evaluation — Bala Priya C (Machine Learning Mastery) — https://machinelearningmastery.com/the-complete-guide-to-llm-evaluation — Guide to evaluating LLM applications: choosing scorers, designing LLM judges, scoring RAG and agents, and running offli…
+
+### productivity
+
+- Brandon Lee — https://share.google/oo97pDATYI4Nu08im — Shared Content/Presentation
+- LeadGenMan Resources — https://resources.leadgenman.com/ — Lead Generation Tools/Resources
+
+## Skills
+
+### skill libraries
+
+- Graphify Labs / graphify — https://github.com/Graphify-Labs/graphify — Turn any codebase (plus docs, SQL schemas, configs, and PDFs) into a queryable knowledge graph via local deterministic …
+- Hugging Face (skills) — https://github.com/huggingface/skills — Agent skills and tool repository for LLMs and smolagents
+- Matt Pocock / skills — https://github.com/mattpocock/skills — Matt Pocock's MIT-licensed pack of small composable coding-agent skills (grill, TDD, triage, specs) that install as a C…
+- charlie947 / social-media-skills — https://github.com/charlie947/social-media-skills — Public toolkit of 17 markdown skills that give Codex and Claude workflows for LinkedIn writing, research, analytics, an…
+- virgiliojr94 / book-to-skill — https://github.com/virgiliojr94/book-to-skill — Turns a technical book or document set into one agent skill for Claude Code, Copilot CLI, and similar coding agents.
+- Cloudflare / security-audit-skill — https://github.com/cloudflare/security-audit-skill — Coding-agent skill that runs a six-phase security audit of a codebase with isolated hunter and verifier agents, produci…
+- Robert C. Martin (Uncle Bob) / ub-mode — https://github.com/unclebob/ub-mode — Coding-agent skill enforcing disciplined engineering (TDD, refactoring, small commits) backed by deterministic quality …
+- caldoai / untangle-codebase skill — https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md — Coding-agent skill that thoroughly refactors a codebase in one pass to reduce hidden coupling, so later agent changes r…
+- GoogleChrome / modern-web-guidance — https://github.com/GoogleChrome/modern-web-guidance — Agent skills plus a CLI that feed coding agents curated modern web platform guidance and browser compatibility data, st…
+
+### workflows & apps
+
+- skybridge / alpic-ai — https://github.com/alpic-ai/skybridge — Full-stack TypeScript and React framework for MCP Apps and ChatGPT apps. Type-safe tools-to-views, a local emulator wit…
+- romiluz13 / auto-pi — https://github.com/romiluz13/auto-pi — romiluz13's MIT-licensed workflow layer for the Pi coding agent: a Coach menu and typed workflow machine that routes wo…
+- Microsoft / skill-recorder — https://github.com/microsoft/skill-recorder — Desktop app that records an on-screen work session, reconstructs intent and steps via GitHub Copilot CLI, then exports …
+- Google / elephant-goldfish-model — https://github.com/google/elephant-goldfish-model — Coding-agent plugin for spec-driven design: a deep-context agent drafts the design spec, then zero-context subagents re…
+- AWS Labs / aidlc-workflows (AI-DLC) — https://github.com/awslabs/aidlc-workflows — Harness-neutral AI-Driven Development Life Cycle workflows that steer coding agents through structured, approval-gated …
+- DeadInternetStudios / 100x-engineer-skill — https://github.com/DeadInternetStudios/100x-engineer-skill — An open-source agent skill for Claude Code, Cursor and Codex that splits work into small blocks and formally verifies e…
+- AWS / estimating-aws-workload-costs skill (agent-toolkit-for-aws) — https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs — Agent skill that estimates a planned AWS workload's monthly cost from an architecture description, adding hidden costs …
+- tt-a1i / archify — https://github.com/tt-a1i/archify — Agent skill for Claude Code, Codex, Cursor and others that turns ideas, plans or codebases into interactive HTML diagra…
+
+### skill quality
+
+- Microsoft / waza — https://github.com/microsoft/waza — CLI ב-Go להערכת Agent Skills: פיגום eval suites, הרצת benchmarks, והשוואת תוצאות בין מודלים.
+- Microsoft Research / SkillOpt — https://github.com/microsoft/SkillOpt — אופטימיזציה של מסמך skill כפרמטר ניתן לאימון, בלי לגעת במשקולות המודל. עריכות על best_skill.md מתקבלות רק אם הן משפרות …
+- NVIDIA / SkillSpector — https://github.com/NVIDIA/SkillSpector — NVIDIA's Apache-2.0 Python CLI that scans Claude Code, Codex, and MCP agent skills for vulnerabilities, prompt injectio…
+- Prompt Audit — anthropics/skills — https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md — Agent skill that audits prompts and Claude configs for outdated instructions, then proposes a report and a diff.
+- NVIDIA / SkillEvaluator — https://github.com/NVIDIA/SkillEvaluator — Multi-tier framework for evaluating agent skills and plugins: quality gates, security scanning, overlap detection, synt…
+
+## Memory
+
+### agent memory
+
+- Zep (Graphiti) — https://github.com/getzep/graphiti — Graphiti is a framework for building and querying temporally-aware knowledge graphs, specifically tailored for AI agent…
+- Google Cloud Platform (always-on-memory-agent) — https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/agents/always-on-memory-agent — Persistent always-on memory agent architecture for Gemini agents
+- lean-ctx / yvgude — https://github.com/yvgude/lean-ctx — Lightweight, agentic context manager for LLMs optimized for managing token windows over long tasks without losing conte…
+- Coding Dev Tools / engraphis — https://github.com/Coding-Dev-Tools/engraphis — Local-first memory for coding agents, with code-aware recall, history, MCP, and a self-hosted graph UI.
+- aru-labs / lossless-memory — https://github.com/aru-labs/lossless-memory — Local lossless long-term memory for a personal AI: keeps every conversation line with timestamps, never summarizes, and…
+- deeplethe / utopia — https://github.com/deeplethe/utopia — Self-hosted enterprise world model: a bitemporal knowledge graph with ontology, GraphRAG, and agent memory on PostgreSQ…
+- mksglu / context-mode — https://github.com/mksglu/context-mode — MCP server and hooks that keep raw tool output out of coding agents' context and restore session state after compaction…
+- liliang-cn / cortexdb — https://github.com/liliang-cn/cortexdb — Embedded pure-Go agent memory and knowledge graph in one SQLite file, with vectors, RAG, SPARQL/Cypher and MCP tools; n…
+- EXXETA / exxperts — https://github.com/EXXETA/exxperts — Open-source desktop AI assistant that shows a draft of what it would remember and lets you edit or discard it before sa…
+- huggingface / relore — https://github.com/huggingface/relore — Self-hosted service that indexes a GitHub repo's issue and pull-request history so coding agents can find past decision…
+
+### agent harness
+
+- OpenHuman / tinyhumansai — https://github.com/tinyhumansai/openhuman — OpenHuman is an early-beta open-source agent harness with a Rust core that ships as a desktop app, a browser UI, a term…
+
+### reference
+
+- Andrej Karpathy (LLM Wiki) — https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f — Idea file for a personal knowledge base: an LLM incrementally maintains a persistent, interlinked markdown wiki (summar…
+
+## Harness
+
+### agent harness
+
+- Pi — earendil-works — https://github.com/earendil-works/pi — Pi is a minimal, extensible agent harness that you can customize with extensions, skills, prompt templates, and themes.…
+- coldteadotai / abide — https://github.com/coldteadotai/abide — Abide hooks Claude Code, Codex, OpenCode, and Pi, and uses TypeSafe's Jev to check each edit against project rules so t…
+- Clearailhc / clearai-dsh — https://github.com/Clearailhc/clearai-dsh — DeepSeek Harness plugin that grows a domain ontology through an epistemic loop of question, test, evidence, and conclus…
+- mvschwarz / openrig — https://github.com/mvschwarz/openrig — CLI for defining persistent multi-agent teams of Claude Code and Codex in YAML, run in tmux with roles, shared context …
+- SWE-agent / mini-swe-agent — https://github.com/swe-agent/mini-swe-agent — Minimal ~100-line Python coding agent that solves GitHub issues or works in the CLI; bash-only tools, linear history, s…
+- Picrew / awesome-agent-harness — https://github.com/Picrew/awesome-agent-harness — Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.
+
+### agent workflow
+
+- romiluz13 / auto-pi — https://github.com/romiluz13/auto-pi — romiluz13's MIT-licensed workflow layer for the Pi coding agent: a Coach menu and typed workflow machine that routes wo…
+
+### skill optimization
+
+- Microsoft Research / SkillOpt — https://github.com/microsoft/SkillOpt — אופטימיזציה של מסמך skill כפרמטר ניתן לאימון, בלי לגעת במשקולות המודל. עריכות על best_skill.md מתקבלות רק אם הן משפרות …
+
+### tutorial
+
+- Learn Harness Engineering — walkinglabs — https://github.com/walkinglabs/learn-harness-engineering — Project-based course by walkinglabs (14 lectures, 8 projects) on harness engineering: designing the environment, instru…
+
+## MCP
+
+### mcp servers
+
+- Zep (Graphiti) — https://github.com/getzep/graphiti — Graphiti is a framework for building and querying temporally-aware knowledge graphs, specifically tailored for AI agent…
+- Serena / oraios — https://github.com/oraios/serena — Serena is an MCP toolkit that gives coding agents IDE-like semantic code retrieval, editing, refactoring, and debugging…
+- morluto / rea — https://github.com/morluto/rea — MCP server and CLI letting coding agents reverse engineer native binaries, JS/Electron apps, .NET assemblies and websit…
+- dosco / graphjin — https://github.com/dosco/graphjin — GraphQL-to-database compiler and MCP server giving AI agents governed, auditable access to databases, warehouses, files…
+- Google / agentmesh — https://github.com/google/agentmesh — Private zero-trust network for AI agents: nodes publish and discover tools and models, exposed locally as an MCP server…
+- gogoymh / auto-ontology-mcp — https://github.com/gogoymh/auto-ontology-mcp — MCP server exposing ontology-guided database querying and a personal knowledge base, using the client's model for langu…
+
+### mcp apps & clients
+
+- mcpc / apify — https://github.com/apify/mcpc — A universal CLI client for MCP. mcpc supports persistent sessions, stdio/HTTP, OAuth 2.1, tasks, JSON output for code m…
+- skybridge / alpic-ai — https://github.com/alpic-ai/skybridge — Full-stack TypeScript and React framework for MCP Apps and ChatGPT apps. Type-safe tools-to-views, a local emulator wit…
+
+### setup & config
+
+- Google Workspace MCP Configuration — https://developers.google.com/workspace/guides/configure-mcp-servers — Official Google guide for configuring Model Context Protocol (MCP) servers for Workspace integrations.
+
+## Automation flow
+
+### automation
+
+- Divyanshi Sharma — https://www.linkedin.com/company/airwallex/ — Airwallex, a fintech company, is developing multiple AI agents to fully automate end-to-end financial workflows such as…
+- AgentCraft — RTS interface for agent orchestration — https://www.getagentcraft.com/ — Orchestrate your AI agents with an RTS game interface. Install with npx idosal/agentcraft.
+- kestra-io / kestra — https://github.com/kestra-io/kestra — Open-source event-driven orchestration and scheduling platform for data, AI and infrastructure workflows, defined decla…
+- Building effective agent automations — Lance Martin and CJ Avilla (claude.dev Blog) — https://claude.dev/blog/building-effective-agent-automations — Walkthrough of a scheduled Claude Managed Agents daily-brief bot that reads Slack and GitHub and posts to Slack, coveri…
+
+### browser automation
+
+- Airtop.ai — https://www.airtop.ai/templates/linkedin-lead-generation-from-post-commenters — Browser automation template to extract leads from LinkedIn post commenters
+- tester-army / e2e — https://github.com/tester-army/e2e — AI end-to-end testing framework for web and mobile: describe a goal in natural language and an agent drives the app.
+- lexmount / moli — https://github.com/lexmount/moli — Lightweight Rust headless browser for AI agents to fetch, extract, search and automate web pages via CLI, CDP or WebDri…
+
+### lead generation / automation
+
+- Leads.sh — https://leads.sh/l/mx8bwy6kiuia/amit-rosen-331732140 — LinkedIn lead generation and automated outreach funnel
+
+## Claude
+
+### claude code
+
+- OpenAI / codex-plugin-cc — https://github.com/openai/codex-plugin-cc — OpenAI's Apache-2.0 Claude Code plugin that runs Codex code reviews and delegated tasks through the local Codex CLI.
+- Matt Pocock / skills — https://github.com/mattpocock/skills — Matt Pocock's MIT-licensed pack of small composable coding-agent skills (grill, TDD, triage, specs) that install as a C…
+- Claude Code Tips (onmyway133) — https://github.com/onmyway133/claude-code-tips-tricks — Collection of onmyway133's favorite Claude Code tips, grouped into short notes on sessions, commands, agents, skills, M…
+- alexeyw / lot-map — https://github.com/alexeyw/lot-map — Claude Code plugin that draws a local live map beside the chat, lighting up tool calls, model steps, hooks, skills and …
+- sidharthrajaram / walle — https://github.com/sidharthrajaram/walle — Local macOS CLI, skill and menu bar app that finds and safely deletes disk clutter left by Claude Code and Codex.
+
+### cost & models
+
+- alexgreensh / token-optimizer — https://github.com/alexgreensh/token-optimizer#how-it-compares — Library to optimize tokens and reduce LLM context costs
+- Tzach Bonfil / claude-model-advisor — https://github.com/tzachbon/claude-model-advisor — Tool to recommend the right Claude model based on requirements and budget
+- rsaryev / tokendoctor — https://github.com/rsaryev/tokendoctor — Claude Code plugin that shows where tokens go, audits settings against the docs, and applies approved diffs so the same…
+
+## Security
+
+### ai security / iam
+
+- Teleport (Gravitational) / RFD 0238 — https://github.com/gravitational/teleport/blob/master/rfd/0238-delegating-access-to-ai-workloads.md — Delegating Access to AI Workloads - architecture proposal for secure infrastructure access for AI agents
+- Uber / ADR — https://github.com/uber/ADR — Enterprise security system for AI agents: discovery, observability, benchmarking, and threat detection for coding agent…
+- Cygnux-Labs / Tracekit — https://github.com/Cygnux-Labs/Tracekit — Tamper-evident flight recorder for AI agents: policy-checks each tool call before it runs and signs calls into a hash-c…
+- agent-substrate / substrate — https://github.com/agent-substrate/substrate — Zero-trust Kubernetes runtime that runs untrusted agents in gVisor or microVM sandboxes, with per-agent identity, media…
+- microsoft / agent-governance-toolkit — https://github.com/microsoft/agent-governance-toolkit — Microsoft toolkit that deterministically enforces policies on AI agent tool calls, with zero-trust agent identity, exec…
+- ThreatDefence / agentic-attack-detections — https://github.com/ThreatDefence/agentic-attack-detections — Open-source detection rules, hunting queries and IOCs for spotting attacks run by AI agent pentest frameworks, in KQL, …
+
+### reference
+
+- OWASP / AISVS — https://github.com/OWASP/AISVS — OWASP Artificial Intelligence Security Verification Standard (AISVS): a community-driven catalogue of testable security…
+
+### skill security
+
+- NVIDIA / SkillSpector — https://github.com/NVIDIA/SkillSpector — NVIDIA's Apache-2.0 Python CLI that scans Claude Code, Codex, and MCP agent skills for vulnerabilities, prompt injectio…
+
+## RAG
+
+### frameworks & tools
+
+- LangChain — https://python.langchain.com/docs/tutorials/rag/ — Build a Retrieval Augmented Generation (RAG) App
+- run-llama / liteparse — https://github.com/run-llama/liteparse — Standalone open-source document parser (Rust) for fast local spatial text parsing with bounding boxes, without propriet…
+- Tencent / WeKnora — https://github.com/Tencent/WeKnora — Self-hosted LLM knowledge platform turning documents into hybrid-search RAG with citations, a tool-using agent, and an …
+- NeuML / txtai — https://github.com/neuml/txtai — Python framework combining semantic search, an embeddings database, RAG, agents and language-model pipelines for buildi…
+
+### guides
+
+- ngxson / Hugging Face — https://huggingface.co/blog/ngxson/make-your-own-rag — learn about RAG
+- Product Compass (Paweł Huryn) — https://rag.productcompass.pm/ — Comprehensive visual guide and handbook for RAG architectures and retrieval strategies
+
+### vector databases
+
+- Pinecone — https://app.pinecone.io/ — Managed vector database for semantic search and AI applications
+
+## Jev
+
+### agent harness
+
+- OpenHuman / tinyhumansai — https://github.com/tinyhumansai/openhuman — OpenHuman is an early-beta open-source agent harness with a Rust core that ships as a desktop app, a browser UI, a term…
+
+### code search
+
+- jevgrep / dzhng — https://github.com/dzhng/jevgrep — CLI for coding agents: ask what code does and get relevant files plus verbatim excerpts, judged by Vercel Jev. Install …
+
+### document library
+
+- extend-hq / jevbox — https://github.com/extend-hq/jevbox — Permission-aware document library that searches with JEV and answers source-grounded questions through an AI chat.
+
+### news
+
+- TypeSafe / Diogo Almeida — https://typesafe.ai/blog/introducing-system-one-models-and-jev — TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a …
+
+### postgres extension
+
+- pg-jev / realZachi — https://github.com/realZachi/pg-jev — PostgreSQL extension that lets you filter, rank, and classify rows with plain-language conditions. Each row is judged b…
+
+## AI Solutions-linkedin
+
+### ai agents / context
+
+- Roy Osherove (Reposwarm) — https://www.linkedin.com/posts/osherove_reposwarm-give-ai-agents-context-across-activity-7374297774332272640-OynJ — Reposwarm - מתן קונטקסט רוחבי לסוכני AI על פני מספר מאגרי קוד
+
+### evaluation
+
+- LinkedIn Post — https://www.linkedin.com/feed/update/urn:li:activity:7432001407060242433/ — מדדים ומטריקות להערכת ביצועים של מערכות AI
+
+### llm architecture
+
+- Idan Buzaglo — https://www.linkedin.com/posts/buzagloidan_%D7%9B%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%9E%D7%91%D7%95%D7%A1%D7%A1%D7%95%D7%AA-llm-%D7%91%D7%97%D7%99%D7%A8%D7%AA-%D7%94-stack... — בחירת Tech Stack לאפליקציות מבוססות LLM כהחלטה אסטרטגית וטכנולוגית
+
+## Observability
+
+### ai sre
+
+- Tracer-Cloud / opensre — https://github.com/Tracer-Cloud/opensre — Open-source framework for AI SRE agents that connect to existing observability tools and run production incident workfl…
+
+### opentelemetry
+
+- CtrlSpice / otel-desktop-viewer — https://github.com/CtrlSpice/otel-desktop-viewer — A local OpenTelemetry desktop app for traces, metrics, and logs, with a collector, DuckDB, UI, and CLI.
+
+## Trends
+
+### news
+
+- TypeSafe / Diogo Almeida — https://typesafe.ai/blog/introducing-system-one-models-and-jev — TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a …
+
+### research
+
+- FineEnvs / Adithya S Kolavi et al. (Hugging Face, Liquid AI) — https://huggingface.co/spaces/FineEnvs/multi-harness-rl — The ultimate guide to multi-harness RL: אותו מודל מתנהג אחרת בכל agent harness. המדריך מראה איך לאמן מודלים פתוחים ב-RL…
+
+## FinOps
+
+### code search
+
+- jevgrep / dzhng — https://github.com/dzhng/jevgrep — CLI for coding agents: ask what code does and get relevant files plus verbatim excerpts, judged by Vercel Jev. Install …
+
+## Infrastructure
+
+### llm gateways
+
+- respanai / respan-gateway — https://github.com/respanai/respan-gateway — Single Rust binary LLM gateway: one endpoint translating OpenAI, Anthropic and Gemini APIs to any model, with fallback,…
