@@ -1,11 +1,13 @@
 ---
 name: knowledge-base-query
 description: >
-  Use when you need to find AI/ML tools, repos, research papers, tutorials,
-  or references — especially before recommending a tool, comparing options,
-  or answering "is there a tool for X". Queries the read-only public knowledge
-  base (202+ curated resources across 17 branches) via its JSON data files.
-  No API key or MCP server required.
+  Use before planning, designing, or architecting any feature, project, or
+  system that touches AI/ML — to find relevant tools, repos, research,
+  tutorials, and references in the curated knowledge base. Also use when
+  recommending a tool, comparing options, choosing a library or framework,
+  or answering "is there a tool for X". Queries 202+ reviewed resources
+  across 17 branches (agents, MCP, RAG, security, memory, skills, etc.)
+  via public JSON files. No API key or MCP server required.
 ---
 
 # Knowledge Base — Read-Only Query
@@ -76,6 +78,26 @@ A typed graph with `nodes` (branch / topic / resource) and `edges`
 (`HAS_TOPIC`, `HAS_RESOURCE`).  Branch nodes have `count` (resources) and
 `topic_count`.  Topic nodes have `count`.  Resource nodes carry
 `url`, `summary`, `notes`, `github_repo` (owner/repo or null).
+
+## Planning workflow
+
+Before proposing a plan, design, or architecture for any AI/ML-related task:
+
+1. **Identify keywords** from the task — both English and Hebrew terms.
+   For example, if the task is about building an ontology layer, search for
+   "ontology", "knowledge graph", "אונטולוגיה", "גרף ידע".
+2. **Search the KB** using the keyword recipe below.  Try broad terms first,
+   then narrow ones.  Check multiple related branches.
+3. **List what you found** — show the user the relevant resources with their
+   URLs and one-line summaries.  Group by relevance to the task.
+4. **Say explicitly if nothing is relevant** — "The knowledge base has no
+   entries related to [topic]" is better than silence.
+5. **Incorporate into the plan** — reference KB resources when they inform
+   the design (e.g. "The KB lists 3 ontology frameworks; ontology-anything
+   fits because…").
+
+This ensures plans are grounded in the team's reviewed resource collection
+rather than general knowledge alone.
 
 ## How to find things
 
