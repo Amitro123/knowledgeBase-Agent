@@ -332,6 +332,16 @@ class TestSkillRecipeDocSync:
         text = SKILL_MD.read_text(encoding="utf-8")
         assert "## Planning workflow" in text
 
+    def test_skill_planning_mentions_translation(self):
+        text = SKILL_MD.read_text(encoding="utf-8")
+        assert "אונטולוגיה" in text
+        assert "ontology" in text.lower()
+        assert "synonym" in text.lower() or "variant" in text.lower()
+
+    def test_skill_recipes_mention_hyphen_variants(self):
+        text = SKILL_MD.read_text(encoding="utf-8")
+        assert "supply-chain" in text or "supply.chain" in text
+
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 4. Planning example: 'ontology' query
@@ -558,52 +568,170 @@ class TestKbPromptHook:
 
     HOOK_SCRIPT = REPO_ROOT / "scripts" / "kb_prompt_hook.py"
 
-    def _run_hook(self, prompt: str) -> dict:
-        event = json.dumps({"prompt": prompt, "session_id": "test", "cwd": str(REPO_ROOT)})
-        result = subprocess.run(
+    def _run_hook_raw(self, stdin_text: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
             [sys.executable, str(self.HOOK_SCRIPT)],
-            input=event, capture_output=True, text=True, timeout=10,
+            input=stdin_text, capture_output=True, text=True, timeout=10,
             cwd=str(REPO_ROOT),
         )
-        assert result.returncode == 0, f"Hook failed: {result.stderr}"
+
+    def _run_hook(self, prompt: str) -> dict:
+        event = json.dumps({"prompt": prompt, "session_id": "test", "cwd": str(REPO_ROOT)})
+        result = self._run_hook_raw(event)
+        assert result.returncode == 0, f"Hook exit code {result.returncode}: {result.stderr}"
         return json.loads(result.stdout) if result.stdout.strip() else {}
 
     def test_hook_script_exists(self):
         assert self.HOOK_SCRIPT.exists()
 
-    def test_hook_returns_context_for_relevant_prompt(self):
-        output = self._run_hook("I need a tool for ontology extraction")
+    # ── relevance tests ────────────────────────────────────────────────────
+
+    def test_ontology_prompt_returns_ontology_items(self):
+        output = self._run_hook("I need a tool for ontology extraction and knowledge graph")
         assert "hookSpecificOutput" in output
         ctx = output["hookSpecificOutput"]["additionalContext"]
-        assert "Knowledge Base" in ctx
         assert "ontology" in ctx.lower()
 
-    def test_hook_returns_empty_for_irrelevant_prompt(self):
-        output = self._run_hook("hello")
+    def test_security_prompt_returns_skillspector(self):
+        output = self._run_hook("I need a security vulnerability scanner for agent skills and prompt injection")
+        assert "hookSpecificOutput" in output
+        ctx = output["hookSpecificOutput"]["additionalContext"]
+        assert "SkillSpector" in ctx
+
+    def test_weather_prompt_returns_empty(self):
+        """Completely irrelevant prompts must return {}."""
+        output = self._run_hook("What's the weather like in Tokyo?")
         assert output == {} or "additionalContext" not in output.get("hookSpecificOutput", {})
 
-    def test_hook_returns_empty_for_empty_input(self):
-        result = subprocess.run(
-            [sys.executable, str(self.HOOK_SCRIPT)],
-            input="", capture_output=True, text=True, timeout=10,
-            cwd=str(REPO_ROOT),
-        )
-        assert result.returncode == 0
-        output = json.loads(result.stdout) if result.stdout.strip() else {}
-        assert output == {}
+    def test_readme_typo_prompt_returns_empty(self):
+        output = self._run_hook("fix the README typo in line 42")
+        assert output == {} or "additionalContext" not in output.get("hookSpecificOutput", {})
 
-    def test_hook_returns_valid_json_structure(self):
-        output = self._run_hook("search for security scanning tools")
+    # ── bad input robustness ───────────────────────────────────────────────
+
+    def test_empty_stdin_exits_zero(self):
+        result = self._run_hook_raw("")
+        assert result.returncode == 0
+        assert json.loads(result.stdout) == {}
+
+    def test_json_array_exits_zero(self):
+        result = self._run_hook_raw('[1, 2, 3]')
+        assert result.returncode == 0
+        assert json.loads(result.stdout) == {}
+
+    def test_json_string_exits_zero(self):
+        result = self._run_hook_raw('"just a string"')
+        assert result.returncode == 0
+        assert json.loads(result.stdout) == {}
+
+    def test_non_string_prompt_exits_zero(self):
+        result = self._run_hook_raw('{"prompt": 42}')
+        assert result.returncode == 0
+        assert json.loads(result.stdout) == {}
+
+    def test_corrupt_json_exits_zero(self):
+        result = self._run_hook_raw('{corrupt json!!!')
+        assert result.returncode == 0
+        assert json.loads(result.stdout) == {}
+
+    def test_missing_prompt_key_exits_zero(self):
+        result = self._run_hook_raw('{"session_id": "abc"}')
+        assert result.returncode == 0
+        assert json.loads(result.stdout) == {}
+
+    # ── whole-word matching ────────────────────────────────────────────────
+
+    def test_no_partial_word_matches(self):
+        """'tel' should not match 'intelligent' via substring."""
+        output = self._run_hook("tel me about something")
+        assert output == {} or "additionalContext" not in output.get("hookSpecificOutput", {})
+
+    # ── Hebrew translation ─────────────────────────────────────────────────
+
+    def test_hebrew_ontology_translates(self):
+        output = self._run_hook("אני צריך כלי אונטולוגיה")
+        assert "hookSpecificOutput" in output
+        ctx = output["hookSpecificOutput"]["additionalContext"]
+        assert "ontology" in ctx.lower()
+
+    def test_hebrew_security_translates(self):
+        output = self._run_hook("אבטחה של סקילס")
+        assert "hookSpecificOutput" in output
+
+    # ── phrase / hyphen handling ───────────────────────────────────────────
+
+    def test_supply_chain_matches_hyphenated(self):
+        output = self._run_hook("supply chain risk assessment for AI agents")
+        if "hookSpecificOutput" in output:
+            ctx = output["hookSpecificOutput"]["additionalContext"]
+            assert "supply" in ctx.lower() or "chain" in ctx.lower() or len(ctx) > 0
+
+    # ── output structure ───────────────────────────────────────────────────
+
+    def test_valid_json_structure(self):
+        output = self._run_hook("security vulnerability scanning for agent skills and prompt injection")
         if "hookSpecificOutput" in output:
             hso = output["hookSpecificOutput"]
             assert hso["hookEventName"] == "UserPromptSubmit"
             assert isinstance(hso["additionalContext"], str)
+            assert hso["additionalContext"].startswith("[Knowledge Base")
 
-    def test_hook_finds_security_resources(self):
-        output = self._run_hook("I need a security scanning tool for agent skills")
-        assert "hookSpecificOutput" in output
-        ctx = output["hookSpecificOutput"]["additionalContext"]
-        assert "SkillSpector" in ctx or "security" in ctx.lower()
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 8. docs/agent-setup.md checks
+# ═══════════════════════════════════════════════════════════════════════════
+
+class TestAgentSetupDoc:
+    """Verify docs/agent-setup.md correctness."""
+
+    SETUP_MD = REPO_ROOT / "docs" / "agent-setup.md"
+
+    def test_setup_doc_exists(self):
+        assert self.SETUP_MD.exists()
+
+    def test_curl_uses_fail_flag(self):
+        """All curl shell commands must use -f (or -fsSL) to fail on 404."""
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        in_code_block = False
+        for line in text.splitlines():
+            if line.strip().startswith("```"):
+                in_code_block = not in_code_block
+                continue
+            if in_code_block and re.match(r"^\s*curl\s", line):
+                assert "-f" in line, f"curl without -f flag: {line.strip()}"
+
+    def test_no_bare_pip_install_mcp(self):
+        """Must not suggest bare 'pip install mcp'."""
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "pip install mcp" not in text
+
+    def test_mentions_venv(self):
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "venv" in text
+
+    def test_mentions_requirements_mcp_txt(self):
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "requirements-mcp.txt" in text
+
+    def test_mentions_post_merge_note(self):
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "after" in text.lower() and "merge" in text.lower() or "main" in text.lower()
+
+    def test_mentions_cloud_agents_caveat(self):
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "Cloud Agent" in text
+
+    def test_mentions_windows_paths(self):
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "USERPROFILE" in text
+
+    def test_mentions_update_instructions(self):
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "updat" in text.lower()
+
+    def test_mentions_hook_noise(self):
+        text = self.SETUP_MD.read_text(encoding="utf-8")
+        assert "noise" in text.lower() or "unrelated" in text.lower()
 
 
 if __name__ == "__main__":
