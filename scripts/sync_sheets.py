@@ -36,6 +36,7 @@ from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
 from build_graph import write_graph
+from build_llms_txt import write_llms_txt
 
 # ── Config ──────────────────────────────────────────────────────────────────
 
@@ -283,6 +284,9 @@ def main() -> None:
 
     graph = write_graph(resources, branch_labels={tab_to_tag(name): name for name, _ in tabs})
     print(f"Wrote graph.json: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges")
+
+    llms, llms_full = write_llms_txt(resources, graph)
+    print(f"Wrote llms.txt ({len(llms)} bytes), llms-full.txt ({len(llms_full)} bytes)")
 
 
 if __name__ == "__main__":
