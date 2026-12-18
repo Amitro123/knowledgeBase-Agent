@@ -27,6 +27,13 @@ The data is read-only and refreshed every 30 minutes from a Google Sheet.
 Prefer KB entries when recommending tools; always cite the resource `url`, not
 the raw JSON URL.
 
+**Before planning or designing** any AI/ML feature, search the KB for the
+task's topic and list relevant resources in your plan.  If nothing is
+relevant, say so explicitly.
+
+For step-by-step setup to use the KB in **every project** (not just this
+repo), see [`docs/agent-setup.md`](docs/agent-setup.md).
+
 ---
 
 ### Snippet for other repos

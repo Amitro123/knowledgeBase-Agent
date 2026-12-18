@@ -172,6 +172,10 @@ The Pages `llms.txt` URL can also be added as a **Cursor @Docs source**: in Curs
 
 [`AGENTS.md`](AGENTS.md) at the repository root contains pointers to the data files and a ready-to-paste snippet for other repos. Agents that read `AGENTS.md` (Cursor, Claude Code) pick it up automatically. For other repos, copy the snippet from `AGENTS.md` into their `AGENTS.md` or `CLAUDE.md`.
 
+### Cross-project setup
+
+For step-by-step instructions to make the KB available in **every project** — user-level skills, global rules, MCP server, and a Claude Code `UserPromptSubmit` hook that injects KB matches into every prompt — see [`docs/agent-setup.md`](docs/agent-setup.md).
+
 ## Dependencies
 
 Direct dependencies are pinned to exact versions in `scripts/requirements*.txt`, and Dependabot proposes updates. The sync job, which holds the Google secret and pushes to `main`, installs from `scripts/requirements-sheets.lock` with `--require-hashes`, so every package, transitive ones included, must match a recorded hash. After changing `requirements-sheets.txt`, regenerate the lock:
