@@ -95,7 +95,11 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 │   ├── capture.py                 ← (legacy) Obsidian enrichment script
 │   └── requirements.txt           ← (legacy) Dependencies for capture.py
 ├── skills/knowledgebase-capture/  ← Agent skill: save a link to the sheet
+├── skills/knowledge-base/         ← Agent skill: query the KB read-only (no MCP)
 ├── inbox/_TEMPLATE.md             ← (legacy) Hermes note template
+├── llms.txt                       ← Auto-managed: llmstxt.org summary for AI agents
+├── llms-full.txt                  ← Auto-managed: full resource listing for AI agents
+├── AGENTS.md                      ← Pointers for AI agents working in this repo
 └── index.html                     ← Front-end (GitHub Pages)
 ```
 
@@ -116,6 +120,57 @@ A read-only MCP server (`scripts/mcp_server.py`, needs `pip install -r scripts/r
 The branch tools read `data/graph.json`, so the agent navigates the same structure the page draws, and node ids shown on the page work as `get_node` arguments.
 
 The server never writes data. Run it via stdio or set `MCP_TRANSPORT=streamable-http` for HTTP.
+
+## AI-Agent Access (without MCP)
+
+The knowledge base is also available to AI agents that **cannot** run the MCP server — Claude Code, claude.ai, ChatGPT, Cursor, Perplexity, and others — via public data files and an agent skill.
+
+### llms.txt
+
+Following the [llmstxt.org](https://llmstxt.org/) convention, the GitHub Pages site serves:
+
+- **llms.txt** — branches, topics, resource counts, and links to the data files: <https://amitro123.github.io/knowledgeBase-Agent/llms.txt>
+- **llms-full.txt** — every resource (title — url — summary) grouped by branch/topic: <https://amitro123.github.io/knowledgeBase-Agent/llms-full.txt>
+
+Both are regenerated automatically by the sync workflow from the same data as `resources.json` and `graph.json`.
+
+### Agent skill
+
+[`skills/knowledge-base/SKILL.md`](skills/knowledge-base/SKILL.md) teaches an agent how to query the KB read-only: where the files live, what the schema looks like, and ready-to-use `curl` + `jq` / Python recipes.
+
+**Install in Claude Code** — copy the skill folder into your home or project skills directory:
+
+```bash
+# User-wide (available in every project)
+cp -r skills/knowledge-base ~/.claude/skills/knowledge-base
+
+# Or project-local
+mkdir -p .claude/skills
+cp -r skills/knowledge-base .claude/skills/knowledge-base
+```
+
+**Install in claude.ai** — zip the skill folder and upload it as a project knowledge file or skill attachment:
+
+```bash
+cd skills && zip -r knowledge-base.zip knowledge-base/
+```
+
+Then upload `knowledge-base.zip` in a claude.ai project's settings under Knowledge.
+
+**Install in Cursor** — copy the skill folder into the project's `.cursor/skills/` directory:
+
+```bash
+mkdir -p .cursor/skills
+cp -r skills/knowledge-base .cursor/skills/knowledge-base
+```
+
+Cursor also reads `AGENTS.md` automatically from the repository root, so the [`AGENTS.md`](AGENTS.md) in this repo already points Cursor agents at the knowledge base.
+
+The Pages `llms.txt` URL can also be added as a **Cursor @Docs source**: in Cursor, go to Settings → Features → Docs, click "Add new doc", and paste `https://amitro123.github.io/knowledgeBase-Agent/llms.txt`.
+
+### AGENTS.md
+
+[`AGENTS.md`](AGENTS.md) at the repository root contains pointers to the data files and a ready-to-paste snippet for other repos. Agents that read `AGENTS.md` (Cursor, Claude Code) pick it up automatically. For other repos, copy the snippet from `AGENTS.md` into their `AGENTS.md` or `CLAUDE.md`.
 
 ## Dependencies
 
