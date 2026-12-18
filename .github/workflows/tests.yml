@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "skills/**"
+      - "data/**"
+      - "AGENTS.md"
+      - "llms.txt"
+      - "llms-full.txt"
+      - ".mcp.json"
       - ".github/workflows/tests.yml"
   pull_request:
 
@@ -45,5 +51,21 @@ jobs:
         run: |
           git diff --exit-code -- scripts/requirements-sheets.lock || {
             echo "::error::scripts/requirements-sheets.lock does not match requirements-sheets.txt; run the pip-compile command in its header and commit the result."
+            exit 1
+          }
+
+  llms-txt-fresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Regenerate llms.txt and llms-full.txt
+        run: python scripts/build_llms_txt.py
+      - name: Fail if committed files are stale
+        run: |
+          git diff --exit-code -- llms.txt llms-full.txt || {
+            echo "::error::llms.txt or llms-full.txt are stale; run 'python scripts/build_llms_txt.py' and commit the result."
             exit 1
           }
