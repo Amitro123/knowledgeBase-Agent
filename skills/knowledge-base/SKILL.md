@@ -83,16 +83,30 @@ A typed graph with `nodes` (branch / topic / resource) and `edges`
 
 Before proposing a plan, design, or architecture for any AI/ML-related task:
 
-1. **Identify keywords** from the task — both English and Hebrew terms.
-   For example, if the task is about building an ontology layer, search for
-   "ontology", "knowledge graph", "אונטולוגיה", "גרף ידע".
-2. **Search the KB** using the keyword recipe below.  Try broad terms first,
+1. **Translate to English keywords first.**  The KB data is mostly English.
+   If the task uses Hebrew terms, translate them before searching:
+   - אונטולוגיה → ontology
+   - גרף ידע → knowledge graph
+   - אבטחה → security
+   - סקיל / סקילס → skill
+   - זיכרון → memory
+   - סוכן / סוכנים → agent
+   - אוטומציה → automation
+   Then search both the English translation and the Hebrew term.
+2. **Think about synonyms and variants.**  Many concepts have multiple
+   names in the KB data.  Try synonyms and related terms:
+   - security scanning → also try: malicious, vulnerability, prompt injection,
+     scanner, supply-chain (with hyphen), supply chain (with space)
+   - agent skill → also try: skill quality, skill security, skill evaluation
+   - RAG → also try: retrieval, vector database, embedding
+   The recipes below match both `supply-chain` and `supply chain` forms.
+3. **Search the KB** using the keyword recipe below.  Try broad terms first,
    then narrow ones.  Check multiple related branches.
-3. **List what you found** — show the user the relevant resources with their
+4. **List what you found** — show the user the relevant resources with their
    URLs and one-line summaries.  Group by relevance to the task.
-4. **Say explicitly if nothing is relevant** — "The knowledge base has no
+5. **Say explicitly if nothing is relevant** — "The knowledge base has no
    entries related to [topic]" is better than silence.
-5. **Incorporate into the plan** — reference KB resources when they inform
+6. **Incorporate into the plan** — reference KB resources when they inform
    the design (e.g. "The KB lists 3 ontology frameworks; ontology-anything
    fits because…").
 
@@ -121,6 +135,13 @@ you'd expect.  Use this strategy:
 All comparisons are **case-insensitive**.  `resources.json` stores topics in
 their original case (e.g. "Skill Quality") while `graph.json` lowercases
 them; the recipes below handle both.
+
+**Hyphen / space variants:** many KB entries use hyphens where natural
+language uses spaces (e.g. `supply-chain` vs `supply chain`).  The jq
+`test()` recipes below use regex, so `"supply.chain"` matches both forms.
+When searching for multi-word terms, replace spaces with `.` (matches any
+character) to handle both: `"supply.chain"`, `"prompt.injection"`,
+`"knowledge.graph"`.
 
 ### Search by keyword (matches all fields)
 
