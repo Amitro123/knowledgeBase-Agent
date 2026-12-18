@@ -97,12 +97,19 @@ def build_llms_txt(resources: list[dict], graph: dict) -> str:
     return "\n".join(lines)
 
 
-def _oneline_summary(text: str, max_len: int = 120) -> str:
-    """Collapse whitespace and truncate to one line."""
-    cleaned = " ".join(text.split())
-    if len(cleaned) <= max_len:
-        return cleaned
-    return cleaned[: max_len - 1] + "…"
+def _clean_text(text: str) -> str:
+    """Collapse whitespace to a single line."""
+    return " ".join(text.split())
+
+
+def _format_resource_line(title: str, url: str, summary: str, notes: str) -> str:
+    """Format a single resource entry for llms-full.txt."""
+    parts = [f"- {title} — {url}"]
+    if summary:
+        parts.append(f" — {summary}")
+    if notes:
+        parts.append(f" | Notes: {notes}")
+    return "".join(parts)
 
 
 def build_llms_full_txt(resources: list[dict], graph: dict) -> str:
@@ -112,13 +119,14 @@ def build_llms_full_txt(resources: list[dict], graph: dict) -> str:
     lines.append("")
     lines.append(
         f"> {len(resources)} resources. "
-        "Each entry: title — url — one-line summary."
+        "Each entry: title — url — summary | Notes: notes."
     )
     lines.append("")
 
+    res_by_id = {f"resource:{r['id']}": r for r in resources}
+
     branches = _branches_from_graph(graph)
     branch_ids = {b["id"] for b in branches}
-    nodes_by_id = {n["id"]: n for n in graph.get("nodes", [])}
     edges = graph.get("edges", [])
 
     topic_resources: dict[str, list[str]] = {}
@@ -130,6 +138,16 @@ def build_llms_full_txt(resources: list[dict], graph: dict) -> str:
                 topic_resources.setdefault(src, []).append(e["target"])
             elif src in branch_ids:
                 branch_direct_resources.setdefault(src, []).append(e["target"])
+
+    def _append_resource(rid: str) -> None:
+        r = res_by_id.get(rid)
+        if not r:
+            return
+        title = r.get("title", "")
+        url = r.get("url", "")
+        summary = _clean_text(r.get("summary", "") or "")
+        notes = _clean_text(r.get("notes", "") or "")
+        lines.append(_format_resource_line(title, url, summary, notes))
 
     for branch in branches:
         bid = branch["id"]
@@ -143,15 +161,7 @@ def build_llms_full_txt(resources: list[dict], graph: dict) -> str:
             lines.append(f"### {topic['label']}")
             lines.append("")
             for rid in topic_resources.get(tid, []):
-                rnode = nodes_by_id.get(rid)
-                if rnode:
-                    title = rnode.get("label", "")
-                    url = rnode.get("url", "")
-                    summary = _oneline_summary(rnode.get("summary", "") or "")
-                    if summary:
-                        lines.append(f"- {title} — {url} — {summary}")
-                    else:
-                        lines.append(f"- {title} — {url}")
+                _append_resource(rid)
             lines.append("")
 
         direct = branch_direct_resources.get(bid, [])
@@ -159,15 +169,7 @@ def build_llms_full_txt(resources: list[dict], graph: dict) -> str:
             lines.append(f"### (uncategorised)")
             lines.append("")
             for rid in direct:
-                rnode = nodes_by_id.get(rid)
-                if rnode:
-                    title = rnode.get("label", "")
-                    url = rnode.get("url", "")
-                    summary = _oneline_summary(rnode.get("summary", "") or "")
-                    if summary:
-                        lines.append(f"- {title} — {url} — {summary}")
-                    else:
-                        lines.append(f"- {title} — {url}")
+                _append_resource(rid)
             lines.append("")
 
     return "\n".join(lines)

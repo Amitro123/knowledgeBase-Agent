@@ -10,7 +10,8 @@ from build_llms_txt import (
     build_llms_txt,
     build_llms_full_txt,
     write_llms_txt,
-    _oneline_summary,
+    _clean_text,
+    _format_resource_line,
 )
 from build_graph import build_graph
 
@@ -117,12 +118,12 @@ def test_llms_full_uncategorised_section():
     assert "Misc C" in full
 
 
-def test_llms_full_resource_format():
+def test_llms_full_resource_format_with_notes():
     full = build_llms_full_txt(_sample_resources(), _sample_graph())
-    assert "- Tool A — https://a.dev — An agent framework" in full
+    assert "- Tool A — https://a.dev — An agent framework | Notes: Good tool" in full
 
 
-def test_llms_full_resource_without_summary():
+def test_llms_full_resource_without_summary_or_notes():
     full = build_llms_full_txt(_sample_resources(), _sample_graph())
     assert "- Misc C — https://c.dev" in full
     lines_with_misc = [l for l in full.splitlines() if "Misc C" in l]
@@ -130,21 +131,49 @@ def test_llms_full_resource_without_summary():
     assert lines_with_misc[0] == "- Misc C — https://c.dev"
 
 
-# ── _oneline_summary ───────────────────────────────────────────────────────
+def test_llms_full_no_summary_truncation():
+    """Full summaries must not be truncated."""
+    long_summary = "A " * 200
+    resources = [{
+        "id": 1, "url": "https://x.dev", "title": "X",
+        "summary": long_summary, "category": "tool",
+        "tags": ["tools"], "placements": [{"branch": "tools", "topic": None}],
+        "source_file": "", "created": "", "added_at": "",
+        "date_source": "first_seen", "notes": "",
+    }]
+    graph = build_graph(resources, branch_labels={"tools": "Tools"})
+    full = build_llms_full_txt(resources, graph)
+    assert long_summary.strip() in full
 
-def test_oneline_summary_collapses_whitespace():
-    assert _oneline_summary("  hello   world  ") == "hello world"
+
+# ── _clean_text / _format_resource_line ────────────────────────────────────
+
+def test_clean_text_collapses_whitespace():
+    assert _clean_text("  hello   world  ") == "hello world"
 
 
-def test_oneline_summary_truncates_long():
-    long = "a" * 200
-    result = _oneline_summary(long, max_len=50)
-    assert len(result) == 50
-    assert result.endswith("…")
+def test_clean_text_empty():
+    assert _clean_text("") == ""
 
 
-def test_oneline_summary_empty():
-    assert _oneline_summary("") == ""
+def test_format_resource_line_all_fields():
+    line = _format_resource_line("T", "https://x", "summary", "some notes")
+    assert line == "- T — https://x — summary | Notes: some notes"
+
+
+def test_format_resource_line_no_notes():
+    line = _format_resource_line("T", "https://x", "summary", "")
+    assert line == "- T — https://x — summary"
+
+
+def test_format_resource_line_no_summary_no_notes():
+    line = _format_resource_line("T", "https://x", "", "")
+    assert line == "- T — https://x"
+
+
+def test_format_resource_line_notes_only():
+    line = _format_resource_line("T", "https://x", "", "just notes")
+    assert line == "- T — https://x | Notes: just notes"
 
 
 # ── write_llms_txt (file I/O) ──────────────────────────────────────────────

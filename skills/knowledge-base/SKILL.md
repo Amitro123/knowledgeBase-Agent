@@ -77,22 +77,67 @@ A typed graph with `nodes` (branch / topic / resource) and `edges`
 `topic_count`.  Topic nodes have `count`.  Resource nodes carry
 `url`, `summary`, `notes`, `github_repo` (owner/repo or null).
 
+## How to find things
+
+Resources are classified by **branch** (domain) and **topic** (category
+within a branch), but a resource may live under a different branch than
+you'd expect.  Use this strategy:
+
+1. **Browse by branch first.** List branches, pick the most relevant ones,
+   and scan their topics.  For example, security-related tools may be under
+   the **Security** branch *or* the **Skills** branch (topic "Skill Quality"
+   or "Skill Security").
+2. **Then keyword-search.** The search recipe below matches across all text
+   fields *and* placement metadata (branch, topic, tags), so it catches items
+   regardless of which branch they sit on.
+3. **Check multiple branches.** If you're looking for something like
+   "security tools for agent skills", search with those keywords and also
+   browse both the Security and Skills branches.
+
 ## Recipes
 
-### Search by keyword in title, summary, or notes
+All comparisons are **case-insensitive**.  `resources.json` stores topics in
+their original case (e.g. "Skill Quality") while `graph.json` lowercases
+them; the recipes below handle both.
+
+### Search by keyword (matches all fields)
+
+The search covers `title`, `summary`, `notes`, `tags[]`, and
+`placements[].branch` / `placements[].topic`.  This ensures items filed
+under a branch like "security" are found even when the word doesn't appear
+in their title or summary.
+
+**Single keyword** (jq):
 
 ```bash
 curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json \
   | jq '[.[] | select(
-      (.title  | test("KEYWORD"; "i")) or
-      (.summary| test("KEYWORD"; "i")) or
-      (.notes  | test("KEYWORD"; "i"))
-    )] | .[] | {title, url, summary}'
+      (.title   | test("KEYWORD"; "i")) or
+      (.summary | test("KEYWORD"; "i")) or
+      (.notes   | test("KEYWORD"; "i")) or
+      any(.tags[];  test("KEYWORD"; "i")) or
+      any(.placements[]; (.branch | test("KEYWORD"; "i")) or
+                         (.topic // "" | test("KEYWORD"; "i")))
+    )] | .[] | {id, title, url, summary, placements}'
 ```
 
-Replace `KEYWORD` with the search term (case-insensitive regex).
+**Multiple keywords (match ALL)** — wrap each term in a separate `select`:
 
-Python one-liner:
+```bash
+curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json \
+  | jq --arg t1 "skill" --arg t2 "security" '[.[] |
+      def matches(term):
+        (.title   | test(term; "i")) or
+        (.summary | test(term; "i")) or
+        (.notes   | test(term; "i")) or
+        any(.tags[];  test(term; "i")) or
+        any(.placements[]; (.branch | test(term; "i")) or
+                           (.topic // "" | test(term; "i")));
+      select(matches($t1) and matches($t2))
+    ] | .[] | {id, title, url, summary, placements}'
+```
+
+**Python (match ANY of multiple terms):**
 
 ```bash
 python3 -c "
@@ -100,18 +145,27 @@ import json, re, urllib.request
 data = json.loads(urllib.request.urlopen(
   'https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json'
 ).read())
-pat = re.compile(r'KEYWORD', re.I)
+terms = ['KEYWORD1', 'KEYWORD2']
+pats = [re.compile(t, re.I) for t in terms]
+def matches(r, pat):
+    fields = [r.get('title',''), r.get('summary',''), r.get('notes','')]
+    fields += r.get('tags', [])
+    for p in r.get('placements', []):
+        fields += [p.get('branch',''), p.get('topic','') or '']
+    return any(pat.search(f) for f in fields)
 for r in data:
-    if pat.search(r['title']) or pat.search(r['summary']) or pat.search(r.get('notes','')):
-        print(f\"{r['title']}  {r['url']}  {r['summary']}\")
+    if any(matches(r, p) for p in pats):  # change any→all for AND
+        print(f\"{r['id']}  {r['title']}  {r['url']}\")
 "
 ```
+
+Change `any` to `all` on the last `if` line for AND semantics.
 
 ### List a branch's topics
 
 ```bash
 curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/graph.json \
-  | jq '.nodes[] | select(.type=="topic" and .branch=="branch:BRANCH_SLUG") | {label, count}'
+  | jq --arg b "BRANCH_SLUG" '.nodes[] | select(.type=="topic" and (.branch | ascii_downcase) == ("branch:" + ($b | ascii_downcase))) | {label, count}'
 ```
 
 Replace `BRANCH_SLUG` with the slug (e.g. `tools`, `mcp`, `repos-in-github`).
@@ -120,11 +174,14 @@ Replace `BRANCH_SLUG` with the slug (e.g. `tools`, `mcp`, `repos-in-github`).
 
 ```bash
 curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json \
-  | jq '[.[] | select(.placements[] | .branch=="BRANCH_SLUG" and .topic=="TOPIC_TEXT")]
-        | .[] | {title, url, summary}'
+  | jq --arg b "BRANCH_SLUG" --arg t "TOPIC_TEXT" '[.[] | select(
+      .placements[] | ((.branch | ascii_downcase) == ($b | ascii_downcase)) and
+                      ((.topic // "" | ascii_downcase) == ($t | ascii_downcase))
+    )] | .[] | {id, title, url, summary}'
 ```
 
-`TOPIC_TEXT` is the original Category text (case-insensitive match recommended).
+Both branch and topic comparisons are case-insensitive, so `"Skill Quality"`
+and `"skill quality"` both work.
 
 ### Check whether a URL is already in the KB
 
