@@ -4220,6 +4220,28 @@
   },
   {
     "id": 189,
+    "url": "https://github.com/huggingface/relore",
+    "title": "huggingface / relore",
+    "summary": "Self-hosted service that indexes a GitHub repo's issue and pull-request history so coding agents can find past decisions and verify them against current code.",
+    "category": "other",
+    "tags": [
+      "memory",
+      "agent memory"
+    ],
+    "placements": [
+      {
+        "branch": "memory",
+        "topic": "Agent Memory"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-18",
+    "added_at": "2026-12-18",
+    "date_source": "sheet",
+    "notes": "74 stars, Apache-2.0, Python. Last commit Dec 2026. Comment-level search with maintainer/contributor/bot trust tiers, plus server-side grep/symbol checks on a clone; needs Postgres and a read-only GitHub token. Useful project memory for coding agents."
+  },
+  {
+    "id": 190,
     "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
     "title": "TypeSafe / Diogo Almeida",
     "summary": "TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a class of frontier models built to make fast, structured decisions that software can use directly, trained with Reinforcement Learning for Calibrated Decisions (RLCD). The page calls Jev a frontier-intelligence function call: unstructured state in, typed probabilistic decisions out. It gives up string generation, is optimized for structured outputs, and can't hallucinate. The class name draws on Kahneman's fast System 1 thinking; Jev is named after William Stanley Jevons.",
@@ -4246,7 +4268,7 @@
     "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product."
   },
   {
-    "id": 190,
+    "id": 191,
     "url": "https://github.com/dzhng/jevgrep",
     "title": "jevgrep / dzhng",
     "summary": "CLI for coding agents: ask what code does and get relevant files plus verbatim excerpts, judged by Vercel Jev. Install with npm i -g @dzhng/jevgrep, then jg skill so Claude Code, Codex, or OpenCode actually use it.",
@@ -4273,7 +4295,7 @@
     "notes": "~2.1k stars, MIT, Node 22+. Needs a key for Vercel AI Gateway, TypeSafe, OpenRouter, or OpenCode Zen. On a 10-task SWE-bench comparison the README reports the same 8/10 solves at lower agent cost (~29% Sol-only, ~26% including Jev). Not a replacement for rg when you already know the symbol."
   },
   {
-    "id": 191,
+    "id": 192,
     "url": "https://github.com/Tracer-Cloud/opensre",
     "title": "Tracer-Cloud / opensre",
     "summary": "Open-source framework for AI SRE agents that connect to existing observability tools and run production incident workflows.",
@@ -4295,7 +4317,7 @@
     "notes": "~11.5k stars. Apache-2.0. Python. Last commit Oct 2026. Public alpha."
   },
   {
-    "id": 192,
+    "id": 193,
     "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
     "title": "CtrlSpice / otel-desktop-viewer",
     "summary": "A local OpenTelemetry desktop app for traces, metrics, and logs, with a collector, DuckDB, UI, and CLI.",
@@ -4317,7 +4339,7 @@
     "notes": "~1.4k stars, Apache-2.0, TypeScript, last commit Dec 2026. Packages an OTel Collector, DuckDB, a desktop UI, and a queryable CLI into one local install. brew install --cask otel-desktop-viewer (after brew tap ctrlspice/otel-desktop-viewer). Also Docker and GitHub Releases."
   },
   {
-    "id": 193,
+    "id": 194,
     "url": "https://github.com/respanai/respan-gateway",
     "title": "respanai / respan-gateway",
     "summary": "Single Rust binary LLM gateway: one endpoint translating OpenAI, Anthropic and Gemini APIs to any model, with fallback, MCP tools and request logging.",
@@ -4339,7 +4361,7 @@
     "notes": "~240★ (236), Apache-2.0 (README: MIT OR Apache-2.0), Rust; pip install respan-gateway or cargo install; per-call cost/latency/token log; plugin API"
   },
   {
-    "id": 194,
+    "id": 195,
     "url": "https://github.com/earendil-works/pi",
     "title": "Pi — earendil-works",
     "summary": "Pi is a minimal, extensible agent harness that you can customize with extensions, skills, prompt templates, and themes. It ships a unified multi-provider LLM API, an agent runtime, a terminal UI, and an interactive coding-agent CLI.",
@@ -4361,7 +4383,7 @@
     "notes": "112062 GitHub stars. License: MIT. Language: TypeScript. README says Pi requires Node.js 22.19 or newer and does not include a built-in permission system, so it runs with the permissions of the user and process that launched it."
   },
   {
-    "id": 195,
+    "id": 196,
     "url": "https://github.com/coldteadotai/abide",
     "title": "coldteadotai / abide",
     "summary": "Abide hooks Claude Code, Codex, OpenCode, and Pi, and uses TypeSafe's Jev to check each edit against project rules so the agent can repair breaks.",
@@ -4383,7 +4405,7 @@
     "notes": "539 stars. MIT. TypeScript. Last commit October 2026 (v0.0.8). Not archived. Changed lines go to TypeSafe under your API key."
   },
   {
-    "id": 196,
+    "id": 197,
     "url": "https://github.com/Clearailhc/clearai-dsh",
     "title": "Clearailhc / clearai-dsh",
     "summary": "DeepSeek Harness plugin that grows a domain ontology through an epistemic loop of question, test, evidence, and conclusion.",
@@ -4405,7 +4427,7 @@
     "notes": "~1.3k stars. Apache-2.0. JavaScript. Last commit Oct 2026. Install: dsh plugin add clearai-dsh."
   },
   {
-    "id": 197,
+    "id": 198,
     "url": "https://github.com/mvschwarz/openrig",
     "title": "mvschwarz / openrig",
     "summary": "CLI for defining persistent multi-agent teams of Claude Code and Codex in YAML, run in tmux with roles, shared context and a lead agent.",
@@ -4427,7 +4449,7 @@
     "notes": "~6k★, Apache-2.0, TypeScript; npm i -g @openrig/cli; needs Node 22/24 + tmux (macOS/Linux/WSL2)"
   },
   {
-    "id": 198,
+    "id": 199,
     "url": "https://github.com/swe-agent/mini-swe-agent",
     "title": "SWE-agent / mini-swe-agent",
     "summary": "Minimal ~100-line Python coding agent that solves GitHub issues or works in the CLI; bash-only tools, linear history, scores >74% on SWE-bench verified.",
@@ -4449,7 +4471,7 @@
     "notes": "~9.1k stars, MIT, Python. From the Princeton/Stanford SWE-bench & SWE-agent team. v2 (migration guide). Deploy: local, docker/podman, singularity, bubblewrap. Models via litellm/openrouter/portkey. PyPI: mini-swe-agent. Docs: mini-swe-agent.com. Close calls: Tools / AI Apps & Agents; Repos / Agent Frameworks."
   },
   {
-    "id": 199,
+    "id": 200,
     "url": "https://github.com/Picrew/awesome-agent-harness",
     "title": "Picrew / awesome-agent-harness",
     "summary": "Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.",
@@ -4471,7 +4493,7 @@
     "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent."
   },
   {
-    "id": 200,
+    "id": 201,
     "url": "https://github.com/realZachi/pg-jev",
     "title": "pg-jev / realZachi",
     "summary": "PostgreSQL extension that lets you filter, rank, and classify rows with plain-language conditions. Each row is judged by TypeSafe's Jev, a System One model that returns calibrated probabilities instead of generated text, with no index, embeddings, or vector column.",
@@ -4493,7 +4515,7 @@
     "notes": "472 GitHub stars. License: PostgreSQL License. Language: Shell. Needs PostgreSQL 14–17 with plpython3u, a superuser, and a TypeSafe API key; row contents are sent to the TypeSafe API."
   },
   {
-    "id": 201,
+    "id": 202,
     "url": "https://github.com/extend-hq/jevbox",
     "title": "extend-hq / jevbox",
     "summary": "Permission-aware document library that searches with JEV and answers source-grounded questions through an AI chat.",

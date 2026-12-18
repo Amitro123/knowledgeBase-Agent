@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T17:28:17+00:00",
+  "generated_at": "2026-12-18T21:15:41+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -48,7 +48,7 @@
       "type": "branch",
       "label": "Memory",
       "slug": "memory",
-      "count": 11,
+      "count": 12,
       "topic_count": 3
     },
     {
@@ -169,6 +169,13 @@
       "count": 13
     },
     {
+      "id": "topic:memory/agent-memory",
+      "type": "topic",
+      "label": "agent memory",
+      "branch": "branch:memory",
+      "count": 10
+    },
+    {
       "id": "topic:tools/ai-apps-&-agents",
       "type": "topic",
       "label": "ai apps & agents",
@@ -187,13 +194,6 @@
       "type": "topic",
       "label": "agents & context",
       "branch": "branch:learning",
-      "count": 9
-    },
-    {
-      "id": "topic:memory/agent-memory",
-      "type": "topic",
-      "label": "agent memory",
-      "branch": "branch:memory",
       "count": 9
     },
     {
@@ -2234,19 +2234,18 @@
     {
       "id": "resource:189",
       "type": "resource",
-      "label": "TypeSafe / Diogo Almeida",
-      "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
-      "github_repo": null,
-      "summary": "TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a class of frontier models built to make fast, structured decisions that software can use directly, trained with Reinforcement Learning for Calibrated Decisions (RLCD). The page calls Jev a frontier-intelligence function call: unstructured state in, typed probabilistic decisions out. It gives up string generation, is optimized for structured outputs, and can't hallucinate. The class name draws on Kahneman's fast System 1 thinking; Jev is named after William Stanley Jevons.",
-      "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product.",
-      "added_at": "2026-10-03",
+      "label": "huggingface / relore",
+      "url": "https://github.com/huggingface/relore",
+      "github_repo": "huggingface/relore",
+      "summary": "Self-hosted service that indexes a GitHub repo's issue and pull-request history so coding agents can find past decisions and verify them against current code.",
+      "notes": "74 stars, Apache-2.0, Python. Last commit Dec 2026. Comment-level search with maintainer/contributor/bot trust tiers, plus server-side grep/symbol checks on a clone; needs Postgres and a read-only GitHub token. Useful project memory for coding agents.",
+      "added_at": "2026-12-18",
       "date_source": "sheet",
       "branches": [
-        "jev",
-        "trends"
+        "memory"
       ],
       "topics": [
-        "news"
+        "agent memory"
       ]
     },
     {
@@ -2269,6 +2268,24 @@
     {
       "id": "resource:190",
       "type": "resource",
+      "label": "TypeSafe / Diogo Almeida",
+      "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+      "github_repo": null,
+      "summary": "TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a class of frontier models built to make fast, structured decisions that software can use directly, trained with Reinforcement Learning for Calibrated Decisions (RLCD). The page calls Jev a frontier-intelligence function call: unstructured state in, typed probabilistic decisions out. It gives up string generation, is optimized for structured outputs, and can't hallucinate. The class name draws on Kahneman's fast System 1 thinking; Jev is named after William Stanley Jevons.",
+      "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product.",
+      "added_at": "2026-10-03",
+      "date_source": "sheet",
+      "branches": [
+        "jev",
+        "trends"
+      ],
+      "topics": [
+        "news"
+      ]
+    },
+    {
+      "id": "resource:191",
+      "type": "resource",
       "label": "jevgrep / dzhng",
       "url": "https://github.com/dzhng/jevgrep",
       "github_repo": "dzhng/jevgrep",
@@ -2285,7 +2302,7 @@
       ]
     },
     {
-      "id": "resource:191",
+      "id": "resource:192",
       "type": "resource",
       "label": "Tracer-Cloud / opensre",
       "url": "https://github.com/Tracer-Cloud/opensre",
@@ -2302,7 +2319,7 @@
       ]
     },
     {
-      "id": "resource:192",
+      "id": "resource:193",
       "type": "resource",
       "label": "CtrlSpice / otel-desktop-viewer",
       "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
@@ -2319,7 +2336,7 @@
       ]
     },
     {
-      "id": "resource:193",
+      "id": "resource:194",
       "type": "resource",
       "label": "respanai / respan-gateway",
       "url": "https://github.com/respanai/respan-gateway",
@@ -2336,7 +2353,7 @@
       ]
     },
     {
-      "id": "resource:194",
+      "id": "resource:195",
       "type": "resource",
       "label": "Pi — earendil-works",
       "url": "https://github.com/earendil-works/pi",
@@ -2353,7 +2370,7 @@
       ]
     },
     {
-      "id": "resource:195",
+      "id": "resource:196",
       "type": "resource",
       "label": "coldteadotai / abide",
       "url": "https://github.com/coldteadotai/abide",
@@ -2370,7 +2387,7 @@
       ]
     },
     {
-      "id": "resource:196",
+      "id": "resource:197",
       "type": "resource",
       "label": "Clearailhc / clearai-dsh",
       "url": "https://github.com/Clearailhc/clearai-dsh",
@@ -2387,7 +2404,7 @@
       ]
     },
     {
-      "id": "resource:197",
+      "id": "resource:198",
       "type": "resource",
       "label": "mvschwarz / openrig",
       "url": "https://github.com/mvschwarz/openrig",
@@ -2404,7 +2421,7 @@
       ]
     },
     {
-      "id": "resource:198",
+      "id": "resource:199",
       "type": "resource",
       "label": "SWE-agent / mini-swe-agent",
       "url": "https://github.com/swe-agent/mini-swe-agent",
@@ -2412,23 +2429,6 @@
       "summary": "Minimal ~100-line Python coding agent that solves GitHub issues or works in the CLI; bash-only tools, linear history, scores >74% on SWE-bench verified.",
       "notes": "~9.1k stars, MIT, Python. From the Princeton/Stanford SWE-bench & SWE-agent team. v2 (migration guide). Deploy: local, docker/podman, singularity, bubblewrap. Models via litellm/openrouter/portkey. PyPI: mini-swe-agent. Docs: mini-swe-agent.com. Close calls: Tools / AI Apps & Agents; Repos / Agent Frameworks.",
       "added_at": "2026-11-05",
-      "date_source": "sheet",
-      "branches": [
-        "harness"
-      ],
-      "topics": [
-        "agent harness"
-      ]
-    },
-    {
-      "id": "resource:199",
-      "type": "resource",
-      "label": "Picrew / awesome-agent-harness",
-      "url": "https://github.com/Picrew/awesome-agent-harness",
-      "github_repo": "Picrew/awesome-agent-harness",
-      "summary": "Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.",
-      "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent.",
-      "added_at": "2026-11-16",
       "date_source": "sheet",
       "branches": [
         "harness"
@@ -2474,6 +2474,23 @@
     {
       "id": "resource:200",
       "type": "resource",
+      "label": "Picrew / awesome-agent-harness",
+      "url": "https://github.com/Picrew/awesome-agent-harness",
+      "github_repo": "Picrew/awesome-agent-harness",
+      "summary": "Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.",
+      "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent.",
+      "added_at": "2026-11-16",
+      "date_source": "sheet",
+      "branches": [
+        "harness"
+      ],
+      "topics": [
+        "agent harness"
+      ]
+    },
+    {
+      "id": "resource:201",
+      "type": "resource",
       "label": "pg-jev / realZachi",
       "url": "https://github.com/realZachi/pg-jev",
       "github_repo": "realZachi/pg-jev",
@@ -2489,7 +2506,7 @@
       ]
     },
     {
-      "id": "resource:201",
+      "id": "resource:202",
       "type": "resource",
       "label": "extend-hq / jevbox",
       "url": "https://github.com/extend-hq/jevbox",
@@ -5204,13 +5221,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:memory/agent-memory",
+      "target": "resource:189",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:trends",
       "target": "topic:trends/news",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:trends/news",
-      "target": "resource:189",
+      "target": "resource:190",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5220,7 +5242,7 @@
     },
     {
       "source": "topic:jev/news",
-      "target": "resource:189",
+      "target": "resource:190",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5230,7 +5252,7 @@
     },
     {
       "source": "topic:finops/code-search",
-      "target": "resource:190",
+      "target": "resource:191",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5240,7 +5262,7 @@
     },
     {
       "source": "topic:jev/code-search",
-      "target": "resource:190",
+      "target": "resource:191",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5250,7 +5272,7 @@
     },
     {
       "source": "topic:observability/ai-sre",
-      "target": "resource:191",
+      "target": "resource:192",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5260,7 +5282,7 @@
     },
     {
       "source": "topic:observability/opentelemetry",
-      "target": "resource:192",
+      "target": "resource:193",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5270,18 +5292,13 @@
     },
     {
       "source": "topic:infrastructure/llm-gateways",
-      "target": "resource:193",
+      "target": "resource:194",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "branch:harness",
       "target": "topic:harness/agent-harness",
       "type": "HAS_TOPIC"
-    },
-    {
-      "source": "topic:harness/agent-harness",
-      "target": "resource:194",
-      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:harness/agent-harness",
@@ -5309,13 +5326,18 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:harness/agent-harness",
+      "target": "resource:200",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:jev",
       "target": "topic:jev/postgres-extension",
       "type": "HAS_TOPIC"
     },
     {
       "source": "topic:jev/postgres-extension",
-      "target": "resource:200",
+      "target": "resource:201",
       "type": "HAS_RESOURCE"
     },
     {
@@ -5325,7 +5347,7 @@
     },
     {
       "source": "topic:jev/document-library",
-      "target": "resource:201",
+      "target": "resource:202",
       "type": "HAS_RESOURCE"
     }
   ]
