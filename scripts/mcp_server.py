@@ -1139,6 +1139,59 @@ def _find_related_items(resource_id: int, graph: dict, resources: list[dict],
     return result
 
 
+# ── Relations and status (sheet columns Relations / Status) ──────────────────
+
+# (type, direction) -> label.  alternative_to / integrates_with read both ways.
+_RELATION_LABELS = {
+    ("alternative_to", "out"): "alternatives", ("alternative_to", "in"): "alternatives",
+    ("integrates_with", "out"): "integrates with", ("integrates_with", "in"): "integrates with",
+    ("built_on", "out"): "built on", ("built_on", "in"): "used by",
+    ("superseded_by", "out"): "superseded by", ("superseded_by", "in"): "replaces",
+}
+_LABEL_ORDER = ["superseded by", "replaces", "alternatives", "built on", "used by",
+                "integrates with"]
+# Ranking multiplier for resources that are no longer active
+_STATUS_PENALTY = {"deprecated": 0.5, "archived": 0.3}
+
+
+def _relations_of(r: dict, resources: list[dict]) -> dict[str, list[dict]]:
+    """Label -> related resources, for links stated on r and links to r."""
+    by_id = {x.get("id"): x for x in resources}
+    out: dict[str, list[dict]] = {}
+
+    def add(label: str, other: dict | None) -> None:
+        if other and other is not r and other not in out.setdefault(label, []):
+            out[label].append(other)
+
+    for rel in r.get("relations", []):
+        add(_RELATION_LABELS.get((rel["type"], "out"), rel["type"]), by_id.get(rel["id"]))
+    for other in resources:
+        for rel in other.get("relations", []):
+            if rel["id"] == r.get("id"):
+                add(_RELATION_LABELS.get((rel["type"], "in"), rel["type"]), other)
+    return {k: out[k] for k in _LABEL_ORDER if out.get(k)}
+
+
+def _status_marker(r: dict) -> str:
+    status = r.get("status", "active")
+    return f" ⚠ {status}" if status != "active" else ""
+
+
+def _relation_lines(r: dict, resources: list[dict] | None = None) -> list[str]:
+    resources = _load_resources() if resources is None else resources
+    lines = []
+    if r.get("status", "active") != "active":
+        lines.append(f"status: {r['status']} — do not recommend as a current option")
+    rels = _relations_of(r, resources)
+    if rels:
+        lines.append("relations:")
+        for label, items in rels.items():
+            joined = ", ".join(
+                f"id={x.get('id')} {x.get('title', '')}{_status_marker(x)}" for x in items)
+            lines.append(f"  - {label}: {joined}")
+    return lines
+
+
 def _format_entity_card(r: dict, matched_concepts: list[str],
                         related: list[tuple[dict, list[str]]]) -> str:
     """Format a resource as an entity card with kinds, tags, matched-via, related."""
@@ -1160,6 +1213,7 @@ def _format_entity_card(r: dict, matched_concepts: list[str],
         f"notes: {r.get('notes', '') or '—'}",
         f"matched via: {', '.join(matched_concepts) if matched_concepts else '—'}",
     ])
+    lines.extend(_relation_lines(r))
 
     placements = r.get("placements", [])
     if placements:
@@ -1214,6 +1268,7 @@ def _format_resource_full(r: dict) -> str:
         f"{' (first seen by the sync; the sheet row has no Date)' if not r.get('created') else ''}",
         f"created: {r.get('created', '')}",
     ])
+    lines.extend(_relation_lines(r))
     return "\n".join(lines)
 
 
@@ -1382,6 +1437,8 @@ mcp = MCPServer(
         "edges from any node with get_node. list_github_repos lists every GitHub "
         "project, wherever it is filed. Resource node ids look like "
         "'resource:12'; the number is the id get_resource takes. "
+        "Resource cards show status (deprecated/archived: don't recommend) and "
+        "relations (alternatives, built on, used by, integrates with, superseded by). "
         "This server never writes to the knowledge base."
     ),
 )
@@ -1474,6 +1531,12 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             f"The KB does not cover this topic.{suggestion}"
         )
 
+    # Deprecated / archived resources stay findable but rank below active ones.
+    if any(m.get("status", "active") != "active" for _, m, _, _ in results):
+        results = sorted(
+            ((round(sc * _STATUS_PENALTY.get(m.get("status"), 1.0), 2), m, f, c)
+             for sc, m, f, c in results),
+            key=lambda t: -t[0])
     top_score = results[0][0]
     term_weights = _query_term_weights(question, all_resources)
 
@@ -1500,6 +1563,11 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         if conf == "low":
             has_low = True
         kinds_str = f" [{', '.join(m.get('kinds', []))}]" if m.get("kinds") else ""
+        kinds_str += _status_marker(m)
+        successors = [rel["id"] for rel in m.get("relations", [])
+                      if rel["type"] == "superseded_by"]
+        if successors:
+            kinds_str += f" → superseded by {', '.join(f'id={i}' for i in successors)}"
         key_tags = ", ".join((m.get("tags", []) or [])[:3])
         concepts_str = ", ".join(matched_concepts[:3]) if matched_concepts else ""
         related = _find_related_items(m.get("id"), graph, all_resources, 2)

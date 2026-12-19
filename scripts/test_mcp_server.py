@@ -740,3 +740,52 @@ class TestKbCli:
         with pytest.raises(SystemExit):
             cli.merge_cursor_config(path, ["kb-mcp"])
         assert path.read_text() == "{not json"
+
+class TestRelationsAndStatus:
+    def _write(self, kb, resources):
+        kb.RESOURCES_FILE.write_text(json.dumps(resources), encoding="utf-8")
+        if kb.GRAPH_FILE.exists():
+            kb.GRAPH_FILE.unlink()
+        kb._reset_caches()
+
+    def _data(self):
+        base = {"summary": "LLM evaluation framework for testing outputs", "notes": "",
+                "category": "tool", "tags": ["evaluation"],
+                "placements": [{"branch": "tools", "topic": "Evals"}]}
+        return [
+            {**base, "id": 1, "url": "https://old.io", "title": "OldEval",
+             "status": "deprecated", "relations": [{"type": "superseded_by", "id": 2}]},
+            {**base, "id": 2, "url": "https://new.io", "title": "NewEval",
+             "relations": [{"type": "alternative_to", "id": 3}]},
+            {**base, "id": 3, "url": "https://alt.io", "title": "AltEval"},
+        ] + [
+            {"id": 10 + i, "url": f"https://filler{i}.io", "title": f"Filler {topic}",
+             "summary": f"A resource about {topic}", "notes": "", "category": "tool",
+             "tags": [topic], "placements": [{"branch": "misc", "topic": topic}]}
+            for i, topic in enumerate(["vector-db", "agents", "security", "mcp", "rag", "memory"])
+        ]
+
+    def test_card_shows_status_and_relations_both_ways(self, kb):
+        self._write(kb, self._data())
+        old = kb.get_resource(1)
+        assert "status: deprecated" in old
+        assert "superseded by: id=2 NewEval" in old
+        new = kb.get_resource(2)
+        assert "replaces: id=1 OldEval ⚠ deprecated" in new
+        assert "alternatives: id=3 AltEval" in new
+        alt = kb.get_resource(3)
+        assert "alternatives: id=2 NewEval" in alt  # symmetric
+
+    def test_deprecated_ranks_below_active_and_is_marked(self, kb):
+        self._write(kb, self._data())
+        out = kb.query_kb(query="LLM evaluation framework")
+        lines = [l for l in out.splitlines() if l.startswith("- **id=")]
+        assert lines, out
+        ids = [int(l.split("id=")[1].split("**")[0]) for l in lines]
+        assert ids[-1] == 1, ids
+        old_line = next(l for l in lines if l.startswith("- **id=1**"))
+        assert "⚠ deprecated" in old_line and "superseded by id=2" in old_line
+
+    def test_no_relations_no_extra_lines(self, kb):
+        out = kb.get_resource(1)
+        assert "relations:" not in out and "status:" not in out

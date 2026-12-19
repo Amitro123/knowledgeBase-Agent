@@ -94,3 +94,35 @@ Rules:
   hyphenated (e.g. `prompt-caching`), generic enough that other links will
   reuse it. Add `NEW TAG: <tag> because <reason>` to the end of Review/Notes
   so the curator can review it.
+
+## Relations column (optional)
+
+Typed links to other rows, only when you know them for sure (from the README,
+the docs or the user). Format: `type: <link or id>, <link or id>; type: <link>`.
+Write the target's Link exactly as it is in the sheet; the target must be a
+row in the sheet already (add it first if it isn't).
+Example (a library that replaces another and runs on LangChain):
+`superseded_by: https://github.com/org/new-lib; built_on: https://github.com/langchain-ai/langchain`
+
+| Type | Use when |
+|---|---|
+| `alternative_to` | solves the same problem; an agent could pick either |
+| `built_on` | uses the target as its foundation (framework, model, protocol) |
+| `integrates_with` | works together with the target (plugin, connector, adapter) |
+| `superseded_by` | the target replaces this one (usually with Status deprecated) |
+
+Write each link once: `alternative_to` and `integrates_with` already read both
+ways, and `built_on` / `superseded_by` are written on the row that points to
+the target.
+
+## Status column (optional)
+
+| Status | Use when |
+|---|---|
+| `active` | default; leave the cell empty |
+| `deprecated` | still exists but no longer recommended (unmaintained, replaced) |
+| `archived` | gone or read-only (repo archived, product shut down, link dead) |
+
+Don't delete a row because a tool died or was replaced: set Status (and
+`superseded_by` in Relations if something replaced it), so agents stop
+recommending it but still know what replaced it.

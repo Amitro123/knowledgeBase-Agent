@@ -797,7 +797,8 @@
     function indexGraph() {
       graph.nodes.forEach(n => nodeById.set(n.id, n));
       graph.edges.forEach(e => {
-        if (e.type === 'HAS_TAG' || e.type === 'HAS_KIND') return;
+        // Only the tree edges; tags, kinds and resource relations are not parents.
+        if (e.type !== 'HAS_TOPIC' && e.type !== 'HAS_RESOURCE') return;
         if (!children.has(e.source)) children.set(e.source, []);
         if (!parents.has(e.target)) parents.set(e.target, []);
         children.get(e.source).push(e.target);
