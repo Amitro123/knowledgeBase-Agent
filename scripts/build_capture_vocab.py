@@ -163,7 +163,9 @@ Rules:
 ## Relations column (optional)
 
 Typed links to other rows, only when you know them for sure (from the README,
-the docs or the user). Format: `type: <link or id>, <link or id>; type: <link>`.
+the docs or the user). A direct comparison with another project in the source
+(a comparison table or section) counts as `alternative_to`; a shared topic or
+tag does not. Format: `type: <link or id>, <link or id>; type: <link>`.
 Write the target's Link exactly as it is in the sheet; the target must be a
 row in the sheet already (add it first if it isn't).
 Example (a library that replaces another and runs on LangChain):
