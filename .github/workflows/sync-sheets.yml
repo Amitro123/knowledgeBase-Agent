@@ -13,9 +13,17 @@ on:
       - scripts/build_capture_vocab.py
       - scripts/build_auto_tags.py
       - data/tag_aliases.json
+      - data/resource_ids.json
 
 permissions:
   contents: write
+
+# One sync at a time: a run that starts while another is in progress waits
+# for it instead of racing it to push.  (A merge to main can still land
+# mid-run; the commit step below handles that.)
+concurrency:
+  group: sync-sheets
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -49,18 +57,34 @@ jobs:
 
       - name: Commit & push if changed
         id: commit
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/resources.json data/graph.json data/first_seen.json data/resource_ids.json data/concept_embeddings.json llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md
-          if git diff --cached --quiet; then
-            echo "No changes to resources.json / graph.json — skipping commit."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            git commit -m "chore: sync resources.json and graph.json from Google Sheets"
-            git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
+          files="data/resources.json data/graph.json data/first_seen.json data/resource_ids.json data/concept_embeddings.json llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md"
+          # If main moved while the sync ran (a merge, a manual run), the push
+          # is rejected. Rebuild on top of the new main and try again: the
+          # data is regenerated from the sheet, so nothing needs merging.
+          for attempt in 1 2 3; do
+            git add $files
+            if git diff --cached --quiet; then
+              echo "No changes to resources.json / graph.json — skipping commit."
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -q -m "chore: sync resources.json and graph.json from Google Sheets"
+            if git push; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::warning::Push rejected (attempt $attempt): main moved during the sync. Re-syncing on the new main."
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/sync_sheets.py
+          done
+          echo "::error::Push still rejected after 3 attempts."
+          exit 1
 
       - name: Check catalog links for dead URLs
         run: python scripts/check_links.py
