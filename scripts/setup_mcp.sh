@@ -133,7 +133,13 @@ if $WITH_EMBEDDINGS; then
   else
     pip install -q -r "$EMB_REQ_FILE"
   fi
-  ok "Embedding dependencies installed (entity-hybrid mode enabled)"
+  ok "Embedding dependencies installed"
+  info "Downloading embedding model (one-time, needs huggingface.co) …"
+  if "$PYTHON" "$MCP_SERVER" --download-embed-model; then
+    ok "Embedding model cached (entity-hybrid mode enabled)"
+  else
+    echo "  ! Model download failed; the server will run in entity (keyword+graph) mode."
+  fi
 fi
 
 # ── Print MCP config ─────────────────────────────────────────────────────────

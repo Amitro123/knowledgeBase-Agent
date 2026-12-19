@@ -218,9 +218,12 @@ def _stem_en(word: str) -> str:
     # -ity → -e  (security → secure)
     if word.endswith("ity") and len(word) > 5:
         word = word[:-3] + "e"
-    # -ation → -  (evaluation → evalu)
+    # -ation → -at  (evaluation → evaluat, same as evaluate/evaluating)
     elif word.endswith("ation") and len(word) > 7:
-        word = word[:-5]
+        word = word[:-3]
+    # -tion → -t  (protection → protect)
+    elif word.endswith("tion") and len(word) > 6:
+        word = word[:-3]
     # -ment → - (management → manage)
     elif word.endswith("ment") and len(word) > 6:
         word = word[:-4]
@@ -247,6 +250,10 @@ def _stem_en(word: str) -> str:
         word = word[:-2]
     # -s (plural) — but not -ss, -us, -is
     elif word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        word = word[:-1]
+
+    # Final silent e (evaluate → evaluat, secure → secur, database → databas)
+    if len(word) > 4 and word.endswith("e"):
         word = word[:-1]
 
     return word
@@ -298,6 +305,12 @@ def _load_synonyms() -> tuple[dict[str, set[str]], set[str]]:
         group = {concept.lower()} | {r.lower() for r in related}
         for term in group:
             syn_map.setdefault(term, set()).update(group - {term})
+
+    # Stem keys, so inflections reach the group too (evaluate → evaluation).
+    for term in list(syn_map):
+        stem = _stem_en(term)
+        if stem != term:
+            syn_map.setdefault(stem, set()).update(syn_map[term] | {term})
 
     # Hebrew↔English pairs
     for heb, eng_list in data.get("hebrew", {}).items():
@@ -551,6 +564,71 @@ def _search_resources(question: str, resources: list[dict],
     return filtered[:max_results]
 
 
+# ── Query-term coverage ───────────────────────────────────────────────────────
+#
+# Agents ask in natural language ("is there a tool to scan MCP servers for
+# vulnerabilities").  The words that carry the intent ("vulnerabilities") are
+# the rare ones; words like "agent", "tool", "MCP" match a large part of the KB.
+# Coverage weighted by each term's rarity lets the intent term decide the
+# ranking, and gives an absolute measure of how well a result answers the
+# query (used for the confidence label).
+
+# Keyed by id(r); the dict itself is kept in the value so the id stays valid.
+_resource_words_cache: dict[int, tuple[dict, set[str], set[str]]] = {}
+
+
+def _resource_words(r: dict) -> tuple[set[str], set[str]]:
+    """All words of a resource (text, tags, placements) and their stems."""
+    cached = _resource_words_cache.get(id(r))
+    if cached is not None and cached[0] is r:
+        return cached[1], cached[2]
+    text = " ".join([
+        r.get("title", "") or "", r.get("summary", "") or "",
+        r.get("notes", "") or "", r.get("category", "") or "",
+        " ".join(r.get("tags", []) or []), " ".join(r.get("auto_tags", []) or []),
+        " ".join(f"{p.get('branch', '')} {p.get('topic') or ''}"
+                 for p in r.get("placements", []) or []),
+    ])
+    words = set(_tokenize(text.replace("-", " ")))
+    stems = {_stem_en(w) for w in words}
+    _resource_words_cache[id(r)] = (r, words, stems)
+    return words, stems
+
+
+def _term_covered_by(term: str, words: set[str], stems: set[str]) -> bool:
+    """True if the query term, or one of its synonyms, appears in the resource."""
+    for kw in _expand_keywords({term}):
+        if _field_match_quality(kw, words, stems) >= 1.0:
+            return True
+    return False
+
+
+def _query_term_weights(question: str, resources: list[dict]) -> dict[str, float]:
+    """IDF weight per (non-stop-word) query term, computed over the resources.
+
+    A term no resource contains gets the highest weight: the KB does not
+    cover what the query is about, so results cannot cover it either.
+    """
+    import math
+    terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
+    n = len(resources) or 1
+    weights: dict[str, float] = {}
+    for t in terms:
+        df = sum(1 for r in resources if _term_covered_by(t, *_resource_words(r)))
+        weights[t] = math.log((n + 1) / (df + 0.5))
+    return weights
+
+
+def _weighted_coverage(r: dict, weights: dict[str, float]) -> float:
+    """Share of the query's term weight that this resource covers (0..1)."""
+    total = sum(weights.values())
+    if total <= 0:
+        return 1.0
+    words, stems = _resource_words(r)
+    covered = sum(w for t, w in weights.items() if _term_covered_by(t, words, stems))
+    return covered / total
+
+
 # ── Concept-based graph retrieval ─────────────────────────────────────────────
 
 _concept_index_cache: dict | None = None
@@ -670,17 +748,35 @@ def _load_concept_embeddings() -> dict | None:
         return None
 
 
+EMBED_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# fastembed defaults to a temp dir that is wiped on reboot; keep the model in a
+# stable cache so `setup_mcp.sh --with-embeddings` downloads it once.
+EMBED_CACHE_DIR = os.environ.get(
+    "KB_EMBED_CACHE", str(Path.home() / ".cache" / "kb-fastembed")
+)
+
+
 def _get_embed_model():
-    """Lazy-load the embedding model. Returns None if unavailable."""
+    """Lazy-load the embedding model from the local cache. None if unavailable.
+
+    Never downloads at query time: a missing model or no network would
+    otherwise stall the first query on fastembed's retries.  The model is
+    fetched by `setup_mcp.sh --with-embeddings` (see download_embed_model).
+    """
     global _embed_model_cache, _embed_available
     if _embed_available is False:
         return None
     if _embed_model_cache is not None:
         return _embed_model_cache
+    # Skip fastembed entirely when nothing is cached: it logs errors on a miss.
+    model_short = EMBED_MODEL_NAME.split("/")[-1]
+    if not any(Path(EMBED_CACHE_DIR).glob(f"*{model_short}*")):
+        _embed_available = False
+        return None
     try:
         from fastembed import TextEmbedding
         _embed_model_cache = TextEmbedding(
-            "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+            EMBED_MODEL_NAME, cache_dir=EMBED_CACHE_DIR, local_files_only=True,
         )
         _embed_available = True
         return _embed_model_cache
@@ -689,9 +785,22 @@ def _get_embed_model():
         return None
 
 
+def download_embed_model() -> bool:
+    """Download the embedding model into EMBED_CACHE_DIR (setup time only)."""
+    try:
+        from fastembed import TextEmbedding
+        TextEmbedding(EMBED_MODEL_NAME, cache_dir=EMBED_CACHE_DIR)
+        return True
+    except Exception as exc:  # noqa: BLE001 — report any failure to the user
+        print(f"  embedding model download failed: {exc}", file=sys.stderr)
+        return False
+
+
 def _search_mode() -> str:
-    """Return 'entity-hybrid' if concept embeddings + model available, else 'entity'."""
-    if _load_concept_embeddings() is not None and _embed_available is not False:
+    """'entity-hybrid' only if concept embeddings exist AND the model loads."""
+    if _skip_embeddings:
+        return "entity"
+    if _load_concept_embeddings() is not None and _get_embed_model() is not None:
         return "entity-hybrid"
     return "entity"
 
@@ -831,23 +940,9 @@ def _graph_retrieve(
     broad_threshold = max(total * 0.05, 10)
 
     query_terms = {w for w in _tokenize(question) if w not in _STOP}
-    expanded_by_term: dict[str, set[str]] = {}
-    for qt in query_terms:
-        qt_expanded = _expand_keywords({qt})
-        expanded_by_term[qt] = qt_expanded
-
-    concept_covers_terms: dict[str, set[str]] = {}
-    for conf, cid, cinfo in resolved:
-        labels = cinfo["all_labels"]
-        covered = set()
-        for qt, qt_exp in expanded_by_term.items():
-            if qt_exp & labels:
-                covered.add(qt)
-        concept_covers_terms[cid] = covered
 
     item_scores: dict[int, float] = {}
     item_concepts: dict[int, list[str]] = {}
-    item_covered_terms: dict[int, set[str]] = {}
 
     res_by_id = {r["id"]: r for r in resources}
 
@@ -890,22 +985,10 @@ def _graph_retrieve(
             item_concepts.setdefault(rid, [])
             if concept_label not in item_concepts[rid]:
                 item_concepts[rid].append(concept_label)
-            item_covered_terms.setdefault(rid, set()).update(
-                concept_covers_terms.get(cid, set())
-            )
-
-    if len(query_terms) > 1:
-        for rid in item_scores:
-            covered = item_covered_terms.get(rid, set())
-            coverage = len(covered) / len(query_terms) if query_terms else 1
-            item_scores[rid] *= (coverage ** 1.5) * 2.5
 
     for rid in list(item_scores.keys()):
         if rid in bm25_scores:
-            norm_bm25 = bm25_scores[rid] / bm25_max
-            item_scores[rid] += norm_bm25 * 10.0
-            if norm_bm25 >= 0.5:
-                item_covered_terms.setdefault(rid, set()).update(query_terms)
+            item_scores[rid] += (bm25_scores[rid] / bm25_max) * 10.0
 
     concept_max = max(item_scores.values()) if item_scores else 0
     for rid, bm25_score in bm25_scores.items():
@@ -913,7 +996,15 @@ def _graph_retrieve(
         if rid not in item_scores and norm_bm25 >= 0.3:
             item_scores[rid] = max(norm_bm25 * concept_max * 0.8, norm_bm25 * 10.0)
             item_concepts.setdefault(rid, [])
-            item_covered_terms.setdefault(rid, query_terms.copy())
+
+    # Rarity-weighted coverage: a resource matching only generic terms
+    # ("agent", "MCP", "tool") must not outrank one matching the intent term.
+    if len(query_terms) > 1:
+        weights = _query_term_weights(question, resources)
+        for rid in list(item_scores.keys()):
+            r = res_by_id.get(rid)
+            if r is not None:
+                item_scores[rid] *= _weighted_coverage(r, weights) ** 2 * 2.5
 
     if kind:
         kind_lower = kind.strip().lower()
@@ -1142,11 +1233,16 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         )
 
     top_score = results[0][0]
+    term_weights = _query_term_weights(question, all_resources)
 
-    def _confidence(score: float) -> str:
-        if score >= top_score * 0.7:
+    def _confidence(score: float, r: dict) -> str:
+        # Relative to the top result AND absolute: how much of the query's
+        # (rarity-weighted) terms this resource covers.  Without the absolute
+        # part, the best of a bad lot was always labelled "high".
+        cov = _weighted_coverage(r, term_weights)
+        if score >= top_score * 0.7 and cov >= 0.6:
             return "high"
-        if score >= top_score * 0.4:
+        if score >= top_score * 0.4 and cov >= 0.4:
             return "medium"
         return "low"
 
@@ -1158,7 +1254,7 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         lines.append(f"**Resolved concepts:** {concept_header}\n")
     has_low = False
     for score, m, matched_fields, matched_concepts in results:
-        conf = _confidence(score)
+        conf = _confidence(score, m)
         if conf == "low":
             has_low = True
         kinds_str = f" [{', '.join(m.get('kinds', []))}]" if m.get("kinds") else ""
@@ -1995,9 +2091,16 @@ def _self_test() -> bool:
 
     auto_tagged = sum(1 for r in resources if r.get("auto_tags"))
     print(f"  auto-tagged: {auto_tagged}/{len(resources)}")
+    # Report the mode a real server would use, not the self-test's own
+    # embeddings-off mode.
+    _skip_embeddings = False
     mode = _search_mode()
+    _skip_embeddings = True
     concepts = _build_concept_index(graph, resources)
     print(f"  search_mode: {mode}")
+    if mode == "entity" and _load_concept_embeddings() is not None:
+        print("               (embedding model not in local cache: run "
+              "setup_mcp.sh --with-embeddings for entity-hybrid)")
     print(f"  concepts   : {len(concepts)}")
     print()
 
@@ -2072,6 +2175,8 @@ def _self_test() -> bool:
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         sys.exit(0 if _self_test() else 1)
+    if "--download-embed-model" in sys.argv:
+        sys.exit(0 if download_embed_model() else 1)
 
     transport = os.environ.get("MCP_TRANSPORT", "stdio")
     if transport == "streamable-http":

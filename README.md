@@ -175,6 +175,16 @@ python scripts/build_embeddings.py             # regenerate after graph changes
 The `kb_info` tool and `--self-test` report the active mode:
 `search_mode: entity` (keyword/synonym only) or `entity-hybrid` (+ embeddings).
 
+The model is downloaded once, at setup, into `~/.cache/kb-fastembed`
+(override with `KB_EMBED_CACHE`); setup needs access to huggingface.co.
+The server itself never downloads: if the model is not in the cache it runs
+in `entity` mode and says so, instead of stalling the first query on retries.
+
+Result `confidence` is absolute, not just relative to the top hit: `high`
+needs the result to cover at least 60% of the query's terms weighted by
+rarity, so a query about something the KB lacks (e.g. "secrets leakage in
+coding agents") returns only `low` results rather than a confident wrong one.
+
 ### Recommended agent workflow
 
 1. **`list_tags()`** — call once to get the full tag vocabulary and kinds with counts.

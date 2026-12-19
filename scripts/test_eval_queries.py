@@ -289,3 +289,53 @@ class TestHybridNegativeQueries:
                 f"Query '{query}': expected 0 results but got {len(ids)}: {ids}. "
                 f"{comment}"
             )
+
+
+class TestEntityNaturalLanguage:
+    """Natural-language queries in entity mode (no embeddings)."""
+
+    def test_entity_positive(self, kb, eval_config):
+        kb._skip_embeddings = True
+        try:
+            for case in eval_config.get("entity_positive", []):
+                ids = _top_ids_entity(kb, case["query"], case.get("k", 10))
+                missing = [e for e in case["expected_ids"] if e not in ids]
+                if case.get("any_of"):
+                    missing = [] if len(missing) < len(case["expected_ids"]) else missing
+                assert not missing, (
+                    f"Query '{case['query']}': {missing} not in top-"
+                    f"{case.get('k', 10)} {ids}. {case.get('comment', '')}"
+                )
+        finally:
+            kb._skip_embeddings = False
+
+    def test_weak_match_not_high_confidence(self, kb, eval_config):
+        kb._skip_embeddings = True
+        try:
+            for case in eval_config.get("weak_match", []):
+                out = kb.query_kb(query=case["query"], max_results=10)
+                assert "confidence: high" not in out, (
+                    f"Query '{case['query']}' labelled a result high "
+                    f"confidence:\n{out[:1500]}"
+                )
+        finally:
+            kb._skip_embeddings = False
+
+
+class TestSearchModeHonesty:
+    """search_mode must say 'entity-hybrid' only when the model really loads."""
+
+    def test_mode_is_entity_when_model_unavailable(self, kb, monkeypatch):
+        monkeypatch.setattr(kb, "_get_embed_model", lambda: None)
+        assert kb._search_mode() == "entity"
+
+
+class TestNormalization:
+    def test_stem_inflections_converge(self, kb):
+        for group in (["evaluate", "evaluation", "evaluating"],
+                      ["secure", "security"],
+                      ["protect", "protection"],
+                      ["database", "databases"]):
+            stems = {kb._stem_en(w) for w in group}
+            assert len(stems) == 1, f"{group} -> {stems}"
+
