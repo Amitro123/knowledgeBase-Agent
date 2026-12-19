@@ -19,7 +19,16 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "databases",
+      "deep",
+      "rag retrieval",
+      "retrieval",
+      "vector",
+      "vector databases"
+    ],
+    "kinds": []
   },
   {
     "id": 2,
@@ -41,7 +50,19 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "examples",
+      "framework",
+      "microsoft",
+      "rag retrieval",
+      "retrieval",
+      "time"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 3,
@@ -63,7 +84,13 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agentic",
+      "rag retrieval",
+      "retrieval"
+    ],
+    "kinds": []
   },
   {
     "id": 4,
@@ -85,7 +112,18 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "context",
+      "document",
+      "engineering",
+      "memory",
+      "sessions",
+      "shared"
+    ],
+    "kinds": []
   },
   {
     "id": 5,
@@ -107,7 +145,17 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "context",
+      "implementation",
+      "production",
+      "scratch",
+      "tool"
+    ],
+    "kinds": []
   },
   {
     "id": 6,
@@ -129,7 +177,20 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agent architecture",
+      "agents",
+      "agents context",
+      "architecture",
+      "context",
+      "design",
+      "microsoft",
+      "multi",
+      "multi agent",
+      "reference"
+    ],
+    "kinds": []
   },
   {
     "id": 7,
@@ -151,7 +212,12 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "content",
+      "shared"
+    ],
+    "kinds": []
   },
   {
     "id": 8,
@@ -173,7 +239,14 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "generation",
+      "lead",
+      "resources",
+      "tools"
+    ],
+    "kinds": []
   },
   {
     "id": 9,
@@ -195,7 +268,15 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "connect",
+      "integration",
+      "rag retrieval",
+      "retrieval",
+      "search"
+    ],
+    "kinds": []
   },
   {
     "id": 10,
@@ -217,7 +298,28 @@
     "created": "2025-12-10",
     "added_at": "2025-12-10",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "answers",
+      "architecture",
+      "chatgpt",
+      "generation",
+      "language",
+      "like",
+      "llms",
+      "llms training",
+      "models",
+      "output",
+      "post",
+      "process",
+      "responses",
+      "step",
+      "step step",
+      "training"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 11,
@@ -239,7 +341,28 @@
     "created": "2025-12-10",
     "added_at": "2025-12-10",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "building",
+      "call",
+      "context",
+      "course",
+      "data",
+      "integration",
+      "pipelines",
+      "post",
+      "retrieval",
+      "scratch",
+      "systems",
+      "text",
+      "time"
+    ],
+    "kinds": [
+      "article",
+      "course"
+    ]
   },
   {
     "id": 12,
@@ -261,7 +384,15 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "integration",
+      "llms",
+      "llms training",
+      "models",
+      "training"
+    ],
+    "kinds": []
   },
   {
     "id": 13,
@@ -283,7 +414,17 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "build",
+      "context",
+      "memory"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 14,
@@ -305,7 +446,16 @@
     "created": "2026-06-20",
     "added_at": "2026-06-20",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "building",
+      "llms",
+      "llms training",
+      "processing",
+      "systems",
+      "training"
+    ],
+    "kinds": []
   },
   {
     "id": 15,
@@ -333,7 +483,38 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "פורסם 1 באוקטובר 2026. פרקים: מבוא, יסודות, למה multi-harness, OpenEnv, אימון, מסקנות. כלים: GRPO, Harbor, TRL, OpenEnv. מקור: https://github.com/adithya-s-k/FineEnvs (תחת content/articles/multi-harness-rl). Space על Hugging Face, לא ריפו בפני עצמו."
+    "notes": "פורסם 1 באוקטובר 2026. פרקים: מבוא, יסודות, למה multi-harness, OpenEnv, אימון, מסקנות. כלים: GRPO, Harbor, TRL, OpenEnv. מקור: https://github.com/adithya-s-k/FineEnvs (תחת content/articles/multi-harness-rl). Space על Hugging Face, לא ריפו בפני עצמו.",
+    "auto_tags": [
+      "agent harness",
+      "articles",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "codex opencode",
+      "content",
+      "face",
+      "github",
+      "github com",
+      "guide",
+      "harness",
+      "harnesses",
+      "https",
+      "https github",
+      "hugging",
+      "hugging face",
+      "llms",
+      "llms training",
+      "model",
+      "multi",
+      "opencode",
+      "tools",
+      "training",
+      "אימון",
+      "מודלים"
+    ],
+    "kinds": []
   },
   {
     "id": 16,
@@ -361,7 +542,66 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "18273 stars; MIT license; primary language TypeScript (GitHub API). README says you need a coding agent that can edit files and run commands (Claude Code, Codex, or similar); not a zero-code or prompt-only intro. Also includes one skill (skills/harness-creator) and a shell audit script (tools/audit-harness.sh); the repo itself is the course, not a skill pack or a tool."
+    "notes": "18273 stars; MIT license; primary language TypeScript (GitHub API). README says you need a coding agent that can edit files and run commands (Claude Code, Codex, or similar); not a zero-code or prompt-only intro. Also includes one skill (skills/harness-creator) and a shell audit script (tools/audit-harness.sh); the repo itself is the course, not a skill pack or a tool.",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "audit",
+      "based",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "coding",
+      "coding agent",
+      "commands",
+      "context",
+      "course",
+      "designing",
+      "edit",
+      "engineering",
+      "files",
+      "github",
+      "github api",
+      "includes",
+      "instructions",
+      "language",
+      "language typescript",
+      "learn",
+      "license",
+      "license primary",
+      "pack",
+      "primary",
+      "primary language",
+      "project",
+      "projects",
+      "prompt",
+      "prompts",
+      "rather",
+      "readme",
+      "readme says",
+      "repo",
+      "says",
+      "session",
+      "shell",
+      "similar",
+      "skill",
+      "skills",
+      "stars",
+      "stars mit",
+      "state",
+      "tool",
+      "tools",
+      "typescript",
+      "writing",
+      "zero"
+    ],
+    "kinds": [
+      "course",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 17,
@@ -389,7 +629,52 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "Public GitHub gist by karpathy (id 442a6bf555914893e9891c11519de94f), not a repository. Three layers named in the file: raw sources, the wiki, and a schema (examples given: CLAUDE.md, AGENTS.md). Optional local search tool cited: qmd, which the gist says has a CLI and an MCP server. Related idea cited: Vannevar Bush's Memex (1945). The file says an index can work at moderate scale (about 100 sources and hundreds of pages) without embedding-based RAG."
+    "notes": "Public GitHub gist by karpathy (id 442a6bf555914893e9891c11519de94f), not a repository. Three layers named in the file: raw sources, the wiki, and a schema (examples given: CLAUDE.md, AGENTS.md). Optional local search tool cited: qmd, which the gist says has a CLI and an MCP server. Related idea cited: Vannevar Bush's Memex (1945). The file says an index can work at moderate scale (about 100 sources and hundreds of pages) without embedding-based RAG.",
+    "auto_tags": [
+      "agents",
+      "answers",
+      "back",
+      "based",
+      "claude",
+      "embedding",
+      "every",
+      "examples",
+      "file",
+      "github",
+      "implementation",
+      "index",
+      "instead",
+      "knowledge",
+      "llms",
+      "llms training",
+      "local",
+      "markdown",
+      "mcp server",
+      "operations",
+      "optional",
+      "persistent",
+      "personal",
+      "public",
+      "query",
+      "related",
+      "repository",
+      "says",
+      "schema",
+      "search",
+      "server",
+      "specific",
+      "tool",
+      "training",
+      "useful",
+      "user",
+      "wiki",
+      "without",
+      "work"
+    ],
+    "kinds": [
+      "cli",
+      "mcp-server"
+    ]
   },
   {
     "id": 18,
@@ -411,7 +696,42 @@
     "created": "2026-10-12",
     "added_at": "2026-10-12",
     "date_source": "sheet",
-    "notes": "~4k★, MIT per README badge (no LICENSE detected by GitHub API), Python; uses OpenAI, Anthropic, Google and open-source models"
+    "notes": "~4k★, MIT per README badge (no LICENSE detected by GitHub API), Python; uses OpenAI, Anthropic, Google and open-source models",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "apps",
+      "badge",
+      "code",
+      "collection",
+      "context",
+      "curated",
+      "detected",
+      "engineering",
+      "github",
+      "github api",
+      "google",
+      "license",
+      "models",
+      "multi",
+      "multi agent",
+      "open",
+      "open source",
+      "openai",
+      "per readme",
+      "pipelines",
+      "projects",
+      "python",
+      "readme",
+      "readme badge",
+      "setup",
+      "source",
+      "uses",
+      "workflows"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 19,
@@ -433,7 +753,46 @@
     "created": "2026-10-25",
     "added_at": "2026-10-25",
     "date_source": "sheet",
-    "notes": "Published Sep 22, 2026 (lesson 7 of the free course Building a Coding Agent From Scratch). Takeaways: build your own benchmark, don't trust public leaderboards or model size (his 35B model scored 95% vs 53% for a 120B on his 19 tasks); benchmarks grade the artifact, regression tests grade the trajectory (tool calls, steps); grow the regression suite from repeated production failures (error analysis) with binary pass/fail scores. Uses Opik; Harbor-style design."
+    "notes": "Published Sep 22, 2026 (lesson 7 of the free course Building a Coding Agent From Scratch). Takeaways: build your own benchmark, don't trust public leaderboards or model size (his 35B model scored 95% vs 53% for a 120B on his 19 tasks); benchmarks grade the artifact, regression tests grade the trajectory (tool calls, steps); grow the regression suite from repeated production failures (error analysis) with binary pass/fail scores. Uses Opik; Harbor-style design.",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "analysis",
+      "benchmarks",
+      "binary",
+      "build",
+      "building",
+      "calls",
+      "coding",
+      "coding agent",
+      "context",
+      "course",
+      "custom",
+      "design",
+      "eval",
+      "free",
+      "harness",
+      "hidden",
+      "model",
+      "pass",
+      "plus",
+      "production",
+      "public",
+      "published",
+      "scratch",
+      "steps",
+      "style",
+      "takeaways",
+      "tasks",
+      "tool",
+      "tool calls",
+      "trust",
+      "uses"
+    ],
+    "kinds": [
+      "course",
+      "dataset"
+    ]
   },
   {
     "id": 20,
@@ -455,7 +814,32 @@
     "created": "2026-10-25",
     "added_at": "2026-10-25",
     "date_source": "sheet",
-    "notes": "LinkedIn post, Oct 20, 2026. Takeaways: vector search finds similar info, property graphs (e.g. Neo4j) find connected info, ontologies define what it means; ontologies add inference and validation (RDF facts, OWL rules, SHACL checks); hard part is ongoing business ownership, not tech. Cites ontology work at Grundfos."
+    "notes": "LinkedIn post, Oct 20, 2026. Takeaways: vector search finds similar info, property graphs (e.g. Neo4j) find connected info, ontologies define what it means; ontologies add inference and validation (RDF facts, OWL rules, SHACL checks); hard part is ongoing business ownership, not tech. Cites ontology work at Grundfos.",
+    "auto_tags": [
+      "business",
+      "checks",
+      "data",
+      "graphs",
+      "linkedin",
+      "linkedin post",
+      "ontologies",
+      "ontology",
+      "part",
+      "post",
+      "rag retrieval",
+      "retrieval",
+      "rules",
+      "search",
+      "similar",
+      "takeaways",
+      "tech",
+      "validation",
+      "vector",
+      "work"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 21,
@@ -477,7 +861,37 @@
     "created": "2026-10-25",
     "added_at": "2026-10-25",
     "date_source": "sheet",
-    "notes": "Published Nov 3, 2024 (22 min read), Part 1 of the RAG Systems Course. Free part covers vector DB recap, ANN search, and RAG workflow: chunk, embed, store, embed query, retrieve top-k, re-rank with cross-encoder. Stated aim: build RAG from scratch with Qdrant, LlamaIndex and Ollama. Unverified: partial paywall (rest for paying subscribers)."
+    "notes": "Published Nov 3, 2024 (22 min read), Part 1 of the RAG Systems Course. Free part covers vector DB recap, ANN search, and RAG workflow: chunk, embed, store, embed query, retrieve top-k, re-rank with cross-encoder. Stated aim: build RAG from scratch with Qdrant, LlamaIndex and Ollama. Unverified: partial paywall (rest for paying subscribers).",
+    "auto_tags": [
+      "build",
+      "course",
+      "covers",
+      "cross",
+      "data",
+      "databases",
+      "explaining",
+      "free",
+      "part",
+      "partial",
+      "published",
+      "query",
+      "rag retrieval",
+      "read",
+      "retrieval",
+      "retrieve",
+      "scratch",
+      "search",
+      "step",
+      "step step",
+      "store",
+      "systems",
+      "vector",
+      "vector databases",
+      "workflow"
+    ],
+    "kinds": [
+      "course"
+    ]
   },
   {
     "id": 22,
@@ -499,7 +913,49 @@
     "created": "2026-11-14",
     "added_at": "2026-11-14",
     "date_source": "sheet",
-    "notes": "Published November 13, 2026 on Machine Learning Mastery. Trailing slash removed from the URL. Covers code vs reference-based vs LLM-judge scorers; rubric design, QAG, G-Eval and pairwise judges with Cohen’s kappa calibration; component-level RAG and agent metrics; offline golden sets and online live-traffic evals. Close calls: Tools / MLOps & Evaluation (right subject, but that tab is for tools not articles); Learning / Agents & Context (agents are only one section; a related Decoding AI lesson already sits there). Observability / AI SRE does not fit. Not a repo: no stars or license."
+    "notes": "Published November 13, 2026 on Machine Learning Mastery. Trailing slash removed from the URL. Covers code vs reference-based vs LLM-judge scorers; rubric design, QAG, G-Eval and pairwise judges with Cohen’s kappa calibration; component-level RAG and agent metrics; offline golden sets and online live-traffic evals. Close calls: Tools / MLOps & Evaluation (right subject, but that tab is for tools not articles); Learning / Agents & Context (agents are only one section; a related Decoding AI lesson already sits there). Observability / AI SRE does not fit. Not a repo: no stars or license.",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "already",
+      "applications",
+      "articles",
+      "based",
+      "calls",
+      "calls tools",
+      "close",
+      "close calls",
+      "code",
+      "context",
+      "covers",
+      "design",
+      "designing",
+      "eval",
+      "evaluation",
+      "guide",
+      "level",
+      "license",
+      "live",
+      "llms",
+      "llms training",
+      "machine",
+      "machine learning",
+      "metrics",
+      "mlops",
+      "mlops evaluation",
+      "observability",
+      "published",
+      "reference",
+      "related",
+      "repo",
+      "stars",
+      "stars license",
+      "tools",
+      "training"
+    ],
+    "kinds": [
+      "course"
+    ]
   },
   {
     "id": 23,
@@ -521,7 +977,42 @@
     "created": "2026-12-07",
     "added_at": "2026-12-07",
     "date_source": "sheet",
-    "notes": "Takeaways: (1) graph answers corpus-wide questions (e.g. all tasks assigned to a person) that top-k vector search misses; (2) entity resolution merges name variants via embedding similarity (max_distance 0.30) plus LLM confirmation; (3) incremental: LLM extraction is memoized per meeting section, so edits re-extract only changed parts. Uses CocoIndex 1.1.0 Neo4j API; code: github.com/cocoindex-io/cocoindex/tree/main/examples/meeting_notes_graph_neo4j. Published 2025-12-08, updated 2026-11-05."
+    "notes": "Takeaways: (1) graph answers corpus-wide questions (e.g. all tasks assigned to a person) that top-k vector search misses; (2) entity resolution merges name variants via embedding similarity (max_distance 0.30) plus LLM confirmation; (3) incremental: LLM extraction is memoized per meeting section, so edits re-extract only changed parts. Uses CocoIndex 1.1.0 Neo4j API; code: github.com/cocoindex-io/cocoindex/tree/main/examples/meeting_notes_graph_neo4j. Published 2025-12-08, updated 2026-11-05.",
+    "auto_tags": [
+      "answers",
+      "build",
+      "building",
+      "changed",
+      "code",
+      "embedding",
+      "examples",
+      "extract",
+      "github",
+      "github com",
+      "graph",
+      "knowledge",
+      "knowledge graph",
+      "main",
+      "markdown",
+      "name",
+      "plus",
+      "published",
+      "rag retrieval",
+      "retrieval",
+      "search",
+      "self",
+      "takeaways",
+      "tasks",
+      "tree",
+      "tree main",
+      "tutorial",
+      "uses",
+      "vector"
+    ],
+    "kinds": [
+      "article",
+      "course"
+    ]
   },
   {
     "id": 24,
@@ -543,7 +1034,41 @@
     "created": "2026-12-17",
     "added_at": "2026-12-17",
     "date_source": "sheet",
-    "notes": "Published 2026-12-16. Takeaways: (1) Genie Ontology becomes Unity Ontology inside Unity Catalog, so the same domains, tags and permissions govern both data and context; open-sourced in Unity Catalog OSS, import/export via RDF, OWL, OKF, Ossie. (2) Ontology MCPs and APIs let any agent (Claude, ChatGPT, custom) retrieve governed context and contribute learnings back; OntoRank prioritizes governed definitions over learned snippets. (3) Ontology Manager (GA) is the control plane: domain view, agent-assisted authoring, draft review, health metrics. Claim: context silos are the new data silos."
+    "notes": "Published 2026-12-16. Takeaways: (1) Genie Ontology becomes Unity Ontology inside Unity Catalog, so the same domains, tags and permissions govern both data and context; open-sourced in Unity Catalog OSS, import/export via RDF, OWL, OKF, Ossie. (2) Ontology MCPs and APIs let any agent (Claude, ChatGPT, custom) retrieve governed context and contribute learnings back; OntoRank prioritizes governed definitions over learned snippets. (3) Ontology Manager (GA) is the control plane: domain view, agent-assisted authoring, draft review, health metrics. Claim: context silos are the new data silos.",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "apis",
+      "back",
+      "business",
+      "catalog",
+      "chatgpt",
+      "claude",
+      "context",
+      "control",
+      "custom",
+      "data",
+      "draft",
+      "enterprise",
+      "governed",
+      "layer",
+      "metrics",
+      "ontology",
+      "open",
+      "open source",
+      "permissions",
+      "published",
+      "read",
+      "retrieve",
+      "review",
+      "source",
+      "sourced",
+      "takeaways",
+      "view"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 25,
@@ -565,7 +1090,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "linkedin",
+      "linkedin post",
+      "post"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 26,
@@ -587,7 +1120,15 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "architecture",
+      "stack",
+      "tech"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 27,
@@ -609,7 +1150,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "context",
+      "לסוכני"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 28,
@@ -631,7 +1181,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "face",
+      "hugging",
+      "hugging face",
+      "learn"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 29,
@@ -653,7 +1212,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "guide",
+      "product",
+      "retrieval",
+      "visual"
+    ],
+    "kinds": []
   },
   {
     "id": 30,
@@ -675,7 +1241,17 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "applications",
+      "database",
+      "databases",
+      "managed",
+      "search",
+      "semantic",
+      "vector"
+    ],
+    "kinds": []
   },
   {
     "id": 31,
@@ -697,7 +1273,17 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "build",
+      "frameworks",
+      "frameworks tools",
+      "generation",
+      "langchain",
+      "retrieval",
+      "tools"
+    ],
+    "kinds": []
   },
   {
     "id": 32,
@@ -725,7 +1311,59 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "12771 GitHub stars (stargazers_count). License Apache-2.0 (Apache License 2.0). Primary language Rust. Topics: document-ocr, document-processing, ocr, ocr-recognition, pdf, pdf-parser, text-extraction. Homepage https://developers.llamaindex.ai/liteparse/."
+    "notes": "12771 GitHub stars (stargazers_count). License Apache-2.0 (Apache License 2.0). Primary language Rust. Topics: document-ocr, document-processing, ocr, ocr-recognition, pdf, pdf-parser, text-extraction. Homepage https://developers.llamaindex.ai/liteparse/.",
+    "auto_tags": [
+      "apache",
+      "cloud",
+      "data",
+      "data knowledge",
+      "dependencies",
+      "description",
+      "document",
+      "fast",
+      "frameworks",
+      "frameworks tools",
+      "github",
+      "github description",
+      "github stars",
+      "https",
+      "json",
+      "knowledge",
+      "language",
+      "language rust",
+      "license",
+      "license apache",
+      "license primary",
+      "llms",
+      "local",
+      "markdown",
+      "node",
+      "open",
+      "open source",
+      "outputs",
+      "parsing",
+      "pipelines",
+      "primary",
+      "primary language",
+      "processing",
+      "python",
+      "readme",
+      "readme says",
+      "rust",
+      "says",
+      "source",
+      "standalone",
+      "stars",
+      "text",
+      "tools data",
+      "topics",
+      "typescript",
+      "without"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 33,
@@ -747,7 +1385,35 @@
     "created": "2026-10-11",
     "added_at": "2026-10-11",
     "date_source": "sheet",
-    "notes": "~33.2k★, MIT per README badge (GitHub API: NOASSERTION), Go; v0.8.2; multi-tenant, MCP tools, sandboxed skills"
+    "notes": "~33.2k★, MIT per README badge (GitHub API: NOASSERTION), Go; v0.8.2; multi-tenant, MCP tools, sandboxed skills",
+    "auto_tags": [
+      "auto",
+      "badge",
+      "documents",
+      "frameworks",
+      "frameworks tools",
+      "github",
+      "github api",
+      "hosted",
+      "knowledge",
+      "mcp tools",
+      "multi",
+      "noassertion",
+      "per readme",
+      "platform",
+      "readme",
+      "readme badge",
+      "search",
+      "self",
+      "self hosted",
+      "skills",
+      "tool",
+      "tools",
+      "wiki"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 34,
@@ -769,7 +1435,74 @@
     "created": "2026-11-08",
     "added_at": "2026-11-08",
     "date_source": "sheet",
-    "notes": "13,108 stars (~13.1k); Apache-2.0; Python 3.11+. Install: pip install txtai. Embeddings database combines sparse/dense vector indexes, graph networks and relational storage; SQL search, multimodal indexing, LLM pipelines and workflows, agents based on smolagents, Web/MCP APIs. Runs locally or with container orchestration. Not a fork or archived; last push Nov 2026. Close calls: RAG / Vector Databases (database is core, but framework adds RAG and orchestration); Tools / Data & Knowledge. Related to LangChain and WeKnora already in Frameworks & Tools; liteparse handles document parsing rather than the full retrieval framework. Not installed or run."
+    "notes": "13,108 stars (~13.1k); Apache-2.0; Python 3.11+. Install: pip install txtai. Embeddings database combines sparse/dense vector indexes, graph networks and relational storage; SQL search, multimodal indexing, LLM pipelines and workflows, agents based on smolagents, Web/MCP APIs. Runs locally or with container orchestration. Not a fork or archived; last push Nov 2026. Close calls: RAG / Vector Databases (database is core, but framework adds RAG and orchestration); Tools / Data & Knowledge. Related to LangChain and WeKnora already in Frameworks & Tools; liteparse handles document parsing rather than the full retrieval framework. Not installed or run.",
+    "auto_tags": [
+      "agents",
+      "already",
+      "apache",
+      "apache python",
+      "apis",
+      "applications",
+      "archived",
+      "archived last",
+      "based",
+      "building",
+      "calls",
+      "close",
+      "close calls",
+      "core",
+      "data",
+      "data knowledge",
+      "database",
+      "databases",
+      "document",
+      "embeddings",
+      "fork",
+      "fork archived",
+      "framework",
+      "frameworks",
+      "frameworks tools",
+      "full",
+      "graph",
+      "install",
+      "install pip",
+      "installed",
+      "installed run",
+      "knowledge",
+      "langchain",
+      "language",
+      "last",
+      "last push",
+      "locally",
+      "model",
+      "nov close",
+      "orchestration",
+      "parsing",
+      "pip install",
+      "pipelines",
+      "push",
+      "push nov",
+      "python",
+      "python framework",
+      "python install",
+      "rather",
+      "related",
+      "retrieval",
+      "runs",
+      "search",
+      "semantic",
+      "stars",
+      "stars apache",
+      "tools",
+      "tools data",
+      "vector",
+      "vector databases",
+      "workflows"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 35,
@@ -791,7 +1524,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "context",
+      "memory",
+      "memory context",
+      "store"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 36,
@@ -813,7 +1555,20 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "analysis",
+      "data",
+      "data rag",
+      "llms",
+      "markdown",
+      "pipelines",
+      "related",
+      "text"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 37,
@@ -835,7 +1590,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "building",
+      "code",
+      "driven",
+      "frameworks",
+      "model",
+      "tools"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 38,
@@ -857,7 +1624,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "classic",
+      "library",
+      "optimized"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 39,
@@ -879,7 +1655,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "classic",
+      "models",
+      "production"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 40,
@@ -901,7 +1685,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "based",
+      "classic",
+      "framework",
+      "learning",
+      "tree",
+      "uses"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 41,
@@ -923,7 +1719,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "evaluation",
+      "framework",
+      "infrastructure"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 42,
@@ -945,7 +1750,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "project",
+      "quickly",
+      "utilities"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 43,
@@ -967,7 +1780,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "data",
+      "data rag",
+      "index",
+      "vector"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 44,
@@ -989,7 +1811,20 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "agents agent",
+      "building",
+      "framework",
+      "framework building",
+      "frameworks",
+      "lightweight"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 45,
@@ -1011,7 +1846,20 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "apis",
+      "building",
+      "data",
+      "data rag",
+      "document",
+      "orchestration",
+      "platform",
+      "processing"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 46,
@@ -1033,7 +1881,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "frameworks",
+      "github",
+      "spec"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 47,
@@ -1055,7 +1911,18 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "deep",
+      "frameworks",
+      "learning",
+      "machine",
+      "machine learning"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 48,
@@ -1077,7 +1944,15 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "frameworks",
+      "quality",
+      "tool"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 49,
@@ -1099,7 +1974,17 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "data",
+      "data rag",
+      "embeddings",
+      "tools",
+      "vector"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 50,
@@ -1121,7 +2006,17 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "engine",
+      "infrastructure",
+      "open",
+      "open source",
+      "source"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 51,
@@ -1143,7 +2038,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "frameworks",
+      "tool"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 52,
@@ -1165,7 +2067,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "infrastructure",
+      "platform",
+      "tools"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 53,
@@ -1187,7 +2097,17 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "context",
+      "engineering",
+      "memory",
+      "memory context",
+      "resources"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 54,
@@ -1209,7 +2129,37 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": "~18k stars, Apache-2.0, Python, last commit 2026-11. Framework for on-policy customer-service/CX agents (guidelines, self-checking responses), managed from Claude Code or similar; bring your own model."
+    "notes": "~18k stars, Apache-2.0, Python, last commit 2026-11. Framework for on-policy customer-service/CX agents (guidelines, self-checking responses), managed from Claude Code or similar; bring your own model.",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "apache python",
+      "claude",
+      "claude code",
+      "code",
+      "commit",
+      "framework",
+      "frameworks",
+      "last",
+      "last commit",
+      "library",
+      "managed",
+      "model",
+      "policy",
+      "python",
+      "python last",
+      "responses",
+      "self",
+      "service",
+      "similar",
+      "stars",
+      "stars apache",
+      "testing"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 55,
@@ -1231,7 +2181,18 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "data",
+      "data rag",
+      "fast",
+      "llms",
+      "management",
+      "system"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 56,
@@ -1253,7 +2214,22 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "aware",
+      "building",
+      "context",
+      "framework",
+      "framework building",
+      "memory",
+      "memory context",
+      "powered",
+      "systems"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 57,
@@ -1275,7 +2251,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "frameworks",
+      "projects",
+      "quickly",
+      "template"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 58,
@@ -1297,7 +2282,18 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "data",
+      "data rag",
+      "database",
+      "embedding",
+      "search",
+      "vector"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 59,
@@ -1319,7 +2315,18 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "building",
+      "designing",
+      "learning",
+      "material",
+      "powered",
+      "systems"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 60,
@@ -1341,7 +2348,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "infrastructure",
+      "multi"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 61,
@@ -1363,7 +2377,17 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "engineering",
+      "examples",
+      "learning",
+      "material",
+      "resources"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 62,
@@ -1385,7 +2409,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "building",
+      "data",
+      "data rag",
+      "framework",
+      "framework building",
+      "workflows"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 63,
@@ -1407,7 +2443,15 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "deploy",
+      "infrastructure",
+      "platform"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 64,
@@ -1429,7 +2473,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "building",
+      "infrastructure",
+      "library",
+      "pipelines",
+      "production",
+      "python"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 65,
@@ -1451,7 +2507,18 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agentic",
+      "context",
+      "engine",
+      "framework",
+      "frameworks"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 66,
@@ -1473,7 +2540,18 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "frameworks",
+      "learning",
+      "machine",
+      "machine learning",
+      "resources"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 67,
@@ -1495,7 +2573,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "frameworks",
+      "resources"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 68,
@@ -1517,7 +2602,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "collection",
+      "frameworks",
+      "projects"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 69,
@@ -1539,7 +2633,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "learning",
+      "llms",
+      "material",
+      "scratch"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 70,
@@ -1561,7 +2664,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "gateway",
+      "github",
+      "github com",
+      "https",
+      "https github",
+      "infrastructure",
+      "proxy"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 71,
@@ -1583,7 +2698,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "github",
+      "github com",
+      "https",
+      "https github",
+      "tree",
+      "utilities"
+    ],
+    "kinds": [
+      "course",
+      "repo"
+    ]
   },
   {
     "id": 72,
@@ -1605,7 +2732,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "context",
+      "github",
+      "github com",
+      "https",
+      "https github",
+      "memory",
+      "memory context"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 73,
@@ -1627,7 +2766,23 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "awesome",
+      "github",
+      "github com",
+      "guide",
+      "https",
+      "https github",
+      "learning",
+      "main",
+      "material",
+      "tree",
+      "tree main"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 74,
@@ -1649,7 +2804,20 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "github",
+      "github com",
+      "https",
+      "https github",
+      "library",
+      "python",
+      "utilities"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 75,
@@ -1671,7 +2839,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "frameworks",
+      "skills",
+      "skills agent"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 76,
@@ -1693,7 +2869,24 @@
     "created": "2026-05-02",
     "added_at": "2026-05-02",
     "date_source": "sheet",
-    "notes": "Useful for autonomous coding tasks and research into Claude-style agency."
+    "notes": "Useful for autonomous coding tasks and research into Claude-style agency.",
+    "auto_tags": [
+      "agentic",
+      "claude",
+      "code",
+      "coding",
+      "frameworks",
+      "implementation",
+      "llms",
+      "python",
+      "research",
+      "style",
+      "tasks",
+      "useful"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 77,
@@ -1715,7 +2908,28 @@
     "created": "2026-05-04",
     "added_at": "2026-05-04",
     "date_source": "sheet",
-    "notes": "Useful for fixing RTL/LTR issues in coding projects"
+    "notes": "Useful for fixing RTL/LTR issues in coding projects",
+    "auto_tags": [
+      "claude",
+      "claude code",
+      "code",
+      "coding",
+      "detection",
+      "first",
+      "github",
+      "layer",
+      "projects",
+      "skill",
+      "skill claude",
+      "system",
+      "useful",
+      "utilities",
+      "writing"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 78,
@@ -1737,7 +2951,18 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "data",
+      "data rag",
+      "github",
+      "github com",
+      "https",
+      "https github"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 79,
@@ -1759,7 +2984,32 @@
     "created": "2026-05-23",
     "added_at": "2026-05-23",
     "date_source": "sheet",
-    "notes": "מבנה סוכן AI נייד, תאימות בין-פלטפורמית עם מגוון כלי קידוד AI. רלוונטי לארכיטקטורות סוכנים."
+    "notes": "מבנה סוכן AI נייד, תאימות בין-פלטפורמית עם מגוון כלי קידוד AI. רלוונטי לארכיטקטורות סוכנים.",
+    "auto_tags": [
+      "agent architecture",
+      "agentic",
+      "agents",
+      "architecture",
+      "claude",
+      "claude code",
+      "code",
+      "code cursor",
+      "coding",
+      "compatibility",
+      "cross",
+      "cursor",
+      "data",
+      "data rag",
+      "hermes",
+      "platform",
+      "stack",
+      "tools",
+      "tools claude",
+      "רלוונטי"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 80,
@@ -1781,7 +3031,19 @@
     "created": "2026-05-23",
     "added_at": "2026-05-23",
     "date_source": "sheet",
-    "notes": "מנוע אינקרמנטלי לסוכני AI ארוכי טווח. רלוונטי לבניית מערכות AI מורכבות יותר שצריכות לשמור הקשר ולהסתגל לאורך זמן."
+    "notes": "מנוע אינקרמנטלי לסוכני AI ארוכי טווח. רלוונטי לבניית מערכות AI מורכבות יותר שצריכות לשמור הקשר ולהסתגל לאורך זמן.",
+    "auto_tags": [
+      "agents",
+      "data",
+      "data rag",
+      "engine",
+      "long",
+      "לסוכני",
+      "רלוונטי"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 81,
@@ -1803,7 +3065,18 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "github",
+      "github com",
+      "https",
+      "https github",
+      "utilities"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 82,
@@ -1825,7 +3098,41 @@
     "created": "2026-10-02",
     "added_at": "2026-10-02",
     "date_source": "sheet",
-    "notes": "רכיבים: Console (:3000) + Gateway (:8080, Responses API) + Runner (:8081) בקונטיינר Docker אחד; volume /data למסד, קבצים, secrets ו-workspaces. פרוטוקול: Unified Harness Protocol (UHP) + תאימות OpenAI Responses. צריך: Docker ~4GB דיסק + API key של ספק מודלים. רישיון: Apache-2.0 (Community Edition). אתר: https://harnessrouter.ai/ · שפה: Python · ~2.8k stars."
+    "notes": "רכיבים: Console (:3000) + Gateway (:8080, Responses API) + Runner (:8081) בקונטיינר Docker אחד; volume /data למסד, קבצים, secrets ו-workspaces. פרוטוקול: Unified Harness Protocol (UHP) + תאימות OpenAI Responses. צריך: Docker ~4GB דיסק + API key של ספק מודלים. רישיון: Apache-2.0 (Community Edition). אתר: https://harnessrouter.ai/ · שפה: Python · ~2.8k stars.",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "api key",
+      "claude",
+      "claude code",
+      "code",
+      "codex",
+      "codex claude",
+      "data",
+      "docker",
+      "frameworks",
+      "gateway",
+      "harness",
+      "harnesses",
+      "hermes",
+      "hosted",
+      "https",
+      "language",
+      "language python",
+      "openai",
+      "protocol",
+      "python",
+      "responses",
+      "self",
+      "self hosted",
+      "sessions",
+      "stars",
+      "מודלים",
+      "רישיון"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 83,
@@ -1847,7 +3154,53 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "894 stars; Apache License 2.0; primary language Python. README recommends using a tagged release rather than main; the repository is a read-only mirror and external dependencies have separate license terms."
+    "notes": "894 stars; Apache License 2.0; primary language Python. README recommends using a tagged release rather than main; the repository is a read-only mirror and external dependencies have separate license terms.",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "based",
+      "building",
+      "business",
+      "context",
+      "decisions",
+      "dependencies",
+      "governed",
+      "graphs",
+      "knowledge",
+      "knowledge graphs",
+      "language",
+      "language python",
+      "license",
+      "license primary",
+      "main",
+      "make",
+      "memory",
+      "memory context",
+      "ontologies",
+      "ontology",
+      "open",
+      "open source",
+      "primary",
+      "primary language",
+      "python",
+      "rather",
+      "read",
+      "readme",
+      "release",
+      "repository",
+      "retrieve",
+      "semantic",
+      "separate",
+      "source",
+      "stars",
+      "stars apache",
+      "systems",
+      "tagged",
+      "teams"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 84,
@@ -1869,7 +3222,36 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "~35.7k stars. MIT. TypeScript. Last commit Sep 2026. Best with Claude Code; also Codex, Cursor, OpenCode."
+    "notes": "~35.7k stars. MIT. TypeScript. Last commit Sep 2026. Best with Claude Code; also Codex, Cursor, OpenCode.",
+    "auto_tags": [
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "codex cursor",
+      "coding",
+      "coding agent",
+      "commit",
+      "commit sep",
+      "cursor",
+      "last",
+      "last commit",
+      "lets",
+      "mit typescript",
+      "next",
+      "opencode",
+      "react",
+      "stars",
+      "stars mit",
+      "template",
+      "typescript",
+      "typescript last",
+      "utilities"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 85,
@@ -1891,7 +3273,37 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "633 stars. MIT. Rust. Last commit Oct 2026. Ships as one binary; MCP package name io.github.fabio-rovai/open-ontologies."
+    "notes": "633 stars. MIT. Rust. Last commit Oct 2026. Ships as one binary; MCP package name io.github.fabio-rovai/open-ontologies.",
+    "auto_tags": [
+      "back",
+      "binary",
+      "changes",
+      "commit",
+      "commit oct",
+      "data",
+      "data rag",
+      "github",
+      "last",
+      "last commit",
+      "name",
+      "ontologies",
+      "ontology",
+      "open",
+      "open ontologies",
+      "package",
+      "production",
+      "report",
+      "rust",
+      "rust last",
+      "ships",
+      "stars",
+      "stars mit",
+      "tool"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 86,
@@ -1913,7 +3325,36 @@
     "created": "2026-12-04",
     "added_at": "2026-12-04",
     "date_source": "sheet",
-    "notes": "~133k stars, MIT, last commit Dec 2026. Awesome-list of DESIGN.md files extracted from real sites; drop into a project for agent UI generation. README badge lists 134 files."
+    "notes": "~133k stars, MIT, last commit Dec 2026. Awesome-list of DESIGN.md files extracted from real sites; drop into a project for agent UI generation. README badge lists 134 files.",
+    "auto_tags": [
+      "agents",
+      "awesome",
+      "badge",
+      "coding",
+      "coding agents",
+      "collection",
+      "commit",
+      "commit dec",
+      "curated",
+      "design",
+      "files",
+      "generation",
+      "last",
+      "last commit",
+      "learning",
+      "list",
+      "lists",
+      "material",
+      "project",
+      "readme",
+      "readme badge",
+      "stars",
+      "stars mit",
+      "systems"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 87,
@@ -1935,7 +3376,47 @@
     "created": "2026-12-12",
     "added_at": "2026-12-12",
     "date_source": "sheet",
-    "notes": "~200 stars (195). Apache-2.0. Rust. Last commit Dec 2026 (created Dec 2026, very new). Outputs property graphs/JSON-LD for knowledge graphs, agent memory and RAG; has MCP use. Chapter I of the author's Ontology Trilogy with meta-ontology-lean and auto-ontology-mcp (already in MCP tab)."
+    "notes": "~200 stars (195). Apache-2.0. Rust. Last commit Dec 2026 (created Dec 2026, very new). Outputs property graphs/JSON-LD for knowledge graphs, agent memory and RAG; has MCP use. Chapter I of the author's Ontology Trilogy with meta-ontology-lean and auto-ontology-mcp (already in MCP tab).",
+    "auto_tags": [
+      "agent memory",
+      "already",
+      "anything",
+      "apache",
+      "apache rust",
+      "author",
+      "auto",
+      "auto ontology",
+      "commit",
+      "commit dec",
+      "data",
+      "data rag",
+      "documents",
+      "gogoymh",
+      "graphs",
+      "grounded",
+      "http",
+      "json",
+      "knowledge",
+      "knowledge graphs",
+      "last",
+      "last commit",
+      "lean",
+      "memory",
+      "ontology",
+      "ontology mcp",
+      "outputs",
+      "rust",
+      "rust last",
+      "schema",
+      "service",
+      "stars",
+      "stars apache",
+      "text"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 88,
@@ -1957,7 +3438,38 @@
     "created": "2026-12-12",
     "added_at": "2026-12-12",
     "date_source": "sheet",
-    "notes": "~0 stars (created 2026-12-12), MIT, Lean 4 (no Mathlib), last commit Dec 2026. Part II of the Ontology Trilogy (I: ontology-anything, III: auto-ontology-mcp). Useful for verifying ontology alignment / knowledge-graph mappings between teams with kernel proofs."
+    "notes": "~0 stars (created 2026-12-12), MIT, Lean 4 (no Mathlib), last commit Dec 2026. Part II of the Ontology Trilogy (I: ontology-anything, III: auto-ontology-mcp). Useful for verifying ontology alignment / knowledge-graph mappings between teams with kernel proofs.",
+    "auto_tags": [
+      "anything",
+      "auto",
+      "auto ontology",
+      "checks",
+      "commit",
+      "commit dec",
+      "data",
+      "data rag",
+      "gogoymh",
+      "graph",
+      "knowledge",
+      "knowledge graph",
+      "last",
+      "last commit",
+      "lean",
+      "ontologies",
+      "ontology",
+      "ontology mcp",
+      "part",
+      "reads",
+      "review",
+      "schema",
+      "stars",
+      "teams",
+      "tool",
+      "useful"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 89,
@@ -1979,7 +3491,48 @@
     "created": "2026-12-12",
     "added_at": "2026-12-12",
     "date_source": "sheet",
-    "notes": "~2.4k stars, Apache-2.0 per README (GitHub API shows NOASSERTION), Python, last commit Dec 2026. Install: uv add nooa. Code-as-action REPL, typed I/O with auto-retry; paper arXiv 2607.20709. Useful as an object-oriented alternative to prompt/tool-schema frameworks."
+    "notes": "~2.4k stars, Apache-2.0 per README (GitHub API shows NOASSERTION), Python, last commit Dec 2026. Install: uv add nooa. Code-as-action REPL, typed I/O with auto-retry; paper arXiv 2607.20709. Useful as an object-oriented alternative to prompt/tool-schema frameworks.",
+    "auto_tags": [
+      "agents",
+      "agnostic",
+      "apache",
+      "auto",
+      "class",
+      "code",
+      "commit",
+      "commit dec",
+      "framework",
+      "frameworks",
+      "github",
+      "github api",
+      "install",
+      "labs",
+      "last",
+      "last commit",
+      "model",
+      "noassertion",
+      "nvidia",
+      "per readme",
+      "prompt",
+      "prompts",
+      "python",
+      "python framework",
+      "python last",
+      "readme",
+      "schema",
+      "shows",
+      "stars",
+      "stars apache",
+      "state",
+      "tool",
+      "tools",
+      "typed",
+      "useful"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 90,
@@ -2001,7 +3554,14 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "automation",
+      "generation",
+      "lead",
+      "linkedin"
+    ],
+    "kinds": []
   },
   {
     "id": 91,
@@ -2023,7 +3583,19 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "automation",
+      "browser",
+      "extract",
+      "linkedin",
+      "linkedin post",
+      "post",
+      "template"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 92,
@@ -2045,7 +3617,23 @@
     "created": "2025-12-10",
     "added_at": "2025-12-10",
     "date_source": "sheet",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "company",
+      "end end",
+      "existing",
+      "including",
+      "multi",
+      "network",
+      "operations",
+      "post",
+      "powered",
+      "workflows"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 93,
@@ -2067,7 +3655,19 @@
     "created": "2026-05-04",
     "added_at": "2026-05-04",
     "date_source": "sheet",
-    "notes": "Self-hosted AI agent infrastructure platform"
+    "notes": "Self-hosted AI agent infrastructure platform",
+    "auto_tags": [
+      "agents",
+      "hosted",
+      "infrastructure",
+      "install",
+      "install npx",
+      "orchestration",
+      "platform",
+      "self",
+      "self hosted"
+    ],
+    "kinds": []
   },
   {
     "id": 94,
@@ -2089,7 +3689,33 @@
     "created": "2026-10-07",
     "added_at": "2026-10-07",
     "date_source": "sheet",
-    "notes": "~7.1k stars. Apache-2.0. TypeScript. Last commit Oct 2026. npm package e2e; replays agent steps until the app changes."
+    "notes": "~7.1k stars. Apache-2.0. TypeScript. Last commit Oct 2026. npm package e2e; replays agent steps until the app changes.",
+    "auto_tags": [
+      "apache",
+      "apache typescript",
+      "automation",
+      "browser",
+      "changes",
+      "commit",
+      "commit oct",
+      "end end",
+      "framework",
+      "goal",
+      "language",
+      "last",
+      "last commit",
+      "package",
+      "stars",
+      "stars apache",
+      "steps",
+      "testing",
+      "typescript",
+      "typescript last"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 95,
@@ -2111,7 +3737,33 @@
     "created": "2026-10-10",
     "added_at": "2026-10-10",
     "date_source": "sheet",
-    "notes": "~29.5k★, Apache-2.0, Java; self-host via Docker; AI Copilot + Agent Skills for coding agents; 2.0 release"
+    "notes": "~29.5k★, Apache-2.0, Java; self-host via Docker; AI Copilot + Agent Skills for coding agents; 2.0 release",
+    "auto_tags": [
+      "agent skills",
+      "agents",
+      "apache",
+      "coding",
+      "coding agents",
+      "copilot",
+      "data",
+      "docker",
+      "driven",
+      "infrastructure",
+      "open",
+      "open source",
+      "orchestration",
+      "platform",
+      "plugins",
+      "release",
+      "self",
+      "skills",
+      "source",
+      "workflows",
+      "yaml"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 96,
@@ -2133,7 +3785,27 @@
     "created": "2026-10-10",
     "added_at": "2026-10-10",
     "date_source": "sheet",
-    "notes": "~15.5k★, Apache-2.0, Rust; prebuilt binaries + agent skills; Linux/macOS/Windows"
+    "notes": "~15.5k★, Apache-2.0, Rust; prebuilt binaries + agent skills; Linux/macOS/Windows",
+    "auto_tags": [
+      "agent skills",
+      "agents",
+      "apache",
+      "apache rust",
+      "automation",
+      "browser",
+      "extract",
+      "lightweight",
+      "linux",
+      "macos",
+      "rust",
+      "search",
+      "skills",
+      "windows"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 97,
@@ -2155,7 +3827,28 @@
     "created": "2026-10-13",
     "added_at": "2026-10-13",
     "date_source": "sheet",
-    "notes": "Published Oct 8, 2026. Takeaways: read each source from a stored bookmark, not a fixed time window; report a failed read as unreadable, not a quiet day; mark a post sent only after Slack confirms, then update ledger/bookmarks. Also: read-only creds + per-run spend cap. Reference repo + /claude-api managed-agents-onboard."
+    "notes": "Published Oct 8, 2026. Takeaways: read each source from a stored bookmark, not a fixed time window; report a failed read as unreadable, not a quiet day; mark a post sent only after Slack confirms, then update ledger/bookmarks. Also: read-only creds + per-run spend cap. Reference repo + /claude-api managed-agents-onboard.",
+    "auto_tags": [
+      "agents",
+      "building",
+      "claude",
+      "github",
+      "managed",
+      "post",
+      "published",
+      "read",
+      "reads",
+      "reference",
+      "repo",
+      "report",
+      "sent",
+      "source",
+      "takeaways",
+      "time"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 98,
@@ -2177,7 +3870,21 @@
     "created": "2026-05-02",
     "added_at": "2026-05-02",
     "date_source": "sheet",
-    "notes": "Critical for future MCP integrations with Google Workspace."
+    "notes": "Critical for future MCP integrations with Google Workspace.",
+    "auto_tags": [
+      "config",
+      "context",
+      "google",
+      "guide",
+      "mcp servers",
+      "model",
+      "protocol",
+      "servers",
+      "setup"
+    ],
+    "kinds": [
+      "mcp-server"
+    ]
   },
   {
     "id": 99,
@@ -2205,7 +3912,45 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "31394 GitHub stars. License Apache-2.0. Language Python. Install with pip install graphiti-core. README also includes an MCP server. Zep temporal knowledge graph for agents, not a RAG guide."
+    "notes": "31394 GitHub stars. License Apache-2.0. Language Python. Install with pip install graphiti-core. README also includes an MCP server. Zep temporal knowledge graph for agents, not a RAG guide.",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "aware",
+      "building",
+      "core",
+      "framework",
+      "framework building",
+      "github",
+      "github stars",
+      "graph",
+      "graphs",
+      "guide",
+      "includes",
+      "install",
+      "install pip",
+      "knowledge",
+      "knowledge graph",
+      "knowledge graphs",
+      "language",
+      "language python",
+      "license",
+      "license apache",
+      "mcp server",
+      "pip install",
+      "python",
+      "python install",
+      "readme",
+      "server",
+      "servers",
+      "stars",
+      "stars license"
+    ],
+    "kinds": [
+      "library",
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 100,
@@ -2227,7 +3972,27 @@
     "created": "2026-05-23",
     "added_at": "2026-05-23",
     "date_source": "sheet",
-    "notes": "כלי CLI אוניברסלי ל-MCP. תומך בסשנים מתמשכים, משימות, פלט JSON למצב קוד וסנדבוקס ל-AI."
+    "notes": "כלי CLI אוניברסלי ל-MCP. תומך בסשנים מתמשכים, משימות, פלט JSON למצב קוד וסנדבוקס ל-AI.",
+    "auto_tags": [
+      "apps",
+      "client",
+      "clients",
+      "code",
+      "http",
+      "json",
+      "mode",
+      "output",
+      "persistent",
+      "proxy",
+      "sessions",
+      "supports",
+      "tasks"
+    ],
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 101,
@@ -2255,7 +4020,41 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "~2.1k stars, MIT. Start with npm create skybridge@latest, or npx skills add alpic-ai/skybridge -s skybridge. Docs at https://docs.skybridge.tech. Deploy on Alpic or any Node host."
+    "notes": "~2.1k stars, MIT. Start with npm create skybridge@latest, or npx skills add alpic-ai/skybridge -s skybridge. Docs at https://docs.skybridge.tech. Deploy on Alpic or any Node host.",
+    "auto_tags": [
+      "apps",
+      "chatgpt",
+      "claude",
+      "clients",
+      "deploy",
+      "docs",
+      "docs https",
+      "framework",
+      "full",
+      "https",
+      "latest",
+      "local",
+      "node",
+      "npx skills",
+      "react",
+      "runs",
+      "skills add",
+      "stack",
+      "stars",
+      "stars mit",
+      "start",
+      "tech",
+      "tools",
+      "typescript",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "library",
+      "mcp-server",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 102,
@@ -2283,7 +4082,53 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "29,955 stars. License: GPL-3.0-or-later for the Serena application and MIT for SolidLSP (src/solidlsp); GitHub reports the repo license as Other. Language: Python. Install with uv (`uv tool install -p 3.13 serena-agent`), then connect the client to the Serena MCP server."
+    "notes": "29,955 stars. License: GPL-3.0-or-later for the Serena application and MIT for SolidLSP (src/solidlsp); GitHub reports the repo license as Other. Language: Python. Install with uv (`uv tool install -p 3.13 serena-agent`), then connect the client to the Serena MCP server.",
+    "auto_tags": [
+      "agents",
+      "claude",
+      "claude code",
+      "client",
+      "clients",
+      "code",
+      "code codex",
+      "codex",
+      "codex cursor",
+      "coding",
+      "coding agents",
+      "connect",
+      "cursor",
+      "developer",
+      "github",
+      "http",
+      "install",
+      "install tool",
+      "language",
+      "language python",
+      "level",
+      "license",
+      "license language",
+      "like",
+      "mcp server",
+      "python",
+      "python install",
+      "repo",
+      "reports",
+      "retrieval",
+      "runs",
+      "semantic",
+      "server",
+      "servers",
+      "stars",
+      "stars license",
+      "symbol",
+      "tool",
+      "tool install",
+      "toolkit"
+    ],
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 103,
@@ -2305,7 +4150,36 @@
     "created": "2026-10-08",
     "added_at": "2026-10-08",
     "date_source": "sheet",
-    "notes": "~20.6k★, MIT, TypeScript; npx rea-agents setup; supports Claude Code, Codex, Cursor, Gemini CLI"
+    "notes": "~20.6k★, MIT, TypeScript; npx rea-agents setup; supports Claude Code, Codex, Cursor, Gemini CLI",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "codex cursor",
+      "coding",
+      "coding agents",
+      "cursor",
+      "electron",
+      "gemini",
+      "gemini cli",
+      "locally",
+      "mcp server",
+      "mit typescript",
+      "server",
+      "servers",
+      "setup",
+      "supports",
+      "typescript"
+    ],
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 104,
@@ -2327,7 +4201,27 @@
     "created": "2026-10-10",
     "added_at": "2026-10-10",
     "date_source": "sheet",
-    "notes": "~3.2k★, Apache-2.0, Go; npm i -g graphjin / brew / Docker; Postgres, MySQL, MongoDB, Snowflake, BigQuery and more"
+    "notes": "~3.2k★, Apache-2.0, Go; npm i -g graphjin / brew / Docker; Postgres, MySQL, MongoDB, Snowflake, BigQuery and more",
+    "auto_tags": [
+      "access",
+      "agents",
+      "apache",
+      "brew",
+      "code",
+      "database",
+      "databases",
+      "docker",
+      "files",
+      "governed",
+      "mcp server",
+      "postgres",
+      "server",
+      "servers"
+    ],
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 105,
@@ -2349,7 +4243,30 @@
     "created": "2026-10-12",
     "added_at": "2026-10-12",
     "date_source": "sheet",
-    "notes": "~1k★ (973), Apache-2.0, Go; install via install.sh then agentmesh-node join/run; OIDC identity, A2A, NAT relays"
+    "notes": "~1k★ (973), Apache-2.0, Go; install via install.sh then agentmesh-node join/run; OIDC identity, A2A, NAT relays",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "google",
+      "identity",
+      "install",
+      "locally",
+      "mcp server",
+      "models",
+      "network",
+      "node",
+      "openai",
+      "server",
+      "servers",
+      "tools",
+      "trust",
+      "zero",
+      "zero trust"
+    ],
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 106,
@@ -2371,7 +4288,74 @@
     "created": "2026-11-08",
     "added_at": "2026-11-08",
     "date_source": "sheet",
-    "notes": "149 stars; Apache-2.0; Python 3.12+. Run documented: uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp; stdio or streamable HTTP. Based on NVIDIA Auto Ontology's semantic layer, but delegates language work to the MCP client's model; no separate LLM API key. Schema profiling, relationship/SQL validation, read-only SQL execution; sourced records, concepts and full-text passages, Obsidian export. Not a GitHub fork; last push Nov 2026. Distinct from NVIDIA/auto-ontology already in Tools / Data & Knowledge; that row was not moved or changed. Close call: Tools / Data & Knowledge, but this project's primary delivery is an MCP server. Not installed or run."
+    "notes": "149 stars; Apache-2.0; Python 3.12+. Run documented: uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp; stdio or streamable HTTP. Based on NVIDIA Auto Ontology's semantic layer, but delegates language work to the MCP client's model; no separate LLM API key. Schema profiling, relationship/SQL validation, read-only SQL execution; sourced records, concepts and full-text passages, Obsidian export. Not a GitHub fork; last push Nov 2026. Distinct from NVIDIA/auto-ontology already in Tools / Data & Knowledge; that row was not moved or changed. Close call: Tools / Data & Knowledge, but this project's primary delivery is an MCP server. Not installed or run.",
+    "auto_tags": [
+      "already",
+      "apache",
+      "apache python",
+      "api key",
+      "auto",
+      "auto ontology",
+      "based",
+      "call",
+      "changed",
+      "client",
+      "close",
+      "close call",
+      "data",
+      "data knowledge",
+      "database",
+      "deterministic",
+      "fork",
+      "full",
+      "github",
+      "github com",
+      "gogoymh",
+      "http",
+      "https",
+      "https github",
+      "installed",
+      "installed run",
+      "knowledge",
+      "language",
+      "last",
+      "last push",
+      "layer",
+      "local",
+      "mcp server",
+      "model",
+      "nvidia",
+      "ontology",
+      "ontology mcp",
+      "operations",
+      "personal",
+      "primary",
+      "project",
+      "push",
+      "push nov",
+      "python",
+      "read",
+      "records",
+      "schema",
+      "semantic",
+      "separate",
+      "server",
+      "servers",
+      "sourced",
+      "sqlite",
+      "stars",
+      "stars apache",
+      "tasks",
+      "text",
+      "tools",
+      "tools data",
+      "validation",
+      "work"
+    ],
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 107,
@@ -2393,7 +4377,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "apps",
+      "build",
+      "developer",
+      "python"
+    ],
+    "kinds": []
   },
   {
     "id": 108,
@@ -2415,7 +4406,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "code"
+    ],
+    "kinds": []
   },
   {
     "id": 109,
@@ -2437,7 +4435,15 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "evaluation",
+      "mlops",
+      "mlops evaluation",
+      "model",
+      "אימון"
+    ],
+    "kinds": []
   },
   {
     "id": 110,
@@ -2459,7 +4465,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "build"
+    ],
+    "kinds": []
   },
   {
     "id": 111,
@@ -2481,7 +4494,13 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "build",
+      "chatgpt",
+      "scratch"
+    ],
+    "kinds": []
   },
   {
     "id": 112,
@@ -2503,7 +4522,14 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "documents"
+    ],
+    "kinds": []
   },
   {
     "id": 113,
@@ -2525,7 +4551,14 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "build",
+      "guide"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 114,
@@ -2547,7 +4580,17 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "embedding",
+      "evaluation",
+      "mlops",
+      "mlops evaluation",
+      "text"
+    ],
+    "kinds": [
+      "dataset"
+    ]
   },
   {
     "id": 115,
@@ -2569,7 +4612,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "data",
+      "data knowledge",
+      "extract",
+      "knowledge",
+      "relevant"
+    ],
+    "kinds": []
   },
   {
     "id": 116,
@@ -2591,7 +4642,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "data",
+      "data knowledge",
+      "knowledge",
+      "management",
+      "powered"
+    ],
+    "kinds": []
   },
   {
     "id": 117,
@@ -2613,7 +4672,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "evaluation",
+      "mlops",
+      "mlops evaluation",
+      "observability",
+      "operations",
+      "platform"
+    ],
+    "kinds": []
   },
   {
     "id": 118,
@@ -2635,7 +4703,15 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "chat",
+      "development"
+    ],
+    "kinds": []
   },
   {
     "id": 119,
@@ -2657,7 +4733,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "evaluation",
+      "mlops",
+      "mlops evaluation",
+      "models",
+      "state",
+      "tech"
+    ],
+    "kinds": []
   },
   {
     "id": 120,
@@ -2679,7 +4764,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "build",
+      "deploy",
+      "evaluation",
+      "llms",
+      "mlops",
+      "mlops evaluation"
+    ],
+    "kinds": []
   },
   {
     "id": 121,
@@ -2701,7 +4795,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "https",
+      "https www"
+    ],
+    "kinds": []
   },
   {
     "id": 122,
@@ -2723,7 +4825,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "specific",
+      "tasks"
+    ],
+    "kinds": []
   },
   {
     "id": 123,
@@ -2745,7 +4855,11 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "developer"
+    ],
+    "kinds": []
   },
   {
     "id": 124,
@@ -2767,7 +4881,16 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "docs",
+      "evaluation",
+      "https",
+      "latest",
+      "mlops",
+      "mlops evaluation"
+    ],
+    "kinds": []
   },
   {
     "id": 125,
@@ -2789,7 +4912,17 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "github",
+      "github com",
+      "guide",
+      "https",
+      "https github"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 126,
@@ -2811,7 +4944,15 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "https",
+      "https www"
+    ],
+    "kinds": []
   },
   {
     "id": 127,
@@ -2833,7 +4974,33 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "pip install laya. Checkpoints: laya (אנגלית, ModernBERT), laya-multilingual (mmBERT, עד 8192), laya-typed-decisions. אקסטרות: serve (HTTP תואם Jev), mcp, langchain, onnx. אימון RLCD. Docs: https://nandhakishorm.github.io/laya/ · מודל: https://huggingface.co/convaiinnovations/laya · רישיון Apache-2.0 · Python 3.10+ וגם laya-ts."
+    "notes": "pip install laya. Checkpoints: laya (אנגלית, ModernBERT), laya-multilingual (mmBERT, עד 8192), laya-typed-decisions. אקסטרות: serve (HTTP תואם Jev), mcp, langchain, onnx. אימון RLCD. Docs: https://nandhakishorm.github.io/laya/ · מודל: https://huggingface.co/convaiinnovations/laya · רישיון Apache-2.0 · Python 3.10+ וגם laya-ts.",
+    "auto_tags": [
+      "apache",
+      "apache python",
+      "decisions",
+      "developer",
+      "docs",
+      "docs https",
+      "github",
+      "http",
+      "https",
+      "install",
+      "langchain",
+      "language",
+      "model",
+      "pass",
+      "pip install",
+      "python",
+      "score",
+      "system",
+      "typed",
+      "אימון",
+      "רישיון"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 128,
@@ -2855,7 +5022,21 @@
     "created": "2026-09-23",
     "added_at": "2026-09-23",
     "date_source": "sheet",
-    "notes": "קובץ HTML אחד + vendor. אתר: https://codeflow-five.vercel.app/ · גם תיקיית markdown/Obsidian וגם ניתוח תיקייה מקומית. טוקן GitHub נשאר בזיכרון הדפדפן. רישיון MIT. הגיע מפוסט של Farid's AI Empire (23/09): https://www.facebook.com/share/p/1BynKpZ46F/"
+    "notes": "קובץ HTML אחד + vendor. אתר: https://codeflow-five.vercel.app/ · גם תיקיית markdown/Obsidian וגם ניתוח תיקייה מקומית. טוקן GitHub נשאר בזיכרון הדפדפן. רישיון MIT. הגיע מפוסט של Farid's AI Empire (23/09): https://www.facebook.com/share/p/1BynKpZ46F/",
+    "auto_tags": [
+      "developer",
+      "github",
+      "html",
+      "https",
+      "https www",
+      "markdown",
+      "memory",
+      "vercel",
+      "רישיון"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 129,
@@ -2883,7 +5064,49 @@
     "created": "2026-07-12",
     "added_at": "2026-07-12",
     "date_source": "sheet",
-    "notes": "OpenAI. 33787 GitHub stars. Apache-2.0. JavaScript. In Claude Code: /plugin marketplace add openai/codex-plugin-cc, then /plugin install codex@openai-codex, /reload-plugins, and /codex:setup. Needs Node.js 18.18+ and a ChatGPT subscription or API key. Caveat: the optional review gate can loop Claude and Codex and drain usage limits quickly."
+    "notes": "OpenAI. 33787 GitHub stars. Apache-2.0. JavaScript. In Claude Code: /plugin marketplace add openai/codex-plugin-cc, then /plugin install codex@openai-codex, /reload-plugins, and /codex:setup. Needs Node.js 18.18+ and a ChatGPT subscription or API key. Caveat: the optional review gate can loop Claude and Codex and drain usage limits quickly.",
+    "auto_tags": [
+      "apache",
+      "apache javascript",
+      "api key",
+      "caveat",
+      "chatgpt",
+      "claude codex",
+      "code",
+      "code plugin",
+      "codex",
+      "codex cli",
+      "codex plugin",
+      "developer",
+      "github",
+      "github stars",
+      "install",
+      "javascript",
+      "local",
+      "loop",
+      "marketplace",
+      "marketplace add",
+      "needs",
+      "node",
+      "openai",
+      "optional",
+      "plugin",
+      "plugin install",
+      "plugin marketplace",
+      "plugins",
+      "quickly",
+      "review",
+      "runs",
+      "setup",
+      "stars",
+      "stars apache",
+      "tasks",
+      "tools claude"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 130,
@@ -2905,7 +5128,34 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "23291 GitHub stars. License Apache-2.0. Primary language TypeScript. Install with curl -fsSL https://bend-lang.com/install.sh | sh. README says Bend 1 programs and HVM do not carry over."
+    "notes": "23291 GitHub stars. License Apache-2.0. Primary language TypeScript. Install with curl -fsSL https://bend-lang.com/install.sh | sh. README says Bend 1 programs and HVM do not carry over.",
+    "auto_tags": [
+      "apache",
+      "curl",
+      "developer",
+      "fast",
+      "github",
+      "github stars",
+      "https",
+      "install",
+      "install curl",
+      "language",
+      "language typescript",
+      "license",
+      "license apache",
+      "primary",
+      "primary language",
+      "readme",
+      "readme says",
+      "says",
+      "stars",
+      "stars license",
+      "typescript",
+      "uses"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 131,
@@ -2927,7 +5177,40 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "6,723 stars; license Server Side Public License v1; language Rust. It uses the Redis protocol (GRAPH.QUERY); the README quick start is a Docker image on ports 6379 and 3000."
+    "notes": "6,723 stars; license Server Side Public License v1; language Rust. It uses the Redis protocol (GRAPH.QUERY); the README quick start is a Docker image on ports 6379 and 3000.",
+    "auto_tags": [
+      "data",
+      "data knowledge",
+      "database",
+      "docker",
+      "fast",
+      "goal",
+      "graph",
+      "graphrag",
+      "graphs",
+      "knowledge",
+      "knowledge graph",
+      "language",
+      "language rust",
+      "license",
+      "license language",
+      "llms",
+      "multi",
+      "protocol",
+      "public",
+      "query",
+      "readme",
+      "runs",
+      "rust",
+      "server",
+      "stars",
+      "stars license",
+      "start",
+      "uses"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 132,
@@ -2955,7 +5238,59 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "123488 GitHub stars. License Apache-2.0. Language Python. Install with `uv tool install graphifyy` then `graphify install` to register the skill; code parsing stays local with tree-sitter."
+    "notes": "123488 GitHub stars. License Apache-2.0. Language Python. Install with `uv tool install graphifyy` then `graphify install` to register the skill; code parsing stays local with tree-sitter.",
+    "auto_tags": [
+      "apache",
+      "claude",
+      "claude code",
+      "code",
+      "code cursor",
+      "codebase",
+      "codex",
+      "cursor",
+      "data",
+      "data knowledge",
+      "deterministic",
+      "docs",
+      "edges",
+      "gemini",
+      "gemini cli",
+      "github",
+      "github stars",
+      "graph",
+      "graphify",
+      "install",
+      "install tool",
+      "knowledge",
+      "knowledge graph",
+      "labs",
+      "language",
+      "language python",
+      "libraries",
+      "license",
+      "license apache",
+      "local",
+      "parsing",
+      "plus",
+      "python",
+      "python install",
+      "query",
+      "ships",
+      "skill",
+      "skill claude",
+      "stars",
+      "stars license",
+      "store",
+      "tool",
+      "tool install",
+      "tree",
+      "vector"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 133,
@@ -2977,7 +5312,32 @@
     "created": "2026-10-04",
     "added_at": "2026-10-04",
     "date_source": "sheet",
-    "notes": "5 stars, Apache-2.0, TypeScript. Unsure links wait for a person instead of entering the graph. Uses the local tev1 model via Ollama."
+    "notes": "5 stars, Apache-2.0, TypeScript. Unsure links wait for a person instead of entering the graph. Uses the local tev1 model via Ollama.",
+    "auto_tags": [
+      "apache",
+      "apache typescript",
+      "data",
+      "data knowledge",
+      "decision",
+      "decision model",
+      "graph",
+      "instead",
+      "knowledge",
+      "knowledge graph",
+      "links",
+      "local",
+      "markdown",
+      "model",
+      "ontology",
+      "stars",
+      "stars apache",
+      "turns",
+      "typescript",
+      "uses"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 134,
@@ -2999,7 +5359,37 @@
     "created": "2026-10-27",
     "added_at": "2026-10-27",
     "date_source": "sheet",
-    "notes": "Site openlakeforge.dev; repo github.com/OpenLakeForge/openlakeforge (~46★, Apache-2.0, Python, alpha v0.5.0-alpha.1). Install: uv tool install openlakeforge. Assembles dlt/Floe/Iceberg/Polaris/dbt/Trino/Dagster/OpenMetadata/Superset. Batch-first, not streaming; not a managed SaaS."
+    "notes": "Site openlakeforge.dev; repo github.com/OpenLakeForge/openlakeforge (~46★, Apache-2.0, Python, alpha v0.5.0-alpha.1). Install: uv tool install openlakeforge. Assembles dlt/Floe/Iceberg/Polaris/dbt/Trino/Dagster/OpenMetadata/Superset. Batch-first, not streaming; not a managed SaaS.",
+    "auto_tags": [
+      "apache",
+      "apache python",
+      "data",
+      "data knowledge",
+      "first",
+      "github",
+      "github com",
+      "hosted",
+      "install",
+      "install tool",
+      "knowledge",
+      "local",
+      "managed",
+      "open",
+      "open source",
+      "python",
+      "repo",
+      "self",
+      "self hosted",
+      "site",
+      "small",
+      "source",
+      "teams",
+      "tool",
+      "tool install"
+    ],
+    "kinds": [
+      "cli"
+    ]
   },
   {
     "id": 135,
@@ -3021,7 +5411,40 @@
     "created": "2026-10-27",
     "added_at": "2026-10-27",
     "date_source": "sheet",
-    "notes": "Commercial product by BAND (CEO Arick Goomanovsky, CTO Vlad Luzin). Free to start on macOS/Windows/Linux; Free $0 (personal non-commercial, up to 20 agents, 2-week retention), Pro $17.99/mo, Enterprise custom. Not open source — distinct from unrelated MIT repo band-app/band (getband.app)."
+    "notes": "Commercial product by BAND (CEO Arick Goomanovsky, CTO Vlad Luzin). Free to start on macOS/Windows/Linux; Free $0 (personal non-commercial, up to 20 agents, 2-week retention), Pro $17.99/mo, Enterprise custom. Not open source — distinct from unrelated MIT repo band-app/band (getband.app).",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "coding",
+      "coding agents",
+      "copilot",
+      "custom",
+      "desktop",
+      "desktop app",
+      "enterprise",
+      "free",
+      "linux",
+      "local",
+      "macos",
+      "managed",
+      "open",
+      "open source",
+      "opencode",
+      "personal",
+      "product",
+      "repo",
+      "shared",
+      "source",
+      "start",
+      "windows"
+    ],
+    "kinds": []
   },
   {
     "id": 136,
@@ -3043,7 +5466,42 @@
     "created": "2026-10-27",
     "added_at": "2026-10-27",
     "date_source": "sheet",
-    "notes": "~270★ (271), Apache-2.0, Python; Helm or Docker Compose; Postgres+pgvector; uses NVIDIA NIM for LLM/embed/rerank; not accepting external contributions; related: open-ontologies, Bharath ontology post, AWS context-ontology-accelerator"
+    "notes": "~270★ (271), Apache-2.0, Python; Helm or Docker Compose; Postgres+pgvector; uses NVIDIA NIM for LLM/embed/rerank; not accepting external contributions; related: open-ontologies, Bharath ontology post, AWS context-ontology-accelerator",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "apache python",
+      "auto",
+      "auto ontology",
+      "builds",
+      "catalog",
+      "context",
+      "data",
+      "data knowledge",
+      "docker",
+      "enterprise",
+      "framework",
+      "grounded",
+      "knowledge",
+      "nvidia",
+      "ontologies",
+      "ontology",
+      "open",
+      "open ontologies",
+      "post",
+      "postgres",
+      "python",
+      "python framework",
+      "related",
+      "semantic",
+      "uses"
+    ],
+    "kinds": [
+      "article",
+      "cli",
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 137,
@@ -3065,7 +5523,37 @@
     "created": "2026-10-27",
     "added_at": "2026-10-27",
     "date_source": "sheet",
-    "notes": "~9k★ (8989), MIT, Go; install: curl -fsSL .../docs/install.sh | sh; works with Claude, Codex, Grok, Copilot, Cursor and other agents; safe fixes auto-applied, rest escalated; macOS/Linux/Windows"
+    "notes": "~9k★ (8989), MIT, Go; install: curl -fsSL .../docs/install.sh | sh; works with Claude, Codex, Grok, Copilot, Cursor and other agents; safe fixes auto-applied, rest escalated; macOS/Linux/Windows",
+    "auto_tags": [
+      "agents",
+      "auto",
+      "checks",
+      "claude",
+      "claude codex",
+      "codex",
+      "copilot",
+      "curl",
+      "cursor",
+      "developer",
+      "docs",
+      "grok",
+      "install",
+      "install curl",
+      "linux",
+      "local",
+      "macos",
+      "pass",
+      "proxy",
+      "push",
+      "review",
+      "runs",
+      "test",
+      "windows",
+      "works"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 138,
@@ -3087,7 +5575,49 @@
     "created": "2026-10-28",
     "added_at": "2026-10-28",
     "date_source": "sheet",
-    "notes": "~88.6k★ (88644), MIT, TypeScript; Claude Code plugin, also Codex, Cursor, Copilot, Gemini CLI, OpenCode; /understand-knowledge for Karpathy-style wikis; live demo at understand-anything.com; repo moved from Lum1104/Understand-Anything (not a fork)"
+    "notes": "~88.6k★ (88644), MIT, TypeScript; Claude Code plugin, also Codex, Cursor, Copilot, Gemini CLI, OpenCode; /understand-knowledge for Karpathy-style wikis; live demo at understand-anything.com; repo moved from Lum1104/Understand-Anything (not a fork)",
+    "auto_tags": [
+      "agent plugin",
+      "anything",
+      "builds",
+      "claude",
+      "claude code",
+      "code",
+      "code plugin",
+      "codebase",
+      "codex",
+      "codex cursor",
+      "coding",
+      "coding agent",
+      "copilot",
+      "cursor",
+      "dashboard",
+      "data",
+      "data knowledge",
+      "demo",
+      "fork",
+      "gemini",
+      "gemini cli",
+      "graph",
+      "interactive",
+      "knowledge",
+      "knowledge graph",
+      "live",
+      "mit typescript",
+      "opencode",
+      "plugin",
+      "repo",
+      "search",
+      "style",
+      "typescript",
+      "understand",
+      "understand anything",
+      "wiki"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 139,
@@ -3109,7 +5639,51 @@
     "created": "2026-10-28",
     "added_at": "2026-10-28",
     "date_source": "sheet",
-    "notes": "~370★, Apache-2.0, Rust; brew install graphicle-ai/tap/graphicle then graphicle setup; no API key, account or telemetry; Claude Code, Codex, Cursor, VS Code, any MCP client; Windows preview; overlaps Graphify (has a migrate-from-Graphify guide) and Understand-Anything"
+    "notes": "~370★, Apache-2.0, Rust; brew install graphicle-ai/tap/graphicle then graphicle setup; no API key, account or telemetry; Claude Code, Codex, Cursor, VS Code, any MCP client; Windows preview; overlaps Graphify (has a migrate-from-Graphify guide) and Understand-Anything",
+    "auto_tags": [
+      "agents",
+      "anything",
+      "apache",
+      "apache rust",
+      "api key",
+      "brew",
+      "builds",
+      "claude",
+      "claude code",
+      "client",
+      "code",
+      "code codex",
+      "codex",
+      "codex cursor",
+      "coding",
+      "coding agents",
+      "cursor",
+      "data",
+      "data knowledge",
+      "decisions",
+      "docs",
+      "file",
+      "graph",
+      "graphify",
+      "guide",
+      "install",
+      "knowledge",
+      "line",
+      "local",
+      "memory",
+      "past",
+      "plus",
+      "rust",
+      "sessions",
+      "setup",
+      "tool",
+      "understand",
+      "understand anything",
+      "windows"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 140,
@@ -3131,7 +5705,49 @@
     "created": "2026-11-02",
     "added_at": "2026-11-02",
     "date_source": "sheet",
-    "notes": "5 stars, MIT, TypeScript, very new (Nov 2026). Run: npx @kgdiff/cli before.ttl after.ttl -o report.html --open; browser playground, nothing uploaded. Aimed at reviewing graph changes made by GraphRAG pipelines, agent memories and ontology assistants. Complements open-ontologies / auto-ontology (they build/change ontologies; kgdiff reviews the diff). Close call: RAG / Frameworks & Tools."
+    "notes": "5 stars, MIT, TypeScript, very new (Nov 2026). Run: npx @kgdiff/cli before.ttl after.ttl -o report.html --open; browser playground, nothing uploaded. Aimed at reviewing graph changes made by GraphRAG pipelines, agent memories and ontology assistants. Complements open-ontologies / auto-ontology (they build/change ontologies; kgdiff reviews the diff). Close call: RAG / Frameworks & Tools.",
+    "auto_tags": [
+      "auto",
+      "auto ontology",
+      "browser",
+      "build",
+      "call",
+      "changes",
+      "close",
+      "close call",
+      "data",
+      "data knowledge",
+      "frameworks",
+      "frameworks tools",
+      "graph",
+      "graphrag",
+      "graphs",
+      "html",
+      "json",
+      "knowledge",
+      "knowledge graphs",
+      "like",
+      "mit typescript",
+      "ontologies",
+      "ontology",
+      "open",
+      "open ontologies",
+      "pipelines",
+      "report",
+      "review",
+      "semantic",
+      "stable",
+      "stars",
+      "stars mit",
+      "tool",
+      "tools data",
+      "typescript",
+      "visual"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 141,
@@ -3153,7 +5769,48 @@
     "created": "2026-11-04",
     "added_at": "2026-11-04",
     "date_source": "sheet",
-    "notes": "~7.6k stars, ODbL-1.0 (open data license), JavaScript. v1: 9 subjects (Math 581, Science 576, English 339...), DAG edges tagged hard/soft with a reason, mastery evidence per topic, alignment to NGSS, Common Core, UK National Curriculum, Ontario, Australian v9; 1,049 teaching-research records (partial). JSON Schemas in schema/. Interactive 3D view: withmarble.com/curriculum. A dataset, not software. Close calls: Learning tab (holds articles/guides, not datasets); Repos in github / Learning Material."
+    "notes": "~7.6k stars, ODbL-1.0 (open data license), JavaScript. v1: 9 subjects (Math 581, Science 576, English 339...), DAG edges tagged hard/soft with a reason, mastery evidence per topic, alignment to NGSS, Common Core, UK National Curriculum, Ontario, Australian v9; 1,049 teaching-research records (partial). JSON Schemas in schema/. Interactive 3D view: withmarble.com/curriculum. A dataset, not software. Close calls: Learning tab (holds articles/guides, not datasets); Repos in github / Learning Material.",
+    "auto_tags": [
+      "articles",
+      "calls",
+      "close",
+      "close calls",
+      "core",
+      "data",
+      "data knowledge",
+      "edges",
+      "github",
+      "guides",
+      "interactive",
+      "javascript",
+      "json",
+      "knowledge",
+      "learn",
+      "learning",
+      "learning material",
+      "license",
+      "material",
+      "open",
+      "partial",
+      "primary",
+      "records",
+      "repos",
+      "repos github",
+      "research",
+      "schema",
+      "skill",
+      "software",
+      "stars",
+      "tagged",
+      "topic",
+      "topics",
+      "view"
+    ],
+    "kinds": [
+      "dataset",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 142,
@@ -3175,7 +5832,44 @@
     "created": "2026-11-06",
     "added_at": "2026-11-06",
     "date_source": "sheet",
-    "notes": "37 stars, MIT, TypeScript. Works via Claude Code hooks while you work. Commands include cogit why and cogit open (local map UI). Demo: erensrtky.github.io/cogit/demo/. README distinguishes it from agent memory, token savers, code maps, orchestrators. Close calls: Claude / Claude Code; Memory / Agent Memory (they say it is not agent memory)."
+    "notes": "37 stars, MIT, TypeScript. Works via Claude Code hooks while you work. Commands include cogit why and cogit open (local map UI). Demo: erensrtky.github.io/cogit/demo/. README distinguishes it from agent memory, token savers, code maps, orchestrators. Close calls: Claude / Claude Code; Memory / Agent Memory (they say it is not agent memory).",
+    "auto_tags": [
+      "agent memory",
+      "calls",
+      "claude",
+      "claude code",
+      "close",
+      "close calls",
+      "code",
+      "code plugin",
+      "commands",
+      "commit",
+      "decisions",
+      "demo",
+      "developer",
+      "github",
+      "hooks",
+      "line",
+      "links",
+      "local",
+      "maps",
+      "memory",
+      "mit typescript",
+      "open",
+      "plugin",
+      "readme",
+      "records",
+      "stars",
+      "stars mit",
+      "token",
+      "typescript",
+      "while",
+      "work",
+      "works"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 143,
@@ -3197,7 +5891,48 @@
     "created": "2026-11-06",
     "added_at": "2026-11-06",
     "date_source": "sheet",
-    "notes": "~7.8k stars, MIT, Python 3.12+. BYO agent: Codex, Claude Code, Hermes, nanobot, DeepSeek Harness, WorkBuddy, Grok Bot. Components: Online Policy Learning, Agent Workspaces, RSI Arena (tests learning, not one-shot score). Goal: better next moves, fewer wasted tokens. Close calls: Harness / Agent Harness; Tools / MLOps & Evaluation (RSI Arena)."
+    "notes": "~7.8k stars, MIT, Python 3.12+. BYO agent: Codex, Claude Code, Hermes, nanobot, DeepSeek Harness, WorkBuddy, Grok Bot. Components: Online Policy Learning, Agent Workspaces, RSI Arena (tests learning, not one-shot score). Goal: better next moves, fewer wasted tokens. Close calls: Harness / Agent Harness; Tools / MLOps & Evaluation (RSI Arena).",
+    "auto_tags": [
+      "agent harness",
+      "agents",
+      "apps",
+      "apps agents",
+      "calls",
+      "calls harness",
+      "claude",
+      "claude code",
+      "close",
+      "close calls",
+      "code",
+      "codex",
+      "codex claude",
+      "coding",
+      "coding agents",
+      "evaluation",
+      "goal",
+      "grok",
+      "guides",
+      "harness",
+      "harness agent",
+      "hermes",
+      "learning",
+      "mit python",
+      "mlops",
+      "mlops evaluation",
+      "model",
+      "next",
+      "past",
+      "policy",
+      "python",
+      "score",
+      "stars",
+      "stars mit",
+      "tokens",
+      "while"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 144,
@@ -3219,7 +5954,66 @@
     "created": "2026-11-07",
     "added_at": "2026-11-07",
     "date_source": "sheet",
-    "notes": "20 stars; MIT; TypeScript; Next.js 16, React 19, three.js 0.187. Not a fork or archived. Last push Nov 2026. README explicitly says demo uses invented data; buttons send nothing and no backend services run in demo. Includes build guidance and reference backend for a private Vercel-based version; this integration was not tested. Local run documented: npm ci; npm run dev (Node 20+). Not installed or executed. Close calls: Observability (dashboard, but not tracing/SRE); Harness (not an agent runtime); Skills / Workflows & Apps (includes build skill, but main artifact is dashboard). Related: BAND Desktop, though that coordinates agents whereas this is a simulated visual control center. Tracking parameter fbclid removed."
+    "notes": "20 stars; MIT; TypeScript; Next.js 16, React 19, three.js 0.187. Not a fork or archived. Last push Nov 2026. README explicitly says demo uses invented data; buttons send nothing and no backend services run in demo. Includes build guidance and reference backend for a private Vercel-based version; this integration was not tested. Local run documented: npm ci; npm run dev (Node 20+). Not installed or executed. Close calls: Observability (dashboard, but not tracing/SRE); Harness (not an agent runtime); Skills / Workflows & Apps (includes build skill, but main artifact is dashboard). Related: BAND Desktop, though that coordinates agents whereas this is a simulated visual control center. Tracking parameter fbclid removed.",
+    "auto_tags": [
+      "agents",
+      "apps",
+      "apps agents",
+      "archived",
+      "archived last",
+      "based",
+      "build",
+      "calls",
+      "close",
+      "close calls",
+      "control",
+      "dashboard",
+      "data",
+      "demo",
+      "desktop",
+      "fork",
+      "fork archived",
+      "grok",
+      "harness",
+      "harness agent",
+      "includes",
+      "installed",
+      "integration",
+      "last",
+      "last push",
+      "local",
+      "main",
+      "mit typescript",
+      "next",
+      "node",
+      "observability",
+      "push",
+      "push nov",
+      "react",
+      "readme",
+      "reference",
+      "related",
+      "runtime",
+      "says",
+      "skill",
+      "skills",
+      "skills workflows",
+      "stars",
+      "stars mit",
+      "tasks",
+      "teams",
+      "typescript",
+      "uses",
+      "vercel",
+      "version",
+      "visual",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 145,
@@ -3241,7 +6035,58 @@
     "created": "2026-11-09",
     "added_at": "2026-11-09",
     "date_source": "sheet",
-    "notes": "6,777 stars (~6.8k); Apache-2.0; Java. Java library or standalone web server; road routing plus GTFS public transit, isochrones and GPX snap-to-road. This is geographic routing, not a knowledge graph, RAG or AI framework. README links stable 11.1 web JAR; documents Java 25+ and launch with java -D\"dw.graphhopper.datareader.file=berlin-latest.osm.pbf\" -jar graphhopper*.jar server config-example.yml after obtaining config and OSM data. Maven embedding: com.graphhopper:graphhopper-core. Separate commercial Directions API offers hosted APIs. Not a fork or archived; last push Nov 2026. Closest existing topic: Tools / Developer Tools, as an embeddable library/server; fallback Repos in github / Dev Utilities considered, but Tools fits. Not installed or run."
+    "notes": "6,777 stars (~6.8k); Apache-2.0; Java. Java library or standalone web server; road routing plus GTFS public transit, isochrones and GPX snap-to-road. This is geographic routing, not a knowledge graph, RAG or AI framework. README links stable 11.1 web JAR; documents Java 25+ and launch with java -D\"dw.graphhopper.datareader.file=berlin-latest.osm.pbf\" -jar graphhopper*.jar server config-example.yml after obtaining config and OSM data. Maven embedding: com.graphhopper:graphhopper-core. Separate commercial Directions API offers hosted APIs. Not a fork or archived; last push Nov 2026. Closest existing topic: Tools / Developer Tools, as an embeddable library/server; fallback Repos in github / Dev Utilities considered, but Tools fits. Not installed or run.",
+    "auto_tags": [
+      "apache",
+      "apis",
+      "archived",
+      "archived last",
+      "config",
+      "core",
+      "data",
+      "dev utilities",
+      "developer",
+      "documents",
+      "embedding",
+      "engine",
+      "existing",
+      "file",
+      "fork",
+      "fork archived",
+      "framework",
+      "github",
+      "graph",
+      "hosted",
+      "installed",
+      "installed run",
+      "instructions",
+      "knowledge",
+      "knowledge graph",
+      "last",
+      "last push",
+      "latest",
+      "library",
+      "links",
+      "plus",
+      "public",
+      "push",
+      "push nov",
+      "readme",
+      "repos",
+      "repos github",
+      "separate",
+      "server",
+      "stable",
+      "standalone",
+      "stars",
+      "stars apache",
+      "topic",
+      "utilities"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 146,
@@ -3263,7 +6108,78 @@
     "created": "2026-11-11",
     "added_at": "2026-11-11",
     "date_source": "sheet",
-    "notes": "3,488 stars (~3.5k); MIT; JavaScript; version 0.7.3; Node 18+; zero npm dependencies. Install: claude plugin marketplace add haydenschmitty/floorplan && claude plugin install floorplan@floorplan (also Codex plugin). Demo: haydenschmitty.github.io/floorplan-demo/. Claude or Codex names parts; local scan matches imports and frontend-to-backend requests, including across repos. Writes a local floorplan/ folder (not committed). Also draws a dashed blueprint from a PRD. README compares it with Understand-Anything and Archify. Not a fork or archived; last push Nov 2026. Close call: Developer Tools (it is a coding-agent plugin); Data & Knowledge chosen because it is a codebase map, next to Understand-Anything, Graphify and Graphicle. Not installed or run."
+    "notes": "3,488 stars (~3.5k); MIT; JavaScript; version 0.7.3; Node 18+; zero npm dependencies. Install: claude plugin marketplace add haydenschmitty/floorplan && claude plugin install floorplan@floorplan (also Codex plugin). Demo: haydenschmitty.github.io/floorplan-demo/. Claude or Codex names parts; local scan matches imports and frontend-to-backend requests, including across repos. Writes a local floorplan/ folder (not committed). Also draws a dashed blueprint from a PRD. README compares it with Understand-Anything and Archify. Not a fork or archived; last push Nov 2026. Close call: Developer Tools (it is a coding-agent plugin); Data & Knowledge chosen because it is a codebase map, next to Understand-Anything, Graphify and Graphicle. Not installed or run.",
+    "auto_tags": [
+      "agent plugin",
+      "anything",
+      "archived",
+      "archived last",
+      "because",
+      "call",
+      "check",
+      "chosen",
+      "chosen because",
+      "claude",
+      "claude code",
+      "claude codex",
+      "claude plugin",
+      "close",
+      "close call",
+      "code",
+      "code codex",
+      "codebase",
+      "codex",
+      "codex plugin",
+      "coding",
+      "coding agent",
+      "data",
+      "data knowledge",
+      "demo",
+      "dependencies",
+      "developer",
+      "developer tools",
+      "draws",
+      "files",
+      "fork",
+      "fork archived",
+      "github",
+      "graphify",
+      "including",
+      "install",
+      "install claude",
+      "installed",
+      "installed run",
+      "interactive",
+      "javascript",
+      "knowledge",
+      "last",
+      "last push",
+      "local",
+      "marketplace",
+      "marketplace add",
+      "mit javascript",
+      "next",
+      "node",
+      "nov close",
+      "plain",
+      "plugin",
+      "plugin install",
+      "plugin marketplace",
+      "push",
+      "push nov",
+      "readme",
+      "repos",
+      "scan",
+      "stars",
+      "stars mit",
+      "understand",
+      "understand anything",
+      "version",
+      "zero"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 147,
@@ -3285,7 +6201,23 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "agent skills",
+      "face",
+      "hugging",
+      "hugging face",
+      "libraries",
+      "llms",
+      "repository",
+      "skill",
+      "skills agent",
+      "tool"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 148,
@@ -3307,7 +6239,40 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "~1.4k stars. התקנה: curl install.sh | bash, או הרחבה של Azure Developer CLI (azd waza). פקודות: init, new skill, run, check, compare, grade, adversarial, tokens. Executor ברירת מחדל: GitHub Copilot CLI (copilot-sdk). Docs: https://microsoft.github.io/waza/. שפה: Go (החל מ-v0.4; Python ישן עד v0.3.2)."
+    "notes": "~1.4k stars. התקנה: curl install.sh | bash, או הרחבה של Azure Developer CLI (azd waza). פקודות: init, new skill, run, check, compare, grade, adversarial, tokens. Executor ברירת מחדל: GitHub Copilot CLI (copilot-sdk). Docs: https://microsoft.github.io/waza/. שפה: Go (החל מ-v0.4; Python ישן עד v0.3.2).",
+    "auto_tags": [
+      "agent skills",
+      "bash",
+      "benchmarks",
+      "check",
+      "copilot",
+      "copilot cli",
+      "curl",
+      "curl install",
+      "developer",
+      "docs",
+      "docs https",
+      "eval",
+      "github",
+      "github copilot",
+      "https",
+      "install",
+      "language",
+      "microsoft",
+      "microsoft github",
+      "python",
+      "quality",
+      "skill",
+      "stars",
+      "tokens",
+      "מודלים"
+    ],
+    "kinds": [
+      "cli",
+      "library",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 149,
@@ -3335,7 +6300,35 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "~18k stars. מאמר: https://arxiv.org/abs/2605.23904 · עמוד: https://microsoft.github.io/SkillOpt/ · pip install skillopt. עובד מול chat, Codex CLI ו-Claude Code. v0.2 כולל SkillOpt-Sleep (אבולוציה לילית). רישיון MIT. Python 3.10+."
+    "notes": "~18k stars. מאמר: https://arxiv.org/abs/2605.23904 · עמוד: https://microsoft.github.io/SkillOpt/ · pip install skillopt. עובד מול chat, Codex CLI ו-Claude Code. v0.2 כולל SkillOpt-Sleep (אבולוציה לילית). רישיון MIT. Python 3.10+.",
+    "auto_tags": [
+      "chat",
+      "claude",
+      "claude code",
+      "code",
+      "codex",
+      "codex cli",
+      "github",
+      "https",
+      "install",
+      "microsoft",
+      "microsoft github",
+      "mit python",
+      "model",
+      "pip install",
+      "python",
+      "quality",
+      "research",
+      "skill",
+      "stars",
+      "validation",
+      "רישיון"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 150,
@@ -3363,7 +6356,51 @@
     "created": "2026-07-10",
     "added_at": "2026-07-10",
     "date_source": "sheet",
-    "notes": "NVIDIA. 19156 GitHub stars. Apache-2.0. Python 3.12+. Install with uv tool install git+https://github.com/NVIDIA/skillspector.git (add the [mcp] extra for skillspector mcp) or Docker via make docker-build. Caveat: semantic analysis needs a configured LLM provider; static-only scans use --no-llm, and install pulls extra third-party open-source packages."
+    "notes": "NVIDIA. 19156 GitHub stars. Apache-2.0. Python 3.12+. Install with uv tool install git+https://github.com/NVIDIA/skillspector.git (add the [mcp] extra for skillspector mcp) or Docker via make docker-build. Caveat: semantic analysis needs a configured LLM provider; static-only scans use --no-llm, and install pulls extra third-party open-source packages.",
+    "auto_tags": [
+      "agent skills",
+      "analysis",
+      "apache",
+      "apache python",
+      "build",
+      "caveat",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "data",
+      "docker",
+      "github",
+      "github com",
+      "github stars",
+      "https",
+      "https github",
+      "install",
+      "install tool",
+      "make",
+      "needs",
+      "nvidia",
+      "open",
+      "open source",
+      "packages",
+      "prompt",
+      "python",
+      "python install",
+      "quality",
+      "semantic",
+      "skill",
+      "source",
+      "stars",
+      "stars apache",
+      "tool",
+      "tool install"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 151,
@@ -3391,7 +6428,42 @@
     "created": "2026-07-10",
     "added_at": "2026-07-10",
     "date_source": "sheet",
-    "notes": "Matt Pocock. 274864 GitHub stars. MIT. Shell. Install with claude plugins install mattpocock-skills, or copy editable files with npx skills@latest add mattpocock/skills, then run /setup-matt-pocock-skills once per repo. Caveat: installing both the plugin and skills.sh duplicates every skill; the plugin bundle is read-only and updates when the author ships."
+    "notes": "Matt Pocock. 274864 GitHub stars. MIT. Shell. Install with claude plugins install mattpocock-skills, or copy editable files with npx skills@latest add mattpocock/skills, then run /setup-matt-pocock-skills once per repo. Caveat: installing both the plugin and skills.sh duplicates every skill; the plugin bundle is read-only and updates when the author ships.",
+    "auto_tags": [
+      "agent skills",
+      "author",
+      "caveat",
+      "code",
+      "code plugin",
+      "coding",
+      "coding agent",
+      "every",
+      "files",
+      "github",
+      "github stars",
+      "install",
+      "install claude",
+      "latest",
+      "libraries",
+      "npx skills",
+      "pack",
+      "plugin",
+      "plugins",
+      "read",
+      "repo",
+      "setup",
+      "shell",
+      "ships",
+      "skill",
+      "skills add",
+      "small",
+      "stars",
+      "stars mit"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 152,
@@ -3419,7 +6491,50 @@
     "created": "2026-07-12",
     "added_at": "2026-07-12",
     "date_source": "sheet",
-    "notes": "romiluz13. 10 GitHub stars. MIT. TypeScript. Clone the repo and run ./scripts/install.sh. Needs Pi 0.84.1+, pi-prompt-template-model 0.12.0, Node via mise, npm, git, jq, and gitleaks. Caveat: the GitHub description still says 10 packages and 59 skills, while the README lists 12 npm packages and a catalog of 88+ skills; it is a Pi config, not a standalone agent."
+    "notes": "romiluz13. 10 GitHub stars. MIT. TypeScript. Clone the repo and run ./scripts/install.sh. Needs Pi 0.84.1+, pi-prompt-template-model 0.12.0, Node via mise, npm, git, jq, and gitleaks. Caveat: the GitHub description still says 10 packages and 59 skills, while the README lists 12 npm packages and a catalog of 88+ skills; it is a Pi config, not a standalone agent.",
+    "auto_tags": [
+      "apps",
+      "auto",
+      "catalog",
+      "caveat",
+      "coding",
+      "coding agent",
+      "config",
+      "description",
+      "github",
+      "github description",
+      "github stars",
+      "install",
+      "layer",
+      "lists",
+      "machine",
+      "mit typescript",
+      "model",
+      "needs",
+      "node",
+      "packages",
+      "pinned",
+      "prompt",
+      "readme",
+      "repo",
+      "says",
+      "skill",
+      "standalone",
+      "stars",
+      "stars mit",
+      "template",
+      "typed",
+      "typescript",
+      "while",
+      "work",
+      "workflow",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 153,
@@ -3441,7 +6556,35 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "~3.8k stars. MIT. Python. Last commit Sep 2026. Not archived."
+    "notes": "~3.8k stars. MIT. Python. Last commit Sep 2026. Not archived.",
+    "auto_tags": [
+      "archived",
+      "claude",
+      "codex",
+      "codex claude",
+      "commit",
+      "commit sep",
+      "last",
+      "last commit",
+      "libraries",
+      "linkedin",
+      "markdown",
+      "mit python",
+      "public",
+      "python",
+      "python last",
+      "research",
+      "skill",
+      "stars",
+      "stars mit",
+      "toolkit",
+      "workflows",
+      "writing"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 154,
@@ -3463,7 +6606,33 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "Specific skill file in anthropics/skills (~180k stars), not the whole repo. Claude API and Claude Code configs. Last parent push Oct 2026."
+    "notes": "Specific skill file in anthropics/skills (~180k stars), not the whole repo. Claude API and Claude Code configs. Last parent push Oct 2026.",
+    "auto_tags": [
+      "agent skill",
+      "audit",
+      "claude",
+      "claude code",
+      "code",
+      "file",
+      "instructions",
+      "last",
+      "parent",
+      "prompt",
+      "prompts",
+      "push",
+      "quality",
+      "repo",
+      "report",
+      "skill",
+      "skills agent",
+      "specific",
+      "stars",
+      "whole"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 155,
@@ -3485,7 +6654,39 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "~33.7k stars. MIT. Python. Last commit Sep 2026. Supports PDF, EPUB, DOCX, MD, and more."
+    "notes": "~33.7k stars. MIT. Python. Last commit Sep 2026. Supports PDF, EPUB, DOCX, MD, and more.",
+    "auto_tags": [
+      "agent skill",
+      "agents",
+      "claude",
+      "claude code",
+      "code",
+      "coding",
+      "coding agents",
+      "commit",
+      "commit sep",
+      "copilot",
+      "copilot cli",
+      "document",
+      "last",
+      "last commit",
+      "libraries",
+      "mit python",
+      "python",
+      "python last",
+      "similar",
+      "skill",
+      "skill claude",
+      "stars",
+      "stars mit",
+      "supports",
+      "turns"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 156,
@@ -3507,7 +6708,43 @@
     "created": "2026-10-27",
     "added_at": "2026-10-27",
     "date_source": "sheet",
-    "notes": "~5.3k★ (5268), MIT, TypeScript/Electron; macOS primary, Windows 11 too; install from latest release commit-pinned command; needs GitHub Copilot access; targets Scout, Copilot Cowork, Copilot Studio"
+    "notes": "~5.3k★ (5268), MIT, TypeScript/Electron; macOS primary, Windows 11 too; install from latest release commit-pinned command; needs GitHub Copilot access; targets Scout, Copilot Cowork, Copilot Studio",
+    "auto_tags": [
+      "access",
+      "apps",
+      "automation",
+      "commit",
+      "copilot",
+      "copilot cli",
+      "desktop",
+      "desktop app",
+      "electron",
+      "github",
+      "github copilot",
+      "install",
+      "latest",
+      "macos",
+      "microsoft",
+      "mit typescript",
+      "needs",
+      "pinned",
+      "primary",
+      "records",
+      "release",
+      "session",
+      "skill",
+      "steps",
+      "typescript",
+      "windows",
+      "work",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 157,
@@ -3529,7 +6766,41 @@
     "created": "2026-10-30",
     "added_at": "2026-10-30",
     "date_source": "sheet",
-    "notes": "~53.8k★ (53840), MIT, JavaScript (validators); install: npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit; seed of Cloudflare's vulnerability-discovery harness; attack-class guides incl. AI/LLM, supply chain, cloud; verdicts confirmed / needs_validation / rejected; runs are additive"
+    "notes": "~53.8k★ (53840), MIT, JavaScript (validators); install: npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit; seed of Cloudflare's vulnerability-discovery harness; attack-class guides incl. AI/LLM, supply chain, cloud; verdicts confirmed / needs_validation / rejected; runs are additive",
+    "auto_tags": [
+      "agent skill",
+      "agents",
+      "audit",
+      "class",
+      "cloud",
+      "codebase",
+      "coding",
+      "coding agent",
+      "github",
+      "github com",
+      "guides",
+      "harness",
+      "https",
+      "https github",
+      "install",
+      "install npx",
+      "javascript",
+      "libraries",
+      "mit javascript",
+      "npx skills",
+      "reports",
+      "runs",
+      "schema",
+      "security",
+      "skill",
+      "skill security",
+      "skill skill",
+      "skills add"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 158,
@@ -3551,7 +6822,48 @@
     "created": "2026-10-31",
     "added_at": "2026-10-31",
     "date_source": "sheet",
-    "notes": "~5.6k stars. No license file, no language detected (single SKILL.md). Based on poteto-mode/pstack. Companion tools: unclebob/crapper (CRAP<10), dryer (duplication<0.8), mutator (mutation testing), uml-viewer. Install: copy SKILL.md to ~/.claude/skills/ub-mode/ (or .cursor/.grok), run /ub-mode. Last commit Oct 2026. Close call: Skill Quality / Harness."
+    "notes": "~5.6k stars. No license file, no language detected (single SKILL.md). Based on poteto-mode/pstack. Companion tools: unclebob/crapper (CRAP<10), dryer (duplication<0.8), mutator (mutation testing), uml-viewer. Install: copy SKILL.md to ~/.claude/skills/ub-mode/ (or .cursor/.grok), run /ub-mode. Last commit Oct 2026. Close call: Skill Quality / Harness.",
+    "auto_tags": [
+      "agent skill",
+      "based",
+      "call",
+      "claude",
+      "close",
+      "close call",
+      "coding",
+      "coding agent",
+      "commit",
+      "commit oct",
+      "cursor",
+      "detected",
+      "deterministic",
+      "engineering",
+      "file",
+      "grok",
+      "harness",
+      "install",
+      "language",
+      "language detected",
+      "last",
+      "last commit",
+      "libraries",
+      "license",
+      "mode",
+      "quality",
+      "score",
+      "skill",
+      "skill claude",
+      "skill quality",
+      "small",
+      "stars",
+      "stars license",
+      "testing",
+      "tools"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 159,
@@ -3573,7 +6885,59 @@
     "created": "2026-11-03",
     "added_at": "2026-11-03",
     "date_source": "sheet",
-    "notes": "~10.7k stars, Apache-2.0, Python. Skills: egm-brainstorm -> concepts_brief.md, egm-draft -> design_draft.md, egm-review. Install: claude plugin marketplace add google/elephant-goldfish-model && claude plugin install egm@egm (also Codex, Antigravity agy). Site egm.dev. Says thousands of Google engineers use it. Close calls: Skill Libraries; Harness / Agent Workflow. Related: mattpocock/skills (specs/grill), auto-pi."
+    "notes": "~10.7k stars, Apache-2.0, Python. Skills: egm-brainstorm -> concepts_brief.md, egm-draft -> design_draft.md, egm-review. Install: claude plugin marketplace add google/elephant-goldfish-model && claude plugin install egm@egm (also Codex, Antigravity agy). Site egm.dev. Says thousands of Google engineers use it. Close calls: Skill Libraries; Harness / Agent Workflow. Related: mattpocock/skills (specs/grill), auto-pi.",
+    "auto_tags": [
+      "agent plugin",
+      "agent workflow",
+      "apache",
+      "apache python",
+      "apps",
+      "auto",
+      "calls",
+      "claude",
+      "claude plugin",
+      "close",
+      "close calls",
+      "codex",
+      "coding",
+      "coding agent",
+      "context",
+      "deep",
+      "design",
+      "draft",
+      "driven",
+      "google",
+      "harness",
+      "harness agent",
+      "hidden",
+      "install",
+      "install claude",
+      "libraries",
+      "marketplace",
+      "marketplace add",
+      "model",
+      "plugin",
+      "plugin install",
+      "plugin marketplace",
+      "python",
+      "related",
+      "review",
+      "says",
+      "site",
+      "skill",
+      "skill libraries",
+      "spec",
+      "stars",
+      "stars apache",
+      "workflow",
+      "workflows",
+      "workflows apps",
+      "zero"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 160,
@@ -3595,7 +6959,60 @@
     "created": "2026-11-05",
     "added_at": "2026-11-05",
     "date_source": "sheet",
-    "notes": "~5.7k stars, MIT-0, TypeScript. Version 2.11.3. One core runs in Claude Code, Kiro CLI/IDE, Codex CLI, Cursor, opencode, GitHub Copilot. Install: curl install.sh | sh then aidlc config --harness <name>; invoke /aidlc (Codex: $aidlc). Close calls: Harness / Agent Workflow (it configures many harnesses); Skill Libraries."
+    "notes": "~5.7k stars, MIT-0, TypeScript. Version 2.11.3. One core runs in Claude Code, Kiro CLI/IDE, Codex CLI, Cursor, opencode, GitHub Copilot. Install: curl install.sh | sh then aidlc config --harness <name>; invoke /aidlc (Codex: $aidlc). Close calls: Harness / Agent Workflow (it configures many harnesses); Skill Libraries.",
+    "auto_tags": [
+      "agent workflow",
+      "agents",
+      "apps",
+      "calls",
+      "calls harness",
+      "claude",
+      "claude code",
+      "close",
+      "close calls",
+      "code",
+      "codex",
+      "codex cli",
+      "coding",
+      "coding agents",
+      "config",
+      "copilot",
+      "core",
+      "curl",
+      "curl install",
+      "cursor",
+      "development",
+      "driven",
+      "github",
+      "github copilot",
+      "harness",
+      "harness agent",
+      "harnesses",
+      "install",
+      "install curl",
+      "labs",
+      "libraries",
+      "mit typescript",
+      "name",
+      "opencode",
+      "runs",
+      "skill",
+      "skill libraries",
+      "software",
+      "stars",
+      "stars mit",
+      "structured",
+      "typescript",
+      "version",
+      "workflow",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 161,
@@ -3617,7 +7034,74 @@
     "created": "2026-11-11",
     "added_at": "2026-11-11",
     "date_source": "sheet",
-    "notes": "Parent repo caldoai/skills: 1,107 stars (~1.1k), MIT, no language detected (markdown skills pack). Not a fork or archived; last push Nov 2026. File kept as this SKILL.md URL because the user sent this specific skill, not the whole pack; check_link.py did not collapse it, and neither the file URL nor https://github.com/caldoai/skills was already in the sheet. Frontmatter: name untangle-codebase, disable-model-invocation true. Workflow: list hidden/needless links and surplus, redesign from first principles, then fix everything; optional comment and test cleanup. Skill was not run. Close call: Workflows & Apps (it is an end-to-end refactor process); Skill Libraries chosen because it is an installable agent skill, like ub-mode and security-audit-skill."
+    "notes": "Parent repo caldoai/skills: 1,107 stars (~1.1k), MIT, no language detected (markdown skills pack). Not a fork or archived; last push Nov 2026. File kept as this SKILL.md URL because the user sent this specific skill, not the whole pack; check_link.py did not collapse it, and neither the file URL nor https://github.com/caldoai/skills was already in the sheet. Frontmatter: name untangle-codebase, disable-model-invocation true. Workflow: list hidden/needless links and surplus, redesign from first principles, then fix everything; optional comment and test cleanup. Skill was not run. Close call: Workflows & Apps (it is an end-to-end refactor process); Skill Libraries chosen because it is an installable agent skill, like ub-mode and security-audit-skill.",
+    "auto_tags": [
+      "agent skill",
+      "already",
+      "apps",
+      "archived",
+      "archived last",
+      "audit",
+      "because",
+      "call",
+      "changes",
+      "chosen",
+      "chosen because",
+      "close",
+      "close call",
+      "codebase",
+      "coding",
+      "coding agent",
+      "detected",
+      "end end",
+      "file",
+      "first",
+      "fork",
+      "fork archived",
+      "github",
+      "github com",
+      "hidden",
+      "https",
+      "https github",
+      "language",
+      "language detected",
+      "last",
+      "last push",
+      "libraries",
+      "like",
+      "links",
+      "list",
+      "markdown",
+      "mode",
+      "model",
+      "name",
+      "optional",
+      "pack",
+      "parent",
+      "pass",
+      "process",
+      "push",
+      "push nov",
+      "read",
+      "repo",
+      "security",
+      "sent",
+      "skill",
+      "skill skill",
+      "specific",
+      "stars",
+      "stars mit",
+      "test",
+      "user",
+      "whole",
+      "workflow",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 162,
@@ -3639,7 +7123,55 @@
     "created": "2026-11-19",
     "added_at": "2026-11-19",
     "date_source": "sheet",
-    "notes": "3,994 stars (~4k); Apache-2.0; Python. Checks: quality gates, security scanning, harness compatibility, semantic overlap detection, synthetic eval dataset generation, live agent evaluation of how skills change agent behavior; ships reusable CI templates. Docs: docs.nvidia.com/skills/skillevaluator/. Not a fork or archived; last push Nov 2026. Close call: Security / Skill Security (it includes scanning, but scanning is one tier of a broader evaluator). Related: NVIDIA/SkillSpector (Skill Quality / Security) and microsoft/waza."
+    "notes": "3,994 stars (~4k); Apache-2.0; Python. Checks: quality gates, security scanning, harness compatibility, semantic overlap detection, synthetic eval dataset generation, live agent evaluation of how skills change agent behavior; ships reusable CI templates. Docs: docs.nvidia.com/skills/skillevaluator/. Not a fork or archived; last push Nov 2026. Close call: Security / Skill Security (it includes scanning, but scanning is one tier of a broader evaluator). Related: NVIDIA/SkillSpector (Skill Quality / Security) and microsoft/waza.",
+    "auto_tags": [
+      "agent skills",
+      "apache",
+      "apache python",
+      "archived",
+      "archived last",
+      "call",
+      "checks",
+      "close",
+      "close call",
+      "compatibility",
+      "detection",
+      "docs",
+      "eval",
+      "evaluation",
+      "fork",
+      "fork archived",
+      "framework",
+      "generation",
+      "harness",
+      "includes",
+      "last",
+      "last push",
+      "live",
+      "microsoft",
+      "multi",
+      "nov close",
+      "nvidia",
+      "plugins",
+      "push",
+      "push nov",
+      "python",
+      "quality",
+      "related",
+      "security",
+      "semantic",
+      "ships",
+      "skill",
+      "skill security",
+      "stars",
+      "stars apache"
+    ],
+    "kinds": [
+      "dataset",
+      "library",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 163,
@@ -3661,7 +7193,47 @@
     "created": "2026-11-29",
     "added_at": "2026-11-29",
     "date_source": "sheet",
-    "notes": "~1.7k stars, MIT, JavaScript, last commit Nov 2026. After the pinned-release 100x tool: npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g then 100x install and /100x-setup. Node ≥ 22."
+    "notes": "~1.7k stars, MIT, JavaScript, last commit Nov 2026. After the pinned-release 100x tool: npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g then 100x install and /100x-setup. Node ≥ 22.",
+    "auto_tags": [
+      "agent skill",
+      "apps",
+      "claude",
+      "claude code",
+      "code",
+      "code cursor",
+      "codex",
+      "commit",
+      "cursor",
+      "install",
+      "javascript",
+      "javascript last",
+      "last",
+      "last commit",
+      "mit javascript",
+      "node",
+      "npx skills",
+      "open",
+      "open source",
+      "pinned",
+      "release",
+      "setup",
+      "skill",
+      "skill claude",
+      "skill skill",
+      "skills add",
+      "small",
+      "source",
+      "stars",
+      "stars mit",
+      "tool",
+      "work",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 164,
@@ -3683,7 +7255,60 @@
     "created": "2026-12-01",
     "added_at": "2026-12-01",
     "date_source": "sheet",
-    "notes": "Link keeps the /tree/main/... path on purpose: the user meant this one skill folder, not the whole repo. Skill: 10-step workflow with Python scripts (boto3) and references; flags hidden costs like NAT gateway, CloudWatch Logs, cross-AZ transfer, public IPv4. Needs AWS credentials with pricing / bcm-pricing-calculator permissions; AWS MCP server optional. Not for explaining an existing bill. Parent repo aws/agent-toolkit-for-aws (official AWS MCP servers, skills and plugins): ~3.7k stars, Apache-2.0, Python, last commit Dec 2026 (skill folder last changed Nov 2026). Relevant to FinOps."
+    "notes": "Link keeps the /tree/main/... path on purpose: the user meant this one skill folder, not the whole repo. Skill: 10-step workflow with Python scripts (boto3) and references; flags hidden costs like NAT gateway, CloudWatch Logs, cross-AZ transfer, public IPv4. Needs AWS credentials with pricing / bcm-pricing-calculator permissions; AWS MCP server optional. Not for explaining an existing bill. Parent repo aws/agent-toolkit-for-aws (official AWS MCP servers, skills and plugins): ~3.7k stars, Apache-2.0, Python, last commit Dec 2026 (skill folder last changed Nov 2026). Relevant to FinOps.",
+    "auto_tags": [
+      "agent skill",
+      "apache",
+      "apache python",
+      "apps",
+      "architecture",
+      "changed",
+      "commit",
+      "commit dec",
+      "cost",
+      "costs",
+      "cross",
+      "description",
+      "existing",
+      "explaining",
+      "gateway",
+      "hidden",
+      "last",
+      "last commit",
+      "like",
+      "main",
+      "mcp server",
+      "mcp servers",
+      "needs",
+      "optional",
+      "parent",
+      "permissions",
+      "plugins",
+      "public",
+      "python",
+      "python last",
+      "relevant",
+      "repo",
+      "server",
+      "servers",
+      "skill",
+      "stars",
+      "stars apache",
+      "step",
+      "toolkit",
+      "tree",
+      "tree main",
+      "user",
+      "whole",
+      "workflow",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "mcp-server",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 165,
@@ -3705,7 +7330,56 @@
     "created": "2026-12-01",
     "added_at": "2026-12-01",
     "date_source": "sheet",
-    "notes": "~28.3k stars, Apache-2.0, no main language detected, last commit Nov 2026. Stewarded by Chrome, Edge, Firefox and MDN teams. Install: npx modern-web-guidance@latest install (Node 22+); CLI also has search, retrieve and legacy-scan. Covers UX/View Transitions, CSS layout, performance (INP), forms/UI (Popover, Anchor Positioning), accessibility; guides pruned via evals for token efficiency. Docs: developer.chrome.com/docs/modern-web-guidance. Close call: Workflows & Apps."
+    "notes": "~28.3k stars, Apache-2.0, no main language detected, last commit Nov 2026. Stewarded by Chrome, Edge, Firefox and MDN teams. Install: npx modern-web-guidance@latest install (Node 22+); CLI also has search, retrieve and legacy-scan. Covers UX/View Transitions, CSS layout, performance (INP), forms/UI (Popover, Anchor Positioning), accessibility; guides pruned via evals for token efficiency. Docs: developer.chrome.com/docs/modern-web-guidance. Close call: Workflows & Apps.",
+    "auto_tags": [
+      "agent skills",
+      "agents",
+      "apache",
+      "apps",
+      "browser",
+      "call",
+      "close",
+      "close call",
+      "coding",
+      "coding agents",
+      "commit",
+      "compatibility",
+      "covers",
+      "curated",
+      "data",
+      "detected",
+      "developer",
+      "docs",
+      "guides",
+      "install",
+      "install npx",
+      "language",
+      "language detected",
+      "last",
+      "last commit",
+      "latest",
+      "libraries",
+      "main",
+      "node",
+      "platform",
+      "plus",
+      "retrieve",
+      "scan",
+      "search",
+      "skill",
+      "stars",
+      "stars apache",
+      "teams",
+      "token",
+      "view",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 166,
@@ -3727,7 +7401,48 @@
     "created": "2026-12-13",
     "added_at": "2026-12-13",
     "date_source": "sheet",
-    "notes": "~109k stars. Apache-2.0. JavaScript. Last commit Dec 2026 (v3.3.5). 10 diagram types (Mermaid-based), Architecture Diagnosis, story walkthroughs with 1080p video, PR/MR walkthroughs. Listed on skills.sh (README claims 200K+ installs). Site: archify.si. Useful for visualizing system architecture and explaining repos/PRs."
+    "notes": "~109k stars. Apache-2.0. JavaScript. Last commit Dec 2026 (v3.3.5). 10 diagram types (Mermaid-based), Architecture Diagnosis, story walkthroughs with 1080p video, PR/MR walkthroughs. Listed on skills.sh (README claims 200K+ installs). Site: archify.si. Useful for visualizing system architecture and explaining repos/PRs.",
+    "auto_tags": [
+      "agent skill",
+      "apache",
+      "apache javascript",
+      "apps",
+      "architecture",
+      "based",
+      "claims",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "codex cursor",
+      "commit",
+      "commit dec",
+      "cursor",
+      "explaining",
+      "html",
+      "interactive",
+      "javascript",
+      "javascript last",
+      "last",
+      "last commit",
+      "readme",
+      "repos",
+      "site",
+      "skill",
+      "skill claude",
+      "stars",
+      "stars apache",
+      "system",
+      "turns",
+      "useful",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 167,
@@ -3749,7 +7464,17 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": "Delegating Access to AI Workloads"
+    "notes": "Delegating Access to AI Workloads",
+    "auto_tags": [
+      "access",
+      "agents",
+      "architecture",
+      "infrastructure",
+      "security iam"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 168,
@@ -3771,7 +7496,38 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "478 GitHub stars. License CC-BY-SA-4.0. GitHub primary language: none reported (language null). Topics: aisecurity. README: not a governance framework, not a risk-management framework, and not a tool recommendation list."
+    "notes": "478 GitHub stars. License CC-BY-SA-4.0. GitHub primary language: none reported (language null). Topics: aisecurity. README: not a governance framework, not a risk-management framework, and not a tool recommendation list.",
+    "auto_tags": [
+      "applications",
+      "description",
+      "driven",
+      "framework",
+      "github",
+      "github description",
+      "github stars",
+      "language",
+      "latest",
+      "license",
+      "list",
+      "management",
+      "markdown",
+      "primary",
+      "primary language",
+      "readme",
+      "stable",
+      "stars",
+      "stars license",
+      "structured",
+      "systems",
+      "tool",
+      "topics",
+      "under",
+      "version"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 169,
@@ -3793,7 +7549,25 @@
     "created": "2026-10-07",
     "added_at": "2026-10-07",
     "date_source": "sheet",
-    "notes": "~1.9k★, Apache-2.0, Python; uv sync in Detection/; paper MLSys 2026"
+    "notes": "~1.9k★, Apache-2.0, Python; uv sync in Detection/; paper MLSys 2026",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "apache python",
+      "coding",
+      "coding agents",
+      "detection",
+      "enterprise",
+      "observability",
+      "python",
+      "security iam",
+      "system",
+      "uber",
+      "uber adr"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 170,
@@ -3815,7 +7589,29 @@
     "created": "2026-10-25",
     "added_at": "2026-10-25",
     "date_source": "sheet",
-    "notes": "~170★ (172), MIT, Python (TS verifier too); try: uvx --from tracekit-ai tracekit demo --server (PyPI package is tracekit-ai, not tracekit); claims 25 agents/frameworks supported, <1 ms per call"
+    "notes": "~170★ (172), MIT, Python (TS verifier too); try: uvx --from tracekit-ai tracekit demo --server (PyPI package is tracekit-ai, not tracekit); claims 25 agents/frameworks supported, <1 ms per call",
+    "auto_tags": [
+      "agents",
+      "call",
+      "calls",
+      "checks",
+      "claims",
+      "demo",
+      "frameworks",
+      "labs",
+      "mit python",
+      "package",
+      "policy",
+      "python",
+      "runs",
+      "security iam",
+      "server",
+      "tool"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 171,
@@ -3837,7 +7633,65 @@
     "created": "2026-11-20",
     "added_at": "2026-11-20",
     "date_source": "sheet",
-    "notes": "7,958 stars (~8k); Apache-2.0; Go; CNCF-tagged. Site: ate.dev. Maps many stateful actors onto a smaller pool of warm worker pods and snapshots idle ones; README claims resume under 500ms and 500+ activations per second (vendor claims, not verified). Per-actor SPIFFE X.509 identity, egress gateway can mint per-actor JWTs, credentials kept from untrusted code. Low-opinion runtime, not an agent SDK; plain Linux containers not supported. Not a fork or archived; last push Nov 2026. Close calls: Harness / Agent Harness (it is a runtime); Infrastructure (only topic there is LLM Gateways); Repos / LLM Infrastructure. Security chosen because sandboxing and identity are its core. Related: Teleport RFD 0238 and Uber ADR in the same topic. Not installed or run."
+    "notes": "7,958 stars (~8k); Apache-2.0; Go; CNCF-tagged. Site: ate.dev. Maps many stateful actors onto a smaller pool of warm worker pods and snapshots idle ones; README claims resume under 500ms and 500+ activations per second (vendor claims, not verified). Per-actor SPIFFE X.509 identity, egress gateway can mint per-actor JWTs, credentials kept from untrusted code. Low-opinion runtime, not an agent SDK; plain Linux containers not supported. Not a fork or archived; last push Nov 2026. Close calls: Harness / Agent Harness (it is a runtime); Infrastructure (only topic there is LLM Gateways); Repos / LLM Infrastructure. Security chosen because sandboxing and identity are its core. Related: Teleport RFD 0238 and Uber ADR in the same topic. Not installed or run.",
+    "auto_tags": [
+      "agent harness",
+      "agents",
+      "apache",
+      "archived",
+      "archived last",
+      "based",
+      "because",
+      "calls",
+      "calls harness",
+      "chosen",
+      "chosen because",
+      "claims",
+      "close",
+      "close calls",
+      "code",
+      "core",
+      "fork",
+      "fork archived",
+      "gateway",
+      "harness",
+      "harness agent",
+      "identity",
+      "infrastructure",
+      "installed",
+      "installed run",
+      "last",
+      "last push",
+      "linux",
+      "llm infrastructure",
+      "maps",
+      "nov close",
+      "plain",
+      "push",
+      "push nov",
+      "readme",
+      "related",
+      "repos",
+      "runs",
+      "runtime",
+      "security iam",
+      "site",
+      "stars",
+      "stars apache",
+      "tagged",
+      "topic",
+      "trust",
+      "uber",
+      "uber adr",
+      "under",
+      "verified",
+      "zero",
+      "zero trust"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 172,
@@ -3859,7 +7713,61 @@
     "created": "2026-12-05",
     "added_at": "2026-12-05",
     "date_source": "sheet",
-    "notes": "~6.6k stars (6,644); MIT; Python (also npm @microsoft/agent-governance-sdk and NuGet Microsoft.AgentGovernance packages); install: pip install \"agent-governance-toolkit[full]\" (Python 3.11+); last commit Dec 2026; not archived. Intercepts tool calls, messages and delegations in application code before execution, framework-agnostic; claims OWASP Agentic Top 10 coverage (badge: 7 full, 3 partial). Policy engine published upstream as responsibleai/agent-control-spec. Docs: microsoft.github.io/agent-governance-toolkit. Related in this topic: Tracekit, substrate, Uber ADR. Not installed or run."
+    "notes": "~6.6k stars (6,644); MIT; Python (also npm @microsoft/agent-governance-sdk and NuGet Microsoft.AgentGovernance packages); install: pip install \"agent-governance-toolkit[full]\" (Python 3.11+); last commit Dec 2026; not archived. Intercepts tool calls, messages and delegations in application code before execution, framework-agnostic; claims OWASP Agentic Top 10 coverage (badge: 7 full, 3 partial). Policy engine published upstream as responsibleai/agent-control-spec. Docs: microsoft.github.io/agent-governance-toolkit. Related in this topic: Tracekit, substrate, Uber ADR. Not installed or run.",
+    "auto_tags": [
+      "agentic",
+      "agnostic",
+      "archived",
+      "audit",
+      "badge",
+      "calls",
+      "claims",
+      "code",
+      "commit",
+      "commit dec",
+      "control",
+      "docs",
+      "engine",
+      "engineering",
+      "framework",
+      "full",
+      "github",
+      "identity",
+      "install",
+      "install pip",
+      "installed",
+      "installed run",
+      "last",
+      "last commit",
+      "microsoft",
+      "microsoft github",
+      "mit python",
+      "packages",
+      "partial",
+      "pip install",
+      "policy",
+      "published",
+      "python",
+      "python last",
+      "related",
+      "security iam",
+      "spec",
+      "stars",
+      "stars mit",
+      "tool",
+      "tool calls",
+      "toolkit",
+      "topic",
+      "trust",
+      "uber",
+      "uber adr",
+      "zero",
+      "zero trust"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 173,
@@ -3881,7 +7789,38 @@
     "created": "2026-12-06",
     "added_at": "2026-12-06",
     "date_source": "sheet",
-    "notes": "~1.3k stars, MIT, Python. Blue-team content: covers 60+ agentic attack frameworks (PentAGI, HexStrike, Strix, Agent Zero...), framework-agnostic AI-agent behavior rules, 1,800+ sourced indicators, Sentinel/Defender XDR deploy template, Splunk/Elastic packs, WAF rules. Last commit Dec 2026."
+    "notes": "~1.3k stars, MIT, Python. Blue-team content: covers 60+ agentic attack frameworks (PentAGI, HexStrike, Strix, Agent Zero...), framework-agnostic AI-agent behavior rules, 1,800+ sourced indicators, Sentinel/Defender XDR deploy template, Splunk/Elastic packs, WAF rules. Last commit Dec 2026.",
+    "auto_tags": [
+      "agentic",
+      "agnostic",
+      "commit",
+      "commit dec",
+      "content",
+      "covers",
+      "deploy",
+      "detection",
+      "framework",
+      "frameworks",
+      "last",
+      "last commit",
+      "mit python",
+      "open",
+      "open source",
+      "python",
+      "rules",
+      "security iam",
+      "source",
+      "sourced",
+      "stars",
+      "stars mit",
+      "team",
+      "template",
+      "zero"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 174,
@@ -3903,7 +7842,21 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "context",
+      "cost",
+      "cost models",
+      "costs",
+      "library",
+      "models",
+      "token",
+      "tokens"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 175,
@@ -3925,7 +7878,18 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": ""
+    "notes": "",
+    "auto_tags": [
+      "based",
+      "cost",
+      "cost models",
+      "model",
+      "models",
+      "tool"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 176,
@@ -3947,7 +7911,48 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "102 GitHub stars. No license file. No primary language (Markdown and images only). Practical note: the tree is README, CONTRIBUTING, images, and a few tip markdown files; it discusses skills and MCP but does not ship agent skill packages."
+    "notes": "102 GitHub stars. No license file. No primary language (Markdown and images only). Practical note: the tree is README, CONTRIBUTING, images, and a few tip markdown files; it discusses skills and MCP but does not ship agent skill packages.",
+    "auto_tags": [
+      "agent skill",
+      "agents",
+      "code",
+      "collection",
+      "commands",
+      "context",
+      "course",
+      "curated",
+      "examples",
+      "file",
+      "files",
+      "github",
+      "github stars",
+      "hooks",
+      "language",
+      "license",
+      "links",
+      "list",
+      "markdown",
+      "packages",
+      "primary",
+      "primary language",
+      "prompts",
+      "readme",
+      "reference",
+      "sessions",
+      "skill",
+      "skills",
+      "stars",
+      "stars license",
+      "step",
+      "step step",
+      "tree",
+      "workflow"
+    ],
+    "kinds": [
+      "course",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 177,
@@ -3969,7 +7974,59 @@
     "created": "2026-11-06",
     "added_at": "2026-11-06",
     "date_source": "sheet",
-    "notes": "44 stars, MIT, TypeScript. Local-only; install: claude plugin marketplace add rsaryev/tokendoctor && claude plugin install tokendoctor@tokendoctor. Commands: /tokendoctor:sessions (replay savings), :optimize (31 checks + diffs), :audit, :dashboard, slide on (tool-output slide instead of summarize), undo. Author claims up to −38% on their use. Site: tokendoctor.dev. Close calls: FinOps (wrong existing topic Code Search); Skills / Workflows & Apps; Claude Code topic."
+    "notes": "44 stars, MIT, TypeScript. Local-only; install: claude plugin marketplace add rsaryev/tokendoctor && claude plugin install tokendoctor@tokendoctor. Commands: /tokendoctor:sessions (replay savings), :optimize (31 checks + diffs), :audit, :dashboard, slide on (tool-output slide instead of summarize), undo. Author claims up to −38% on their use. Site: tokendoctor.dev. Close calls: FinOps (wrong existing topic Code Search); Skills / Workflows & Apps; Claude Code topic.",
+    "auto_tags": [
+      "against",
+      "apps",
+      "audit",
+      "author",
+      "calls",
+      "checks",
+      "claims",
+      "claude code",
+      "claude plugin",
+      "close",
+      "close calls",
+      "code",
+      "code plugin",
+      "commands",
+      "cost",
+      "cost models",
+      "costs",
+      "dashboard",
+      "docs",
+      "existing",
+      "install",
+      "install claude",
+      "instead",
+      "local",
+      "marketplace",
+      "marketplace add",
+      "mit typescript",
+      "models",
+      "output",
+      "plugin",
+      "plugin install",
+      "plugin marketplace",
+      "search",
+      "sessions",
+      "shows",
+      "site",
+      "skills",
+      "skills workflows",
+      "stars",
+      "stars mit",
+      "tokens",
+      "tool",
+      "topic",
+      "typescript",
+      "work",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 178,
@@ -3991,7 +8048,69 @@
     "created": "2026-11-11",
     "added_at": "2026-11-11",
     "date_source": "sheet",
-    "notes": "360 stars; MIT; TypeScript. Install: claude plugin install lot-map --marketplace alexeyw/lot-map (or /plugin in a session). Local only: no network requests, no file reads, no model calls; labels show names not content. Languages: en, ru, es, fr, de, it. Tested on Claude Code 2.1.321 on macOS; users report Windows works too. Not a fork or archived; last push Nov 2026. Close calls: Observability (live activity map, but that tab's only topic is AI SRE); Tools / Developer Tools. Claude Code chosen because it is a Claude Code-only plugin. Different from floorplan, which maps a codebase rather than a live session. Not installed or run."
+    "notes": "360 stars; MIT; TypeScript. Install: claude plugin install lot-map --marketplace alexeyw/lot-map (or /plugin in a session). Local only: no network requests, no file reads, no model calls; labels show names not content. Languages: en, ru, es, fr, de, it. Tested on Claude Code 2.1.321 on macOS; users report Windows works too. Not a fork or archived; last push Nov 2026. Close calls: Observability (live activity map, but that tab's only topic is AI SRE); Tools / Developer Tools. Claude Code chosen because it is a Claude Code-only plugin. Different from floorplan, which maps a codebase rather than a live session. Not installed or run.",
+    "auto_tags": [
+      "archived",
+      "archived last",
+      "because",
+      "calls",
+      "chat",
+      "chosen",
+      "chosen because",
+      "claude plugin",
+      "close",
+      "close calls",
+      "code",
+      "code plugin",
+      "codebase",
+      "content",
+      "developer",
+      "developer tools",
+      "draws",
+      "file",
+      "fork",
+      "fork archived",
+      "hooks",
+      "install",
+      "install claude",
+      "installed",
+      "installed run",
+      "last",
+      "last push",
+      "live",
+      "local",
+      "macos",
+      "maps",
+      "marketplace",
+      "mit typescript",
+      "model",
+      "network",
+      "nov close",
+      "observability",
+      "plugin",
+      "plugin install",
+      "push",
+      "push nov",
+      "rather",
+      "reads",
+      "report",
+      "session",
+      "skills",
+      "stars",
+      "stars mit",
+      "steps",
+      "tool",
+      "tool calls",
+      "tools",
+      "tools claude",
+      "topic",
+      "typescript",
+      "windows",
+      "works"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 179,
@@ -4013,7 +8132,55 @@
     "created": "2026-12-11",
     "added_at": "2026-12-11",
     "date_source": "sheet",
-    "notes": "~590 stars; MIT; Swift; macOS 13+. Last commit Dec 2026. Cleans agent leftovers (undo snapshots, half-written git packs, /tmp scratch clones, old worktrees) using your own Claude Code or Codex, no third-party service. Remembers keep-rules (walle note, WALLE.md), checks every 10 min, skips in-use/recent/unpushed files. Commands: walle scan / review / clean. Install: curl install.sh | bash. Close calls: Skills / Workflows & Apps; Repos in github / Dev Utilities. Not installed or run."
+    "notes": "~590 stars; MIT; Swift; macOS 13+. Last commit Dec 2026. Cleans agent leftovers (undo snapshots, half-written git packs, /tmp scratch clones, old worktrees) using your own Claude Code or Codex, no third-party service. Remembers keep-rules (walle note, WALLE.md), checks every 10 min, skips in-use/recent/unpushed files. Commands: walle scan / review / clean. Install: curl install.sh | bash. Close calls: Skills / Workflows & Apps; Repos in github / Dev Utilities. Not installed or run.",
+    "auto_tags": [
+      "apps",
+      "bash",
+      "calls",
+      "checks",
+      "close",
+      "close calls",
+      "code",
+      "code codex",
+      "codex",
+      "commands",
+      "commit",
+      "commit dec",
+      "curl",
+      "curl install",
+      "dev utilities",
+      "every",
+      "files",
+      "github",
+      "install",
+      "install curl",
+      "installed",
+      "installed run",
+      "last",
+      "last commit",
+      "local",
+      "macos",
+      "repos",
+      "repos github",
+      "review",
+      "rules",
+      "scan",
+      "scratch",
+      "service",
+      "skill",
+      "skills",
+      "skills workflows",
+      "stars",
+      "stars mit",
+      "utilities",
+      "workflows",
+      "workflows apps"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 180,
@@ -4035,7 +8202,22 @@
     "created": "",
     "added_at": "2026-06-13",
     "date_source": "first_seen",
-    "notes": "Memory management for Gemini agents"
+    "notes": "Memory management for Gemini agents",
+    "auto_tags": [
+      "agent architecture",
+      "agents",
+      "agents agent",
+      "architecture",
+      "cloud",
+      "gemini",
+      "google",
+      "management",
+      "persistent",
+      "platform"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 181,
@@ -4057,7 +8239,28 @@
     "created": "2026-05-23",
     "added_at": "2026-05-23",
     "date_source": "sheet",
-    "notes": "כלי קליל לניהול זיכרון (Context Management) לסוכני AI מבוססי פייתון ו-CLI. רלוונטי לניהול משימות ארוכות כדי לא לדרוס חלונות טוקנים."
+    "notes": "כלי קליל לניהול זיכרון (Context Management) לסוכני AI מבוססי פייתון ו-CLI. רלוונטי לניהול משימות ארוכות כדי לא לדרוס חלונות טוקנים.",
+    "auto_tags": [
+      "agentic",
+      "context",
+      "lean",
+      "lightweight",
+      "llms",
+      "long",
+      "management",
+      "memory context",
+      "optimized",
+      "tasks",
+      "token",
+      "windows",
+      "without",
+      "לסוכני",
+      "רלוונטי"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 182,
@@ -4084,7 +8287,49 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "40470 GitHub stars. License: GPL-3.0 (GNU General Public License v3.0). Language: Rust. README marks it early beta and says it is under active development, so expect rough edges."
+    "notes": "40470 GitHub stars. License: GPL-3.0 (GNU General Public License v3.0). Language: Rust. README marks it early beta and says it is under active development, so expect rough edges.",
+    "auto_tags": [
+      "browser",
+      "client",
+      "core",
+      "decision",
+      "decision model",
+      "desktop",
+      "desktop app",
+      "development",
+      "edges",
+      "github",
+      "github stars",
+      "harness",
+      "harness agent",
+      "includes",
+      "language",
+      "language rust",
+      "lets",
+      "library",
+      "license",
+      "license language",
+      "model",
+      "open",
+      "open source",
+      "public",
+      "readme",
+      "rust",
+      "says",
+      "search",
+      "ships",
+      "skills",
+      "small",
+      "source",
+      "stars",
+      "stars license",
+      "under",
+      "workflows"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 183,
@@ -4106,7 +8351,38 @@
     "created": "2026-10-04",
     "added_at": "2026-10-04",
     "date_source": "sheet",
-    "notes": "174 stars, Apache-2.0, Python. The free repo is the local engine, dashboard, and MCP server. Hosted sync and team features are not in this repo."
+    "notes": "174 stars, Apache-2.0, Python. The free repo is the local engine, dashboard, and MCP server. Hosted sync and team features are not in this repo.",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "apache python",
+      "aware",
+      "code",
+      "coding",
+      "coding agents",
+      "dashboard",
+      "engine",
+      "first",
+      "free",
+      "graph",
+      "history",
+      "hosted",
+      "local",
+      "mcp server",
+      "python",
+      "repo",
+      "self",
+      "self hosted",
+      "server",
+      "stars",
+      "stars apache",
+      "team",
+      "tools"
+    ],
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 184,
@@ -4128,7 +8404,30 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "138 stars, MIT, Python. Last commit Sep 2026. Not archived."
+    "notes": "138 stars, MIT, Python. Last commit Sep 2026. Not archived.",
+    "auto_tags": [
+      "archived",
+      "commit",
+      "commit sep",
+      "every",
+      "first",
+      "labs",
+      "last",
+      "last commit",
+      "line",
+      "local",
+      "long",
+      "mit python",
+      "personal",
+      "python",
+      "python last",
+      "stars",
+      "stars mit",
+      "time"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 185,
@@ -4150,7 +8449,33 @@
     "created": "2026-10-07",
     "added_at": "2026-10-07",
     "date_source": "sheet",
-    "notes": "~8.1k stars. Apache-2.0. Rust. Last commit Oct 2026. Topics: agent-memory, graphrag, temporal knowledge graph."
+    "notes": "~8.1k stars. Apache-2.0. Rust. Last commit Oct 2026. Topics: agent-memory, graphrag, temporal knowledge graph.",
+    "auto_tags": [
+      "apache",
+      "apache rust",
+      "commit",
+      "commit oct",
+      "enterprise",
+      "graph",
+      "graphrag",
+      "hosted",
+      "knowledge",
+      "knowledge graph",
+      "last",
+      "last commit",
+      "model",
+      "ontology",
+      "rust",
+      "rust last",
+      "self",
+      "self hosted",
+      "stars",
+      "stars apache",
+      "topics"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 186,
@@ -4172,7 +8497,39 @@
     "created": "2026-10-09",
     "added_at": "2026-10-09",
     "date_source": "sheet",
-    "notes": "~25.8k★, Elastic License 2.0 (ELv2), TypeScript; Claude Code: /plugin marketplace add mksglu/context-mode; supports 17 platforms"
+    "notes": "~25.8k★, Elastic License 2.0 (ELv2), TypeScript; Claude Code: /plugin marketplace add mksglu/context-mode; supports 17 platforms",
+    "auto_tags": [
+      "agents",
+      "agents context",
+      "claude",
+      "claude code",
+      "code",
+      "code plugin",
+      "coding",
+      "coding agents",
+      "context",
+      "hooks",
+      "license",
+      "marketplace",
+      "marketplace add",
+      "mcp server",
+      "mode",
+      "output",
+      "plugin",
+      "plugin marketplace",
+      "search",
+      "server",
+      "session",
+      "sqlite",
+      "state",
+      "supports",
+      "tool",
+      "typescript"
+    ],
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ]
   },
   {
     "id": 187,
@@ -4194,7 +8551,33 @@
     "created": "2026-10-13",
     "added_at": "2026-10-13",
     "date_source": "sheet",
-    "notes": "~300★ (304), MIT, Go; go get github.com/liliang-cn/cortexdb/v2 or Claude Code/Codex plugin; optional gRPC shared-brain server"
+    "notes": "~300★ (304), MIT, Go; go get github.com/liliang-cn/cortexdb/v2 or Claude Code/Codex plugin; optional gRPC shared-brain server",
+    "auto_tags": [
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "codex plugin",
+      "embedding",
+      "file",
+      "github",
+      "github com",
+      "graph",
+      "knowledge",
+      "knowledge graph",
+      "mcp tools",
+      "model",
+      "optional",
+      "plugin",
+      "server",
+      "shared",
+      "sqlite",
+      "tools"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 188,
@@ -4216,7 +8599,51 @@
     "created": "2026-11-04",
     "added_at": "2026-11-04",
     "date_source": "sheet",
-    "notes": "430 stars, Apache-2.0, TypeScript (Electron). Mac/Windows/Linux. One 'room' per project/topic, each with its own plain-file memory; sign in with ChatGPT, Claude or GitHub Copilot, or API key / company gateway. Human-in-the-loop memory. Close calls: Tools / AI Apps & Agents (it is a desktop app)."
+    "notes": "430 stars, Apache-2.0, TypeScript (Electron). Mac/Windows/Linux. One 'room' per project/topic, each with its own plain-file memory; sign in with ChatGPT, Claude or GitHub Copilot, or API key / company gateway. Human-in-the-loop memory. Close calls: Tools / AI Apps & Agents (it is a desktop app).",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "apache typescript",
+      "api key",
+      "apps",
+      "apps agents",
+      "calls",
+      "calls tools",
+      "chatgpt",
+      "claude",
+      "close",
+      "close calls",
+      "company",
+      "copilot",
+      "desktop",
+      "desktop app",
+      "draft",
+      "edit",
+      "electron",
+      "file",
+      "gateway",
+      "github",
+      "github copilot",
+      "lets",
+      "linux",
+      "local",
+      "loop",
+      "open",
+      "open source",
+      "plain",
+      "project",
+      "shows",
+      "source",
+      "stars",
+      "stars apache",
+      "tools",
+      "topic",
+      "typescript",
+      "windows"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 189,
@@ -4238,7 +8665,50 @@
     "created": "2026-12-18",
     "added_at": "2026-12-18",
     "date_source": "sheet",
-    "notes": "74 stars, Apache-2.0, Python. Last commit Dec 2026. Comment-level search with maintainer/contributor/bot trust tiers, plus server-side grep/symbol checks on a clone; needs Postgres and a read-only GitHub token. Useful project memory for coding agents."
+    "notes": "74 stars, Apache-2.0, Python. Last commit Dec 2026. Comment-level search with maintainer/contributor/bot trust tiers, plus server-side grep/symbol checks on a clone; needs Postgres and a read-only GitHub token. Useful project memory for coding agents.",
+    "auto_tags": [
+      "against",
+      "agents",
+      "agents agent",
+      "apache",
+      "apache python",
+      "checks",
+      "code",
+      "coding",
+      "coding agents",
+      "commit",
+      "commit dec",
+      "decisions",
+      "github",
+      "history",
+      "hosted",
+      "last",
+      "last commit",
+      "level",
+      "needs",
+      "past",
+      "plus",
+      "postgres",
+      "project",
+      "python",
+      "python last",
+      "read",
+      "repo",
+      "search",
+      "self",
+      "self hosted",
+      "server",
+      "service",
+      "stars",
+      "stars apache",
+      "symbol",
+      "token",
+      "trust",
+      "useful"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 190,
@@ -4265,7 +8735,41 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product."
+    "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product.",
+    "auto_tags": [
+      "access",
+      "call",
+      "calls",
+      "class",
+      "company",
+      "decision",
+      "decision model",
+      "decisions",
+      "draws",
+      "fast",
+      "first",
+      "generation",
+      "learning",
+      "make",
+      "model",
+      "models",
+      "name",
+      "optimized",
+      "outputs",
+      "post",
+      "product",
+      "public",
+      "software",
+      "state",
+      "structured",
+      "system",
+      "typed",
+      "typesafe",
+      "vercel"
+    ],
+    "kinds": [
+      "article"
+    ]
   },
   {
     "id": 191,
@@ -4292,7 +8796,44 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "~2.1k stars, MIT, Node 22+. Needs a key for Vercel AI Gateway, TypeSafe, OpenRouter, or OpenCode Zen. On a 10-task SWE-bench comparison the README reports the same 8/10 solves at lower agent cost (~29% Sol-only, ~26% including Jev). Not a replacement for rg when you already know the symbol."
+    "notes": "~2.1k stars, MIT, Node 22+. Needs a key for Vercel AI Gateway, TypeSafe, OpenRouter, or OpenCode Zen. On a 10-task SWE-bench comparison the README reports the same 8/10 solves at lower agent cost (~29% Sol-only, ~26% including Jev). Not a replacement for rg when you already know the symbol.",
+    "auto_tags": [
+      "agents",
+      "already",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "codex opencode",
+      "coding",
+      "coding agents",
+      "cost",
+      "files",
+      "gateway",
+      "including",
+      "install",
+      "needs",
+      "node",
+      "opencode",
+      "plus",
+      "readme",
+      "relevant",
+      "reports",
+      "search",
+      "skill",
+      "skill claude",
+      "stars",
+      "stars mit",
+      "symbol",
+      "typesafe",
+      "vercel"
+    ],
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ]
   },
   {
     "id": 192,
@@ -4314,7 +8855,35 @@
     "created": "2026-10-07",
     "added_at": "2026-10-07",
     "date_source": "sheet",
-    "notes": "~11.5k stars. Apache-2.0. Python. Last commit Oct 2026. Public alpha."
+    "notes": "~11.5k stars. Apache-2.0. Python. Last commit Oct 2026. Public alpha.",
+    "auto_tags": [
+      "agents",
+      "apache",
+      "apache python",
+      "cloud",
+      "commit",
+      "commit oct",
+      "connect",
+      "existing",
+      "framework",
+      "last",
+      "last commit",
+      "open",
+      "open source",
+      "production",
+      "public",
+      "python",
+      "python last",
+      "source",
+      "stars",
+      "stars apache",
+      "tools",
+      "workflows"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   },
   {
     "id": 193,
@@ -4336,7 +8905,32 @@
     "created": "2026-12-03",
     "added_at": "2026-12-03",
     "date_source": "sheet",
-    "notes": "~1.4k stars, Apache-2.0, TypeScript, last commit Dec 2026. Packages an OTel Collector, DuckDB, a desktop UI, and a queryable CLI into one local install. brew install --cask otel-desktop-viewer (after brew tap ctrlspice/otel-desktop-viewer). Also Docker and GitHub Releases."
+    "notes": "~1.4k stars, Apache-2.0, TypeScript, last commit Dec 2026. Packages an OTel Collector, DuckDB, a desktop UI, and a queryable CLI into one local install. brew install --cask otel-desktop-viewer (after brew tap ctrlspice/otel-desktop-viewer). Also Docker and GitHub Releases.",
+    "auto_tags": [
+      "apache",
+      "apache typescript",
+      "brew",
+      "commit",
+      "commit dec",
+      "desktop",
+      "desktop app",
+      "docker",
+      "github",
+      "install",
+      "last",
+      "last commit",
+      "local",
+      "metrics",
+      "packages",
+      "stars",
+      "stars apache",
+      "typescript",
+      "typescript last"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 194,
@@ -4358,7 +8952,30 @@
     "created": "2026-10-25",
     "added_at": "2026-10-25",
     "date_source": "sheet",
-    "notes": "~240★ (236), Apache-2.0 (README: MIT OR Apache-2.0), Rust; pip install respan-gateway or cargo install; per-call cost/latency/token log; plugin API"
+    "notes": "~240★ (236), Apache-2.0 (README: MIT OR Apache-2.0), Rust; pip install respan-gateway or cargo install; per-call cost/latency/token log; plugin API",
+    "auto_tags": [
+      "apache",
+      "apache rust",
+      "apis",
+      "binary",
+      "call",
+      "cost",
+      "gateway",
+      "gemini",
+      "install",
+      "mcp tools",
+      "model",
+      "openai",
+      "pip install",
+      "plugin",
+      "readme",
+      "rust",
+      "token",
+      "tools"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 195,
@@ -4380,7 +8997,39 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "112062 GitHub stars. License: MIT. Language: TypeScript. README says Pi requires Node.js 22.19 or newer and does not include a built-in permission system, so it runs with the permissions of the user and process that launched it."
+    "notes": "112062 GitHub stars. License: MIT. Language: TypeScript. README says Pi requires Node.js 22.19 or newer and does not include a built-in permission system, so it runs with the permissions of the user and process that launched it.",
+    "auto_tags": [
+      "coding",
+      "coding agent",
+      "github",
+      "github stars",
+      "interactive",
+      "language",
+      "language typescript",
+      "license",
+      "multi",
+      "node",
+      "permissions",
+      "process",
+      "prompt",
+      "readme",
+      "readme says",
+      "runs",
+      "runtime",
+      "says",
+      "ships",
+      "skills",
+      "stars",
+      "stars license",
+      "system",
+      "typescript",
+      "user",
+      "works"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 196,
@@ -4402,7 +9051,39 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "539 stars. MIT. TypeScript. Last commit October 2026 (v0.0.8). Not archived. Changed lines go to TypeSafe under your API key."
+    "notes": "539 stars. MIT. TypeScript. Last commit October 2026 (v0.0.8). Not archived. Changed lines go to TypeSafe under your API key.",
+    "auto_tags": [
+      "against",
+      "api key",
+      "archived",
+      "changed",
+      "check",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "codex opencode",
+      "commit",
+      "edit",
+      "hooks",
+      "last",
+      "last commit",
+      "mit typescript",
+      "opencode",
+      "project",
+      "rules",
+      "stars",
+      "stars mit",
+      "typesafe",
+      "typescript",
+      "typescript last",
+      "under",
+      "uses"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 197,
@@ -4424,7 +9105,27 @@
     "created": "2026-10-05",
     "added_at": "2026-10-05",
     "date_source": "sheet",
-    "notes": "~1.3k stars. Apache-2.0. JavaScript. Last commit Oct 2026. Install: dsh plugin add clearai-dsh."
+    "notes": "~1.3k stars. Apache-2.0. JavaScript. Last commit Oct 2026. Install: dsh plugin add clearai-dsh.",
+    "auto_tags": [
+      "apache",
+      "apache javascript",
+      "commit",
+      "commit oct",
+      "install",
+      "javascript",
+      "javascript last",
+      "last",
+      "last commit",
+      "loop",
+      "ontology",
+      "plugin",
+      "stars",
+      "stars apache",
+      "test"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 198,
@@ -4446,7 +9147,33 @@
     "created": "2026-10-08",
     "added_at": "2026-10-08",
     "date_source": "sheet",
-    "notes": "~6k★, Apache-2.0, TypeScript; npm i -g @openrig/cli; needs Node 22/24 + tmux (macOS/Linux/WSL2)"
+    "notes": "~6k★, Apache-2.0, TypeScript; npm i -g @openrig/cli; needs Node 22/24 + tmux (macOS/Linux/WSL2)",
+    "auto_tags": [
+      "apache",
+      "apache typescript",
+      "claude",
+      "claude code",
+      "code",
+      "code codex",
+      "codex",
+      "context",
+      "lead",
+      "linux",
+      "macos",
+      "multi",
+      "multi agent",
+      "needs",
+      "node",
+      "persistent",
+      "shared",
+      "teams",
+      "typescript",
+      "yaml"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 199,
@@ -4468,7 +9195,43 @@
     "created": "2026-11-05",
     "added_at": "2026-11-05",
     "date_source": "sheet",
-    "notes": "~9.1k stars, MIT, Python. From the Princeton/Stanford SWE-bench & SWE-agent team. v2 (migration guide). Deploy: local, docker/podman, singularity, bubblewrap. Models via litellm/openrouter/portkey. PyPI: mini-swe-agent. Docs: mini-swe-agent.com. Close calls: Tools / AI Apps & Agents; Repos / Agent Frameworks."
+    "notes": "~9.1k stars, MIT, Python. From the Princeton/Stanford SWE-bench & SWE-agent team. v2 (migration guide). Deploy: local, docker/podman, singularity, bubblewrap. Models via litellm/openrouter/portkey. PyPI: mini-swe-agent. Docs: mini-swe-agent.com. Close calls: Tools / AI Apps & Agents; Repos / Agent Frameworks.",
+    "auto_tags": [
+      "agent frameworks",
+      "agents",
+      "apps",
+      "apps agents",
+      "bash",
+      "calls",
+      "calls tools",
+      "close",
+      "close calls",
+      "coding",
+      "coding agent",
+      "deploy",
+      "docker",
+      "docs",
+      "frameworks",
+      "github",
+      "guide",
+      "history",
+      "line",
+      "local",
+      "mit python",
+      "models",
+      "python",
+      "repos",
+      "stars",
+      "stars mit",
+      "team",
+      "tools",
+      "verified",
+      "works"
+    ],
+    "kinds": [
+      "cli",
+      "repo"
+    ]
   },
   {
     "id": 200,
@@ -4490,7 +9253,55 @@
     "created": "2026-11-16",
     "added_at": "2026-11-16",
     "date_source": "sheet",
-    "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent."
+    "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent.",
+    "auto_tags": [
+      "already",
+      "archived",
+      "archived last",
+      "awesome",
+      "because",
+      "benchmarks",
+      "call",
+      "catalog",
+      "chosen",
+      "chosen because",
+      "close",
+      "close call",
+      "course",
+      "curated",
+      "data",
+      "engineering",
+      "fork",
+      "fork archived",
+      "github",
+      "guides",
+      "language",
+      "language python",
+      "last",
+      "last push",
+      "license",
+      "list",
+      "lists",
+      "next",
+      "projects",
+      "push",
+      "push nov",
+      "python",
+      "readme",
+      "repository",
+      "resources",
+      "site",
+      "stars",
+      "stars license",
+      "tools",
+      "tutorial",
+      "verified",
+      "yaml"
+    ],
+    "kinds": [
+      "course",
+      "repo"
+    ]
   },
   {
     "id": 201,
@@ -4512,7 +9323,34 @@
     "created": "2026-10-03",
     "added_at": "2026-10-03",
     "date_source": "sheet",
-    "notes": "472 GitHub stars. License: PostgreSQL License. Language: Shell. Needs PostgreSQL 14–17 with plpython3u, a superuser, and a TypeSafe API key; row contents are sent to the TypeSafe API."
+    "notes": "472 GitHub stars. License: PostgreSQL License. Language: Shell. Needs PostgreSQL 14–17 with plpython3u, a superuser, and a TypeSafe API key; row contents are sent to the TypeSafe API.",
+    "auto_tags": [
+      "api key",
+      "embeddings",
+      "github",
+      "github stars",
+      "index",
+      "instead",
+      "language",
+      "lets",
+      "license",
+      "license language",
+      "model",
+      "needs",
+      "plain",
+      "postgres",
+      "sent",
+      "shell",
+      "stars",
+      "stars license",
+      "system",
+      "text",
+      "typesafe",
+      "vector"
+    ],
+    "kinds": [
+      "repo"
+    ]
   },
   {
     "id": 202,
@@ -4534,6 +9372,32 @@
     "created": "2026-10-06",
     "added_at": "2026-10-06",
     "date_source": "sheet",
-    "notes": "640 stars. TypeScript. Last commit Oct 2026. Local stack: Node, pnpm, Postgres, SpiceDB. License field is NOASSERTION."
+    "notes": "640 stars. TypeScript. Last commit Oct 2026. Local stack: Node, pnpm, Postgres, SpiceDB. License field is NOASSERTION.",
+    "auto_tags": [
+      "answers",
+      "aware",
+      "chat",
+      "commit",
+      "commit oct",
+      "document",
+      "grounded",
+      "last",
+      "last commit",
+      "library",
+      "license",
+      "local",
+      "noassertion",
+      "node",
+      "postgres",
+      "source",
+      "stack",
+      "stars",
+      "typescript",
+      "typescript last"
+    ],
+    "kinds": [
+      "library",
+      "repo"
+    ]
   }
 ]

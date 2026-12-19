@@ -107,7 +107,20 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 
 A read-only MCP server (`scripts/mcp_server.py`) exposes the knowledge base as tools for Claude / Cursor. Claude Code or Cursor opened in this repository picks it up from `.mcp.json` (it asks before enabling a project server).
 
-### Quick start (recommended — uv)
+### Quick start — bootstrap script
+
+```sh
+bash scripts/setup_mcp.sh          # Linux / macOS
+.\scripts\setup_mcp.ps1            # Windows PowerShell
+```
+
+The script detects your environment (prefers `uv`, falls back to venv),
+installs pinned dependencies, prints ready-to-paste MCP config JSON, and
+runs the self-test.  If `python3 -m venv` fails (common on fresh Ubuntu),
+it prints the exact OS-specific install command.  Idempotent and safe to
+re-run after updates.
+
+### Quick start (uv — no bootstrap needed)
 
 `.mcp.json` uses [uv](https://docs.astral.sh/uv/) to auto-install dependencies in an isolated environment. No manual `pip install` or virtualenv needed:
 
@@ -119,8 +132,6 @@ pip install uv   # or: curl -LsSf https://astral.sh/uv/install.sh | sh
 uv run --with-requirements scripts/requirements-mcp.txt python scripts/mcp_server.py
 ```
 
-This works from any working directory since the script resolves paths relative to its own location.
-
 ### Fallback (plain python + venv)
 
 ```sh
@@ -130,32 +141,36 @@ pip install -r scripts/requirements-mcp.txt
 python scripts/mcp_server.py     # stdio transport (default)
 ```
 
-To use this fallback with `.mcp.json`, edit the config to point at your venv's Python:
+### Verify
 
-```json
-{
-  "mcpServers": {
-    "knowledgebase": {
-      "command": ".venv/bin/python",
-      "args": ["scripts/mcp_server.py"]
-    }
-  }
-}
+```sh
+python scripts/mcp_server.py --self-test
 ```
+
+Lists tools, runs sample queries, prints version/commit, exits 0/1.
 
 ### Tools
 
-- `query_kb(question)` — ranked keyword search with relevance scores and matched-field info. Supports English, Hebrew, and cross-language synonyms. Fields (title, tags, branch/topic) are weighted; common words are down-weighted via IDF.
+- `query_kb(question, kind?)` — ranked keyword search with relevance scores, matched-field info, and optional kind filter (`repo`, `skill`, `mcp-server`, `cli`, `library`, `article`, `paper`, `course`, `dataset`). Supports English, Hebrew, and cross-language synonyms.
 - `get_resource(resource_id)` — fetch one resource by ID. Accepts a bare number (`150`) or the graph-style id (`resource:150`).
-- `search_tags(question)` — search the tag index
-- `get_tag(tag)` — list resources carrying a given tag
+- `search_tags(question)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches
+- `get_tag(tag)` — list resources carrying a given tag, concept tag, or kind
 - `list_branches()` — every branch with its resource/topic counts
 - `get_branch(branch)` — a branch's topics and their resources (slug or tab title)
-- `find_topic(name)` — a topic name across all branches
-- `get_node(node_id)` — any graph node with its incoming/outgoing edges. Takes a prefixed id (`branch:tools`, `topic:tools/agent-framework`, `resource:12`).
+- `find_topic(name)` — a topic name across all branches; falls back to full-text search
+- `get_node(node_id)` — any graph node (branch, topic, resource, tag, or kind) with its edges
 - `list_github_repos(branch)` — every GitHub project, optionally within one branch
+- `kb_info()` — server version, git commit, resource count, data timestamp, tag/kind stats
 
-The branch tools read `data/graph.json`, so the agent navigates the same structure the page draws, and node ids shown on the page work as `get_node` arguments.
+### Auto-derived concept tags and kinds
+
+The sync pipeline deterministically derives **concept tags** from resource
+text (terms and bigrams appearing in 3+ resources but <40% of the corpus)
+and **kind facets** from URL/text signals (e.g. `repo` for github.com URLs,
+`skill` for skill-related text).  Both are first-class graph citizens: tag
+and kind nodes appear in `data/graph.json` with `HAS_TAG` / `HAS_KIND`
+edges, searchable through all MCP tools.  Curated tags stay untouched;
+auto-derived ones are marked `source: "auto"`.
 
 The server never writes data. Run it via stdio or set `MCP_TRANSPORT=streamable-http` for HTTP.
 

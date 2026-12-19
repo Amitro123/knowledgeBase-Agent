@@ -35,6 +35,7 @@ from urllib.parse import urldefrag, urlsplit, urlunsplit
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
+from build_auto_tags import apply_auto_tags, apply_kinds
 from build_graph import write_graph
 from build_llms_txt import write_llms_txt
 
@@ -281,6 +282,17 @@ def main() -> None:
 
     with open(FIRST_SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(dict(sorted(first_seen.items())), f, ensure_ascii=False, indent=2)
+
+    apply_auto_tags(resources)
+    apply_kinds(resources)
+    tagged = sum(1 for r in resources if r.get("auto_tags"))
+    total_tags = sum(len(r.get("auto_tags", [])) for r in resources)
+    multi_kind = sum(1 for r in resources if len(r.get("kinds", [])) >= 2)
+    print(f"Auto-tags: {tagged}/{len(resources)} resources, {total_tags} concept tags")
+    print(f"Kinds: {multi_kind} resources have 2+ kinds")
+
+    with open(RESOURCES_FILE, "w", encoding="utf-8") as f:
+        json.dump(resources, f, ensure_ascii=False, indent=2)
 
     graph = write_graph(resources, branch_labels={tab_to_tag(name): name for name, _ in tabs})
     print(f"Wrote graph.json: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges")

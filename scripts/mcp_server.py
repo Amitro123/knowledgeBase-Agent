@@ -31,6 +31,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,6 +45,17 @@ GRAPH_FILE = ROOT / "data" / "graph.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_graph import build_graph, github_repo, slugify  # noqa: E402
+
+
+def _git_version() -> str:
+    """Return the short git commit hash, or 'unknown' outside a repo."""
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=str(ROOT), stderr=subprocess.DEVNULL, text=True,
+        ).strip()
+    except Exception:
+        return "unknown"
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -92,6 +104,13 @@ def _node_line(n: dict) -> str:
     if n["type"] == "resource":
         summary = f" | {n['summary']}" if n.get("summary") else ""
         return f"- **{n['id']}** — {n['label']}{summary}"
+    if n["type"] == "tag":
+        source = f" [{n.get('source', 'curated')}]"
+        count = f" ({n.get('count', 0)} resources)"
+        return f"- **{n['id']}** — {n['label']}{source}{count}"
+    if n["type"] == "kind":
+        count = f" ({n.get('count', 0)} resources)"
+        return f"- **{n['id']}** — {n['label']}{count}"
     count = f" ({n.get('count', 0)} resources)" if "count" in n else ""
     return f"- **{n['id']}** — {n['label']}{count}"
 
@@ -199,6 +218,7 @@ def _build_idf(resources: list[dict]) -> dict[str, float]:
         words = set(_tokenize(
             f"{r.get('title', '')} {r.get('summary', '')} "
             f"{r.get('notes', '')} {' '.join(r.get('tags', []))} "
+            f"{' '.join(r.get('auto_tags', []))} "
             f"{r.get('category', '')} "
             f"{' '.join(p.get('branch', '') + ' ' + (p.get('topic') or '') for p in r.get('placements', []))}"
         ))
@@ -271,7 +291,7 @@ def _search_resources(question: str, resources: list[dict],
 
         fields = {
             "title": r.get("title", ""),
-            "tags": " ".join(r.get("tags", []) or []),
+            "tags": " ".join(r.get("tags", []) or []) + " " + " ".join(r.get("auto_tags", []) or []),
             "branch_topic": placements_text,
             "summary": r.get("summary", ""),
             "notes": r.get("notes", "") or "",
@@ -329,18 +349,27 @@ def _format_resource_short(r: dict) -> str:
 
 def _format_resource_full(r: dict) -> str:
     tags = ", ".join(r.get("tags", []))
-    return (
-        f"id: {r.get('id')}\n"
-        f"title: {r.get('title', '')}\n"
-        f"url: {r.get('url', '')}\n"
-        f"category: {r.get('category', '')}\n"
-        f"tags: {tags}\n"
-        f"summary: {r.get('summary', '')}\n"
-        f"notes: {r.get('notes', '') or '—'}\n"
+    auto_tags = r.get("auto_tags", [])
+    kinds = r.get("kinds", [])
+    lines = [
+        f"id: {r.get('id')}",
+        f"title: {r.get('title', '')}",
+        f"url: {r.get('url', '')}",
+        f"category: {r.get('category', '')}",
+        f"tags: {tags}",
+    ]
+    if auto_tags:
+        lines.append(f"concept_tags: {', '.join(auto_tags)}")
+    if kinds:
+        lines.append(f"kinds: {', '.join(kinds)}")
+    lines.extend([
+        f"summary: {r.get('summary', '')}",
+        f"notes: {r.get('notes', '') or '—'}",
         f"added_at: {r.get('added_at', '')}"
-        f"{' (first seen by the sync; the sheet row has no Date)' if not r.get('created') else ''}\n"
-        f"created: {r.get('created', '')}"
-    )
+        f"{' (first seen by the sync; the sheet row has no Date)' if not r.get('created') else ''}",
+        f"created: {r.get('created', '')}",
+    ])
+    return "\n".join(lines)
 
 
 # ── MCP server ────────────────────────────────────────────────────────────────
@@ -373,16 +402,29 @@ mcp = MCPServer(
         "Accepts English or Hebrew keywords; Hebrew↔English synonyms are "
         "expanded automatically (e.g. אבטחה→security, סוכן→agent). "
         "Title and tag matches score higher than notes. "
-        "Full detail of the top match is included."
+        "Full detail of the top match is included. "
+        "Optional kind filter narrows to a resource type: "
+        "repo, skill, mcp-server, cli, library, article, paper, course, dataset."
     )
 )
-def query_kb(question: str, max_results: int = 10) -> str:
-    """Search the KB by question or topic."""
+def query_kb(question: str, max_results: int = 10, kind: str = "") -> str:
+    """Search the KB by question or topic, optionally filtered by kind."""
     question = question.strip()
     if not question:
         return "Error: 'question' cannot be empty."
 
     resources = _load_resources()
+
+    if kind:
+        kind_lower = kind.strip().lower()
+        resources = [r for r in resources if kind_lower in r.get("kinds", [])]
+        if not resources:
+            all_kinds = sorted({k for r in _load_resources() for k in r.get("kinds", [])})
+            return (
+                f"No resources with kind '{kind}'. "
+                f"Available kinds: {', '.join(all_kinds)}"
+            )
+
     results = _search_resources(question, resources, max_results)
 
     if not results:
@@ -394,15 +436,17 @@ def query_kb(question: str, max_results: int = 10) -> str:
                 "'vector database', 'כלים', 'מחקר'."
             )
         return (
-            f"No resources found for: '{question}'.\n"
+            f"No resources found for: '{question}'"
+            f"{f' (kind={kind})' if kind else ''}.\n"
             "Try get_resource with a specific id, or broaden your keywords."
         )
 
     lines = ["## Matching resources\n"]
     for score, m, matched_fields in results:
         fields_str = ", ".join(matched_fields)
+        kinds_str = f" [{', '.join(m.get('kinds', []))}]" if m.get("kinds") else ""
         lines.append(
-            f"{_format_resource_short(m)} "
+            f"{_format_resource_short(m)}{kinds_str} "
             f"(score: {score}, matched: {fields_str})"
         )
 
@@ -460,13 +504,18 @@ def search_tags(question: str, max_results: int = 10) -> str:
 
     resources = _load_resources()
     tag_counts: dict[str, int] = {}
+    auto_tag_counts: dict[str, int] = {}
     for r in resources:
         for t in r.get("tags", []):
             tn = t.strip().lower()
             if tn:
                 tag_counts[tn] = tag_counts.get(tn, 0) + 1
+        for t in r.get("auto_tags", []):
+            tn = t.strip().lower()
+            if tn:
+                auto_tag_counts[tn] = auto_tag_counts.get(tn, 0) + 1
 
-    if not tag_counts:
+    if not tag_counts and not auto_tag_counts:
         return "No tags in knowledge base."
 
     keywords = {w for w in re.findall(r"\w+", question.lower())
@@ -474,7 +523,9 @@ def search_tags(question: str, max_results: int = 10) -> str:
     if not keywords:
         return f"No usable keywords in '{question}'."
 
-    scored: list[tuple[int, str, int]] = []
+    keywords = _expand_keywords(keywords)
+
+    scored: list[tuple[int, str, int, bool]] = []
     for tag, count in tag_counts.items():
         tag_words = {w for w in re.findall(r"\w+", tag) if len(w) >= 2}
         hits = sum(
@@ -483,48 +534,101 @@ def search_tags(question: str, max_results: int = 10) -> str:
             if any(kw in tw or tw in kw for tw in tag_words)
         )
         if hits > 0:
-            scored.append((hits, tag, count))
+            scored.append((hits, tag, count, False))
+
+    curated_hit = len(scored) > 0
+    if not curated_hit:
+        for tag, count in auto_tag_counts.items():
+            tag_words = {w for w in re.findall(r"\w+", tag) if len(w) >= 2}
+            hits = sum(
+                1
+                for kw in keywords
+                if any(kw in tw or tw in kw for tw in tag_words)
+            )
+            if hits > 0:
+                scored.append((hits, tag, count, True))
 
     scored.sort(key=lambda t: (-t[0], -t[2]))
     top = scored[:max_results]
 
     if not top:
-        return (
-            f"No tags found for: '{question}'. "
-            "Try query_kb for a broader search."
-        )
+        fallback_results = _search_resources(question, resources, max_results)
+        if not fallback_results:
+            return (
+                f"No tags found for: '{question}'. "
+                "Try query_kb for a broader search."
+            )
+        lines = [
+            f"No tags matched '{question}'. "
+            "Falling back to full-text search over all resources:\n"
+        ]
+        for score, m, matched_fields in fallback_results:
+            fields_str = ", ".join(matched_fields)
+            lines.append(
+                f"{_format_resource_short(m)} "
+                f"(score: {score}, matched: {fields_str})"
+            )
+        return "\n".join(lines)
 
-    lines = [f"Matching tags ({len(top)}):\n"]
-    for _, tag, count in top:
-        lines.append(f"- **{tag}** ({count} resource{'s' if count != 1 else ''})")
+    is_auto = any(auto for _, _, _, auto in top)
+    header = f"Matching concept tags ({len(top)}):" if is_auto else f"Matching tags ({len(top)}):"
+    if is_auto:
+        header += " (auto-derived from resource text)"
+    lines = [header + "\n"]
+    for _, tag, count, auto in top:
+        label = f"- **{tag}** ({count} resource{'s' if count != 1 else ''})"
+        if auto:
+            label += " *(concept)*"
+        lines.append(label)
     return "\n".join(lines)
 
 
 @mcp.tool(
     description=(
-        "List every resource carrying a specific tag. "
+        "List every resource carrying a specific tag (curated or auto-derived concept tag). "
+        "Also accepts a kind name (repo, skill, mcp-server, cli, library, article, paper, course, dataset). "
         "Use search_tags first if you don't know the exact tag name."
     )
 )
 def get_tag(tag: str) -> str:
-    """List all resources with a given tag."""
+    """List all resources with a given tag, concept tag, or kind."""
     tag = tag.strip().lower()
     if not tag:
         return "Error: 'tag' cannot be empty."
 
     resources = _load_resources()
-    matches = [r for r in resources
+
+    curated = [r for r in resources
                if tag in [t.strip().lower() for t in r.get("tags", [])]]
+    auto = [r for r in resources
+            if tag in [t.strip().lower() for t in r.get("auto_tags", [])]
+            and r not in curated]
+    by_kind = [r for r in resources
+               if tag in r.get("kinds", [])
+               and r not in curated and r not in auto]
+
+    matches = curated + auto + by_kind
 
     if not matches:
         all_tags = set()
         for r in resources:
             all_tags.update(t.strip().lower() for t in r.get("tags", []))
+            all_tags.update(t.strip().lower() for t in r.get("auto_tags", []))
+            all_tags.update(r.get("kinds", []))
         candidates = [t for t in all_tags if tag in t or t in tag]
         hint = f"\nSimilar tags: {', '.join(sorted(candidates)[:10])}" if candidates else ""
         return f"No resources found with tag '{tag}'.{hint}"
 
-    lines = [f"Resources tagged '{tag}' ({len(matches)}):\n"]
+    source_parts = []
+    if curated:
+        source_parts.append(f"{len(curated)} curated")
+    if auto:
+        source_parts.append(f"{len(auto)} concept")
+    if by_kind:
+        source_parts.append(f"{len(by_kind)} by kind")
+    source_info = f" ({', '.join(source_parts)})" if len(source_parts) > 1 else ""
+
+    lines = [f"Resources tagged '{tag}' ({len(matches)}){source_info}:\n"]
     for r in matches:
         lines.append(_format_resource_short(r))
     return "\n".join(lines)
@@ -602,7 +706,21 @@ def find_topic(name: str) -> str:
     g = _Graph(_load_graph())
     hits = [t for t in g.of_type("topic") if q in t["label"] or t["label"] in q]
     if not hits:
-        return f"No topic matching '{name}'. Try list_branches or query_kb."
+        resources = _load_resources()
+        fallback = _search_resources(name, resources, 10)
+        if not fallback:
+            return f"No topic matching '{name}'. Try list_branches or query_kb."
+        lines = [
+            f"No topic matching '{name}'. "
+            "Falling back to full-text search over all resources:\n"
+        ]
+        for score, m, matched_fields in fallback:
+            fields_str = ", ".join(matched_fields)
+            lines.append(
+                f"{_format_resource_short(m)} "
+                f"(score: {score}, matched: {fields_str})"
+            )
+        return "\n".join(lines)
     hits.sort(key=lambda t: (-t.get("count", 0), t["id"]))
     lines = [f"Topics matching '{name}' ({len(hits)}):\n"]
     for t in hits:
@@ -697,9 +815,124 @@ def list_github_repos(branch: str = "") -> str:
     return "\n".join(lines)
 
 
+@mcp.tool(
+    description=(
+        "Return server metadata: git commit, resource count, data timestamps, "
+        "and auto-tag statistics. Use this to verify which version of the "
+        "knowledge base and server you are running against."
+    )
+)
+def kb_info() -> str:
+    """Server and data version info."""
+    resources = _load_resources()
+    graph = _load_graph()
+    generated_at = graph.get("generated_at", "unknown")
+    auto_tagged = sum(1 for r in resources if r.get("auto_tags"))
+    total_auto = sum(len(r.get("auto_tags", [])) for r in resources)
+    kind_set = sorted({k for r in resources for k in r.get("kinds", [])})
+    multi_kind = sum(1 for r in resources if len(r.get("kinds", [])) >= 2)
+    tag_nodes = sum(1 for n in graph.get("nodes", []) if n.get("type") == "tag")
+    kind_nodes = sum(1 for n in graph.get("nodes", []) if n.get("type") == "kind")
+    return (
+        f"server_version: {mcp.version}\n"
+        f"git_commit: {_git_version()}\n"
+        f"resource_count: {len(resources)}\n"
+        f"graph_generated_at: {generated_at}\n"
+        f"schema_version: {graph.get('schema_version', 'unknown')}\n"
+        f"branch_count: {sum(1 for n in graph.get('nodes', []) if n.get('type') == 'branch')}\n"
+        f"tag_nodes: {tag_nodes} (curated + auto)\n"
+        f"kind_nodes: {kind_nodes}\n"
+        f"auto_tagged_resources: {auto_tagged}/{len(resources)}\n"
+        f"total_auto_tags: {total_auto}\n"
+        f"kinds: {', '.join(kind_set)}\n"
+        f"multi_kind_resources: {multi_kind}"
+    )
+
+
+# ── Self-test ─────────────────────────────────────────────────────────────────
+
+def _self_test() -> bool:
+    """Run in-process self-test: list tools, run sample queries, exit 0/1."""
+    import importlib
+
+    print(f"Knowledge Base MCP Server — self-test")
+    print(f"  git commit : {_git_version()}")
+    print(f"  server ver : {mcp.version}")
+    print()
+
+    resources = _load_resources()
+    if not resources:
+        print("FAIL: no resources loaded (data/resources.json missing or empty)")
+        return False
+    print(f"  resources  : {len(resources)}")
+
+    graph = _load_graph()
+    branches = sum(1 for n in graph.get("nodes", []) if n.get("type") == "branch")
+    print(f"  branches   : {branches}")
+    print(f"  graph date : {graph.get('generated_at', 'unknown')}")
+
+    auto_tagged = sum(1 for r in resources if r.get("auto_tags"))
+    print(f"  auto-tagged: {auto_tagged}/{len(resources)}")
+    print()
+
+    registered_tools = list(mcp._tool_manager._tools.keys())
+    print(f"  tools ({len(registered_tools)}): {', '.join(sorted(registered_tools))}")
+    print()
+
+    checks: list[tuple[str, bool, str]] = []
+
+    result = query_kb("RAG retrieval augmented generation", max_results=3)
+    ok = "id=" in result and "score:" in result
+    checks.append(("query_kb('RAG ...')", ok, "top results returned" if ok else result[:80]))
+
+    result = search_tags("security")
+    ok = "security" in result.lower()
+    checks.append(("search_tags('security')", ok, "tag found" if ok else result[:80]))
+
+    result = get_resource(1)
+    ok = "url:" in result and "title:" in result
+    checks.append(("get_resource(1)", ok, "full detail returned" if ok else result[:80]))
+
+    result = list_branches()
+    ok = "Branches" in result
+    checks.append(("list_branches()", ok, "branches listed" if ok else result[:80]))
+
+    result = kb_info()
+    ok = "resource_count:" in result and "git_commit:" in result
+    checks.append(("kb_info()", ok, "info returned" if ok else result[:80]))
+
+    result = search_tags("ontology")
+    ok = "ontolog" in result.lower()
+    checks.append(("search_tags('ontology')", ok,
+                   "concept tag found" if ok else result[:80]))
+
+    result = query_kb("security", kind="skill")
+    ok = "id=" in result
+    checks.append(("query_kb('security', kind='skill')", ok,
+                   "kind-filtered results" if ok else result[:80]))
+
+    print("  Checks:")
+    all_ok = True
+    for name, passed, detail in checks:
+        status = "PASS" if passed else "FAIL"
+        if not passed:
+            all_ok = False
+        print(f"    [{status}] {name} — {detail}")
+
+    print()
+    if all_ok:
+        print("Self-test PASSED")
+    else:
+        print("Self-test FAILED")
+    return all_ok
+
+
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        sys.exit(0 if _self_test() else 1)
+
     transport = os.environ.get("MCP_TRANSPORT", "stdio")
     if transport == "streamable-http":
         mcp.run(
