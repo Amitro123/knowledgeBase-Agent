@@ -101,12 +101,19 @@ class TestQueryKb:
         result = kb.query_kb(question="nonexistent-xyz-topic")
         assert "No resources found" in result
 
+    def test_query_param_alias(self, kb):
+        """query= is the primary name; question= is a backward-compat alias."""
+        result_q = kb.query_kb(query="RAG")
+        result_qn = kb.query_kb(question="RAG")
+        assert "Alpha Resource" in result_q
+        assert "Alpha Resource" in result_qn
+
     def test_empty_question(self, kb):
-        result = kb.query_kb(question="")
+        result = kb.query_kb(query="")
         assert "Error" in result
 
     def test_stop_words_only(self, kb):
-        result = kb.query_kb(question="the is of")
+        result = kb.query_kb(query="the is of")
         assert "stop words" in result
 
     def test_top_match_full_detail(self, kb):
@@ -169,8 +176,14 @@ class TestSearchTags:
         result = kb.search_tags(question="nonexistent-xyz")
         assert "No tags found" in result
 
+    def test_query_param_alias(self, kb):
+        result_q = kb.search_tags(query="rag")
+        result_qn = kb.search_tags(question="rag")
+        assert "rag" in result_q.lower()
+        assert "rag" in result_qn.lower()
+
     def test_empty_question(self, kb):
-        result = kb.search_tags(question="")
+        result = kb.search_tags(query="")
         assert "Error" in result
 
     def test_bidirectional(self, kb):

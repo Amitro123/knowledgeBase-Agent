@@ -396,7 +396,7 @@ mcp = MCPServer(
 
 @mcp.tool(
     description=(
-        "Search the knowledge base by question or topic. "
+        "Search the knowledge base by query (keyword or natural-language question). "
         "Returns a ranked list of matching resources with relevance scores "
         "and which fields matched (title, tags, branch_topic, summary, notes). "
         "Accepts English or Hebrew keywords; Hebrew↔English synonyms are "
@@ -407,11 +407,16 @@ mcp = MCPServer(
         "repo, skill, mcp-server, cli, library, article, paper, course, dataset."
     )
 )
-def query_kb(question: str, max_results: int = 10, kind: str = "") -> str:
-    """Search the KB by question or topic, optionally filtered by kind."""
-    question = question.strip()
+def query_kb(query: str = "", max_results: int = 10, kind: str = "",
+             question: str = "") -> str:
+    """Search the KB by query or topic, optionally filtered by kind.
+
+    ``query`` is the primary parameter name; ``question`` is accepted as a
+    backward-compatible alias.
+    """
+    question = (query or question).strip()
     if not question:
-        return "Error: 'question' cannot be empty."
+        return "Error: 'query' cannot be empty."
 
     resources = _load_resources()
 
@@ -490,17 +495,21 @@ def get_resource(resource_id: int | str) -> str:
 
 @mcp.tool(
     description=(
-        "Search the tag index by keyword. Returns matching tags with their "
+        "Search the tag index by query keyword. Returns matching tags with their "
         "resource counts — useful for discovering what topics the knowledge "
         "base covers before drilling into specific resources with query_kb. "
         "Bidirectional substring matching supports Hebrew prefixes."
     )
 )
-def search_tags(question: str, max_results: int = 10) -> str:
-    """Search the tag/category index by keyword."""
-    question = question.strip()
+def search_tags(query: str = "", max_results: int = 10,
+                question: str = "") -> str:
+    """Search the tag/category index by keyword.
+
+    ``query`` is the primary parameter; ``question`` is a backward-compatible alias.
+    """
+    question = (query or question).strip()
     if not question:
-        return "Error: 'question' cannot be empty."
+        return "Error: 'query' cannot be empty."
 
     resources = _load_resources()
     tag_counts: dict[str, int] = {}
@@ -881,13 +890,17 @@ def _self_test() -> bool:
 
     checks: list[tuple[str, bool, str]] = []
 
-    result = query_kb("RAG retrieval augmented generation", max_results=3)
+    result = query_kb(query="RAG retrieval augmented generation", max_results=3)
     ok = "id=" in result and "score:" in result
-    checks.append(("query_kb('RAG ...')", ok, "top results returned" if ok else result[:80]))
+    checks.append(("query_kb(query='RAG ...')", ok, "top results returned" if ok else result[:80]))
 
-    result = search_tags("security")
+    result = query_kb(question="security", max_results=3)
+    ok = "id=" in result and "score:" in result
+    checks.append(("query_kb(question='security')", ok, "backward-compat alias" if ok else result[:80]))
+
+    result = search_tags(query="security")
     ok = "security" in result.lower()
-    checks.append(("search_tags('security')", ok, "tag found" if ok else result[:80]))
+    checks.append(("search_tags(query='security')", ok, "tag found" if ok else result[:80]))
 
     result = get_resource(1)
     ok = "url:" in result and "title:" in result
@@ -901,14 +914,14 @@ def _self_test() -> bool:
     ok = "resource_count:" in result and "git_commit:" in result
     checks.append(("kb_info()", ok, "info returned" if ok else result[:80]))
 
-    result = search_tags("ontology")
+    result = search_tags(query="ontology")
     ok = "ontolog" in result.lower()
-    checks.append(("search_tags('ontology')", ok,
+    checks.append(("search_tags(query='ontology')", ok,
                    "concept tag found" if ok else result[:80]))
 
-    result = query_kb("security", kind="skill")
+    result = query_kb(query="security", kind="skill")
     ok = "id=" in result
-    checks.append(("query_kb('security', kind='skill')", ok,
+    checks.append(("query_kb(query='security', kind='skill')", ok,
                    "kind-filtered results" if ok else result[:80]))
 
     print("  Checks:")
