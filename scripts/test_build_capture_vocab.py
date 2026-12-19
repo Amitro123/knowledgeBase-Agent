@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for build_grok_prompt.py (the capture agent's vocabulary prompt)."""
+"""Tests for build_capture_vocab.py (the capture skill's vocabulary file)."""
 
 import json
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from build_grok_prompt import (  # noqa: E402
+from build_capture_vocab import (  # noqa: E402
     GRAPH_FILE, RESOURCES_FILE, TAG_ALIASES_FILE, build_prompt,
 )
 from build_auto_tags import KIND_LABELS  # noqa: E402
@@ -33,7 +33,7 @@ def test_prompt_lists_every_tab_canonical_tag_and_kind():
 
 
 def test_example_tags_round_trip_through_sync_parser():
-    # The example row in the prompt must parse into kinds + canonical topics.
+    # The example in the vocabulary file must parse into kinds + canonical topics.
     topics, kinds = parse_sheet_tags("repo, cli, skill, security")
     assert kinds == ["cli", "repo", "skill"]
     assert topics == ["security"]

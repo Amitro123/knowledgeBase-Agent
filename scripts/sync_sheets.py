@@ -38,7 +38,7 @@ from googleapiclient.discovery import build
 from build_auto_tags import KIND_LABELS, apply_auto_tags, apply_kinds, canonical_tag
 from build_graph import write_graph
 from build_llms_txt import write_llms_txt
-from build_grok_prompt import write_grok_prompt
+from build_capture_vocab import write_capture_vocab
 
 # ── Config ──────────────────────────────────────────────────────────────────
 
@@ -56,7 +56,7 @@ FIRST_SEEN_FILE = REPO_ROOT / "data" / "first_seen.json"
 EXPECTED_HEADERS = ["Date", "Link", "Name/Author", "Function/Summary",
                     "Category", "Review/Notes"]
 # Optional 7th column, filled by the capture agent from a closed vocabulary
-# (docs/grok-prompt.md).  Tabs without it keep working.
+# (skills/knowledgebase-capture/references/vocabulary.md).  Tabs without it keep working.
 OPTIONAL_HEADERS = ["Tags"]
 
 
@@ -334,8 +334,8 @@ def main() -> None:
     llms, llms_full = write_llms_txt(resources, graph)
     print(f"Wrote llms.txt ({len(llms)} bytes), llms-full.txt ({len(llms_full)} bytes)")
 
-    write_grok_prompt()
-    print("Wrote docs/grok-prompt.md (capture-agent vocabulary)")
+    write_capture_vocab()
+    print("Wrote skills/knowledgebase-capture/references/vocabulary.md")
 
 
 if __name__ == "__main__":

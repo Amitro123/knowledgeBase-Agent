@@ -39,8 +39,9 @@ below: English Summary and Category, and Notes in Hebrew or English.
 2. **Check it's reachable** and **extract** the facts for its type (see
    "Validation" and "Extraction by link type"). For GitHub repos use the
    GitHub API, not the web page.
-3. **Pick the tab, then the Category** from the check's `topics_by_tab`
-   (see "Choosing tab and Category").
+3. **Pick the tab, the Category and the Tags** from
+   [`references/vocabulary.md`](references/vocabulary.md) (see "Choosing tab
+   and Category" and the Tags row in "Row format").
 4. **Write the rows**: all new rows in one write, each with all seven columns (six if the tab has no Tags column)
    (see "Row format").
 5. **Start the sync and don't wait for it** (see "After writing").
@@ -96,7 +97,7 @@ rename or reorder columns.
 | **Function/Summary** | One plain sentence, max ~25 words: what it is and what it's for. English. No marketing adjectives. |
 | **Category** | The topic (see below). Never empty, never `tool`, never `other`, never the tab's own name. |
 | **Review/Notes** | Key facts and why it's worth keeping (see per-type lists). Hebrew or English. No personal data, no secrets. |
-| **Tags** | Comma-separated, lower case: 1–2 kinds (`repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `paper`, `course`, `dataset`) + 1–4 canonical topic tags. Use only the vocabulary in [`docs/grok-prompt.md`](../../docs/grok-prompt.md) (regenerated on every sync). Example: `repo, cli, skill, security`. |
+| **Tags** | Comma-separated, lower case: 1–2 kinds (`repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `paper`, `course`, `dataset`) + 1–4 canonical topic tags. Use only the vocabulary in [`references/vocabulary.md`](references/vocabulary.md), which is regenerated on every sync. Example: `repo, cli, skill, security`. |
 
 ## Choosing tab and Category
 
@@ -119,27 +120,10 @@ current as of the last sync. The table below says what each tab is for.
 4. A link on two tabs gets **each tab's own Category** and the same Date,
    Name/Author, Summary and Notes in both rows.
 
-Snapshot of tabs and topics, refreshed 2026-10-05 (resources per topic in brackets):
-
-| Tab | What goes there | Current topics |
-|---|---|---|
-| Repos in github | GitHub projects with no better subject tab | Agent Frameworks (15), Data & RAG (10), LLM Infrastructure (7), Dev Utilities (5), Memory & Context (5), Learning Material (4), Classic ML (3) |
-| Tools | Products, apps and tools that aren't mainly a GitHub repo | AI Apps & Agents (7), Developer Tools (7), Data & Knowledge (6), MLOps & Evaluation (6), Tutorials (3) |
-| Learning | Articles, guides, courses, books, explainers | Agents & Context (6), LLMs & Training (5), RAG & Retrieval (4), Productivity (2) |
-| Skills | Agent skills: libraries, evaluation, security, workflows | Skill Libraries (4), Skill Quality (3), Workflows & Apps (2) |
-| Memory | Agent memory and context management | Agent Memory (4), Agent Harness (1), reference (1) |
-| Claude | Claude / Claude Code specific | Claude Code (3), Cost & Models (2) |
-| MCP | MCP servers, clients, apps, setup | MCP Apps & Clients (2), MCP Servers (2), Setup & Config (1) |
-| RAG | Retrieval-augmented generation | Frameworks & Tools (2), Guides (2), Vector Databases (1) |
-| Automation flow | Workflow and browser automation, lead-gen flows | Automation (2), Browser Automation (1), Lead Generation / Automation (1) |
-| Harness | Agent harnesses and coding-agent runtimes | Agent Harness (1), Agent Workflow (1), Skill Optimization (1), tutorial (1) |
-| Jev | The Jev model and its ecosystem | Agent Harness (1), Code Search (1), Postgres Extension (1), news (1) |
-| AI Solutions-linkedin | Solution ideas from LinkedIn posts | AI Agents / Context (1), Evaluation (1), LLM Architecture (1) |
-| Security | AI / agent security | AI Security / IAM (1), Skill Security (1), reference (1) |
-| Trends | News and research that's about where the field is going | news (1), research (1) |
-| FinOps | Cost of running AI | Code Search (1) |
-| Observability | Tracing, monitoring, logging for LLM apps (empty, ready to use) | — |
-| Infrastructure | Hosting, serving, GPUs, deployment (empty, ready to use) | — |
+Read [`references/vocabulary.md`](references/vocabulary.md) for every tab's
+purpose, its existing Categories, and the kind and topic tags for the Tags
+column. The file is regenerated on every sync, so it's never more than one
+sync behind. `topics_by_tab` from the pre-flight check is the same data.
 
 If nothing fits, use the closest tab and say so in the reply. Don't create a new
 tab unless the user asks.
