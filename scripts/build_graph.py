@@ -46,6 +46,26 @@ GRAPH_FILE = REPO_ROOT / "data" / "graph.json"
 
 SCHEMA_VERSION = 1
 
+# Typed links between resources (sheet column Relations), written as
+#   alternative_to: <url or id>, <url or id>; built_on: <url or id>
+# alternative_to and integrates_with read both ways; built_on and
+# superseded_by point from the row to the target.
+RELATION_TYPES = ("alternative_to", "built_on", "integrates_with", "superseded_by")
+RELATION_HELP = {
+    "alternative_to": "solves the same problem; an agent could pick either",
+    "built_on": "uses the target as its foundation (framework, model, protocol)",
+    "integrates_with": "works together with the target (plugin, connector, adapter)",
+    "superseded_by": "the target replaces this one (usually with Status deprecated)",
+}
+RELATION_EDGE_TYPES = [t.upper() for t in RELATION_TYPES]
+# Sheet column Status; empty means active.  Rows are marked, not deleted.
+STATUS_VALUES = ("active", "deprecated", "archived")
+STATUS_HELP = {
+    "active": "default; leave the cell empty",
+    "deprecated": "still exists but no longer recommended (unmaintained, replaced)",
+    "archived": "gone or read-only (repo archived, product shut down, link dead)",
+}
+
 TAG_ALIASES_FILE = REPO_ROOT / "data" / "tag_aliases.json"
 
 _TOPIC_SIGNAL_TAGS: set[str] = set()
@@ -201,6 +221,8 @@ def build_graph(resources: list[dict],
             "branches": sorted({p["branch"] for p in placements}),
             "topics": sorted({p["topic"] for p in placements if p["topic"]}),
         }
+        if r.get("status", "active") != "active":
+            nodes[rid]["status"] = r["status"]
 
         for p in placements:
             bid = add_branch(p["branch"])
@@ -217,6 +239,14 @@ def build_graph(resources: list[dict],
                 add_edge(tid, rid, "HAS_RESOURCE")
             else:
                 add_edge(bid, rid, "HAS_RESOURCE")
+
+    # Typed resource → resource links from the sheet's Relations column
+    resource_ids = {f"resource:{r.get('id')}" for r in resources}
+    for r in resources:
+        for rel in r.get("relations", []):
+            target = f"resource:{rel['id']}"
+            if target in resource_ids:
+                add_edge(f"resource:{r.get('id')}", target, rel["type"].upper())
 
     # Resource counts: distinct resources reachable under each hub
     under: dict[str, set[str]] = {}
@@ -323,7 +353,8 @@ def build_graph(resources: list[dict],
         "generated_at": generated_at or datetime.datetime.now(datetime.timezone.utc)
                                          .isoformat(timespec="seconds"),
         "node_types": ["branch", "topic", "resource", "tag", "kind"],
-        "edge_types": ["HAS_TOPIC", "HAS_RESOURCE", "HAS_TAG", "HAS_KIND"],
+        "edge_types": ["HAS_TOPIC", "HAS_RESOURCE", "HAS_TAG", "HAS_KIND",
+                       *RELATION_EDGE_TYPES],
         "nodes": node_list,
         "edges": edges,
     }

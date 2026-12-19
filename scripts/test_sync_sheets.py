@@ -300,3 +300,69 @@ def test_detected_article_still_added_with_stated_kinds():
          "summary": "a post", "kinds": ["course"]}
     apply_kinds([r])
     assert r["kinds"] == ["article", "course"]
+
+
+# ── Relations and Status columns ───────────────────────────────────────────
+
+from sync_sheets import parse_relations, parse_status  # noqa: E402
+
+HDR9 = ["Date", "Link", "Name/Author", "Function/Summary", "Category",
+        "Review/Notes", "Tags", "Relations", "Status"]
+
+
+def test_parse_relations_urls_ids_and_unknown_types():
+    pairs, warn = parse_relations(
+        "alternative_to: https://github.com/a/x, 41; Built-On: https://github.com/b/y;"
+        " https://github.com/c/z; likes: 3")
+    assert pairs == [("alternative_to", "https://github.com/a/x"), ("alternative_to", "41"),
+                     ("built_on", "https://github.com/b/y")]
+    assert len(warn) == 2  # a bare URL (no type) and an unknown type
+
+
+def test_parse_status():
+    assert parse_status("") == ("active", [])
+    assert parse_status(" Deprecated ") == ("deprecated", [])
+    status, warn = parse_status("dead")
+    assert status == "active" and warn
+
+
+def _sheet(rows):
+    return merge_entries(rows_to_entries("Tools", [HDR9] + rows))
+
+
+def test_relations_resolve_to_ids_and_status_is_kept():
+    merged = _sheet([
+        ["2026-01-01", "https://github.com/a/old", "Old", "s", "Evals", "", "",
+         "superseded_by: https://github.com/a/new/; alternative_to: 99, https://nope.io",
+         "deprecated"],
+        ["2026-01-02", "https://github.com/a/new", "New", "s", "Evals", "", "",
+         "alternative_to: https://github.com/a/new", ""],
+    ])
+    ids = {}
+    res = build_resources(merged, {}, today="2026-01-03", ids=ids)
+    old, new = res
+    assert old["status"] == "deprecated" and "status" not in new
+    # URL resolved through normalisation (trailing slash); unknown id and URL dropped.
+    assert old["relations"] == [{"type": "superseded_by", "id": new["id"]}]
+    assert "relations" not in new  # a self-relation is dropped
+
+
+def test_same_url_on_two_tabs_merges_relations_and_takes_worst_status():
+    a = rows_to_entries("Tools", [HDR9, ["", "https://x.io", "X", "", "Evals", "", "",
+                                          "built_on: https://y.io", "deprecated"],
+                                  ["", "https://y.io", "Y", "", "Evals", "", "", "", ""]])
+    b = rows_to_entries("RAG", [HDR9, ["", "https://x.io", "X", "", "Retrieval", "", "",
+                                        "integrates_with: https://y.io", "archived"]])
+    res = build_resources(merge_entries(a + b), {}, today="2026-01-03", ids={})
+    x = next(r for r in res if r["url"] == "https://x.io")
+    y = next(r for r in res if r["url"] == "https://y.io")
+    assert x["status"] == "archived"
+    assert x["relations"] == [{"type": "built_on", "id": y["id"]},
+                              {"type": "integrates_with", "id": y["id"]}]
+
+
+def test_tabs_without_the_new_columns_still_sync():
+    hdr6 = HDR9[:6]
+    res = build_resources(merge_entries(rows_to_entries(
+        "Tools", [hdr6, ["", "https://x.io", "X", "", "Evals", ""]])), {}, today="2026-01-03", ids={})
+    assert "status" not in res[0] and "relations" not in res[0]

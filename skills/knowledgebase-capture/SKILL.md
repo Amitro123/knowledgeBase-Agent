@@ -85,9 +85,9 @@ only** through the Sheets connector, save them as a JSON list of
 ## Row format
 
 The header row of every tab is:
-`Date | Link | Name/Author | Function/Summary | Category | Review/Notes | Tags`.
-`Tags` (column G) is optional: tabs that don't have it yet still sync. Never
-rename or reorder columns.
+`Date | Link | Name/Author | Function/Summary | Category | Review/Notes | Tags | Relations | Status`.
+`Tags` (G), `Relations` (H) and `Status` (I) are optional: tabs that don't
+have them yet still sync. Never rename or reorder columns.
 
 | Column | Rule |
 |---|---|
@@ -97,6 +97,8 @@ rename or reorder columns.
 | **Function/Summary** | One plain sentence, max ~25 words: what it is and what it's for. English. No marketing adjectives. |
 | **Category** | The topic (see below). Never empty, never `tool`, never `other`, never the tab's own name. |
 | **Review/Notes** | Key facts and why it's worth keeping (see per-type lists). Hebrew or English. No personal data, no secrets. |
+| **Relations** | Optional. Typed links to other rows you know for sure: `alternative_to`, `built_on`, `integrates_with`, `superseded_by`, followed by the target's Link as it is in the sheet. Format and rules: "Relations column" in [`references/vocabulary.md`](references/vocabulary.md). Leave empty when unsure. |
+| **Status** | Optional. Empty = active. `deprecated` (no longer recommended) or `archived` (gone / read-only). Mark instead of deleting rows. |
 | **Tags** | Comma-separated, lower case: 1–3 kinds, every one that applies (`repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `product`, `paper`, `course`, `dataset`) + 1–4 canonical topic tags. Use only the vocabulary in [`references/vocabulary.md`](references/vocabulary.md), which is regenerated on every sync. Example: `repo, cli, skill, security`. |
 
 ## Choosing tab and Category
@@ -238,6 +240,9 @@ e.g. after removing tracking parameters or resolving a short link.
 - Don't put one link on 3 or more tabs, or copy it into `Repos in github` when
   a subject tab fits.
 - Don't save tracking parameters or short links.
+- Don't delete a row because the tool died or was replaced: set Status (and
+  `superseded_by`) instead.
+- Don't guess Relations: leave the cell empty unless the source states it.
 - Don't rename tabs, columns or other people's Categories as a side effect.
   Suggest the change instead.
 - Don't edit the repository's code, workflows or data files. The sheet is the

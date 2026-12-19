@@ -150,3 +150,21 @@ def test_resource_nodes_carry_github_repo():
     nodes = {n["id"]: n for n in g["nodes"]}
     assert nodes["resource:1"]["github_repo"] == "o/r"
     assert nodes["resource:2"]["github_repo"] is None
+
+
+def test_relation_edges_and_status():
+    resources = [
+        {"id": 1, "url": "https://a.io", "title": "A", "tags": [], "status": "deprecated",
+         "relations": [{"type": "superseded_by", "id": 2}, {"type": "built_on", "id": 77}],
+         "placements": [{"branch": "tools", "topic": "Evals"}]},
+        {"id": 2, "url": "https://b.io", "title": "B", "tags": [],
+         "placements": [{"branch": "tools", "topic": "Evals"}]},
+    ]
+    g = build_graph(resources)
+    rel_edges = [e for e in g["edges"] if e["source"] == "resource:1" and e["target"].startswith("resource:")]
+    assert rel_edges == [{"source": "resource:1", "target": "resource:2", "type": "SUPERSEDED_BY"}]
+    assert "SUPERSEDED_BY" in g["edge_types"]
+    nodes = {n["id"]: n for n in g["nodes"]}
+    assert nodes["resource:1"]["status"] == "deprecated" and "status" not in nodes["resource:2"]
+    # Relations are not tree edges: topic counts are unchanged.
+    assert nodes["topic:tools/evals"]["count"] == 2

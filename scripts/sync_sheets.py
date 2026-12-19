@@ -36,7 +36,7 @@ from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
 from build_auto_tags import KIND_LABELS, apply_auto_tags, apply_kinds, canonical_tag
-from build_graph import write_graph
+from build_graph import RELATION_TYPES, STATUS_VALUES, write_graph
 from build_llms_txt import write_llms_txt
 from build_capture_vocab import write_capture_vocab
 
@@ -61,7 +61,43 @@ EXPECTED_HEADERS = ["Date", "Link", "Name/Author", "Function/Summary",
                     "Category", "Review/Notes"]
 # Optional 7th column, filled by the capture agent from a closed vocabulary
 # (skills/knowledgebase-capture/references/vocabulary.md).  Tabs without it keep working.
-OPTIONAL_HEADERS = ["Tags"]
+OPTIONAL_HEADERS = ["Tags", "Relations", "Status"]
+
+# RELATION_TYPES / STATUS_VALUES live in build_graph.py (no dependencies), so
+# the capture vocabulary and the server share one definition.
+_STATUS_RANK = {s: i for i, s in enumerate(STATUS_VALUES)}
+
+
+def parse_relations(cell: str) -> tuple[list[tuple[str, str]], list[str]]:
+    """Parse a Relations cell into ([(type, target)], warnings).
+    Targets stay raw (URL or id) until ids are known."""
+    pairs: list[tuple[str, str]] = []
+    warnings: list[str] = []
+    for chunk in (cell or "").split(";"):
+        if not chunk.strip():
+            continue
+        rel, sep, targets = chunk.partition(":")
+        rel = rel.strip().lower().replace("-", "_").replace(" ", "_")
+        # "https://..." has a colon too: a chunk without a known type before
+        # the first colon is reported, not guessed.
+        if not sep or rel not in RELATION_TYPES:
+            warnings.append(f"unknown relation '{chunk.strip()}' "
+                            f"(use {', '.join(RELATION_TYPES)})")
+            continue
+        for t in targets.split(","):
+            t = t.strip()
+            if t and (rel, t) not in pairs:
+                pairs.append((rel, t))
+    return pairs, warnings
+
+
+def parse_status(cell: str) -> tuple[str, list[str]]:
+    s = (cell or "").strip().lower()
+    if not s:
+        return "active", []
+    if s in STATUS_VALUES:
+        return s, []
+    return "active", [f"unknown status '{cell.strip()}' (use {', '.join(STATUS_VALUES)})"]
 
 
 def parse_sheet_tags(cell: str) -> tuple[list[str], list[str]]:
@@ -213,6 +249,9 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
                 tags.append(cat_tag)
         sheet_tags, sheet_kinds = parse_sheet_tags(cell("Tags"))
         tags += [t for t in sheet_tags if t not in tags]
+        relations, rel_warn = parse_relations(cell("Relations"))
+        status, status_warn = parse_status(cell("Status"))
+        row_warnings = [f"{tab_name}: {link}: {w}" for w in rel_warn + status_warn]
 
         entries.append({
             "url": link,
@@ -225,6 +264,9 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
             "created": date_str,
             "notes": cell("Review/Notes"),
             "sheet_kinds": sheet_kinds,
+            "sheet_relations": relations,
+            "status": status,
+            "warnings": row_warnings,
         })
     return entries
 
@@ -245,6 +287,15 @@ def merge_entries(all_entries: list[dict]) -> list[dict]:
                 if p not in existing.get("placements", [])
             ]
             existing["created"] = earlier(existing["created"], e["created"])
+            existing["sheet_relations"] = existing.get("sheet_relations", []) + [
+                rel for rel in e.get("sheet_relations", [])
+                if rel not in existing.get("sheet_relations", [])
+            ]
+            # A URL on several tabs takes the most severe status any row gives it.
+            existing["status"] = max(
+                existing.get("status", "active"), e.get("status", "active"),
+                key=lambda st: _STATUS_RANK.get(st, 0))
+            existing["warnings"] = existing.get("warnings", []) + e.get("warnings", [])
             if not existing["notes"] and e["notes"]:
                 existing["notes"] = e["notes"]
             if not existing["summary"] and e["summary"]:
@@ -306,7 +357,39 @@ def build_resources(merged: list[dict], first_seen: dict[str, str] | None = None
             # Kinds stated in the sheet; apply_kinds() adds the URL-derived ones.
             "kinds": sorted(e.get("sheet_kinds", [])),
         })
+        if e.get("status", "active") != "active":
+            resources[-1]["status"] = e["status"]
+    resolve_relations(resources, merged, ids)
     return resources
+
+
+def resolve_relations(resources: list[dict], merged: list[dict],
+                      ids: dict[str, int]) -> list[str]:
+    """Turn each row's raw Relations targets (URL or id) into resource ids.
+
+    Sets resources[i]["relations"] = [{"type", "id"}] where any resolve, and
+    returns warnings for targets that match no resource in the sheet.
+    """
+    present = {r["id"] for r in resources}
+    warnings: list[str] = []
+    for r, e in zip(resources, merged):
+        out: list[dict] = []
+        for rel, target in e.get("sheet_relations", []):
+            tid = int(target) if target.isdigit() else ids.get(normalise_url(target))
+            if tid is None or tid not in present:
+                warnings.append(f"{r['url']}: {rel} target not in the sheet: {target}")
+                continue
+            if tid == r["id"]:
+                continue
+            item = {"type": rel, "id": tid}
+            if item not in out:
+                out.append(item)
+        if out:
+            r["relations"] = sorted(out, key=lambda x: (x["type"], x["id"]))
+        warnings.extend(e.get("warnings", []))
+    for w in warnings:
+        print(f"::warning::{w}")
+    return warnings
 
 
 # ── Entry point ─────────────────────────────────────────────────────────────
