@@ -41,7 +41,7 @@ below: English Summary and Category, and Notes in Hebrew or English.
    GitHub API, not the web page.
 3. **Pick the tab, then the Category** from the check's `topics_by_tab`
    (see "Choosing tab and Category").
-4. **Write the rows**: all new rows in one write, each with all six columns
+4. **Write the rows**: all new rows in one write, each with all seven columns (six if the tab has no Tags column)
    (see "Row format").
 5. **Start the sync and don't wait for it** (see "After writing").
 6. **Reply** in Hebrew right away (see "Reply to the user").
@@ -83,9 +83,10 @@ only** through the Sheets connector, save them as a JSON list of
 
 ## Row format
 
-The header row of every tab is exactly:
-`Date | Link | Name/Author | Function/Summary | Category | Review/Notes`.
-Never rename, reorder or add columns.
+The header row of every tab is:
+`Date | Link | Name/Author | Function/Summary | Category | Review/Notes | Tags`.
+`Tags` (column G) is optional: tabs that don't have it yet still sync. Never
+rename or reorder columns.
 
 | Column | Rule |
 |---|---|
@@ -95,6 +96,7 @@ Never rename, reorder or add columns.
 | **Function/Summary** | One plain sentence, max ~25 words: what it is and what it's for. English. No marketing adjectives. |
 | **Category** | The topic (see below). Never empty, never `tool`, never `other`, never the tab's own name. |
 | **Review/Notes** | Key facts and why it's worth keeping (see per-type lists). Hebrew or English. No personal data, no secrets. |
+| **Tags** | Comma-separated, lower case: 1–2 kinds (`repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `paper`, `course`, `dataset`) + 1–4 canonical topic tags. Use only the vocabulary in [`docs/grok-prompt.md`](../../docs/grok-prompt.md) (regenerated on every sync). Example: `repo, cli, skill, security`. |
 
 ## Choosing tab and Category
 

@@ -497,10 +497,25 @@ def derive_kinds(resource: dict) -> list[str]:
     return sorted(kinds)
 
 
+# Every label derive_kinds() can emit; the sheet's Tags column may state them too.
+KIND_LABELS = frozenset({
+    "repo", "skill", "mcp-server", "cli", "library", "paper", "course",
+    "dataset", "article",
+})
+
+
+def canonical_tag(tag: str) -> str:
+    """Map a tag or alias to its canonical slug (unknown tags pass through)."""
+    t = tag.strip().lower()
+    return _build_alias_to_canonical().get(t, t)
+
+
 def apply_kinds(resources: list[dict]) -> list[dict]:
-    """Add `kinds` field to each resource.  Returns the mutated list."""
+    """Set `kinds`: URL/text-derived kinds plus any kinds already stated
+    (from the sheet's Tags column).  Returns the mutated list."""
     for r in resources:
-        r["kinds"] = derive_kinds(r)
+        stated = [k for k in r.get("kinds", []) if k in KIND_LABELS]
+        r["kinds"] = sorted(set(derive_kinds(r)) | set(stated))
     return resources
 
 
