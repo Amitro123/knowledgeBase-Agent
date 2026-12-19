@@ -16,13 +16,15 @@
     .\scripts\setup_mcp.ps1 -VenvDir "$env:USERPROFILE\kb-mcp-venv"
 #>
 param(
-    [string]$VenvDir = ""
+    [string]$VenvDir = "",
+    [switch]$WithEmbeddings
 )
 
 $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $RepoRoot = Split-Path -Parent $ScriptDir
 $ReqFile = Join-Path $ScriptDir "requirements-mcp.txt"
+$EmbReqFile = Join-Path $ScriptDir "requirements-embeddings.txt"
 $McpServer = Join-Path $ScriptDir "mcp_server.py"
 $MinPythonMinor = 10
 
@@ -97,7 +99,20 @@ if ($UseUv) {
     Write-Info "Installing dependencies with pip ..."
     & (Join-Path $VenvDir "Scripts\pip.exe") install -q -r $ReqFile
 }
-Write-Ok "Dependencies installed"
+Write-Ok "Core dependencies installed"
+
+# ── Optional: embeddings extras ──────────────────────────────────────────────
+
+if ($WithEmbeddings) {
+    Write-Info "Installing embedding dependencies (fastembed + numpy) ..."
+    if ($UseUv) {
+        try { & uv pip install --system -r $EmbReqFile 2>$null }
+        catch { & uv pip install -r $EmbReqFile 2>$null }
+    } else {
+        & (Join-Path $VenvDir "Scripts\pip.exe") install -q -r $EmbReqFile
+    }
+    Write-Ok "Embedding dependencies installed (entity-hybrid mode enabled)"
+}
 
 # ── Print MCP config ─────────────────────────────────────────────────────────
 
