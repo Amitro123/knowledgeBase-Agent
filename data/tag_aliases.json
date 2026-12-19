@@ -1,0 +1,42 @@
+{
+  "_comment": "Canonical tag vocabulary. Each key is a canonical slug; its value is a list of aliases (original labels) that map to it. The auto-tagger and graph tools normalize tags through this map. 'structural' lists branch/organizational tags that are listed separately from topical tags. 'topic_signals' maps canonical tags to words that, when found in a resource's title or summary, trigger that tag via the auto-tagger.",
+  "canonical": {
+    "security": ["security", "ai security / iam", "security iam", "skill security"],
+    "rag": ["rag", "rag & retrieval", "rag retrieval", "data & rag", "retrieval"],
+    "mcp": ["mcp", "mcp servers", "mcp server", "mcp apps & clients"],
+    "skills": ["skills", "skill libraries", "agent skill", "agent skills", "skill claude"],
+    "agents": ["agents & context", "agents context", "agent frameworks", "ai apps & agents", "agentic"],
+    "memory": ["memory", "agent memory", "memory & context"],
+    "knowledge-graph": ["knowledge graph", "knowledge-graph", "graph", "graphs", "ontology", "ontologies"],
+    "evaluation": ["mlops & evaluation", "mlops evaluation", "mlops", "skill quality"],
+    "coding-agent": ["coding agent", "claude codex", "claude code", "claude", "codex"],
+    "automation": ["automation", "automation-flow", "workflow", "workflows & apps"],
+    "harness": ["harness", "agent harness", "agent workflow"],
+    "developer-tools": ["developer tools", "dev utilities", "data & knowledge"],
+    "llm-infrastructure": ["llm infrastructure", "infrastructure"],
+    "browser-automation": ["browser automation", "browser"],
+    "observability": ["observability"],
+    "vector-db": ["vector", "database", "databases", "embedding", "semantic"],
+    "cost": ["cost", "cost & models"],
+    "classic-ml": ["classic ml"],
+    "docker": ["docker"],
+    "microsoft": ["microsoft"],
+    "copilot": ["copilot"],
+    "openai": ["openai"]
+  },
+  "structural": [
+    "repos-in-github", "tools", "learning", "infrastructure",
+    "jev", "ai-solutions-linkedin", "trends", "finops",
+    "reference", "news", "tutorial", "learning material"
+  ],
+  "topic_signals": {
+    "security": ["security", "secure", "vulnerability", "prompt injection", "exfiltration", "threat", "attack", "zero-trust", "zero trust", "malicious", "exploit", "security audit", "security scan"],
+    "rag": ["rag", "retrieval augmented", "retrieval-augmented"],
+    "mcp": ["mcp server", "mcp tool", "model context protocol"],
+    "knowledge-graph": ["knowledge graph", "ontology", "taxonomy"],
+    "observability": ["observability", "monitoring", "tracing", "telemetry", "opentelemetry", "otel"],
+    "vector-db": ["vector database", "vector db", "embedding database", "pinecone", "faiss", "chromadb"],
+    "automation": ["automation", "workflow", "orchestration"],
+    "browser-automation": ["browser automation", "web scraping", "playwright", "puppeteer", "selenium"]
+  }
+}
