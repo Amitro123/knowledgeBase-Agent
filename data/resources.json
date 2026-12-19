@@ -7,7 +7,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "rag & retrieval"
+      "rag"
     ],
     "placements": [
       {
@@ -41,7 +41,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "rag & retrieval"
+      "rag"
     ],
     "placements": [
       {
@@ -72,7 +72,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "rag & retrieval"
+      "rag"
     ],
     "placements": [
       {
@@ -102,7 +102,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -132,7 +132,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -162,7 +162,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -250,7 +250,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "rag & retrieval"
+      "rag"
     ],
     "placements": [
       {
@@ -315,7 +315,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -378,7 +378,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -479,7 +479,7 @@
     "summary": "Project-based course by walkinglabs (14 lectures, 8 projects) on harness engineering: designing the environment, instructions, state, verification, scope, and session lifecycle around an AI coding agent so it produces reliable results, rather than writing better prompts.",
     "category": "other",
     "tags": [
-      "agents & context",
+      "agents",
       "harness",
       "learning",
       "tutorial"
@@ -563,7 +563,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -599,7 +599,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -635,7 +635,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "rag & retrieval"
+      "rag"
     ],
     "placements": [
       {
@@ -670,7 +670,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "rag & retrieval"
+      "rag"
     ],
     "placements": [
       {
@@ -743,7 +743,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "rag & retrieval"
+      "rag"
     ],
     "placements": [
       {
@@ -779,7 +779,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "agents & context"
+      "agents"
     ],
     "placements": [
       {
@@ -1023,7 +1023,7 @@
     "summary": "Standalone open-source document parser (Rust) for fast local spatial text parsing with bounding boxes, without proprietary LLM features or cloud dependencies. GitHub description: A fast, helpful, and open-source document parser. Outputs Markdown, JSON, and text; README says Markdown is for feeding LLMs and RAG pipelines. Bindings for Rust, Node.js/TypeScript, Python, and WASM; CLI is lit.",
     "category": "other",
     "tags": [
-      "data & knowledge",
+      "developer-tools",
       "frameworks & tools",
       "rag",
       "tools"
@@ -1134,7 +1134,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "memory & context"
+      "memory"
     ],
     "placements": [
       {
@@ -1151,7 +1151,6 @@
       "repo"
     ],
     "auto_tags": [
-      "memory",
       "memory context",
       "store"
     ]
@@ -1164,7 +1163,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -1192,7 +1191,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1209,6 +1208,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework"
     ]
   },
@@ -1220,7 +1220,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "classic ml"
+      "classic-ml"
     ],
     "placements": [
       {
@@ -1250,7 +1250,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "classic ml"
+      "classic-ml"
     ],
     "placements": [
       {
@@ -1279,7 +1279,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "classic ml"
+      "classic-ml"
     ],
     "placements": [
       {
@@ -1311,7 +1311,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "llm infrastructure"
+      "llm-infrastructure"
     ],
     "placements": [
       {
@@ -1330,7 +1330,8 @@
     "auto_tags": [
       "evaluation",
       "framework",
-      "infrastructure"
+      "infrastructure",
+      "llm infrastructure"
     ]
   },
   {
@@ -1341,7 +1342,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "dev utilities"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -1358,6 +1359,7 @@
       "repo"
     ],
     "auto_tags": [
+      "dev utilities",
       "quickly",
       "utilities"
     ]
@@ -1370,7 +1372,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -1399,7 +1401,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1416,6 +1418,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework",
       "lightweight"
     ]
@@ -1428,7 +1431,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -1459,7 +1462,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1476,6 +1479,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework",
       "spec"
     ]
@@ -1488,7 +1492,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1505,6 +1509,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "deep",
       "framework",
       "learning",
@@ -1520,7 +1525,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1537,6 +1542,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework",
       "quality"
     ]
@@ -1549,7 +1555,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -1578,7 +1584,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "llm infrastructure"
+      "llm-infrastructure"
     ],
     "placements": [
       {
@@ -1595,7 +1601,8 @@
       "repo"
     ],
     "auto_tags": [
-      "infrastructure"
+      "infrastructure",
+      "llm infrastructure"
     ]
   },
   {
@@ -1606,7 +1613,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1623,6 +1630,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework"
     ]
   },
@@ -1634,7 +1642,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "llm infrastructure"
+      "llm-infrastructure"
     ],
     "placements": [
       {
@@ -1651,7 +1659,8 @@
       "repo"
     ],
     "auto_tags": [
-      "infrastructure"
+      "infrastructure",
+      "llm infrastructure"
     ]
   },
   {
@@ -1662,7 +1671,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "memory & context"
+      "memory"
     ],
     "placements": [
       {
@@ -1679,7 +1688,6 @@
       "repo"
     ],
     "auto_tags": [
-      "memory",
       "memory context"
     ]
   },
@@ -1691,7 +1699,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1709,6 +1717,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework",
       "similar"
     ]
@@ -1721,7 +1730,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -1749,7 +1758,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "memory & context"
+      "memory"
     ],
     "placements": [
       {
@@ -1767,7 +1776,6 @@
     ],
     "auto_tags": [
       "framework",
-      "memory",
       "memory context"
     ]
   },
@@ -1779,7 +1787,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -1796,6 +1804,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework",
       "quickly",
       "template"
@@ -1809,7 +1818,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -1870,7 +1879,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "llm infrastructure"
+      "llm-infrastructure"
     ],
     "placements": [
       {
@@ -1887,7 +1896,8 @@
       "repo"
     ],
     "auto_tags": [
-      "infrastructure"
+      "infrastructure",
+      "llm infrastructure"
     ]
   },
   {
@@ -1926,7 +1936,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -1956,7 +1966,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "llm infrastructure"
+      "llm-infrastructure"
     ],
     "placements": [
       {
@@ -1973,7 +1983,8 @@
       "repo"
     ],
     "auto_tags": [
-      "infrastructure"
+      "infrastructure",
+      "llm infrastructure"
     ]
   },
   {
@@ -1984,7 +1995,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "llm infrastructure"
+      "llm-infrastructure"
     ],
     "placements": [
       {
@@ -2003,6 +2014,7 @@
     ],
     "auto_tags": [
       "infrastructure",
+      "llm infrastructure",
       "production"
     ]
   },
@@ -2014,7 +2026,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2031,6 +2043,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "agentic",
       "framework"
     ]
@@ -2043,7 +2056,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2060,6 +2073,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework",
       "learning",
       "machine",
@@ -2074,7 +2088,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2091,6 +2105,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework"
     ]
   },
@@ -2102,7 +2117,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2119,6 +2134,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework"
     ]
   },
@@ -2160,7 +2176,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "llm infrastructure"
+      "llm-infrastructure"
     ],
     "placements": [
       {
@@ -2179,6 +2195,7 @@
     "auto_tags": [
       "gateway",
       "infrastructure",
+      "llm infrastructure",
       "proxy"
     ]
   },
@@ -2190,7 +2207,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "dev utilities"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -2208,6 +2225,7 @@
       "repo"
     ],
     "auto_tags": [
+      "dev utilities",
       "tree",
       "utilities"
     ]
@@ -2220,7 +2238,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "memory & context"
+      "memory"
     ],
     "placements": [
       {
@@ -2237,7 +2255,6 @@
       "repo"
     ],
     "auto_tags": [
-      "memory",
       "memory context"
     ]
   },
@@ -2279,7 +2296,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "dev utilities"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -2297,6 +2314,7 @@
       "repo"
     ],
     "auto_tags": [
+      "dev utilities",
       "utilities"
     ]
   },
@@ -2308,7 +2326,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2325,6 +2343,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "framework"
     ]
   },
@@ -2336,7 +2355,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2353,6 +2372,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "agentic",
       "framework",
       "llms",
@@ -2369,7 +2389,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "dev utilities"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -2387,6 +2407,7 @@
     ],
     "auto_tags": [
       "detection",
+      "dev utilities",
       "injection",
       "layer",
       "skill claude",
@@ -2403,7 +2424,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -2429,7 +2450,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -2464,7 +2485,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -2493,7 +2514,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "dev utilities"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -2511,6 +2532,7 @@
       "repo"
     ],
     "auto_tags": [
+      "dev utilities",
       "utilities"
     ]
   },
@@ -2522,7 +2544,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2539,13 +2561,13 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "docker",
       "framework",
       "harness",
       "hermes",
       "language",
       "openai",
-      "protocol",
       "sessions"
     ]
   },
@@ -2557,7 +2579,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "memory & context"
+      "memory"
     ],
     "placements": [
       {
@@ -2593,7 +2615,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "dev utilities"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -2611,6 +2633,7 @@
     ],
     "auto_tags": [
       "coding agent",
+      "dev utilities",
       "lets",
       "next",
       "react",
@@ -2626,7 +2649,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -2692,7 +2715,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -2729,7 +2752,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "data & rag"
+      "rag"
     ],
     "placements": [
       {
@@ -2765,7 +2788,7 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "agent frameworks"
+      "agents"
     ],
     "placements": [
       {
@@ -2782,14 +2805,14 @@
       "repo"
     ],
     "auto_tags": [
+      "agent frameworks",
       "class",
       "framework",
       "noassertion",
       "nvidia",
       "prompts",
       "shows",
-      "state",
-      "typed"
+      "state"
     ]
   },
   {
@@ -2829,7 +2852,7 @@
     "category": "other",
     "tags": [
       "automation-flow",
-      "browser automation"
+      "browser-automation"
     ],
     "placements": [
       {
@@ -2848,6 +2871,7 @@
     "auto_tags": [
       "automation",
       "browser",
+      "browser automation",
       "extract",
       "template"
     ]
@@ -2921,7 +2945,7 @@
     "category": "other",
     "tags": [
       "automation-flow",
-      "browser automation"
+      "browser-automation"
     ],
     "placements": [
       {
@@ -2940,6 +2964,7 @@
     "auto_tags": [
       "automation",
       "browser",
+      "browser automation",
       "framework",
       "goal",
       "package",
@@ -2987,7 +3012,7 @@
     "category": "other",
     "tags": [
       "automation-flow",
-      "browser automation"
+      "browser-automation"
     ],
     "placements": [
       {
@@ -3007,12 +3032,12 @@
     "auto_tags": [
       "automation",
       "browser",
+      "browser automation",
       "extract",
       "lightweight",
       "linux",
       "macos",
-      "search",
-      "windows"
+      "search"
     ]
   },
   {
@@ -3084,9 +3109,7 @@
     "summary": "Graphiti is a framework for building and querying temporally-aware knowledge graphs, specifically tailored for AI agents operating in dynamic environments.",
     "category": "other",
     "tags": [
-      "agent memory",
       "mcp",
-      "mcp servers",
       "memory"
     ],
     "placements": [
@@ -3105,15 +3128,16 @@
     "date_source": "sheet",
     "notes": "31394 GitHub stars. License Apache-2.0. Language Python. Install with pip install graphiti-core. README also includes an MCP server. Zep temporal knowledge graph for agents, not a RAG guide.",
     "kinds": [
-      "mcp-server",
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "core",
       "framework",
       "graph",
       "knowledge graph",
       "knowledge-graph",
+      "mcp servers",
       "servers"
     ]
   },
@@ -3124,8 +3148,7 @@
     "summary": "A universal CLI client for MCP. mcpc supports persistent sessions, stdio/HTTP, OAuth 2.1, tasks, JSON output for code mode, proxy for AI sandboxes, x402, and more.",
     "category": "other",
     "tags": [
-      "mcp",
-      "mcp apps & clients"
+      "mcp"
     ],
     "placements": [
       {
@@ -3140,7 +3163,6 @@
     "notes": "כלי CLI אוניברסלי ל-MCP. תומך בסשנים מתמשכים, משימות, פלט JSON למצב קוד וסנדבוקס ל-AI.",
     "kinds": [
       "cli",
-      "mcp-server",
       "repo"
     ],
     "auto_tags": [
@@ -3160,10 +3182,9 @@
     "summary": "Full-stack TypeScript and React framework for MCP Apps and ChatGPT apps. Type-safe tools-to-views, a local emulator with HMR, and one app that runs in Claude, ChatGPT, and other MCP UI clients.",
     "category": "other",
     "tags": [
+      "automation",
       "mcp",
-      "mcp apps & clients",
-      "skills",
-      "workflows & apps"
+      "skills"
     ],
     "placements": [
       {
@@ -3181,7 +3202,6 @@
     "date_source": "sheet",
     "notes": "~2.1k stars, MIT. Start with npm create skybridge@latest, or npx skills add alpic-ai/skybridge -s skybridge. Docs at https://docs.skybridge.tech. Deploy on Alpic or any Node host.",
     "kinds": [
-      "mcp-server",
       "repo"
     ],
     "auto_tags": [
@@ -3202,9 +3222,8 @@
     "summary": "Serena is an MCP toolkit that gives coding agents IDE-like semantic code retrieval, editing, refactoring, and debugging tools at the symbol level. It runs as an MCP server that clients such as Claude Code, Codex, Cursor, and JetBrains assistants can launch or connect to over HTTP.",
     "category": "other",
     "tags": [
-      "developer tools",
+      "developer-tools",
       "mcp",
-      "mcp servers",
       "tools"
     ],
     "placements": [
@@ -3244,8 +3263,7 @@
     "summary": "MCP server and CLI letting coding agents reverse engineer native binaries, JS/Electron apps, .NET assemblies and websites locally, using Hopper or Ghidra.",
     "category": "other",
     "tags": [
-      "mcp",
-      "mcp servers"
+      "mcp"
     ],
     "placements": [
       {
@@ -3268,6 +3286,7 @@
       "electron",
       "gemini",
       "locally",
+      "mcp servers",
       "servers"
     ]
   },
@@ -3278,8 +3297,7 @@
     "summary": "GraphQL-to-database compiler and MCP server giving AI agents governed, auditable access to databases, warehouses, files and code.",
     "category": "other",
     "tags": [
-      "mcp",
-      "mcp servers"
+      "mcp"
     ],
     "placements": [
       {
@@ -3302,6 +3320,7 @@
       "database",
       "docker",
       "governed",
+      "mcp servers",
       "postgres",
       "servers"
     ]
@@ -3313,8 +3332,7 @@
     "summary": "Private zero-trust network for AI agents: nodes publish and discover tools and models, exposed locally as an MCP server and OpenAI-compatible API.",
     "category": "other",
     "tags": [
-      "mcp",
-      "mcp servers"
+      "mcp"
     ],
     "placements": [
       {
@@ -3334,6 +3352,7 @@
     "auto_tags": [
       "google",
       "locally",
+      "mcp servers",
       "network",
       "node",
       "openai",
@@ -3349,8 +3368,7 @@
     "summary": "MCP server exposing ontology-guided database querying and a personal knowledge base, using the client's model for language tasks and local SQLite for deterministic operations.",
     "category": "other",
     "tags": [
-      "mcp",
-      "mcp servers"
+      "mcp"
     ],
     "placements": [
       {
@@ -3387,7 +3405,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -3413,7 +3431,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -3439,7 +3457,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "mlops & evaluation"
+      "evaluation"
     ],
     "placements": [
       {
@@ -3456,7 +3474,6 @@
       "article"
     ],
     "auto_tags": [
-      "evaluation",
       "mlops",
       "mlops evaluation",
       "model",
@@ -3471,7 +3488,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -3526,7 +3543,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -3580,7 +3597,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "mlops & evaluation"
+      "evaluation"
     ],
     "placements": [
       {
@@ -3598,7 +3615,6 @@
     ],
     "auto_tags": [
       "embedding",
-      "evaluation",
       "mlops",
       "mlops evaluation"
     ]
@@ -3611,7 +3627,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -3641,7 +3657,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -3667,7 +3683,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "mlops & evaluation"
+      "evaluation"
     ],
     "placements": [
       {
@@ -3684,7 +3700,6 @@
       "article"
     ],
     "auto_tags": [
-      "evaluation",
       "mlops",
       "mlops evaluation",
       "observability",
@@ -3699,7 +3714,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -3728,7 +3743,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "mlops & evaluation"
+      "evaluation"
     ],
     "placements": [
       {
@@ -3745,7 +3760,6 @@
       "article"
     ],
     "auto_tags": [
-      "evaluation",
       "mlops",
       "mlops evaluation",
       "state",
@@ -3760,7 +3774,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "mlops & evaluation"
+      "evaluation"
     ],
     "placements": [
       {
@@ -3777,7 +3791,6 @@
       "article"
     ],
     "auto_tags": [
-      "evaluation",
       "llms",
       "mlops",
       "mlops evaluation"
@@ -3791,7 +3804,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -3817,7 +3830,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -3845,7 +3858,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -3871,7 +3884,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "mlops & evaluation"
+      "evaluation"
     ],
     "placements": [
       {
@@ -3888,7 +3901,6 @@
       "article"
     ],
     "auto_tags": [
-      "evaluation",
       "mlops",
       "mlops evaluation",
       "observability"
@@ -3928,7 +3940,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -3954,7 +3966,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -3989,7 +4001,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4019,8 +4031,8 @@
     "category": "other",
     "tags": [
       "claude",
-      "claude code",
-      "developer tools",
+      "coding-agent",
+      "developer-tools",
       "tools"
     ],
     "placements": [
@@ -4061,7 +4073,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4090,7 +4102,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4126,8 +4138,7 @@
     "summary": "Turn any codebase (plus docs, SQL schemas, configs, and PDFs) into a queryable knowledge graph via local deterministic AST parsing—no vector store. Ships as a /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI, with explained edges and path/query/explain tooling.",
     "category": "other",
     "tags": [
-      "data & knowledge",
-      "skill libraries",
+      "developer-tools",
       "skills",
       "tools"
     ],
@@ -4148,8 +4159,7 @@
     "notes": "123488 GitHub stars. License Apache-2.0. Language Python. Install with `uv tool install graphifyy` then `graphify install` to register the skill; code parsing stays local with tree-sitter.",
     "kinds": [
       "cli",
-      "repo",
-      "skill"
+      "repo"
     ],
     "auto_tags": [
       "deterministic",
@@ -4171,7 +4181,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4205,7 +4215,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4233,7 +4243,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -4268,7 +4278,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4305,7 +4315,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4340,7 +4350,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4376,7 +4386,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4411,7 +4421,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4447,7 +4457,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4484,7 +4494,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4517,7 +4527,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -4552,7 +4562,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "ai apps & agents"
+      "agents"
     ],
     "placements": [
       {
@@ -4587,7 +4597,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer tools"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4622,7 +4632,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "data & knowledge"
+      "developer-tools"
     ],
     "placements": [
       {
@@ -4656,8 +4666,7 @@
     "summary": "Agent skills and tool repository for LLMs and smolagents",
     "category": "other",
     "tags": [
-      "skills",
-      "skill libraries"
+      "skills"
     ],
     "placements": [
       {
@@ -4690,7 +4699,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "skill quality"
+      "evaluation"
     ],
     "placements": [
       {
@@ -4710,12 +4719,12 @@
     ],
     "auto_tags": [
       "agent skill",
-      "bash",
       "benchmarks",
       "copilot",
       "eval",
       "microsoft",
       "quality",
+      "skill quality",
       "מודלים"
     ]
   },
@@ -4726,9 +4735,9 @@
     "summary": "אופטימיזציה של מסמך skill כפרמטר ניתן לאימון, בלי לגעת במשקולות המודל. עריכות על best_skill.md מתקבלות רק אם הן משפרות validation.",
     "category": "other",
     "tags": [
+      "evaluation",
       "harness",
       "skill optimization",
-      "skill quality",
       "skills"
     ],
     "placements": [
@@ -4756,6 +4765,7 @@
       "model",
       "quality",
       "research",
+      "skill quality",
       "validation",
       "רישיון"
     ]
@@ -4767,9 +4777,8 @@
     "summary": "NVIDIA's Apache-2.0 Python CLI that scans Claude Code, Codex, and MCP agent skills for vulnerabilities, prompt injection, data exfiltration, and supply-chain risk before you install them.",
     "category": "other",
     "tags": [
+      "evaluation",
       "security",
-      "skill quality",
-      "skill security",
       "skills"
     ],
     "placements": [
@@ -4797,10 +4806,10 @@
       "claude codex",
       "docker",
       "injection",
-      "needs",
       "nvidia",
-      "package",
-      "quality"
+      "quality",
+      "skill quality",
+      "skill security"
     ]
   },
   {
@@ -4811,8 +4820,7 @@
     "category": "other",
     "tags": [
       "claude",
-      "claude code",
-      "skill libraries",
+      "coding-agent",
       "skills"
     ],
     "placements": [
@@ -4848,10 +4856,9 @@
     "summary": "romiluz13's MIT-licensed workflow layer for the Pi coding agent: a Coach menu and typed workflow machine that routes work through a pinned Matt Pocock ask-matt skill.",
     "category": "other",
     "tags": [
-      "agent workflow",
+      "automation",
       "harness",
-      "skills",
-      "workflows & apps"
+      "skills"
     ],
     "placements": [
       {
@@ -4889,8 +4896,7 @@
     "summary": "Public toolkit of 17 markdown skills that give Codex and Claude workflows for LinkedIn writing, research, analytics, and social posts.",
     "category": "other",
     "tags": [
-      "skills",
-      "skill libraries"
+      "skills"
     ],
     "placements": [
       {
@@ -4904,8 +4910,7 @@
     "date_source": "sheet",
     "notes": "~3.8k stars. MIT. Python. Last commit Sep 2026. Not archived.",
     "kinds": [
-      "repo",
-      "skill"
+      "repo"
     ],
     "auto_tags": [
       "automation",
@@ -4923,7 +4928,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "skill quality"
+      "evaluation"
     ],
     "placements": [
       {
@@ -4947,7 +4952,7 @@
       "parent",
       "prompts",
       "quality",
-      "specific",
+      "skill quality",
       "whole"
     ]
   },
@@ -4958,8 +4963,7 @@
     "summary": "Turns a technical book or document set into one agent skill for Claude Code, Copilot CLI, and similar coding agents.",
     "category": "other",
     "tags": [
-      "skills",
-      "skill libraries"
+      "skills"
     ],
     "placements": [
       {
@@ -4995,7 +4999,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "workflows & apps"
+      "automation"
     ],
     "placements": [
       {
@@ -5014,11 +5018,11 @@
       "skill"
     ],
     "auto_tags": [
-      "automation",
       "copilot",
       "copilot cli",
       "electron",
       "microsoft",
+      "pinned",
       "records",
       "steps",
       "workflow"
@@ -5031,8 +5035,7 @@
     "summary": "Coding-agent skill that runs a six-phase security audit of a codebase with isolated hunter and verifier agents, producing schema-validated findings and reports.",
     "category": "other",
     "tags": [
-      "skills",
-      "skill libraries"
+      "skills"
     ],
     "placements": [
       {
@@ -5067,8 +5070,7 @@
     "summary": "Coding-agent skill enforcing disciplined engineering (TDD, refactoring, small commits) backed by deterministic quality gates for CRAP score, duplication and mutation testing.",
     "category": "other",
     "tags": [
-      "skills",
-      "skill libraries"
+      "skills"
     ],
     "placements": [
       {
@@ -5104,7 +5106,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "workflows & apps"
+      "automation"
     ],
     "placements": [
       {
@@ -5139,7 +5141,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "workflows & apps"
+      "automation"
     ],
     "placements": [
       {
@@ -5173,8 +5175,7 @@
     "summary": "Coding-agent skill that thoroughly refactors a codebase in one pass to reduce hidden coupling, so later agent changes read less and break less.",
     "category": "other",
     "tags": [
-      "skills",
-      "skill libraries"
+      "skills"
     ],
     "placements": [
       {
@@ -5210,7 +5211,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "skill quality"
+      "evaluation"
     ],
     "placements": [
       {
@@ -5231,11 +5232,11 @@
       "agent skill",
       "compatibility",
       "detection",
-      "evaluation",
       "framework",
       "nvidia",
       "quality",
-      "security"
+      "security",
+      "skill quality"
     ]
   },
   {
@@ -5246,7 +5247,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "workflows & apps"
+      "automation"
     ],
     "placements": [
       {
@@ -5280,7 +5281,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "workflows & apps"
+      "automation"
     ],
     "placements": [
       {
@@ -5315,8 +5316,7 @@
     "summary": "Agent skills plus a CLI that feed coding agents curated modern web platform guidance and browser compatibility data, steering them away from legacy patterns.",
     "category": "other",
     "tags": [
-      "skills",
-      "skill libraries"
+      "skills"
     ],
     "placements": [
       {
@@ -5353,7 +5353,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "workflows & apps"
+      "automation"
     ],
     "placements": [
       {
@@ -5388,8 +5388,7 @@
     "summary": "Delegating Access to AI Workloads - architecture proposal for secure infrastructure access for AI agents",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5449,8 +5448,7 @@
     "summary": "Enterprise security system for AI agents: discovery, observability, benchmarking, and threat detection for coding agents; deployed at Uber.",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5482,8 +5480,7 @@
     "summary": "Tamper-evident flight recorder for AI agents: policy-checks each tool call before it runs and signs calls into a hash-chained, offline-verifiable log.",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5513,8 +5510,7 @@
     "summary": "Zero-trust Kubernetes runtime that runs untrusted agents in gVisor or microVM sandboxes, with per-agent identity, mediated networking and snapshot-based suspend and resume.",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5548,8 +5544,7 @@
     "summary": "Microsoft toolkit that deterministically enforces policies on AI agent tool calls, with zero-trust agent identity, execution sandboxing, audit trails and reliability engineering (SRE).",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5583,8 +5578,7 @@
     "summary": "Open-source detection rules, hunting queries and IOCs for spotting attacks run by AI agent pentest frameworks, in KQL, Sigma, Suricata, Zeek, YARA and STIX.",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5617,8 +5611,7 @@
     "summary": "Protect AI's Python library of input and output scanners that detect prompt injection, secrets, toxicity and sensitive data to guard LLM prompts and responses.",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5650,8 +5643,7 @@
     "summary": "Simon Willison's article on the lethal trifecta: agents combining private data, untrusted content and external communication are vulnerable to prompt injection and data exfiltration.",
     "category": "other",
     "tags": [
-      "security",
-      "ai security / iam"
+      "security"
     ],
     "placements": [
       {
@@ -5686,7 +5678,7 @@
     "category": "other",
     "tags": [
       "claude",
-      "cost & models"
+      "cost"
     ],
     "placements": [
       {
@@ -5716,7 +5708,7 @@
     "category": "other",
     "tags": [
       "claude",
-      "cost & models"
+      "cost"
     ],
     "placements": [
       {
@@ -5732,9 +5724,7 @@
     "kinds": [
       "repo"
     ],
-    "auto_tags": [
-      "cost"
-    ]
+    "auto_tags": []
   },
   {
     "id": 178,
@@ -5744,7 +5734,7 @@
     "category": "other",
     "tags": [
       "claude",
-      "claude code"
+      "coding-agent"
     ],
     "placements": [
       {
@@ -5778,7 +5768,7 @@
     "category": "other",
     "tags": [
       "claude",
-      "cost & models"
+      "cost"
     ],
     "placements": [
       {
@@ -5813,7 +5803,7 @@
     "category": "other",
     "tags": [
       "claude",
-      "claude code"
+      "coding-agent"
     ],
     "placements": [
       {
@@ -5848,7 +5838,7 @@
     "category": "other",
     "tags": [
       "claude",
-      "claude code"
+      "coding-agent"
     ],
     "placements": [
       {
@@ -5883,8 +5873,7 @@
     "summary": "Persistent always-on memory agent architecture for Gemini agents",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -5902,6 +5891,7 @@
     ],
     "auto_tags": [
       "agent architecture",
+      "agent memory",
       "architecture",
       "cloud",
       "gemini",
@@ -5916,8 +5906,7 @@
     "summary": "Lightweight, agentic context manager for LLMs optimized for managing token windows over long tasks without losing context structure.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -5934,14 +5923,14 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "agentic",
       "lean",
       "lightweight",
       "llms",
       "optimized",
       "windows",
-      "לסוכני",
-      "רלוונטי"
+      "לסוכני"
     ]
   },
   {
@@ -5951,7 +5940,7 @@
     "summary": "OpenHuman is an early-beta open-source agent harness with a Rust core that ships as a desktop app, a browser UI, a terminal client, and an embeddable library. It lets you plug in your own LLM, memory, and search engines, and includes workflows, MCP, skills, and a small decision model called Jev.",
     "category": "other",
     "tags": [
-      "agent harness",
+      "harness",
       "jev",
       "memory"
     ],
@@ -5975,12 +5964,12 @@
       "repo"
     ],
     "auto_tags": [
+      "agent harness",
       "automation",
       "browser",
       "core",
       "decision",
       "development",
-      "harness",
       "lets",
       "search",
       "workflow"
@@ -5993,8 +5982,7 @@
     "summary": "Local-first memory for coding agents, with code-aware recall, history, MCP, and a self-hosted graph UI.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -6011,6 +5999,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "coding agent",
       "free",
       "graph",
@@ -6024,8 +6013,7 @@
     "summary": "Local lossless long-term memory for a personal AI: keeps every conversation line with timestamps, never summarizes, and searches by time first.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -6042,6 +6030,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "personal"
     ]
   },
@@ -6052,8 +6041,7 @@
     "summary": "Self-hosted enterprise world model: a bitemporal knowledge graph with ontology, GraphRAG, and agent memory on PostgreSQL.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -6070,6 +6058,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "enterprise",
       "graph",
       "graphrag",
@@ -6087,8 +6076,7 @@
     "summary": "MCP server and hooks that keep raw tool output out of coding agents' context and restore session state after compaction via SQLite FTS5 search.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -6106,6 +6094,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "agents context",
       "coding agent",
       "marketplace",
@@ -6123,8 +6112,7 @@
     "summary": "Embedded pure-Go agent memory and knowledge graph in one SQLite file, with vectors, RAG, SPARQL/Cypher and MCP tools; no embedding model required.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -6141,6 +6129,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "embedding",
       "graph",
       "knowledge graph",
@@ -6158,8 +6147,7 @@
     "summary": "Open-source desktop AI assistant that shows a draft of what it would remember and lets you edit or discard it before saving to a local memory file.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -6176,13 +6164,13 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "company",
       "draft",
       "edit",
       "electron",
       "lets",
       "loop",
-      "plain",
       "shows"
     ]
   },
@@ -6193,8 +6181,7 @@
     "summary": "Self-hosted service that indexes a GitHub repo's issue and pull-request history so coding agents can find past decisions and verify them against current code.",
     "category": "other",
     "tags": [
-      "memory",
-      "agent memory"
+      "memory"
     ],
     "placements": [
       {
@@ -6211,11 +6198,11 @@
       "repo"
     ],
     "auto_tags": [
+      "agent memory",
       "checks",
       "coding agent",
       "history",
       "past",
-      "plus",
       "postgres",
       "symbol",
       "useful"
@@ -6410,8 +6397,7 @@
     "summary": "Pi is a minimal, extensible agent harness that you can customize with extensions, skills, prompt templates, and themes. It ships a unified multi-provider LLM API, an agent runtime, a terminal UI, and an interactive coding-agent CLI.",
     "category": "other",
     "tags": [
-      "harness",
-      "agent harness"
+      "harness"
     ],
     "placements": [
       {
@@ -6429,6 +6415,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent harness",
       "coding agent",
       "include",
       "interactive",
@@ -6445,8 +6432,7 @@
     "summary": "Abide hooks Claude Code, Codex, OpenCode, and Pi, and uses TypeSafe's Jev to check each edit against project rules so the agent can repair breaks.",
     "category": "other",
     "tags": [
-      "harness",
-      "agent harness"
+      "harness"
     ],
     "placements": [
       {
@@ -6463,6 +6449,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent harness",
       "claude codex",
       "edit",
       "typesafe",
@@ -6476,8 +6463,7 @@
     "summary": "DeepSeek Harness plugin that grows a domain ontology through an epistemic loop of question, test, evidence, and conclusion.",
     "category": "other",
     "tags": [
-      "harness",
-      "agent harness"
+      "harness"
     ],
     "placements": [
       {
@@ -6494,6 +6480,7 @@
       "repo"
     ],
     "auto_tags": [
+      "agent harness",
       "knowledge-graph",
       "loop",
       "ontology",
@@ -6507,8 +6494,7 @@
     "summary": "CLI for defining persistent multi-agent teams of Claude Code and Codex in YAML, run in tmux with roles, shared context and a lead agent.",
     "category": "other",
     "tags": [
-      "harness",
-      "agent harness"
+      "harness"
     ],
     "placements": [
       {
@@ -6526,11 +6512,11 @@
       "repo"
     ],
     "auto_tags": [
+      "agent harness",
       "claude codex",
       "lead",
       "linux",
       "macos",
-      "needs",
       "persistent",
       "teams",
       "yaml"
@@ -6543,8 +6529,7 @@
     "summary": "Minimal ~100-line Python coding agent that solves GitHub issues or works in the CLI; bash-only tools, linear history, scores >74% on SWE-bench verified.",
     "category": "other",
     "tags": [
-      "harness",
-      "agent harness"
+      "harness"
     ],
     "placements": [
       {
@@ -6563,10 +6548,10 @@
     ],
     "auto_tags": [
       "agent frameworks",
+      "agent harness",
       "bash",
       "coding agent",
       "docker",
-      "framework",
       "history",
       "verified",
       "works"
@@ -6579,8 +6564,7 @@
     "summary": "Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.",
     "category": "other",
     "tags": [
-      "harness",
-      "agent harness"
+      "harness"
     ],
     "placements": [
       {
@@ -6597,9 +6581,9 @@
       "repo"
     ],
     "auto_tags": [
+      "agent harness",
       "awesome",
       "benchmarks",
-      "catalog",
       "guides",
       "lists",
       "tutorial",
