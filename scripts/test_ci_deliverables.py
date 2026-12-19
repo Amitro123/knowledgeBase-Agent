@@ -443,6 +443,8 @@ class TestMcpSmoke:
         cfg = mcp_json["mcpServers"]["knowledgebase"]
         self.command = cfg["command"]
         self.args = cfg["args"]
+        if shutil.which(self.command) is None:
+            pytest.skip(f"{self.command!r} not found on PATH")
 
     def _start_server(self):
         import time
