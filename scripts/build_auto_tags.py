@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
 """
-build_auto_tags.py — Derive concept tags from resource text.
+build_auto_tags.py — Derive concept tags and kind facets from resource text.
 
+Concept tags
+~~~~~~~~~~~~
 Deterministically extracts terms and bigrams that appear in at least
 `MIN_RESOURCES` resources (default 3) but fewer than `MAX_PERCENT`%
-(default 40%) of the corpus.  Stores them in `auto_tags` on each resource,
-leaving curated `tags` untouched.
+(default 15%) of the corpus.  Title and summary are weighted heavily;
+notes are cleaned of repo-metadata boilerplate (star counts, license
+lines, commit dates, README-says phrasing, URLs, etc.) before extraction.
+Per-resource tags are ranked by TF-IDF and capped at `MAX_TAGS_PER_ITEM`.
 
-Hebrew terms are mapped to English via the synonym table so that one
-canonical tag covers both.  Stop words, very short words, and pure-digit
-tokens are removed.
+Kind facets
+~~~~~~~~~~~
+Multi-valued per resource (repo, skill, mcp-server, cli, library, article,
+paper, course, dataset), derived from URL host/path and text signals using
+rules over signals, not per-item lists.  Non-repo URLs without a stronger
+signal default to 'article'.
 
 Usage:
     python scripts/build_auto_tags.py          # standalone (updates resources.json in-place)
@@ -20,29 +27,76 @@ Called automatically by sync_sheets.py after building resources.
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESOURCES_FILE = REPO_ROOT / "data" / "resources.json"
 
 MIN_RESOURCES = 3
-MAX_PERCENT = 40
+MAX_PERCENT = 15
+MAX_TAGS_PER_ITEM = 8
+
+# ── Stop words ────────────────────────────────────────────────────────────────
+# English common + Hebrew common + generic software/repo boilerplate.
+# These are excluded from concept extraction entirely.
 
 _STOP = {
+    # English function words
     "the", "a", "an", "is", "in", "of", "and", "or", "how", "what",
-    "does", "do", "i", "for", "to", "that", "this", "it", "be",
+    "does", "do", "for", "to", "that", "this", "it", "be", "been",
     "with", "not", "from", "on", "are", "can", "but", "by", "at",
     "about", "into", "over", "also", "just", "than", "very", "its",
-    "was", "were", "been", "being", "has", "had", "have", "having",
+    "was", "were", "being", "has", "had", "have", "having",
     "their", "them", "they", "we", "our", "us", "you", "your", "who",
     "which", "when", "where", "there", "then", "other", "some", "such",
     "new", "use", "using", "used", "one", "two", "more", "most",
     "each", "any", "all", "both", "between", "through", "during",
     "before", "after", "up", "down", "out", "if", "so", "no", "only",
     "own", "same", "too", "will", "should", "would", "could",
-    "may", "might", "shall", "must", "need", "get",
+    "may", "might", "shall", "must", "need", "get", "like", "make",
+    "made", "way", "well", "back", "even", "still", "many", "much",
+    "every", "first", "last", "long", "great", "little", "right",
+    "think", "see", "time", "take", "come", "know", "say", "help",
+    "tell", "try", "ask", "seem", "want", "show", "look", "give",
+    "find", "here", "thing", "things", "good", "better", "best",
+    "part", "place", "case", "point", "day", "work", "end", "turn",
+    "set", "run", "let", "put", "keep", "big", "small", "going",
+    "being", "another", "off", "while", "per", "yet", "without",
+    "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "around", "against", "under", "above", "below", "along",
+    # Generic software/repo boilerplate
+    "code", "tool", "tools", "install", "open", "source", "github",
+    "readme", "says", "based", "includes", "including", "project",
+    "apps", "data", "model", "models", "file", "files", "version",
+    "release", "releases", "latest", "build", "built", "run", "runs",
+    "support", "supports", "supported", "available", "see", "note",
+    "notes", "example", "examples", "default", "simple", "easy",
+    "quick", "fast", "full", "main", "primary", "language",
+    "typescript", "javascript", "python", "rust", "java", "golang",
+    "ruby", "swift", "kotlin", "csharp", "cpp",
+    "mit", "apache", "license", "licensed", "stars", "star",
+    "fork", "forks", "forked", "archived", "commit", "commits",
+    "push", "pushed", "close", "closed", "created", "updated",
+    "merge", "merged", "branch", "branches", "tag", "tags",
+    "jan", "feb", "mar", "apr", "may", "jun",
+    "jul", "aug", "sep", "oct", "nov", "dec",
+    "repo", "repos", "repository", "com", "org", "net", "http",
+    "https", "www", "api", "url", "urls", "docs", "doc",
+    "app", "web", "page", "pages", "site", "link", "links",
+    "config", "configuration", "setup", "setting", "settings",
+    "feature", "features", "option", "options", "enable", "enabled",
+    "add", "added", "remove", "removed", "change", "changed",
+    "update", "user", "users", "service", "services", "system",
+    "systems", "type", "types", "list", "line", "text",
+    "read", "write", "create", "delete", "start", "stop",
+    "input", "output", "result", "results", "value", "values",
+    "name", "key", "keys", "call", "calls", "process",
+    "real", "related", "ships", "single",
+    # Hebrew common
     "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
     "איפה", "איזה", "איזו", "איך", "כיצד",
     "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",
@@ -73,6 +127,39 @@ _HEB_TO_ENG: dict[str, str] = {
 
 _HEBREW_PREFIXES = "בלמוכשה"
 
+# ── Text cleaning ─────────────────────────────────────────────────────────────
+
+_URL_RE = re.compile(r"https?://\S+", re.I)
+_DATE_RE = re.compile(
+    r"\b(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})\b"
+)
+_NUMBERS_RE = re.compile(r"\b\d[\d,._]*\b")
+_METADATA_RE = re.compile(
+    r"\b\d[\d,]*\s*(?:stars?|forks?)\b"               # "894 stars", "12 forks"
+    r"|\bapache\s+license\s+\d\.\d\b"                  # "Apache License 2.0"
+    r"|\b(?:MIT|Apache|GPL|BSD|ISC|MPL|LGPL)[\s-]*\d*(?:\.\d+)?\b"
+    r"|\bprimary\s+language\s+\w+\b"                   # "primary language Python"
+    r"|\blast\s+(?:commit|push|update)\s+\w+\s+\d+\b"  # "last push Nov 2026"
+    r"|\blast\s+(?:commit|push|update)\b"               # "last push"
+    r"|\bnot\s+a\s+fork\s+or\s+archived\b"
+    r"|\breadme\s+(?:says|recommends|mentions|documents|explains)\b"
+    r"|\b(?:created|pushed|merged|closed|archived)\s+(?:in\s+)?\w+\s+\d{4}\b"
+    r"|\b\d+\s*(?:stars?|forks?|issues?|contributors?|downloads?|watchers?)\b",
+    re.I,
+)
+
+
+def _clean_notes(text: str) -> str:
+    """Remove repo-metadata boilerplate from notes before concept extraction."""
+    text = _URL_RE.sub(" ", text)
+    text = _DATE_RE.sub(" ", text)
+    text = _METADATA_RE.sub(" ", text)
+    text = _NUMBERS_RE.sub(" ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+# ── Tokenization and term extraction ─────────────────────────────────────────
 
 def _tokenize(text: str) -> list[str]:
     return [w for w in re.findall(r"\w+", text.lower()) if len(w) >= 3]
@@ -81,6 +168,8 @@ def _tokenize(text: str) -> list[str]:
 def _normalise_token(tok: str) -> str | None:
     """Map a token to its canonical English form; return None to drop it."""
     if tok in _STOP or tok.isdigit():
+        return None
+    if re.match(r"^\d", tok):
         return None
     if tok in _HEB_TO_ENG:
         return _HEB_TO_ENG[tok]
@@ -91,54 +180,67 @@ def _normalise_token(tok: str) -> str | None:
     return tok
 
 
-def _resource_text(r: dict) -> str:
-    parts = [
-        r.get("title", ""),
-        r.get("summary", ""),
-        r.get("notes", "") or "",
+def _extract_weighted_terms(r: dict) -> dict[str, float]:
+    """Extract terms with weights: title x5, summary x3, cleaned-notes x1, topic x2."""
+    segments: list[tuple[str, float]] = [
+        (r.get("title", ""), 5.0),
+        (r.get("summary", ""), 3.0),
+        (_clean_notes(r.get("notes", "") or ""), 1.0),
     ]
     for p in r.get("placements", []):
-        parts.append(p.get("topic") or "")
-    return " ".join(parts)
+        topic = p.get("topic") or ""
+        if topic:
+            segments.append((topic, 2.0))
+
+    term_weights: dict[str, float] = {}
+    for text, weight in segments:
+        tokens = _tokenize(text)
+        normed = [_normalise_token(t) for t in tokens]
+        normed = [n for n in normed if n is not None]
+
+        for t in normed:
+            term_weights[t] = term_weights.get(t, 0) + weight
+
+        for i in range(len(normed) - 1):
+            bigram = f"{normed[i]} {normed[i + 1]}"
+            # skip bigrams where both words are weak (<=1 weight each)
+            w1 = term_weights.get(normed[i], 0)
+            w2 = term_weights.get(normed[i + 1], 0)
+            if w1 <= 1.0 and w2 <= 1.0:
+                continue
+            term_weights[bigram] = term_weights.get(bigram, 0) + weight
+
+    return term_weights
 
 
-def _extract_terms(text: str) -> set[str]:
-    """Extract normalised unigrams and bigrams from text."""
-    tokens = _tokenize(text)
-    normed = [_normalise_token(t) for t in tokens]
-    normed = [n for n in normed if n is not None]
-
-    terms: set[str] = set()
-    for t in normed:
-        terms.add(t)
-    for i in range(len(normed) - 1):
-        bigram = f"{normed[i]} {normed[i + 1]}"
-        terms.add(bigram)
-    return terms
-
+# ── Corpus-level derivation ───────────────────────────────────────────────────
 
 def derive_auto_tags(resources: list[dict],
                      min_resources: int = MIN_RESOURCES,
-                     max_percent: int = MAX_PERCENT) -> dict[str, set[str]]:
-    """Return {canonical_term: set_of_resource_ids} for valid concept tags.
+                     max_percent: int = MAX_PERCENT,
+                     max_per_item: int = MAX_TAGS_PER_ITEM,
+                     ) -> dict[int, list[str]]:
+    """Return {resource_id: [tag, ...]} with at most max_per_item tags each.
 
-    A term qualifies if it appears in >= min_resources and < max_percent%
-    of the corpus.  Unigrams that are substrings of their own curated tags
-    are excluded (they add no new signal).
+    Tags are corpus-valid terms ranked per-resource by TF-IDF.
     """
     n = len(resources) or 1
     max_count = max(1, n * max_percent // 100)
 
-    term_rids: dict[str, set[int]] = {}
-    resource_terms: dict[int, set[str]] = {}
+    # Collect per-resource term weights and document frequency
+    resource_terms: dict[int, dict[str, float]] = {}
+    df: dict[str, int] = {}
 
     for r in resources:
-        text = _resource_text(r)
-        terms = _extract_terms(text)
         rid = r.get("id", 0)
-        resource_terms[rid] = terms
-        for t in terms:
-            term_rids.setdefault(t, set()).add(rid)
+        tw = _extract_weighted_terms(r)
+        resource_terms[rid] = tw
+        for t in tw:
+            df[t] = df.get(t, 0) + 1
+
+    idf: dict[str, float] = {
+        t: math.log(n / c) for t, c in df.items()
+    }
 
     curated_tags_by_id: dict[int, set[str]] = {}
     for r in resources:
@@ -146,33 +248,46 @@ def derive_auto_tags(resources: list[dict],
             tag.lower() for tag in r.get("tags", [])
         }
 
-    valid: dict[str, set[int]] = {}
-    for term, rids in sorted(term_rids.items()):
-        if len(rids) < min_resources or len(rids) > max_count:
-            continue
-        if " " not in term and len(term) <= 3:
-            continue
-        valid[term] = rids
+    # Filter to corpus-valid terms
+    valid_terms = {
+        t for t, count in df.items()
+        if min_resources <= count <= max_count
+        and (len(t) > 3 or " " in t)
+    }
 
-    return valid
+    # For each resource, rank valid terms by TF-IDF and take top-k
+    result: dict[int, list[str]] = {}
+    for r in resources:
+        rid = r.get("id", 0)
+        tw = resource_terms[rid]
+        curated = curated_tags_by_id.get(rid, set())
+
+        scored: list[tuple[float, str]] = []
+        for term in tw:
+            if term not in valid_terms:
+                continue
+            if term in curated:
+                continue
+            tf_idf = tw[term] * idf.get(term, 1.0)
+            scored.append((tf_idf, term))
+
+        scored.sort(key=lambda x: (-x[0], x[1]))
+        result[rid] = [term for _, term in scored[:max_per_item]]
+
+    return result
 
 
 def apply_auto_tags(resources: list[dict],
                     min_resources: int = MIN_RESOURCES,
-                    max_percent: int = MAX_PERCENT) -> list[dict]:
+                    max_percent: int = MAX_PERCENT,
+                    max_per_item: int = MAX_TAGS_PER_ITEM,
+                    ) -> list[dict]:
     """Add `auto_tags` field to each resource.  Returns the mutated list."""
-    valid = derive_auto_tags(resources, min_resources, max_percent)
-
-    rid_tags: dict[int, list[str]] = {}
-    for term, rids in valid.items():
-        for rid in rids:
-            rid_tags.setdefault(rid, []).append(term)
+    rid_tags = derive_auto_tags(resources, min_resources, max_percent, max_per_item)
 
     for r in resources:
         rid = r.get("id", 0)
-        curated = {t.lower() for t in r.get("tags", [])}
-        auto = sorted(set(rid_tags.get(rid, [])) - curated)
-        r["auto_tags"] = auto
+        r["auto_tags"] = sorted(rid_tags.get(rid, []))
 
     return resources
 
@@ -180,14 +295,14 @@ def apply_auto_tags(resources: list[dict],
 # ── Kind derivation ───────────────────────────────────────────────────────────
 # Rules over signals, not per-item lists.  A resource can have several kinds.
 
-_KIND_RULES: list[tuple[str, ...]] = [
-    # (kind_name, url_pattern_or_None, text_regex_or_None)
-    # Evaluated top-down; a resource keeps every kind whose rule matches.
-]
+_REPO_HOSTS = {"github.com", "gitlab.com", "bitbucket.org"}
+_ARTICLE_HOSTS = {
+    "linkedin.com", "medium.com", "substack.com", "dev.to",
+    "hashnode.com", "towards", "towardsdatascience.com",
+}
 
 
 def _url_host(url: str) -> str:
-    from urllib.parse import urlsplit
     try:
         return urlsplit(url).netloc.lower().removeprefix("www.")
     except Exception:
@@ -195,7 +310,6 @@ def _url_host(url: str) -> str:
 
 
 def _url_path_segs(url: str) -> list[str]:
-    from urllib.parse import urlsplit
     try:
         return [s for s in urlsplit(url).path.split("/") if s]
     except Exception:
@@ -207,48 +321,79 @@ def derive_kinds(resource: dict) -> list[str]:
     url = resource.get("url", "")
     host = _url_host(url)
     segs = _url_path_segs(url)
-    text = (
-        f"{resource.get('title', '')} {resource.get('summary', '')} "
-        f"{resource.get('notes', '') or ''}"
+    title_summary = (
+        f"{resource.get('title', '')} {resource.get('summary', '')}"
+    ).lower()
+    full_text = (
+        f"{title_summary} {resource.get('notes', '') or ''}"
     ).lower()
     tags_text = " ".join(resource.get("tags", [])).lower()
 
     kinds: set[str] = set()
+    is_repo = False
 
-    if host == "github.com" and len(segs) >= 2:
+    # repo: github.com (or similar) with owner/repo path
+    if host in _REPO_HOSTS and len(segs) >= 2:
         kinds.add("repo")
+        is_repo = True
 
-    if re.search(r"\bskill\b", text) or "skill" in tags_text:
+    # skill: must be specifically about agent skills as a concept, not
+    # just mentioning the word in passing.  Require SKILL.md, the subject
+    # being a skill, or curated skill-related tags.
+    if (
+        re.search(r"\bskill\.md\b", full_text)
+        or re.search(r"\bagent\s+skills?\b", title_summary)
+        or re.search(r"\bcoding[\s-]agent\s+skill\b", full_text)
+        or any(t in tags_text for t in ("skill quality", "skill security", "skill libraries", "skill optimization"))
+    ):
         kinds.add("skill")
 
+    # mcp-server: the resource itself is/provides an MCP server, not just
+    # mentions MCP.  Require "MCP server" or "MCP tool" in title/summary
+    # (the item's own nature), or curated mcp-server tags.
     if (
-        re.search(r"\bmcp\s*(server|tool|endpoint)\b", text)
-        or "mcp" in tags_text
-        or re.search(r"\bmodel context protocol\b", text)
+        re.search(r"\bmcp\s+server\b", title_summary)
+        or re.search(r"\bmcp\s+tool\b", title_summary)
+        or "mcp servers" in tags_text
+        or "mcp apps" in tags_text
     ):
         kinds.add("mcp-server")
 
-    if re.search(r"\bcli\b", text) or re.search(r"\bcommand[\s-]line\b", text):
+    # cli: the resource is a CLI tool (not just mentions CLI in notes)
+    if re.search(r"\bcli\b", title_summary) or re.search(r"\bcommand[\s-]line\b", title_summary):
         kinds.add("cli")
 
-    if re.search(r"\b(library|sdk|package|framework)\b", text):
+    # library/sdk/framework: resource is one (title/summary signal)
+    if re.search(r"\b(?:library|sdk|package)\b", title_summary):
         kinds.add("library")
 
-    if (
-        host in ("linkedin.com", "medium.com", "substack.com")
-        or "blog" in url.lower()
-        or re.search(r"\b(post|article|blog)\b", text)
-    ):
-        kinds.add("article")
+    # framework: separate from library for clarity, but maps to same kind
+    if re.search(r"\bframework\b", title_summary) and not is_repo:
+        kinds.add("library")
 
-    if host == "arxiv.org" or re.search(r"\bresearch\s+paper\b", text):
+    # paper: arxiv or explicit research paper
+    if host == "arxiv.org" or re.search(r"\bresearch\s+paper\b", title_summary):
         kinds.add("paper")
 
-    if re.search(r"\b(course|tutorial|workshop|lesson|lecture)\b", text):
+    # course/tutorial: resource is a learning resource
+    if re.search(r"\b(?:course|workshop|lesson|lecture)\b", title_summary):
         kinds.add("course")
 
-    if re.search(r"\b(dataset|benchmark)\b", text):
+    # dataset: an explicit dataset or benchmark data release, not just
+    # a tool that uses datasets internally
+    if re.search(r"\b(?:dataset|benchmark)\b", title_summary):
         kinds.add("dataset")
+
+    # article: for non-repo hosts (LinkedIn, Medium, blogs), or when
+    # title/summary says "post" or "article"
+    if host in _ARTICLE_HOSTS or re.search(r"\bblog\b", url.lower()):
+        kinds.add("article")
+    if re.search(r"\b(?:post|article|blog\s*post)\b", title_summary):
+        kinds.add("article")
+
+    # Default: non-repo URLs with no other kind get 'article'
+    if not kinds and not is_repo:
+        kinds.add("article")
 
     return sorted(kinds)
 

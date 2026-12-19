@@ -62,9 +62,37 @@ positive:
     min_results: 1
     comment: "MCP is a major branch; must return something"
 
+  - query: "ontology"
+    expected_ids: [20]
+    k: 15
+    comment: "Bharath S. ontology post should appear within top 15"
+
 negative:
   - query: "weather forecast"
     comment: "Completely unrelated to AI/ML knowledge base"
 
   - query: "xyzzy frobnicator qwplm"
     comment: "Random gibberish must return 0 results"
+
+# ── Kind eval cases ──────────────────────────────────────────────────────────
+
+kind_checks:
+  - id: 16
+    expected_kinds: ["course", "repo"]
+    not_kinds: ["skill"]
+    comment: "Learn Harness Engineering is a course repo, not a skill"
+
+  - id: 17
+    expected_kinds: ["article"]
+    not_kinds: ["cli", "mcp-server"]
+    comment: "Karpathy LLM Wiki is an article, not a CLI or MCP server"
+
+  - id: 162
+    expected_kinds: ["repo", "skill"]
+    not_kinds: ["dataset"]
+    comment: "SkillEvaluator is a repo+skill, not a dataset despite using datasets internally"
+
+  - id: 150
+    expected_kinds: ["cli", "repo", "skill"]
+    not_kinds: []
+    comment: "SkillSpector is a CLI tool, repo, and skill scanner"

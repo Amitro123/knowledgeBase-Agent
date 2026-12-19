@@ -141,3 +141,32 @@ class TestMultiKindItems:
         result = kb.get_tag("repo")
         assert "Resources" in result
         assert "id=" in result
+
+    def test_every_resource_has_kind(self, kb):
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        no_kind = [r["id"] for r in resources if not r.get("kinds")]
+        assert not no_kind, f"Resources with no kind: {no_kind}"
+
+
+class TestKindChecks:
+    """YAML-driven kind assignment checks."""
+
+    def test_kind_assignments(self, kb, eval_config):
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        by_id = {r["id"]: r for r in resources}
+
+        for case in eval_config.get("kind_checks", []):
+            rid = case["id"]
+            r = by_id.get(rid)
+            assert r is not None, f"Resource {rid} not found"
+            kinds = r.get("kinds", [])
+            comment = case.get("comment", "")
+
+            for expected in case.get("expected_kinds", []):
+                assert expected in kinds, (
+                    f"id={rid}: expected kind '{expected}' not in {kinds}. {comment}"
+                )
+            for forbidden in case.get("not_kinds", []):
+                assert forbidden not in kinds, (
+                    f"id={rid}: forbidden kind '{forbidden}' found in {kinds}. {comment}"
+                )
