@@ -12,6 +12,7 @@ To add a case, edit scripts/eval_queries.yaml — see the comments in that file.
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -241,13 +242,24 @@ def _hybrid_available(mod) -> bool:
     return mod._search_mode() == "entity-hybrid"
 
 
+def _require_hybrid(mod) -> None:
+    """Skip when hybrid mode isn't set up locally; fail in the CI job that
+    sets KB_REQUIRE_HYBRID=1, so a missing model can't pass as green."""
+    if _hybrid_available(mod):
+        return
+    reason = "Entity-hybrid mode not available (missing embeddings or model)"
+    if os.environ.get("KB_REQUIRE_HYBRID") == "1":
+        pytest.fail(f"{reason}; KB_REQUIRE_HYBRID=1 requires it. "
+                    "Run `python scripts/mcp_server.py --download-embed-model` first.")
+    pytest.skip(reason)
+
+
 @pytest.mark.hybrid
 class TestHybridPositiveQueries:
     """Entity-hybrid mode positive queries — require concept embeddings."""
 
     def test_hybrid_positive_queries(self, kb, eval_config):
-        if not _hybrid_available(kb):
-            pytest.skip("Entity-hybrid mode not available (missing embeddings or model)")
+        _require_hybrid(kb)
 
         for case in eval_config.get("hybrid_positive", []):
             query = case["query"]
@@ -278,8 +290,7 @@ class TestHybridNegativeQueries:
     """Entity-hybrid mode negative queries."""
 
     def test_hybrid_negative_queries(self, kb, eval_config):
-        if not _hybrid_available(kb):
-            pytest.skip("Entity-hybrid mode not available (missing embeddings or model)")
+        _require_hybrid(kb)
 
         for case in eval_config.get("hybrid_negative", []):
             query = case["query"]

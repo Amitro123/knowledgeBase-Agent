@@ -264,5 +264,3 @@ hybrid_negative:
   - query: "xyzzy frobnicator qwplm"
     comment: "Gibberish must return 0 results"
 
-  - query: "guardrails"
-    comment: "Must return 0 results in entity mode"

@@ -62,9 +62,14 @@ jobs:
             exit 1
           }
 
+  # Entity-hybrid search (concept embeddings + the multilingual model). The
+  # server never downloads the model itself, so it is fetched here (cached), and
+  # KB_REQUIRE_HYBRID=1 makes the tests fail rather than skip if it can't load.
   pytest-hybrid:
     runs-on: ubuntu-latest
-    continue-on-error: true
+    env:
+      KB_REQUIRE_HYBRID: "1"
+      KB_EMBED_CACHE: ${{ github.workspace }}/.kb-fastembed
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -74,6 +79,15 @@ jobs:
       - run: >
           pip install -r scripts/requirements.txt -r scripts/requirements-sheets.txt
           -r scripts/requirements-mcp.txt -r scripts/requirements-embeddings.txt pytest
+      - name: Cache the embedding model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .kb-fastembed
+          key: kb-fastembed-${{ hashFiles('scripts/requirements-embeddings.txt') }}-paraphrase-multilingual-MiniLM-L12-v2
+      - name: Download the embedding model (no-op when cached)
+        run: python scripts/mcp_server.py --download-embed-model
+      - name: Hybrid mode is really active
+        run: python -c "import sys; sys.path.insert(0, 'scripts'); import mcp_server as m; mode = m._search_mode(); print('search_mode:', mode); sys.exit(mode != 'entity-hybrid')"
       - run: python -m pytest -q -m hybrid
         working-directory: scripts
 

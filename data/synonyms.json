@@ -23,6 +23,7 @@
     "פגיעות": ["vulnerability"],
     "כלים": ["tools"],
     "בדיקות": ["testing", "tests", "evaluation"],
+    "הערכה": ["evaluation", "eval"],
     "גרף": ["graph"],
     "ידע": ["knowledge"],
     "אוטומציה": ["automation"],

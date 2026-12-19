@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # every 30 minutes
   workflow_dispatch:         # manual trigger from Actions tab
+    inputs:
+      publish_even_if_eval_fails:
+        description: "Publish the synced data even if the search-quality eval fails"
+        type: boolean
+        default: false
   push:                      # regenerate right away when the sync/graph code changes
     branches: [main]
     paths:
@@ -14,26 +19,42 @@ on:
       - scripts/build_auto_tags.py
       - data/tag_aliases.json
       - data/resource_ids.json
+      - scripts/mcp_server.py      # ranking fixes re-run the gate on held data
+      - scripts/eval_queries.yaml  # so does an eval update
 
+# Each job asks for what it needs; nothing has write access by default.
 permissions:
-  contents: write
+  contents: read
 
 # One sync at a time: a run that starts while another is in progress waits
 # for it instead of racing it to push.  (A merge to main can still land
-# mid-run; the commit step below handles that.)
+# mid-run; the publish job handles that.)
 concurrency:
   group: sync-sheets
   cancel-in-progress: false
 
+env:
+  # Files the sync writes and the publish job commits.
+  SYNC_FILES: >-
+    data/resources.json data/graph.json data/first_seen.json data/resource_ids.json
+    llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md
+
 jobs:
+  # sync → eval → publish.  New data reaches main only after the search-quality
+  # eval passed on it, so a sheet change that breaks search is held back instead
+  # of published.  The jobs are split by privilege: sync holds the Google secret
+  # but cannot push; eval runs the repo's tests with neither; publish can push
+  # but holds no Google secret and runs none of the repo's Python.
+
   sync:
     runs-on: ubuntu-latest
     outputs:
-      changed: ${{ steps.commit.outputs.changed }}
-
+      changed: ${{ steps.diff.outputs.changed }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -41,7 +62,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        # Exact versions and hashes for every package: this job holds the Google secret and can push.
+        # Exact versions and hashes for every package: this job holds the Google secret.
         run: pip install --require-hashes -r scripts/requirements-sheets.lock
 
       - name: Run sync script
@@ -49,64 +70,48 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: python scripts/sync_sheets.py
 
-      - name: Rebuild concept embeddings (optional)
+      - name: Did the data change?
+        id: diff
         run: |
-          pip install -r scripts/requirements-embeddings.txt 2>/dev/null && \
-          python scripts/build_embeddings.py || \
-          echo "Skipping concept embeddings build (fastembed not available)"
+          if git diff --quiet -- $SYNC_FILES; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes to the synced files."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- $SYNC_FILES
+          fi
 
-      - name: Commit & push if changed
-        id: commit
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          files="data/resources.json data/graph.json data/first_seen.json data/resource_ids.json data/concept_embeddings.json llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md"
-          # If main moved while the sync ran (a merge, a manual run), the push
-          # is rejected. Rebuild on top of the new main and try again: the
-          # data is regenerated from the sheet, so nothing needs merging.
-          for attempt in 1 2 3; do
-            git add $files
-            if git diff --cached --quiet; then
-              echo "No changes to resources.json / graph.json — skipping commit."
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            git commit -q -m "chore: sync resources.json and graph.json from Google Sheets"
-            if git push; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "::warning::Push rejected (attempt $attempt): main moved during the sync. Re-syncing on the new main."
-            git fetch origin main
-            git reset --hard origin/main
-            python scripts/sync_sheets.py
-          done
-          echo "::error::Push still rejected after 3 attempts."
-          exit 1
+      - name: Hand the synced files to the eval job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synced
+          path: |
+            data/resources.json
+            data/graph.json
+            data/first_seen.json
+            data/resource_ids.json
+            llms.txt
+            llms-full.txt
+            skills/knowledgebase-capture/references/vocabulary.md
+          retention-days: 3
 
-      - name: Check catalog links for dead URLs
-        run: python scripts/check_links.py
-
-  # Pushes made with GITHUB_TOKEN don't trigger other workflows, so the tests
-  # workflow never sees the data this job commits. Check search quality on the
-  # freshly synced data here. Separate job: no secrets, read-only, and the sync
-  # job's hash-locked install stays untouched. A failure doesn't undo the
-  # sync (the data is already pushed); it turns the run red so it gets noticed.
+  # Search quality on the synced data, before it is published.  No secrets,
+  # read-only token.  Also rebuilds the optional concept embeddings, whose
+  # unpinned dependencies stay out of the job that holds the secret.
   eval:
     needs: sync
-    # Only when the sync pushed new data (even if a later step of that job,
-    # like the dead-link check, failed), or on a manual run.
-    if: ${{ !cancelled() && (needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
-      - name: Checkout main (including the commit the sync just pushed)
+      - name: Checkout repo (the same commit the sync ran on)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          persist-credentials: false
+
+      - name: Put the synced files in place
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: synced
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -116,7 +121,7 @@ jobs:
       - name: Install test dependencies
         run: pip install -r scripts/requirements.txt -r scripts/requirements-mcp.txt pytest
 
-      - name: Search-quality eval on synced data
+      - name: Search-quality eval on the synced data
         working-directory: scripts
         run: |
           # bash -e is the default: capture the status instead of exiting early,
@@ -125,12 +130,108 @@ jobs:
           python -m pytest -q test_eval_queries.py test_mcp_server.py > eval.log 2>&1 || status=$?
           cat eval.log
           {
-            echo "## Search-quality eval on synced data"
+            echo "## Search-quality eval on the synced data"
             echo '```'
             grep -E "AssertionError: |passed|failed" eval.log | head -40
             echo '```'
             if [ "$status" -ne 0 ]; then
-              echo "New or changed rows broke an eval case. If the result is correct (e.g. a new resource now answers a negative query), update scripts/eval_queries.yaml; otherwise fix the row in the sheet."
+              echo "**The new data was not published.** New or changed rows broke an eval case."
+              echo "If the new result is correct (e.g. a new resource now answers a negative query), update scripts/eval_queries.yaml in a PR; merging it re-runs this workflow."
+              echo "Otherwise fix the row in the sheet; the next sync picks it up."
+              echo "To publish anyway, run this workflow manually with *publish_even_if_eval_fails*."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+      - name: Rebuild concept embeddings (optional)
+        if: ${{ !cancelled() }}
+        run: |
+          pip install -r scripts/requirements-embeddings.txt && \
+          python scripts/build_embeddings.py || \
+          echo "::warning::Skipping concept embeddings build (fastembed or the model not available)"
+
+      - name: Hand the files to the publish job
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: to-publish
+          path: |
+            data/resources.json
+            data/graph.json
+            data/first_seen.json
+            data/resource_ids.json
+            data/concept_embeddings.json
+            llms.txt
+            llms-full.txt
+            skills/knowledgebase-capture/references/vocabulary.md
+          retention-days: 3
+
+  publish:
+    needs: [sync, eval]
+    if: >-
+      ${{ !cancelled() && needs.sync.outputs.changed == 'true' && (
+        needs.eval.result == 'success' ||
+        (github.event_name == 'workflow_dispatch' && inputs.publish_even_if_eval_fails)) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Fetch the evaluated files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: to-publish
+          path: ${{ runner.temp }}/to-publish
+
+      - name: Commit & push
+        env:
+          SRC: ${{ runner.temp }}/to-publish
+          EVAL_RESULT: ${{ needs.eval.result }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          msg="chore: sync resources.json and graph.json from Google Sheets"
+          if [ "$EVAL_RESULT" != "success" ]; then
+            msg="$msg (published despite a failing eval)"
+          fi
+          # The files are a complete snapshot of the sheet: if main moved while
+          # this ran (a merge), put the same snapshot on top of the new main.
+          # Generator code changes trigger their own run, queued behind this one.
+          for attempt in 1 2 3; do
+            for f in $SYNC_FILES data/concept_embeddings.json; do
+              [ -f "$SRC/$f" ] && cp "$SRC/$f" "$f"
+            done
+            git add $SYNC_FILES data/concept_embeddings.json
+            if git diff --cached --quiet; then
+              echo "Nothing to publish."
+              exit 0
+            fi
+            git commit -q -m "$msg"
+            if git push; then
+              exit 0
+            fi
+            echo "::warning::Push rejected (attempt $attempt): main moved. Re-applying the snapshot on the new main."
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          echo "::error::Push still rejected after 3 attempts."
+          exit 1
+
+  links:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Check catalog links for dead URLs
+        run: python scripts/check_links.py
