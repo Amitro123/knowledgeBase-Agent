@@ -575,3 +575,20 @@ class TestQueryByTags:
         for line in lines:
             assert "**id=" in line
             assert " — " in line
+
+
+class TestConceptHitScoring:
+    def test_synonym_forms_count_as_one_match(self, kb_real):
+        """One query word that hits several synonym/stem forms of a label is
+        one match: confidence stays within the single-word ceiling
+        (1.0 hit x 1.5 curated bonus x idf), whatever the number of forms."""
+        import math
+        kb_real._skip_embeddings = True
+        resources = kb_real._load_resources()
+        graph = kb_real._load_graph()
+        resolved = kb_real._resolve_concepts("evaluate", graph, resources)
+        assert resolved, "expected 'evaluate' to resolve to evaluation concepts"
+        total = len(resources)
+        for conf, _cid, cinfo in resolved:
+            idf = max(math.log(total / max(cinfo["member_count"], 3)), 0.1)
+            assert conf <= 1.5 * idf + 1e-3, (cinfo["node"]["label"], conf)
