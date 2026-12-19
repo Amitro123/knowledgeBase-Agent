@@ -97,7 +97,7 @@ rename or reorder columns.
 | **Function/Summary** | One plain sentence, max ~25 words: what it is and what it's for. English. No marketing adjectives. |
 | **Category** | The topic (see below). Never empty, never `tool`, never `other`, never the tab's own name. |
 | **Review/Notes** | Key facts and why it's worth keeping (see per-type lists). Hebrew or English. No personal data, no secrets. |
-| **Tags** | Comma-separated, lower case: 1–2 kinds (`repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `paper`, `course`, `dataset`) + 1–4 canonical topic tags. Use only the vocabulary in [`references/vocabulary.md`](references/vocabulary.md), which is regenerated on every sync. Example: `repo, cli, skill, security`. |
+| **Tags** | Comma-separated, lower case: 1–3 kinds, every one that applies (`repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `product`, `paper`, `course`, `dataset`) + 1–4 canonical topic tags. Use only the vocabulary in [`references/vocabulary.md`](references/vocabulary.md), which is regenerated on every sync. Example: `repo, cli, skill, security`. |
 
 ## Choosing tab and Category
 

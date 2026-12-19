@@ -59,7 +59,8 @@ KIND_HELP = {
     "paper": "a research paper (arXiv, proceedings)",
     "course": "a course or structured curriculum",
     "dataset": "a dataset or benchmark data",
-    "article": "a blog post, guide, docs page or social post",
+    "article": "a blog post, guide, docs page, social post, or a single document on GitHub (an RFD, a spec)",
+    "product": "a hosted product, app or managed service (SaaS), not mainly a code repo",
 }
 
 
@@ -130,10 +131,10 @@ subject tab.
 
 ## Tags column
 
-Comma-separated, lower case: **1–2 kinds** + **1–4 topic tags**.
+Comma-separated, lower case: **1–3 kinds** (every kind that applies) + **1–4 topic tags**.
 Example (NVIDIA / SkillSpector): `repo, cli, skill, security`.
 
-### Kinds (what it *is*, at least one)
+### Kinds (what it *is*: at least one, up to 3)
 
 | Kind | Use when |
 |---|---|

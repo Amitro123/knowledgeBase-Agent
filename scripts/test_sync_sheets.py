@@ -15,6 +15,7 @@ from sync_sheets import (
     rows_to_entries,
     merge_entries,
     build_resources,
+    parse_sheet_tags,
 )
 
 
@@ -259,3 +260,43 @@ def test_removed_url_id_is_never_reused():
     out = build_resources([_m("https://a"), _m("https://c")], ids=ids)
     assert {r["url"]: r["id"] for r in out} == {"https://a": 1, "https://c": 3}
     assert ids["https://gone"] == 2
+
+
+# ── Kinds: product, GitHub files, no default article over stated kinds ──────
+
+def test_product_is_a_kind_tag():
+    topics, kinds = parse_sheet_tags("product, vector-db")
+    assert kinds == ["product"] and topics == ["vector-db"]
+
+
+def test_github_file_link_is_not_a_repo():
+    from build_auto_tags import derive_kinds
+    r = {"url": "https://github.com/gravitational/teleport/blob/master/rfd/0238-x.md",
+         "title": "Teleport RFD", "summary": "Design proposal"}
+    assert "repo" not in derive_kinds(r)
+    r2 = {"url": "https://github.com/NVIDIA/SkillSpector", "title": "x", "summary": "y"}
+    assert "repo" in derive_kinds(r2)
+
+
+def test_stated_kind_suppresses_default_article():
+    from build_auto_tags import apply_kinds
+    r = {"url": "https://app.pinecone.io/", "title": "Pinecone",
+         "summary": "Managed vector database", "kinds": ["product"]}
+    apply_kinds([r])
+    assert r["kinds"] == ["product"]
+
+
+def test_default_article_without_stated_kinds():
+    from build_auto_tags import apply_kinds
+    r = {"url": "https://app.pinecone.io/", "title": "Pinecone",
+         "summary": "Managed vector database", "kinds": []}
+    apply_kinds([r])
+    assert r["kinds"] == ["article"]
+
+
+def test_detected_article_still_added_with_stated_kinds():
+    from build_auto_tags import apply_kinds
+    r = {"url": "https://www.linkedin.com/posts/x", "title": "Post",
+         "summary": "a post", "kinds": ["course"]}
+    apply_kinds([r])
+    assert r["kinds"] == ["article", "course"]

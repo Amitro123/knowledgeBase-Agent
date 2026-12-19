@@ -37,20 +37,21 @@ subject tab.
 
 ## Tags column
 
-Comma-separated, lower case: **1–2 kinds** + **1–4 topic tags**.
+Comma-separated, lower case: **1–3 kinds** (every kind that applies) + **1–4 topic tags**.
 Example (NVIDIA / SkillSpector): `repo, cli, skill, security`.
 
-### Kinds (what it *is*, at least one)
+### Kinds (what it *is*: at least one, up to 3)
 
 | Kind | Use when |
 |---|---|
-| `article` | a blog post, guide, docs page or social post |
+| `article` | a blog post, guide, docs page, social post, or a single document on GitHub (an RFD, a spec) |
 | `cli` | it is used as a command-line tool |
 | `course` | a course or structured curriculum |
 | `dataset` | a dataset or benchmark data |
 | `library` | a package you import (pip/npm/cargo) |
 | `mcp-server` | it is (or ships) an MCP server |
 | `paper` | a research paper (arXiv, proceedings) |
+| `product` | a hosted product, app or managed service (SaaS), not mainly a code repo |
 | `repo` | a source-code repository (GitHub, GitLab) |
 | `skill` | an agent skill or skill tooling (SKILL.md, skill libraries, skill scanners) |
 
@@ -78,6 +79,7 @@ Write the canonical tag (first column), not an alias.
 | `vector-db` | 8 | vector, vector database, vector databases |
 | `cost` | 6 | cost & models |
 | `docker` | 6 |  |
+| `llm-fundamentals` | 6 | llms & training, llm training, llm fundamentals |
 | `microsoft` | 6 |  |
 | `copilot` | 5 |  |
 | `openai` | 5 |  |

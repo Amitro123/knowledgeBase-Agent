@@ -13,7 +13,7 @@ Per-resource tags are ranked by TF-IDF and capped at `MAX_TAGS_PER_ITEM`.
 
 Kind facets
 ~~~~~~~~~~~
-Multi-valued per resource (repo, skill, mcp-server, cli, library, article,
+Multi-valued per resource (repo, skill, mcp-server, cli, library, article, product,
 paper, course, dataset), derived from URL host/path and text signals using
 rules over signals, not per-item lists.  Non-repo URLs without a stronger
 signal default to 'article'.
@@ -415,8 +415,12 @@ def _url_path_segs(url: str) -> list[str]:
         return []
 
 
-def derive_kinds(resource: dict) -> list[str]:
-    """Return a sorted list of kind labels for one resource."""
+def derive_kinds(resource: dict, default_article: bool = True) -> list[str]:
+    """Return a sorted list of kind labels for one resource.
+
+    `default_article=False` skips the "nothing detected → article" fallback;
+    used when the sheet already states the kind (e.g. `product`).
+    """
     url = resource.get("url", "")
     host = _url_host(url)
     segs = _url_path_segs(url)
@@ -431,8 +435,9 @@ def derive_kinds(resource: dict) -> list[str]:
     kinds: set[str] = set()
     is_repo = False
 
-    # repo: github.com (or similar) with owner/repo path
-    if host in _REPO_HOSTS and len(segs) >= 2:
+    # repo: github.com (or similar) with owner/repo path, but not a link to
+    # a single file in it (/blob/...: an RFD, a spec, a README section).
+    if host in _REPO_HOSTS and len(segs) >= 2 and not (len(segs) > 2 and segs[2] == "blob"):
         kinds.add("repo")
         is_repo = True
 
@@ -491,7 +496,7 @@ def derive_kinds(resource: dict) -> list[str]:
         kinds.add("article")
 
     # Default: non-repo URLs with no other kind get 'article'
-    if not kinds and not is_repo:
+    if default_article and not kinds and not is_repo:
         kinds.add("article")
 
     return sorted(kinds)
@@ -500,7 +505,7 @@ def derive_kinds(resource: dict) -> list[str]:
 # Every label derive_kinds() can emit; the sheet's Tags column may state them too.
 KIND_LABELS = frozenset({
     "repo", "skill", "mcp-server", "cli", "library", "paper", "course",
-    "dataset", "article",
+    "dataset", "article", "product",
 })
 
 
@@ -515,7 +520,8 @@ def apply_kinds(resources: list[dict]) -> list[dict]:
     (from the sheet's Tags column).  Returns the mutated list."""
     for r in resources:
         stated = [k for k in r.get("kinds", []) if k in KIND_LABELS]
-        r["kinds"] = sorted(set(derive_kinds(r)) | set(stated))
+        derived = derive_kinds(r, default_article=not stated)
+        r["kinds"] = sorted(set(derived) | set(stated))
     return resources
 
 
