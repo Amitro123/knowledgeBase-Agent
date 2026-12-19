@@ -188,6 +188,54 @@ class TestKindChecks:
                 )
 
 
+class TestEntityRegressionGuard:
+    """Entity mode must pass every existing positive eval case.
+
+    Runs in default CI without embeddings.  Uses _graph_retrieve
+    (which falls back to BM25 when no concepts resolve).
+    """
+
+    def test_entity_matches_all_positive_cases(self, kb, eval_config):
+        for case in eval_config.get("positive", []):
+            query = case["query"]
+            expected = case.get("expected_ids", [])
+            k = case.get("k", 10)
+            any_of = case.get("any_of", False)
+            min_results = case.get("min_results", 0)
+            comment = case.get("comment", "")
+
+            ids = _top_ids_entity(kb, query, k)
+
+            if expected:
+                if any_of:
+                    found = [eid for eid in expected if eid in ids]
+                    assert found, (
+                        f"[ENTITY REGRESSION] Query '{query}': none of "
+                        f"{expected} in top-{k} {ids}. {comment}"
+                    )
+                else:
+                    missing = [eid for eid in expected if eid not in ids]
+                    assert not missing, (
+                        f"[ENTITY REGRESSION] Query '{query}': expected ids "
+                        f"{missing} not in top-{k} {ids}. {comment}"
+                    )
+            if min_results:
+                assert len(ids) >= min_results, (
+                    f"[ENTITY REGRESSION] Query '{query}': expected >= "
+                    f"{min_results} results, got {len(ids)}. {comment}"
+                )
+
+    def test_entity_matches_all_negative_cases(self, kb, eval_config):
+        for case in eval_config.get("negative", []):
+            query = case["query"]
+            comment = case.get("comment", "")
+            ids = _top_ids_entity(kb, query, 10)
+            assert len(ids) == 0, (
+                f"[ENTITY REGRESSION] Query '{query}': expected 0 "
+                f"results but got {len(ids)}: {ids}. {comment}"
+            )
+
+
 def _hybrid_available(mod) -> bool:
     """Check if hybrid search (concept embeddings + model) is functional."""
     return mod._search_mode() == "entity-hybrid"

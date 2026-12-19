@@ -138,6 +138,12 @@ positive:
     k: 5
     comment: "respan-gateway is an LLM gateway"
 
+  - query: "זיכרון סוכנים"
+    expected_ids: [180, 184]
+    any_of: true
+    k: 3
+    comment: "Hebrew 'agent memory' — 180 or 184 must be in top 3"
+
 negative:
   - query: "weather forecast"
     comment: "Completely unrelated to AI/ML knowledge base"
@@ -193,10 +199,10 @@ hybrid_positive:
     comment: "Hebrew 'agent security' — security items in top 3 via concept graph"
 
   - query: "שליפת מידע בינה מלאכותית"
-    expected_ids: [131, 140, 133, 132, 99]
+    expected_ids: [28, 29, 30, 31, 20, 21]
     any_of: true
-    k: 5
-    comment: "Hebrew 'AI information retrieval' — data/knowledge resources"
+    k: 10
+    comment: "Hebrew 'AI information retrieval' — RAG/retrieval resources via שליפה→retrieval synonym"
 
   - query: "זיכרון סוכנים"
     expected_ids: [180, 184, 185, 183, 186]

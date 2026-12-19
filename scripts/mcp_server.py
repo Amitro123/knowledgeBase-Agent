@@ -282,7 +282,19 @@ def _expand_keywords(keywords: set[str]) -> set[str]:
         if heb_norm != kw:
             expanded.add(heb_norm)
 
-        # Also check intermediate stem forms: the stemmer can double-apply
+        # Suffix-only Hebrew normalization (no prefix stripping) for cases
+        # where the first letter is both a valid prefix and part of the root
+        # (e.g. ש in שליפת is not a prefix but _normalize_hebrew strips it).
+        heb_suffix_only = kw
+        if len(kw) >= 3:
+            if kw.endswith("ים") or kw.endswith("ות"):
+                heb_suffix_only = kw[:-2]
+            elif kw.endswith("ת"):
+                heb_suffix_only = kw[:-1] + "ה"
+        if heb_suffix_only != kw and heb_suffix_only != heb_norm:
+            expanded.add(heb_suffix_only)
+
+        # Intermediate English stem forms: the stemmer can double-apply
         # rules (e.g. -ies then -ity), losing the intermediate form that
         # has a synonym entry (e.g. "vulnerabilities" → "vulnerability"
         # → "vulnerabile", but "vulnerability" maps to "security").
@@ -292,7 +304,7 @@ def _expand_keywords(keywords: set[str]) -> set[str]:
         if kw.endswith("ing") and len(kw) > 5:
             intermediate_forms.add(kw[:-3])
 
-        all_forms = {kw, stem, heb_norm} | intermediate_forms
+        all_forms = {kw, stem, heb_norm, heb_suffix_only} | intermediate_forms
         for form in all_forms:
             for syn in _SYNONYM_MAP.get(form, ()):
                 expanded.add(syn)
@@ -501,6 +513,7 @@ _concept_index_cache: dict | None = None
 _concept_embed_cache: dict | None = None
 _embed_model_cache: object | None = None
 _embed_available: bool | None = None
+_skip_embeddings: bool = False
 
 _CONCEPT_CONFIDENCE_MIN = 0.3
 
@@ -668,6 +681,8 @@ def _resolve_concepts(
     total_resource_count = len(resources) or 1
 
     import math
+    broad_threshold = max(total_resource_count * 0.05, 10)
+
     scored: list[tuple[float, str, dict]] = []
     for cid, cinfo in concepts.items():
         labels = cinfo["all_labels"]
@@ -702,16 +717,17 @@ def _resolve_concepts(
 
         confidence = hit_score * curated_bonus * concept_idf
 
-        if cinfo["node"]["type"] == "branch" and member_count > 20:
-            confidence *= 0.3
-        elif member_count > 50:
-            confidence *= 0.5
+        is_broad = member_count >= broad_threshold
+        if cinfo["node"]["type"] == "branch":
+            confidence *= 0.1
+        elif is_broad:
+            confidence *= 0.15
 
         if confidence >= _CONCEPT_CONFIDENCE_MIN:
             scored.append((round(confidence, 3), cid, cinfo))
 
-    emb_data = _load_concept_embeddings()
-    model = _get_embed_model()
+    emb_data = None if _skip_embeddings else _load_concept_embeddings()
+    model = _get_embed_model() if emb_data else None
     if emb_data and model:
         emb_by_id = {e["id"]: e["embedding"] for e in emb_data.get("concepts", [])}
         query_text = _expand_query_for_embedding(question)
@@ -768,6 +784,7 @@ def _graph_retrieve(
 
     import math
     total = len(resources) or 1
+    broad_threshold = max(total * 0.05, 10)
 
     query_terms = {w for w in _tokenize(question) if w not in _STOP}
     expanded_by_term: dict[str, set[str]] = {}
@@ -788,6 +805,24 @@ def _graph_retrieve(
     item_concepts: dict[int, list[str]] = {}
     item_covered_terms: dict[int, set[str]] = {}
 
+    res_by_id = {r["id"]: r for r in resources}
+
+    bm25_results = _search_resources(question, resources, 50)
+    bm25_scores: dict[int, float] = {}
+    bm25_fields: dict[int, list[str]] = {}
+    bm25_max = 1.0
+    for rank, (score, r, fields) in enumerate(bm25_results):
+        rid = r.get("id")
+        bm25_scores[rid] = score
+        bm25_fields[rid] = fields
+        if rank == 0:
+            bm25_max = max(score, 1.0)
+
+    has_specific = any(
+        cinfo["member_count"] < broad_threshold
+        for _, _, cinfo in resolved
+    )
+
     for conf, cid, cinfo in resolved:
         member_count = cinfo["member_count"]
         concept_idf = math.log(total / max(member_count, 3))
@@ -796,10 +831,17 @@ def _graph_retrieve(
         is_curated = cinfo["is_curated"]
         edge_weight = 1.5 if is_curated else 1.0
 
+        is_broad = member_count >= broad_threshold
+        if is_broad and has_specific:
+            edge_weight *= 0.1
+
         concept_label = cinfo["node"]["label"]
 
         for rid in cinfo["resource_ids"]:
-            contribution = conf * concept_idf * edge_weight
+            item_bm25 = bm25_scores.get(rid, 0) / bm25_max if bm25_max > 0 else 0
+            differentiation = 1.0 + item_bm25 * 2.0
+
+            contribution = conf * concept_idf * edge_weight * differentiation
             item_scores[rid] = item_scores.get(rid, 0) + contribution
             item_concepts.setdefault(rid, [])
             if concept_label not in item_concepts[rid]:
@@ -814,33 +856,20 @@ def _graph_retrieve(
             coverage = len(covered) / len(query_terms) if query_terms else 1
             item_scores[rid] *= (coverage ** 1.5) * 2.5
 
-    res_by_id = {r["id"]: r for r in resources}
-
-    bm25_results = _search_resources(question, resources, 50)
-    bm25_scores: dict[int, float] = {}
-    bm25_fields: dict[int, list[str]] = {}
-    bm25_max = 1.0
-    for rank, (score, r, fields) in enumerate(bm25_results):
-        rid = r.get("id")
-        bm25_scores[rid] = score
-        bm25_fields[rid] = fields
-        if rank == 0:
-            bm25_max = max(score, 1.0)
-
     for rid in list(item_scores.keys()):
         if rid in bm25_scores:
             norm_bm25 = bm25_scores[rid] / bm25_max
             item_scores[rid] += norm_bm25 * 10.0
-            if norm_bm25 >= 0.6:
+            if norm_bm25 >= 0.5:
                 item_covered_terms.setdefault(rid, set()).update(query_terms)
 
+    concept_max = max(item_scores.values()) if item_scores else 0
     for rid, bm25_score in bm25_scores.items():
-        if rid not in item_scores:
-            norm_bm25 = bm25_score / bm25_max
-            if norm_bm25 >= 0.3:
-                item_scores[rid] = norm_bm25 * 6.0
-                item_concepts.setdefault(rid, [])
-                item_covered_terms.setdefault(rid, query_terms.copy())
+        norm_bm25 = bm25_score / bm25_max
+        if rid not in item_scores and norm_bm25 >= 0.3:
+            item_scores[rid] = max(norm_bm25 * concept_max * 0.8, norm_bm25 * 10.0)
+            item_concepts.setdefault(rid, [])
+            item_covered_terms.setdefault(rid, query_terms.copy())
 
     if kind:
         kind_lower = kind.strip().lower()
@@ -849,7 +878,10 @@ def _graph_retrieve(
             if rid in res_by_id and kind_lower in res_by_id[rid].get("kinds", [])
         }
 
-    ranked = sorted(item_scores.items(), key=lambda t: -t[1])
+    ranked = sorted(
+        item_scores.items(),
+        key=lambda t: (-t[1], -bm25_scores.get(t[0], 0)),
+    )
 
     results: list[tuple[float, dict, list[str], list[str]]] = []
     for rid, score in ranked[:max_results]:
@@ -1636,6 +1668,8 @@ def kb_info() -> str:
 
 def _self_test() -> bool:
     """Run in-process self-test: list tools, run sample queries, exit 0/1."""
+    global _skip_embeddings
+    _skip_embeddings = True
     import importlib
 
     print(f"Knowledge Base MCP Server — self-test")
