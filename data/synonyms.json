@@ -1,0 +1,43 @@
+{
+  "_comment": "Concept synonym groups for search expansion. Each key maps to a list of related terms. The search engine expands any matched term to all terms in the same group. Keep entries lowercase. Stemmed forms are handled by the stemmer; this file is for conceptual synonyms that stemming cannot derive.",
+  "english": {
+    "security": ["secure", "vulnerability", "exploit", "injection", "exfiltration", "zero-trust", "defense", "protection", "malicious"],
+    "sandbox": ["sandboxing", "isolation", "containerize"],
+    "evaluation": ["eval", "evals", "benchmark", "benchmarking"],
+    "observability": ["monitoring", "tracing", "telemetry", "otel", "opentelemetry"],
+    "automation": ["automate", "automated", "workflow"],
+    "gateway": ["proxy", "router"],
+    "knowledge graph": ["knowledge-graph", "ontology"]
+  },
+  "hebrew": {
+    "אבטחה": ["security", "secure"],
+    "סקיל": ["skill"],
+    "סקילס": ["skills"],
+    "זיכרון": ["memory"],
+    "סוכן": ["agent"],
+    "סוכנים": ["agents"],
+    "הזרקה": ["injection"],
+    "שרשרת": ["chain"],
+    "אספקה": ["supply"],
+    "זדוני": ["malicious", "vulnerability", "risk"],
+    "פגיעות": ["vulnerability"],
+    "כלים": ["tools"],
+    "בדיקות": ["testing", "tests", "evaluation"],
+    "גרף": ["graph"],
+    "ידע": ["knowledge"],
+    "אוטומציה": ["automation"],
+    "מודל": ["model"],
+    "שפה": ["language"],
+    "למידה": ["learning"],
+    "דפדפן": ["browser"],
+    "ניטור": ["monitoring", "observability"],
+    "שער": ["gateway"],
+    "ארגז חול": ["sandbox"],
+    "הגנה": ["defense", "protection", "security"],
+    "איום": ["threat", "attack"],
+    "מסגרת": ["framework"]
+  },
+  "structural_tags": [
+    "repos-in-github"
+  ]
+}

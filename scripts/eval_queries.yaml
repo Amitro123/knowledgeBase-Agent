@@ -67,12 +67,89 @@ positive:
     k: 15
     comment: "Bharath S. ontology post should appear within top 15"
 
+  # ── New eval cases (search quality spec) ─────────────────────────────────
+
+  - query: "is there a tool to scan MCP servers for vulnerabilities"
+    expected_ids: [150]
+    k: 3
+    comment: "Rare term 'vulnerabilities' must beat generic 'MCP'/'tool'"
+
+  - query: "how do I protect my agent from prompt injection"
+    expected_ids: [150]
+    k: 3
+    comment: "SkillSpector covers prompt injection protection"
+
+  - query: "secure"
+    expected_ids: [168, 169, 172]
+    any_of: true
+    k: 5
+    comment: "Stemming: secure -> security; any security-tagged resource in top 5"
+
+  - query: "אבטחת סוכנים"
+    expected_ids: [150, 168, 169, 170, 171, 172, 173]
+    any_of: true
+    k: 5
+    comment: "Hebrew construct form אבטחת must map to security"
+
+  - query: "sandbox for running untrusted agent code"
+    expected_ids: [171]
+    k: 3
+    comment: "agent-substrate/substrate is the sandbox runtime"
+
+  - query: "vector database for semantic search"
+    expected_ids: [30]
+    k: 5
+    comment: "Pinecone is the managed vector database"
+
+  - query: "LLM evaluation framework"
+    expected_ids: [41]
+    k: 5
+    comment: "deepeval is The LLM Evaluation Framework"
+
+  - query: "knowledge graph"
+    expected_ids: [99, 131, 132]
+    any_of: true
+    k: 5
+    comment: "Graphiti/FalkorDB/Graphify are knowledge-graph tools"
+
+  - query: "agent long-term memory"
+    expected_ids: [184, 180, 99]
+    any_of: true
+    k: 5
+    comment: "Memory-branch resources for agent persistent memory"
+
+  - query: "browser automation"
+    expected_ids: [91]
+    k: 5
+    comment: "Airtop is filed under browser automation"
+
+  - query: "OpenTelemetry observability"
+    expected_ids: [193]
+    k: 5
+    comment: "otel-desktop-viewer is an OpenTelemetry tool"
+
+  - query: "skill optimization"
+    expected_ids: [149]
+    k: 5
+    comment: "Microsoft SkillOpt is about skill optimization"
+
+  - query: "LLM gateway"
+    expected_ids: [194]
+    k: 5
+    comment: "respan-gateway is an LLM gateway"
+
 negative:
   - query: "weather forecast"
     comment: "Completely unrelated to AI/ML knowledge base"
 
   - query: "xyzzy frobnicator qwplm"
     comment: "Random gibberish must return 0 results"
+
+  - query: "jailbreak"
+    comment: "No jailbreak resource; must not return unrelated results"
+
+  - query: "guardrails"
+    comment: "Correctly empty today; keep it empty unless a guardrails resource is added"
 
 # ── Kind eval cases ──────────────────────────────────────────────────────────
 

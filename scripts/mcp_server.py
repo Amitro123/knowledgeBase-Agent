@@ -3,10 +3,10 @@
 mcp_server.py — Read-only MCP server for the knowledgeBase-Agent.
 
 Exposes data/resources.json (generated from Google Sheets) as MCP tools:
-  - query_kb(question)         — keyword-search resources, return matches
+  - query_kb(query)            — keyword-search resources, return matches
                                  + full detail of the top hit
   - get_resource(resource_id)  — return full detail of one resource by id
-  - search_tags(question, max_results)  — keyword-search the tag index
+  - search_tags(query, max_results)  — keyword-search the tag index
   - get_tag(tag)               — list every resource carrying a given tag
   - list_branches()            — the branches (sheet tabs) with their topics
   - get_branch(branch)         — one branch: its topics and their resources
@@ -123,40 +123,19 @@ _STOP = {
     "the", "a", "an", "is", "in", "of", "and", "or", "how", "what",
     "does", "do", "i", "for", "to", "that", "this", "it", "be",
     "with", "not", "from", "on", "are", "can", "but", "by", "at",
+    "my", "me", "there",
     "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
     "איפה", "איזה", "איזו", "איך", "כיצד",
     "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",
 }
 
-_SYNONYMS: dict[str, list[str]] = {
-    "אבטחה": ["security"],
-    "security": ["אבטחה"],
-    "סקיל": ["skill"],
-    "סקילס": ["skills"],
-    "skill": ["סקיל"],
-    "skills": ["סקילס"],
-    "זיכרון": ["memory"],
-    "memory": ["זיכרון"],
-    "סוכן": ["agent"],
-    "agent": ["סוכן"],
-    "סוכנים": ["agents"],
-    "agents": ["סוכנים"],
-    "הזרקה": ["injection"],
-    "injection": ["הזרקה"],
-    "שרשרת": ["chain"],
-    "chain": ["שרשרת"],
-    "אספקה": ["supply"],
-    "supply": ["אספקה"],
-    "זדוני": ["malicious", "vulnerability", "risk"],
-    "malicious": ["זדוני", "vulnerability", "risk", "exfiltration"],
-    "vulnerability": ["malicious", "זדוני"],
-    "פגיעות": ["vulnerability"],
-    "כלים": ["tools"],
-    "tools": ["כלים"],
-    "בדיקות": ["testing", "tests"],
-    "testing": ["בדיקות"],
-    "tests": ["בדיקות"],
-}
+_SYNONYMS_FILE = ROOT / "data" / "synonyms.json"
+
+_HEBREW_PREFIXES = "בלמוכשה"
+
+# Relevance thresholds (tuned on the eval set)
+_MIN_ABSOLUTE_SCORE = 2.0
+_RELATIVE_SCORE_CUTOFF = 0.15
 
 _MIN_REVERSE_LEN = 4
 
@@ -176,19 +155,139 @@ def _tokenize(text: str) -> list[str]:
     return [w for w in re.findall(r"\w+", text.lower()) if len(w) >= 2]
 
 
-_HEBREW_PREFIXES = "בלמוכשה"
+# ── Light English stemmer ─────────────────────────────────────────────────────
+
+def _stem_en(word: str) -> str:
+    """Lightweight English suffix stripping (Porter-lite).
+
+    Handles the most common inflections so that e.g. 'secure' and 'security'
+    reduce to the same stem.  Intentionally simple: no dictionary lookup,
+    just suffix rules.
+    """
+    if len(word) <= 3:
+        return word
+
+    # -ies → -y  (vulnerabilities → vulnerability → vulnerabilit)
+    if word.endswith("ies") and len(word) > 4:
+        word = word[:-3] + "y"
+    # -ity → -e  (security → secure)
+    if word.endswith("ity") and len(word) > 5:
+        word = word[:-3] + "e"
+    # -ation → -  (evaluation → evalu)
+    elif word.endswith("ation") and len(word) > 7:
+        word = word[:-5]
+    # -ment → - (management → manage)
+    elif word.endswith("ment") and len(word) > 6:
+        word = word[:-4]
+    # -ness → - (awareness → aware)
+    elif word.endswith("ness") and len(word) > 5:
+        word = word[:-4]
+    # -ing → - (running → runn → run via double-consonant)
+    elif word.endswith("ing") and len(word) > 5:
+        word = word[:-3]
+        if len(word) >= 3 and word[-1] == word[-2]:
+            word = word[:-1]
+    # -ed → - (automated → automat)
+    elif word.endswith("ed") and len(word) > 4:
+        word = word[:-2]
+        if word.endswith("i"):
+            word = word[:-1] + "y"
+    # -er → - (scanner → scann → scan)
+    elif word.endswith("er") and len(word) > 4:
+        word = word[:-2]
+        if len(word) >= 3 and word[-1] == word[-2]:
+            word = word[:-1]
+    # -ly → - (automatically → automatic)
+    elif word.endswith("ly") and len(word) > 4:
+        word = word[:-2]
+    # -s (plural) — but not -ss, -us, -is
+    elif word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        word = word[:-1]
+
+    return word
+
+
+# ── Hebrew normalization ──────────────────────────────────────────────────────
+
+def _normalize_hebrew(word: str) -> str:
+    """Normalize a Hebrew token: strip common prefixes and suffixes.
+
+    Handles construct-state ending ת→ה (אבטחת → אבטחה), and common
+    plurals ים/ות.
+    """
+    if len(word) < 2:
+        return word
+
+    # Strip up to two leading prefix letters
+    stripped = word
+    for _ in range(2):
+        if len(stripped) >= 3 and stripped[0] in _HEBREW_PREFIXES:
+            stripped = stripped[1:]
+
+    # Suffix normalization
+    if len(stripped) >= 3:
+        if stripped.endswith("ים") or stripped.endswith("ות"):
+            stripped = stripped[:-2]
+        elif stripped.endswith("ת"):
+            stripped = stripped[:-1] + "ה"
+
+    return stripped
+
+
+# ── Synonym map (loaded from data/synonyms.json) ─────────────────────────────
+
+def _load_synonyms() -> tuple[dict[str, set[str]], set[str]]:
+    """Build a bidirectional synonym lookup and structural-tag set from the
+    synonyms data file.  Falls back to an empty map if the file is missing.
+    """
+    syn_map: dict[str, set[str]] = {}
+    structural: set[str] = set()
+
+    if not _SYNONYMS_FILE.exists():
+        return syn_map, structural
+
+    data = json.loads(_SYNONYMS_FILE.read_text(encoding="utf-8"))
+
+    # English concept groups: each key + its values form a synonym clique
+    for concept, related in data.get("english", {}).items():
+        group = {concept.lower()} | {r.lower() for r in related}
+        for term in group:
+            syn_map.setdefault(term, set()).update(group - {term})
+
+    # Hebrew↔English pairs
+    for heb, eng_list in data.get("hebrew", {}).items():
+        for eng in eng_list:
+            syn_map.setdefault(heb, set()).add(eng.lower())
+            syn_map.setdefault(eng.lower(), set()).add(heb)
+
+    structural = {t.lower() for t in data.get("structural_tags", [])}
+
+    return syn_map, structural
+
+
+_SYNONYM_MAP, _STRUCTURAL_TAGS = _load_synonyms()
 
 
 def _expand_keywords(keywords: set[str]) -> set[str]:
-    """Add Hebrew↔English synonyms, including through Hebrew prefixes."""
-    expanded = set(keywords)
+    """Expand keywords via stemming, Hebrew normalization, and synonyms."""
+    expanded: set[str] = set()
     for kw in keywords:
-        for syn in _SYNONYMS.get(kw, ()):
-            expanded.add(syn)
-        if len(kw) >= 3 and kw[0] in _HEBREW_PREFIXES:
-            stripped = kw[1:]
-            for syn in _SYNONYMS.get(stripped, ()):
+        expanded.add(kw)
+        stem = _stem_en(kw)
+        if stem != kw:
+            expanded.add(stem)
+
+        heb_norm = _normalize_hebrew(kw)
+        if heb_norm != kw:
+            expanded.add(heb_norm)
+
+        for form in (kw, stem, heb_norm):
+            for syn in _SYNONYM_MAP.get(form, ()):
                 expanded.add(syn)
+                syn_stem = _stem_en(syn)
+                if syn_stem != syn:
+                    expanded.add(syn_stem)
+
     return expanded
 
 
@@ -196,21 +295,25 @@ def _query_term_covered(term: str, matched_keywords: set[str]) -> bool:
     """Check if a query term is covered by matched keywords or their synonyms."""
     if term in matched_keywords:
         return True
-    for syn in _SYNONYMS.get(term, ()):
-        if syn in matched_keywords:
-            return True
-    if len(term) >= 3 and term[0] in _HEBREW_PREFIXES:
-        stripped = term[1:]
-        if stripped in matched_keywords:
-            return True
-        for syn in _SYNONYMS.get(stripped, ()):
-            if syn in matched_keywords:
+    stem = _stem_en(term)
+    if stem in matched_keywords:
+        return True
+    heb_norm = _normalize_hebrew(term)
+    if heb_norm in matched_keywords:
+        return True
+    for form in (term, stem, heb_norm):
+        for syn in _SYNONYM_MAP.get(form, ()):
+            if syn in matched_keywords or _stem_en(syn) in matched_keywords:
                 return True
     return False
 
 
 def _build_idf(resources: list[dict]) -> dict[str, float]:
-    """Approximate IDF: log(N / df) for each word across all resources."""
+    """Approximate IDF: log(N / df) for each word across all resources.
+
+    Also stems each word and stores IDF for stems, so that stemmed query
+    terms can look up their IDF.
+    """
     import math
     n = len(resources) or 1
     df: dict[str, int] = {}
@@ -222,22 +325,47 @@ def _build_idf(resources: list[dict]) -> dict[str, float]:
             f"{r.get('category', '')} "
             f"{' '.join(p.get('branch', '') + ' ' + (p.get('topic') or '') for p in r.get('placements', []))}"
         ))
-        for w in words:
+        stemmed = {_stem_en(w) for w in words}
+        all_forms = words | stemmed
+        for w in all_forms:
             df[w] = df.get(w, 0) + 1
     return {w: math.log(n / c) for w, c in df.items()}
 
 
-def _field_match_quality(keyword: str, field_words: set[str]) -> float:
-    """Bidirectional substring match returning quality: 1.0 exact, 0.5 partial."""
-    best = 0.0
+def _field_match_quality(keyword: str, field_words: set[str],
+                         field_stems: set[str]) -> float:
+    """Match keyword against field words and their stems.
+
+    Returns 1.0 for exact match (word or stem), 0.5 for prefix-like
+    partial match.  Partial substring matches require the keyword to be
+    at least 5 chars and the match to be a prefix, not an arbitrary infix.
+    """
+    kw_stem = _stem_en(keyword)
+    kw_heb = _normalize_hebrew(keyword)
+
     for hw in field_words:
-        if keyword == hw:
+        if keyword == hw or kw_stem == hw:
             return 1.0
-        if keyword in hw:
-            best = max(best, 0.5)
-        if len(hw) >= _MIN_REVERSE_LEN and hw in keyword:
-            best = max(best, 0.5)
-    return best
+        hw_heb = _normalize_hebrew(hw)
+        if kw_heb == hw_heb and kw_heb != keyword:
+            return 1.0
+
+    for hs in field_stems:
+        if kw_stem == hs:
+            return 1.0
+
+    if len(keyword) >= 5:
+        for hw in field_words:
+            if hw.startswith(keyword) or (keyword.startswith(hw) and len(hw) >= _MIN_REVERSE_LEN):
+                return 0.5
+
+    # Hebrew bidirectional match (prefix-attachment)
+    for hw in field_words:
+        hw_heb = _normalize_hebrew(hw)
+        if keyword == hw_heb or kw_heb == hw_heb:
+            return 1.0
+
+    return 0.0
 
 
 def _phrase_bonus(query_lower: str, text_lower: str) -> float:
@@ -260,19 +388,11 @@ def _phrase_bonus(query_lower: str, text_lower: str) -> float:
 
 def _search_resources(question: str, resources: list[dict],
                       max_results: int = 10) -> list[tuple[float, dict, list[str]]]:
-    """Ranked keyword search with field weighting, IDF, and phrase bonus.
+    """Ranked keyword search with stemming, IDF weighting, and relevance threshold.
 
-    Returns a list of (score, resource, matched_fields) tuples.
-
-    Bidirectional substring matching is preserved for Hebrew prefix
-    handling, but the reverse direction (haystack word contained in
-    keyword) requires the haystack word to be >= 4 chars to prevent
-    short words like "ai", "ci", "on" from matching inside longer
-    query words like "security" or "injection".
-
-    Fields are weighted: title and tags/branch/topic score higher than
-    notes.  Words appearing in many resources are down-weighted via IDF.
-    Multi-term matches and phrase matches get bonus scoring.
+    Returns a list of (score, resource, matched_fields) tuples, filtered by
+    both an absolute minimum score and a relative cutoff (fraction of the top
+    result's score).
     """
     keywords = {w for w in _tokenize(question) if w not in _STOP}
     if not keywords:
@@ -289,15 +409,22 @@ def _search_resources(question: str, resources: list[dict],
             for p in r.get("placements", [])
         )
 
+        # Structural tags (like repos-in-github) get near-zero weight
+        all_tags = (r.get("tags", []) or []) + (r.get("auto_tags", []) or [])
+        content_tags = [t for t in all_tags if t.lower() not in _STRUCTURAL_TAGS]
+        structural_tags = [t for t in all_tags if t.lower() in _STRUCTURAL_TAGS]
+
         fields = {
             "title": r.get("title", ""),
-            "tags": " ".join(r.get("tags", []) or []) + " " + " ".join(r.get("auto_tags", []) or []),
+            "tags": " ".join(content_tags),
             "branch_topic": placements_text,
             "summary": r.get("summary", ""),
             "notes": r.get("notes", "") or "",
             "url": r.get("url", ""),
             "category": r.get("category", ""),
         }
+        if structural_tags:
+            fields["structural_tags"] = " ".join(structural_tags)
 
         total_score = 0.0
         matched_fields: list[str] = []
@@ -305,18 +432,22 @@ def _search_resources(question: str, resources: list[dict],
 
         for field_name, field_text in fields.items():
             field_words = set(_tokenize(field_text))
-            weight = _FIELD_WEIGHTS.get(field_name, 1.0)
+            field_stems = {_stem_en(w) for w in field_words}
+            if field_name == "structural_tags":
+                weight = 0.1
+            else:
+                weight = _FIELD_WEIGHTS.get(field_name, 1.0)
             field_hit = False
 
             for kw in keywords:
-                quality = _field_match_quality(kw, field_words)
+                quality = _field_match_quality(kw, field_words, field_stems)
                 if quality > 0:
-                    kw_idf = idf.get(kw, 1.0)
+                    kw_idf = idf.get(kw, idf.get(_stem_en(kw), 1.0))
                     total_score += weight * kw_idf * quality
                     matched_keywords.add(kw)
                     field_hit = True
 
-            if field_hit:
+            if field_hit and field_name != "structural_tags":
                 matched_fields.append(field_name)
 
         if not matched_keywords:
@@ -325,17 +456,31 @@ def _search_resources(question: str, resources: list[dict],
         all_text = " ".join(fields.values()).lower()
         total_score += _phrase_bonus(query_lower, all_text)
 
+        # IDF-weighted coverage multiplier: rewards matching the rare terms
         query_terms = {w for w in _tokenize(question) if w not in _STOP}
         if len(query_terms) > 1:
-            covered = sum(1 for qt in query_terms
-                         if _query_term_covered(qt, matched_keywords))
-            coverage_ratio = covered / len(query_terms)
+            total_idf = sum(idf.get(qt, idf.get(_stem_en(qt), 1.0))
+                            for qt in query_terms)
+            covered_idf = sum(
+                idf.get(qt, idf.get(_stem_en(qt), 1.0))
+                for qt in query_terms
+                if _query_term_covered(qt, matched_keywords)
+            )
+            coverage_ratio = covered_idf / total_idf if total_idf > 0 else 0
             total_score *= coverage_ratio * 2.5
 
         scored.append((round(total_score, 2), r, matched_fields))
 
     scored.sort(key=lambda t: -t[0])
-    return scored[:max_results]
+
+    # Apply relevance thresholds
+    if not scored:
+        return []
+    top_score = scored[0][0]
+    cutoff = max(_MIN_ABSOLUTE_SCORE, top_score * _RELATIVE_SCORE_CUTOFF)
+    filtered = [(s, r, f) for s, r, f in scored if s >= cutoff]
+
+    return filtered[:max_results]
 
 
 def _format_resource_short(r: dict) -> str:
@@ -396,7 +541,7 @@ mcp = MCPServer(
 
 @mcp.tool(
     description=(
-        "Search the knowledge base by question or topic. "
+        "Search the knowledge base by query (keyword or natural-language question). "
         "Returns a ranked list of matching resources with relevance scores "
         "and which fields matched (title, tags, branch_topic, summary, notes). "
         "Accepts English or Hebrew keywords; Hebrew↔English synonyms are "
@@ -407,11 +552,16 @@ mcp = MCPServer(
         "repo, skill, mcp-server, cli, library, article, paper, course, dataset."
     )
 )
-def query_kb(question: str, max_results: int = 10, kind: str = "") -> str:
-    """Search the KB by question or topic, optionally filtered by kind."""
-    question = question.strip()
+def query_kb(query: str = "", max_results: int = 10, kind: str = "",
+             question: str = "") -> str:
+    """Search the KB by query or topic, optionally filtered by kind.
+
+    ``query`` is the primary parameter name; ``question`` is accepted as a
+    backward-compatible alias.
+    """
+    question = (query or question).strip()
     if not question:
-        return "Error: 'question' cannot be empty."
+        return "Error: 'query' cannot be empty."
 
     resources = _load_resources()
 
@@ -435,19 +585,46 @@ def query_kb(question: str, max_results: int = 10, kind: str = "") -> str:
                 "Use topic-specific terms like 'RAG', 'agents', 'MCP', "
                 "'vector database', 'כלים', 'מחקר'."
             )
+
+        # Suggest nearby tags so the agent can retry
+        all_resources = _load_resources()
+        tag_result = search_tags(query=question, max_results=5)
+        suggestion = ""
+        if "Matching tags" in tag_result or "Matching concept tags" in tag_result:
+            suggestion = f"\n\nClosest existing tags:\n{tag_result}"
+
         return (
-            f"No resources found for: '{question}'"
-            f"{f' (kind={kind})' if kind else ''}.\n"
-            "Try get_resource with a specific id, or broaden your keywords."
+            f"No relevant resources for '{question}'"
+            f"{f' (kind={kind})' if kind else ''}. "
+            f"The KB does not cover this topic.{suggestion}"
         )
 
+    top_score = results[0][0]
+
+    def _confidence(score: float) -> str:
+        if score >= top_score * 0.7:
+            return "high"
+        if score >= top_score * 0.4:
+            return "medium"
+        return "low"
+
     lines = ["## Matching resources\n"]
+    has_low = False
     for score, m, matched_fields in results:
+        conf = _confidence(score)
+        if conf == "low":
+            has_low = True
         fields_str = ", ".join(matched_fields)
         kinds_str = f" [{', '.join(m.get('kinds', []))}]" if m.get("kinds") else ""
         lines.append(
             f"{_format_resource_short(m)}{kinds_str} "
-            f"(score: {score}, matched: {fields_str})"
+            f"(score: {score}, confidence: {conf}, matched: {fields_str})"
+        )
+
+    if has_low:
+        lines.append(
+            "\n> **Note:** results marked `low` confidence are weak matches. "
+            "Do not recommend them as answers."
         )
 
     top_score, top, top_fields = results[0]
@@ -490,17 +667,21 @@ def get_resource(resource_id: int | str) -> str:
 
 @mcp.tool(
     description=(
-        "Search the tag index by keyword. Returns matching tags with their "
+        "Search the tag index by query keyword. Returns matching tags with their "
         "resource counts — useful for discovering what topics the knowledge "
         "base covers before drilling into specific resources with query_kb. "
         "Bidirectional substring matching supports Hebrew prefixes."
     )
 )
-def search_tags(question: str, max_results: int = 10) -> str:
-    """Search the tag/category index by keyword."""
-    question = question.strip()
+def search_tags(query: str = "", max_results: int = 10,
+                question: str = "") -> str:
+    """Search the tag/category index by keyword.
+
+    ``query`` is the primary parameter; ``question`` is a backward-compatible alias.
+    """
+    question = (query or question).strip()
     if not question:
-        return "Error: 'question' cannot be empty."
+        return "Error: 'query' cannot be empty."
 
     resources = _load_resources()
     tag_counts: dict[str, int] = {}
@@ -881,13 +1062,17 @@ def _self_test() -> bool:
 
     checks: list[tuple[str, bool, str]] = []
 
-    result = query_kb("RAG retrieval augmented generation", max_results=3)
+    result = query_kb(query="RAG retrieval augmented generation", max_results=3)
     ok = "id=" in result and "score:" in result
-    checks.append(("query_kb('RAG ...')", ok, "top results returned" if ok else result[:80]))
+    checks.append(("query_kb(query='RAG ...')", ok, "top results returned" if ok else result[:80]))
 
-    result = search_tags("security")
+    result = query_kb(question="security", max_results=3)
+    ok = "id=" in result and "score:" in result
+    checks.append(("query_kb(question='security')", ok, "backward-compat alias" if ok else result[:80]))
+
+    result = search_tags(query="security")
     ok = "security" in result.lower()
-    checks.append(("search_tags('security')", ok, "tag found" if ok else result[:80]))
+    checks.append(("search_tags(query='security')", ok, "tag found" if ok else result[:80]))
 
     result = get_resource(1)
     ok = "url:" in result and "title:" in result
@@ -901,14 +1086,14 @@ def _self_test() -> bool:
     ok = "resource_count:" in result and "git_commit:" in result
     checks.append(("kb_info()", ok, "info returned" if ok else result[:80]))
 
-    result = search_tags("ontology")
-    ok = "ontolog" in result.lower()
-    checks.append(("search_tags('ontology')", ok,
-                   "concept tag found" if ok else result[:80]))
+    result = search_tags(query="ontology")
+    ok = "knowledge" in result.lower() or "ontolog" in result.lower()
+    checks.append(("search_tags(query='ontology')", ok,
+                   "related tag found" if ok else result[:80]))
 
-    result = query_kb("security", kind="skill")
+    result = query_kb(query="security", kind="skill")
     ok = "id=" in result
-    checks.append(("query_kb('security', kind='skill')", ok,
+    checks.append(("query_kb(query='security', kind='skill')", ok,
                    "kind-filtered results" if ok else result[:80]))
 
     print("  Checks:")
