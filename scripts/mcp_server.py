@@ -103,47 +103,219 @@ def _node_line(n: dict) -> str:
 _STOP = {
     "the", "a", "an", "is", "in", "of", "and", "or", "how", "what",
     "does", "do", "i", "for", "to", "that", "this", "it", "be",
+    "with", "not", "from", "on", "are", "can", "but", "by", "at",
     "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
     "איפה", "איזה", "איזו", "איך", "כיצד",
     "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",
 }
 
+_SYNONYMS: dict[str, list[str]] = {
+    "אבטחה": ["security"],
+    "security": ["אבטחה"],
+    "סקיל": ["skill"],
+    "סקילס": ["skills"],
+    "skill": ["סקיל"],
+    "skills": ["סקילס"],
+    "זיכרון": ["memory"],
+    "memory": ["זיכרון"],
+    "סוכן": ["agent"],
+    "agent": ["סוכן"],
+    "סוכנים": ["agents"],
+    "agents": ["סוכנים"],
+    "הזרקה": ["injection"],
+    "injection": ["הזרקה"],
+    "שרשרת": ["chain"],
+    "chain": ["שרשרת"],
+    "אספקה": ["supply"],
+    "supply": ["אספקה"],
+    "זדוני": ["malicious", "vulnerability", "risk"],
+    "malicious": ["זדוני", "vulnerability", "risk", "exfiltration"],
+    "vulnerability": ["malicious", "זדוני"],
+    "פגיעות": ["vulnerability"],
+    "כלים": ["tools"],
+    "tools": ["כלים"],
+    "בדיקות": ["testing", "tests"],
+    "testing": ["בדיקות"],
+    "tests": ["בדיקות"],
+}
+
+_MIN_REVERSE_LEN = 4
+
+_FIELD_WEIGHTS = {
+    "title": 5.0,
+    "tags": 4.0,
+    "branch_topic": 4.0,
+    "summary": 2.0,
+    "notes": 1.0,
+    "url": 1.0,
+    "category": 1.5,
+}
+
+
+def _tokenize(text: str) -> list[str]:
+    """Split text into lowercase tokens, keeping order."""
+    return [w for w in re.findall(r"\w+", text.lower()) if len(w) >= 2]
+
+
+_HEBREW_PREFIXES = "בלמוכשה"
+
+
+def _expand_keywords(keywords: set[str]) -> set[str]:
+    """Add Hebrew↔English synonyms, including through Hebrew prefixes."""
+    expanded = set(keywords)
+    for kw in keywords:
+        for syn in _SYNONYMS.get(kw, ()):
+            expanded.add(syn)
+        if len(kw) >= 3 and kw[0] in _HEBREW_PREFIXES:
+            stripped = kw[1:]
+            for syn in _SYNONYMS.get(stripped, ()):
+                expanded.add(syn)
+    return expanded
+
+
+def _query_term_covered(term: str, matched_keywords: set[str]) -> bool:
+    """Check if a query term is covered by matched keywords or their synonyms."""
+    if term in matched_keywords:
+        return True
+    for syn in _SYNONYMS.get(term, ()):
+        if syn in matched_keywords:
+            return True
+    if len(term) >= 3 and term[0] in _HEBREW_PREFIXES:
+        stripped = term[1:]
+        if stripped in matched_keywords:
+            return True
+        for syn in _SYNONYMS.get(stripped, ()):
+            if syn in matched_keywords:
+                return True
+    return False
+
+
+def _build_idf(resources: list[dict]) -> dict[str, float]:
+    """Approximate IDF: log(N / df) for each word across all resources."""
+    import math
+    n = len(resources) or 1
+    df: dict[str, int] = {}
+    for r in resources:
+        words = set(_tokenize(
+            f"{r.get('title', '')} {r.get('summary', '')} "
+            f"{r.get('notes', '')} {' '.join(r.get('tags', []))} "
+            f"{r.get('category', '')} "
+            f"{' '.join(p.get('branch', '') + ' ' + (p.get('topic') or '') for p in r.get('placements', []))}"
+        ))
+        for w in words:
+            df[w] = df.get(w, 0) + 1
+    return {w: math.log(n / c) for w, c in df.items()}
+
+
+def _field_match_quality(keyword: str, field_words: set[str]) -> float:
+    """Bidirectional substring match returning quality: 1.0 exact, 0.5 partial."""
+    best = 0.0
+    for hw in field_words:
+        if keyword == hw:
+            return 1.0
+        if keyword in hw:
+            best = max(best, 0.5)
+        if len(hw) >= _MIN_REVERSE_LEN and hw in keyword:
+            best = max(best, 0.5)
+    return best
+
+
+def _phrase_bonus(query_lower: str, text_lower: str) -> float:
+    """Bonus if the full query (or large subphrases) appear as-is."""
+    if not query_lower or len(query_lower) < 4:
+        return 0.0
+    text_norm = text_lower.replace("-", " ")
+    bonus = 0.0
+    if query_lower in text_norm:
+        bonus += 3.0
+    else:
+        words = query_lower.split()
+        if len(words) >= 2:
+            for i in range(len(words) - 1):
+                bigram = f"{words[i]} {words[i + 1]}"
+                if bigram in text_norm:
+                    bonus += 1.5
+    return bonus
+
 
 def _search_resources(question: str, resources: list[dict],
-                      max_results: int = 10) -> list[dict]:
-    """Keyword-search resources with bidirectional substring matching.
+                      max_results: int = 10) -> list[tuple[float, dict, list[str]]]:
+    """Ranked keyword search with field weighting, IDF, and phrase bonus.
 
-    Bidirectional: for each keyword kw and each haystack word hw, a hit
-    counts if kw is contained in hw OR hw is contained in kw.  This lets
-    Hebrew-prefixed query words (e.g. "בצוואה") match a bare tag
-    ("צוואה") and vice-versa.  Both sides must be >= 2 chars to avoid
-    single-letter noise.
+    Returns a list of (score, resource, matched_fields) tuples.
+
+    Bidirectional substring matching is preserved for Hebrew prefix
+    handling, but the reverse direction (haystack word contained in
+    keyword) requires the haystack word to be >= 4 chars to prevent
+    short words like "ai", "ci", "on" from matching inside longer
+    query words like "security" or "injection".
+
+    Fields are weighted: title and tags/branch/topic score higher than
+    notes.  Words appearing in many resources are down-weighted via IDF.
+    Multi-term matches and phrase matches get bonus scoring.
     """
-    keywords = {w for w in re.findall(r"\w+", question.lower())
-                if len(w) >= 2} - _STOP
+    keywords = {w for w in _tokenize(question) if w not in _STOP}
     if not keywords:
         return []
 
-    scored: list[tuple[int, dict]] = []
+    keywords = _expand_keywords(keywords)
+    idf = _build_idf(resources)
+    query_lower = question.strip().lower()
+
+    scored: list[tuple[float, dict, list[str]]] = []
     for r in resources:
-        tags_str = " ".join(r.get("tags", []) or [])
-        haystack = (
-            f"{r.get('title', '')} {r.get('summary', '')} "
-            f"{r.get('notes', '')} {tags_str} "
-            f"{r.get('category', '')} {r.get('url', '')}"
-        ).lower()
-        haystack_words = {w for w in re.findall(r"\w+", haystack)
-                         if len(w) >= 2}
-        hits = sum(
-            1
-            for kw in keywords
-            if any(kw in hw or hw in kw for hw in haystack_words)
+        placements_text = " ".join(
+            f"{p.get('branch', '')} {p.get('topic') or ''}"
+            for p in r.get("placements", [])
         )
-        if hits > 0:
-            scored.append((hits, r))
+
+        fields = {
+            "title": r.get("title", ""),
+            "tags": " ".join(r.get("tags", []) or []),
+            "branch_topic": placements_text,
+            "summary": r.get("summary", ""),
+            "notes": r.get("notes", "") or "",
+            "url": r.get("url", ""),
+            "category": r.get("category", ""),
+        }
+
+        total_score = 0.0
+        matched_fields: list[str] = []
+        matched_keywords: set[str] = set()
+
+        for field_name, field_text in fields.items():
+            field_words = set(_tokenize(field_text))
+            weight = _FIELD_WEIGHTS.get(field_name, 1.0)
+            field_hit = False
+
+            for kw in keywords:
+                quality = _field_match_quality(kw, field_words)
+                if quality > 0:
+                    kw_idf = idf.get(kw, 1.0)
+                    total_score += weight * kw_idf * quality
+                    matched_keywords.add(kw)
+                    field_hit = True
+
+            if field_hit:
+                matched_fields.append(field_name)
+
+        if not matched_keywords:
+            continue
+
+        all_text = " ".join(fields.values()).lower()
+        total_score += _phrase_bonus(query_lower, all_text)
+
+        query_terms = {w for w in _tokenize(question) if w not in _STOP}
+        if len(query_terms) > 1:
+            covered = sum(1 for qt in query_terms
+                         if _query_term_covered(qt, matched_keywords))
+            coverage_ratio = covered / len(query_terms)
+            total_score *= coverage_ratio * 2.5
+
+        scored.append((round(total_score, 2), r, matched_fields))
 
     scored.sort(key=lambda t: -t[0])
-    return [r for _, r in scored[:max_results]]
+    return scored[:max_results]
 
 
 def _format_resource_short(r: dict) -> str:
@@ -196,9 +368,12 @@ mcp = MCPServer(
 @mcp.tool(
     description=(
         "Search the knowledge base by question or topic. "
-        "Returns a list of matching resources (id, title, summary) and the "
-        "full detail of the top match. Accepts English or Hebrew keywords. "
-        "Uses bidirectional substring matching so Hebrew prefixes still hit."
+        "Returns a ranked list of matching resources with relevance scores "
+        "and which fields matched (title, tags, branch_topic, summary, notes). "
+        "Accepts English or Hebrew keywords; Hebrew↔English synonyms are "
+        "expanded automatically (e.g. אבטחה→security, סוכן→agent). "
+        "Title and tag matches score higher than notes. "
+        "Full detail of the top match is included."
     )
 )
 def query_kb(question: str, max_results: int = 10) -> str:
@@ -208,9 +383,9 @@ def query_kb(question: str, max_results: int = 10) -> str:
         return "Error: 'question' cannot be empty."
 
     resources = _load_resources()
-    matches = _search_resources(question, resources, max_results)
+    results = _search_resources(question, resources, max_results)
 
-    if not matches:
+    if not results:
         keywords = set(re.findall(r"\w+", question.lower()))
         if keywords.issubset(_STOP):
             return (
@@ -224,11 +399,15 @@ def query_kb(question: str, max_results: int = 10) -> str:
         )
 
     lines = ["## Matching resources\n"]
-    for m in matches:
-        lines.append(_format_resource_short(m))
+    for score, m, matched_fields in results:
+        fields_str = ", ".join(matched_fields)
+        lines.append(
+            f"{_format_resource_short(m)} "
+            f"(score: {score}, matched: {fields_str})"
+        )
 
-    top = matches[0]
-    lines.append(f"\n---\n### Top match (id={top.get('id')})\n")
+    top_score, top, top_fields = results[0]
+    lines.append(f"\n---\n### Top match (id={top.get('id')}, score={top_score})\n")
     lines.append(_format_resource_full(top))
 
     return "\n".join(lines)
@@ -237,11 +416,21 @@ def query_kb(question: str, max_results: int = 10) -> str:
 @mcp.tool(
     description=(
         "Retrieve the full detail of a specific resource by its numeric id. "
+        "Accepts a bare number (150) or the graph-style id ('resource:150'). "
         "Use query_kb first if you don't know the exact id."
     )
 )
-def get_resource(resource_id: int) -> str:
+def get_resource(resource_id: int | str) -> str:
     """Fetch one resource by id."""
+    if isinstance(resource_id, str):
+        cleaned = resource_id.strip()
+        if cleaned.startswith("resource:"):
+            cleaned = cleaned[len("resource:"):]
+        try:
+            resource_id = int(cleaned)
+        except ValueError:
+            return f"Invalid resource id: '{resource_id}'. Use a number like 150 or 'resource:150'."
+
     resources = _load_resources()
     for r in resources:
         if r.get("id") == resource_id:
@@ -425,9 +614,11 @@ def find_topic(name: str) -> str:
 @mcp.tool(
     description=(
         "Return one graph node (branch, topic or resource) with all its "
-        "outgoing and incoming edges and the nodes on the other end. Use the "
-        "ids returned by the other branch tools, e.g. 'branch:tools', "
-        "'topic:tools/agent-framework' or 'resource:12'."
+        "outgoing and incoming edges and the nodes on the other end. "
+        "Takes a prefixed id string: 'branch:tools', "
+        "'topic:tools/agent-framework', or 'resource:12'. "
+        "Note: get_resource takes a bare number (12) or 'resource:12'; "
+        "get_node always requires the prefix."
     )
 )
 def get_node(node_id: str) -> str:

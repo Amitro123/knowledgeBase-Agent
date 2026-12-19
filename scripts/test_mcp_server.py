@@ -342,3 +342,124 @@ class TestGraphTools:
         kb_graph.get_node(node_id="branch:rag")
         kb_graph.list_github_repos()
         assert before == (kb_graph.RESOURCES_FILE.read_text(), kb_graph.GRAPH_FILE.read_text())
+
+
+# ---------------------------------------------------------------------------
+# Ranking regression tests (against real data/resources.json)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture()
+def kb_real():
+    """Load mcp_server pointed at the real data/resources.json."""
+    spec = importlib.util.spec_from_file_location(
+        "mcp_server_real",
+        str(Path(__file__).resolve().parent / "mcp_server.py"),
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    if not mod.RESOURCES_FILE.exists():
+        pytest.skip("data/resources.json not present")
+    return mod
+
+
+def _top_ids(mod, query, n=10):
+    """Return ordered list of resource ids from search."""
+    resources = json.loads(mod.RESOURCES_FILE.read_text(encoding="utf-8"))
+    results = mod._search_resources(query, resources, n)
+    return [r.get("id") for _, r, _ in results]
+
+
+class TestRankingRegression:
+    """Ranking tests against real KB data.
+
+    These verify that the most relevant resources surface in the top
+    positions for important queries.  The expectations are based on
+    actual resource content, not tuned to pass weakly.
+    """
+
+    # -- Security queries: NVIDIA/SkillSpector (id=150) top 3 --------
+
+    def test_skill_security_top3_has_skillspector(self, kb_real):
+        ids = _top_ids(kb_real, "skill security", 3)
+        assert 150 in ids, f"SkillSpector (150) not in top 3: {ids}"
+
+    def test_skill_security_top5_has_skillevaluator(self, kb_real):
+        ids = _top_ids(kb_real, "skill security", 5)
+        assert 162 in ids, f"SkillEvaluator (162) not in top 5: {ids}"
+
+    def test_malicious_skills_top3(self, kb_real):
+        ids = _top_ids(kb_real, "malicious skills", 3)
+        assert 150 in ids, f"SkillSpector (150) not in top 3: {ids}"
+
+    def test_prompt_injection_top3(self, kb_real):
+        ids = _top_ids(kb_real, "prompt injection", 3)
+        assert 150 in ids, f"SkillSpector (150) not in top 3: {ids}"
+
+    def test_supply_chain_top3(self, kb_real):
+        ids = _top_ids(kb_real, "supply chain", 3)
+        assert 150 in ids, f"SkillSpector (150) not in top 3: {ids}"
+
+    # -- Hebrew query must find security/skill resources --------
+
+    def test_hebrew_security_skills_surfaces_skillspector(self, kb_real):
+        ids = _top_ids(kb_real, "בדיקות אבטחה לסקילס", 5)
+        assert 150 in ids, f"SkillSpector (150) not in top 5 for Hebrew query: {ids}"
+
+    # -- Non-security sanity: "agent memory" --------
+
+    def test_agent_memory_surfaces_memory_items(self, kb_real):
+        ids = _top_ids(kb_real, "agent memory", 5)
+        resources = json.loads(kb_real.RESOURCES_FILE.read_text(encoding="utf-8"))
+        memory_ids = {
+            r["id"] for r in resources
+            if any(p.get("branch") == "memory" for p in r.get("placements", []))
+        }
+        overlap = set(ids) & memory_ids
+        assert len(overlap) >= 3, (
+            f"Expected ≥3 memory-branch items in top 5, got {len(overlap)}: {ids}"
+        )
+
+    def test_rag_query_surfaces_rag_resources(self, kb_real):
+        ids = _top_ids(kb_real, "RAG retrieval augmented generation", 5)
+        resources = json.loads(kb_real.RESOURCES_FILE.read_text(encoding="utf-8"))
+        rag_ids = {
+            r["id"] for r in resources
+            if any(
+                "rag" in (p.get("branch") or "") or
+                "rag" in (p.get("topic") or "").lower()
+                for p in r.get("placements", [])
+            )
+            or any("rag" in t.lower() for t in r.get("tags", []))
+        }
+        overlap = set(ids) & rag_ids
+        assert len(overlap) >= 2, (
+            f"Expected ≥2 RAG-related items in top 5, got {len(overlap)}: {ids}"
+        )
+
+    # -- Score and matched-fields are returned --------
+
+    def test_results_include_score_and_fields(self, kb_real):
+        resources = json.loads(kb_real.RESOURCES_FILE.read_text(encoding="utf-8"))
+        results = kb_real._search_resources("security", resources, 3)
+        assert len(results) > 0
+        score, resource, fields = results[0]
+        assert isinstance(score, (int, float)) and score > 0
+        assert isinstance(fields, list) and len(fields) > 0
+        assert "id" in resource
+
+    # -- query_kb output includes score info --------
+
+    def test_query_kb_shows_score(self, kb_real):
+        result = kb_real.query_kb(question="skill security")
+        assert "score:" in result.lower()
+        assert "matched:" in result.lower()
+
+    # -- get_resource accepts both id forms --------
+
+    def test_get_resource_accepts_prefixed_id(self, kb_real):
+        result = kb_real.get_resource(resource_id="resource:150")
+        assert "SkillSpector" in result
+
+    def test_get_resource_accepts_bare_int(self, kb_real):
+        result = kb_real.get_resource(resource_id=150)
+        assert "SkillSpector" in result
