@@ -11,6 +11,7 @@ on:
       - "llms.txt"
       - "llms-full.txt"
       - ".mcp.json"
+      - "pyproject.toml"
       - ".github/workflows/tests.yml"
   pull_request:
 
@@ -31,6 +32,12 @@ jobs:
           -r scripts/requirements-mcp.txt pytest
       - run: python -m pytest -q
         working-directory: scripts
+      # The uvx package (pyproject.toml) installs and runs on its own, outside the repo layout.
+      - name: Package runs from a clean install
+        run: uvx --from . kb-mcp self-test
+        env:
+          KB_OFFLINE: "1"
+          XDG_CACHE_HOME: ${{ runner.temp }}/kb-cache
 
   # The sync job installs from requirements-sheets.lock; tests install from the .txt. A pin
   # changed in the .txt (by hand or by Dependabot) without regenerating the lock would pass here

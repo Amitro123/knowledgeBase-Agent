@@ -45,10 +45,54 @@ from mcp.server.mcpserver import MCPServer
 # ── Paths ─────────────────────────────────────────────────────────────────────
 
 ROOT = Path(__file__).resolve().parent.parent
-RESOURCES_FILE = ROOT / "data" / "resources.json"
-GRAPH_FILE = ROOT / "data" / "graph.json"
-TAG_ALIASES_FILE = ROOT / "data" / "tag_aliases.json"
-EMBEDDINGS_FILE = ROOT / "data" / "concept_embeddings.json"
+_HERE = Path(__file__).resolve().parent
+DEFAULT_DATA_URL = "https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data"
+
+
+def _is_repo_checkout() -> bool:
+    """Running from a clone of the repo (scripts/ next to data/)."""
+    return (ROOT / "scripts" / "sync_sheets.py").exists() and (ROOT / "data").is_dir()
+
+
+def _user_cache_dir() -> Path:
+    base = os.environ.get("XDG_CACHE_HOME") or (
+        os.environ.get("LOCALAPPDATA") if os.name == "nt" else None
+    ) or str(Path.home() / ".cache")
+    return Path(base) / "kb-mcp" / "data"
+
+
+def _resolve_data_dir() -> Path:
+    """Where the data files live.
+
+    KB_DATA_DIR wins.  A repo checkout uses its own data/ (unchanged dev
+    behaviour).  An installed package (uvx / uv tool install) uses a user
+    cache, seeded from the snapshot bundled in the package and refreshed
+    from main.
+    """
+    if os.environ.get("KB_DATA_DIR"):
+        return Path(os.environ["KB_DATA_DIR"]).expanduser()
+    if _is_repo_checkout():
+        return ROOT / "data"
+    return _user_cache_dir()
+
+
+def _seed_data_dir(data_dir: Path) -> None:
+    """Copy the bundled snapshot into an empty data dir (installed mode)."""
+    bundled = _HERE / "data"
+    if (data_dir / "resources.json").exists() or not (bundled / "resources.json").exists():
+        return
+    import shutil
+    data_dir.mkdir(parents=True, exist_ok=True)
+    for f in bundled.glob("*.json"):
+        shutil.copyfile(f, data_dir / f.name)
+
+
+DATA_DIR = _resolve_data_dir()
+_seed_data_dir(DATA_DIR)
+RESOURCES_FILE = DATA_DIR / "resources.json"
+GRAPH_FILE = DATA_DIR / "graph.json"
+TAG_ALIASES_FILE = DATA_DIR / "tag_aliases.json"
+EMBEDDINGS_FILE = DATA_DIR / "concept_embeddings.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_graph import build_graph, github_repo, slugify  # noqa: E402
@@ -179,7 +223,7 @@ _STOP = {
     "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",
 }
 
-_SYNONYMS_FILE = ROOT / "data" / "synonyms.json"
+_SYNONYMS_FILE = DATA_DIR / "synonyms.json"
 
 _HEBREW_PREFIXES = "בלמוכשה"
 
@@ -1211,7 +1255,7 @@ def _validate_data(name: str, data: object) -> None:
         raise ValueError(f"{name} must be a JSON object")
 
 
-def _fetch(url: str, timeout: float = 20.0) -> bytes:
+def _fetch(url: str, timeout: float = 10.0) -> bytes:
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "kb-mcp-refresh"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (operator-set URL)
@@ -1252,6 +1296,10 @@ def _refresh_tick(base_url: str) -> None:
             _log_event("data_refresh", changed=True)
         _refresh_state["last_ok"] = _utc_now()
         _refresh_state["last_error"] = None
+        try:
+            _stamp_file().touch()
+        except OSError:
+            pass
     except Exception as exc:  # keep serving the last good data
         _refresh_state["last_error"] = f"{type(exc).__name__}: {exc}"[:300]
         _log_event("data_refresh_error", severity="WARNING",
@@ -1265,14 +1313,41 @@ def _refresh_loop(base_url: str, interval: float) -> None:
         _refresh_tick(base_url)
 
 
+def data_url() -> str:
+    """The refresh source.  KB_DATA_URL if set (empty = off); KB_OFFLINE=1
+    turns refresh off; an installed package defaults to main on GitHub; a
+    repo checkout defaults to off (its data/ is the source of truth)."""
+    if os.environ.get("KB_OFFLINE") == "1":
+        return ""
+    if "KB_DATA_URL" in os.environ:
+        return os.environ["KB_DATA_URL"].strip()
+    if os.environ.get("KB_DATA_DIR") or not _is_repo_checkout():
+        return DEFAULT_DATA_URL
+    return ""
+
+
+def _stamp_file() -> Path:
+    return RESOURCES_FILE.parent / ".last_refresh"
+
+
+def _refresh_age() -> float | None:
+    """Seconds since the last successful refresh, None if never."""
+    import time
+    try:
+        return time.time() - _stamp_file().stat().st_mtime
+    except OSError:
+        return None
+
+
 def start_data_refresher() -> bool:
     """Refresh once before serving (a new instance never answers from the
     image's baked-in snapshot), then keep refreshing in the background."""
-    base_url = os.environ.get("KB_DATA_URL", "").strip()
+    base_url = data_url()
     if not base_url:
         return False
     interval = max(float(os.environ.get("KB_REFRESH_SECONDS", "900")), 60.0)
-    _refresh_tick(base_url)
+    if _refresh_age() is None or _refresh_age() >= interval:
+        _refresh_tick(base_url)
     threading.Thread(target=_refresh_loop, args=(base_url, interval),
                      name="kb-data-refresh", daemon=True).start()
     return True
@@ -1294,7 +1369,7 @@ def _log_event(event: str, severity: str = "INFO", **fields) -> None:
 
 mcp = MCPServer(
     "knowledgebase-agent",
-    version="1.0.0",
+    version="1.1.0",
     instructions=(
         "This server exposes a read-only AI/ML knowledge base maintained via Google Sheets. "
         "Use query_kb to search by topic (English or Hebrew keywords). "
@@ -2349,7 +2424,8 @@ def health_payload() -> dict:
         "resources": len(resources),
         "graph_generated_at": _load_graph().get("generated_at"),
         "git_commit": _git_version(),
-        "refresh": {"enabled": bool(os.environ.get("KB_DATA_URL")), **_refresh_state},
+        "data_dir": str(DATA_DIR),
+        "refresh": {"enabled": bool(data_url()), "source": data_url() or None, **_refresh_state},
     }
 
 
@@ -2360,23 +2436,28 @@ async def _healthz(request):  # pragma: no cover - exercised via HTTP test
     return JSONResponse(payload, status_code=200 if payload["resources"] else 503)
 
 
-if __name__ == "__main__":
-    if "--self-test" in sys.argv:
-        sys.exit(0 if _self_test() else 1)
-    if "--download-embed-model" in sys.argv:
-        sys.exit(0 if download_embed_model() else 1)
-
+def serve(transport: str | None = None, host: str | None = None,
+          port: int | None = None) -> None:
+    """Start the data refresher and run the server (stdio or HTTP)."""
     start_data_refresher()
-    transport = os.environ.get("MCP_TRANSPORT", "stdio")
+    transport = transport or os.environ.get("MCP_TRANSPORT", "stdio")
     if transport == "streamable-http":
         # Stateless + JSON responses: any instance can answer any request, so
         # Cloud Run can scale to zero and out without session affinity.
         mcp.run(
             transport="streamable-http",
-            host=os.environ.get("MCP_HOST", "0.0.0.0"),
-            port=int(os.environ.get("MCP_PORT") or os.environ.get("PORT") or "8765"),
+            host=host or os.environ.get("MCP_HOST", "0.0.0.0"),
+            port=port or int(os.environ.get("MCP_PORT") or os.environ.get("PORT") or "8765"),
             stateless_http=True,
             json_response=True,
         )
     else:
         mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        sys.exit(0 if _self_test() else 1)
+    if "--download-embed-model" in sys.argv:
+        sys.exit(0 if download_embed_model() else 1)
+    serve()
