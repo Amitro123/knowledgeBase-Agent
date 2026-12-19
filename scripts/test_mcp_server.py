@@ -789,3 +789,13 @@ class TestRelationsAndStatus:
     def test_no_relations_no_extra_lines(self, kb):
         out = kb.get_resource(1)
         assert "relations:" not in out and "status:" not in out
+
+
+def test_concept_embedding_text_is_order_stable():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "build_embeddings_t", str(Path(__file__).resolve().parent / "build_embeddings.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    a = mod._concept_embedding_text({"label": "eval"}, ["T1"], {"eval": {"zeta", "alpha", "mid"}})
+    assert a == "eval alpha mid zeta T1"

@@ -168,3 +168,45 @@ def test_relation_edges_and_status():
     assert nodes["resource:1"]["status"] == "deprecated" and "status" not in nodes["resource:2"]
     # Relations are not tree edges: topic counts are unchanged.
     assert nodes["topic:tools/evals"]["count"] == 2
+
+
+def test_graph_is_identical_across_processes():
+    """Edge order must not depend on string-hash randomisation: an unstable
+    order made every sync commit a reordered graph.json and changed the
+    member titles each concept embedding is built from."""
+    import hashlib
+    import os
+    import subprocess
+    code = (
+        "import json, sys; sys.path.insert(0, 'scripts');"
+        "from build_graph import build_graph;"
+        "g = build_graph(json.load(open('data/resources.json')), generated_at='x');"
+        "print(json.dumps(g))"
+    )
+    root = Path(__file__).resolve().parent.parent
+    outs = set()
+    for seed in ("1", "2", "3"):
+        env = {**os.environ, "PYTHONHASHSEED": seed, "PYTHONDONTWRITEBYTECODE": "1"}
+        out = subprocess.run([sys.executable, "-c", code], cwd=root, env=env,
+                             capture_output=True, text=True, check=True).stdout
+        outs.add(hashlib.sha256(out.encode()).hexdigest())
+    assert len(outs) == 1
+
+
+def test_write_graph_keeps_timestamp_when_content_is_unchanged(tmp_path):
+    from build_graph import write_graph
+    path = tmp_path / "graph.json"
+    resources = [{"id": 1, "url": "https://a.io", "title": "A", "tags": ["x"],
+                  "placements": [{"branch": "tools", "topic": "T"}]}]
+    first = write_graph(resources, path)
+    before = path.read_bytes()
+    second = write_graph(resources, path)
+    assert second["generated_at"] == first["generated_at"]
+    assert path.read_bytes() == before            # byte-identical: nothing to commit
+    resources[0]["title"] = "A2"
+    import json as _json
+    old = _json.loads(before)
+    old["generated_at"] = "2000-01-01T00:00:00+00:00"
+    path.write_text(_json.dumps(old))
+    third = write_graph(resources, path)
+    assert third["generated_at"] != "2000-01-01T00:00:00+00:00"  # content changed
