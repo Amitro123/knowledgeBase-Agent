@@ -52,6 +52,10 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESOURCES_FILE = REPO_ROOT / "data" / "resources.json"
 FIRST_SEEN_FILE = REPO_ROOT / "data" / "first_seen.json"
+# Normalised URL -> resource id.  Ids are part of the public interface
+# (get_resource(id), "resource:N", citations), so a URL keeps its id forever
+# and ids of removed URLs are never reused.
+RESOURCE_IDS_FILE = REPO_ROOT / "data" / "resource_ids.json"
 
 EXPECTED_HEADERS = ["Date", "Link", "Name/Author", "Function/Summary",
                     "Category", "Review/Notes"]
@@ -204,7 +208,9 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
         category = normalise_category(cat_raw) if cat_raw else "other"
         tags = [tag]
         if cat_raw and cat_raw.lower() not in ("", "other", tag):
-            tags.append(cat_raw.strip().lower())
+            cat_tag = canonical_tag(cat_raw)
+            if cat_tag not in tags:
+                tags.append(cat_tag)
         sheet_tags, sheet_kinds = parse_sheet_tags(cell("Tags"))
         tags += [t for t in sheet_tags if t not in tags]
 
@@ -248,17 +254,41 @@ def merge_entries(all_entries: list[dict]) -> list[dict]:
     return list(by_url.values())
 
 
+def load_resource_ids() -> dict[str, int]:
+    """Load the URL -> id map; on first run, seed it from resources.json so
+    the ids already published stay as they are."""
+    if RESOURCE_IDS_FILE.exists():
+        return json.loads(RESOURCE_IDS_FILE.read_text(encoding="utf-8"))
+    ids: dict[str, int] = {}
+    if RESOURCES_FILE.exists():
+        for r in json.loads(RESOURCES_FILE.read_text(encoding="utf-8")):
+            norm = normalise_url(r.get("url", ""))
+            if norm and r.get("id") is not None:
+                ids.setdefault(norm, int(r["id"]))
+    return ids
+
+
 def build_resources(merged: list[dict], first_seen: dict[str, str] | None = None,
-                    today: str | None = None) -> list[dict]:
+                    today: str | None = None,
+                    ids: dict[str, int] | None = None) -> list[dict]:
     """Shape into the final JSON schema.
 
     `first_seen` maps normalised URL -> YYYY-MM-DD and is updated in place:
     URLs not in it yet are recorded as first seen `today`.
+
+    `ids` maps normalised URL -> id and is updated in place: known URLs keep
+    their id, new URLs get the next unused id (never one a removed URL had).
     """
     today = today or datetime.date.today().isoformat()
     first_seen = {} if first_seen is None else first_seen
+    ids = {} if ids is None else ids
+    next_id = max(ids.values(), default=0) + 1
     resources = []
-    for idx, e in enumerate(merged, start=1):
+    for e in merged:
+        if e["_norm"] not in ids:
+            ids[e["_norm"]] = next_id
+            next_id += 1
+        idx = ids[e["_norm"]]
         seen = first_seen.setdefault(e["_norm"], today)
         resources.append({
             "id": idx,
@@ -307,7 +337,8 @@ def main() -> None:
     first_seen = {}
     if FIRST_SEEN_FILE.exists():
         first_seen = json.loads(FIRST_SEEN_FILE.read_text(encoding="utf-8"))
-    resources = build_resources(merged, first_seen)
+    ids = load_resource_ids()
+    resources = build_resources(merged, first_seen, ids=ids)
 
     RESOURCES_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(RESOURCES_FILE, "w", encoding="utf-8") as f:
@@ -316,6 +347,10 @@ def main() -> None:
 
     with open(FIRST_SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(dict(sorted(first_seen.items())), f, ensure_ascii=False, indent=2)
+
+    with open(RESOURCE_IDS_FILE, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(ids.items(), key=lambda kv: kv[1])), f,
+                  ensure_ascii=False, indent=2)
 
     apply_auto_tags(resources)
     apply_kinds(resources)

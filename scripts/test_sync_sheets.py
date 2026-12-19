@@ -219,3 +219,43 @@ def test_apply_kinds_keeps_sheet_kinds():
     r = {"url": "https://example.com/post", "title": "T", "summary": "", "kinds": ["skill"]}
     apply_kinds([r])
     assert "skill" in r["kinds"]
+
+
+def test_category_tag_is_canonicalised():
+    # A Category that is an alias ("AI Security / IAM") must not become a
+    # separate tag node next to its canonical tag ("security").
+    rows = [_HDR7, ["", "https://github.com/protectai/llm-guard", "protectai / llm-guard",
+                    "x", "AI Security / IAM", "", "repo, library, security"]]
+    e = rows_to_entries("Security", rows)[0]
+    assert e["tags"] == ["security"]
+    assert e["placements"][0]["topic"] == "AI Security / IAM"   # topic keeps its label
+
+
+def test_unknown_category_still_becomes_a_tag():
+    rows = [_HDR7[:6], ["", "https://x.com", "X", "x", "Guides", ""]]
+    e = rows_to_entries("RAG", rows)[0]
+    assert "guides" in e["tags"]
+
+
+# ── Stable resource ids ─────────────────────────────────────────────────────
+
+def _m(url):
+    return {"url": url, "_norm": url, "title": url, "summary": "", "category": "x",
+            "tags": ["t"], "created": "", "notes": ""}
+
+
+def test_ids_stay_stable_when_a_row_is_inserted_before():
+    ids = {}
+    first = build_resources([_m("https://a"), _m("https://b")], ids=ids)
+    assert [r["id"] for r in first] == [1, 2]
+    # New row added in an earlier tab: a and b keep their ids.
+    second = build_resources([_m("https://new"), _m("https://a"), _m("https://b")], ids=ids)
+    by_url = {r["url"]: r["id"] for r in second}
+    assert by_url == {"https://a": 1, "https://b": 2, "https://new": 3}
+
+
+def test_removed_url_id_is_never_reused():
+    ids = {"https://a": 1, "https://gone": 2}
+    out = build_resources([_m("https://a"), _m("https://c")], ids=ids)
+    assert {r["url"]: r["id"] for r in out} == {"https://a": 1, "https://c": 3}
+    assert ids["https://gone"] == 2

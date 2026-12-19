@@ -80,7 +80,7 @@ positive:
     comment: "SkillSpector covers prompt injection protection"
 
   - query: "secure"
-    expected_ids: [168, 169, 172]
+    expected_ids: [168, 169, 172, 174, 175]
     any_of: true
     k: 5
     comment: "Stemming: secure -> security; any security-tagged resource in top 5"
@@ -113,7 +113,7 @@ positive:
     comment: "Graphiti/FalkorDB/Graphify are knowledge-graph tools"
 
   - query: "agent long-term memory"
-    expected_ids: [184, 180, 99]
+    expected_ids: [186, 182, 99]
     any_of: true
     k: 5
     comment: "Memory-branch resources for agent persistent memory"
@@ -124,7 +124,7 @@ positive:
     comment: "Airtop is filed under browser automation"
 
   - query: "OpenTelemetry observability"
-    expected_ids: [193]
+    expected_ids: [195]
     k: 5
     comment: "otel-desktop-viewer is an OpenTelemetry tool"
 
@@ -134,15 +134,20 @@ positive:
     comment: "Microsoft SkillOpt is about skill optimization"
 
   - query: "LLM gateway"
-    expected_ids: [194]
+    expected_ids: [196]
     k: 5
     comment: "respan-gateway is an LLM gateway"
 
   - query: "זיכרון סוכנים"
-    expected_ids: [180, 184]
+    expected_ids: [182, 186]
     any_of: true
     k: 3
-    comment: "Hebrew 'agent memory' — 180 or 184 must be in top 3"
+    comment: "Hebrew 'agent memory' — 182 or 186 must be in top 3"
+
+  - query: "guardrails"
+    expected_ids: [174]
+    k: 3
+    comment: "protectai / llm-guard (added 2026-12-19); was a negative case until then"
 
 negative:
   - query: "weather forecast"
@@ -154,8 +159,6 @@ negative:
   - query: "jailbreak"
     comment: "No jailbreak resource; must not return unrelated results"
 
-  - query: "guardrails"
-    comment: "Correctly empty today; keep it empty unless a guardrails resource is added"
 
 # ── Entity-mode natural-language cases ───────────────────────────────────────
 # Run against _graph_retrieve (what query_kb uses) with NO embeddings, so they
@@ -237,7 +240,7 @@ hybrid_positive:
     comment: "Hebrew 'AI information retrieval' — RAG/retrieval resources via שליפה→retrieval synonym"
 
   - query: "זיכרון סוכנים"
-    expected_ids: [180, 184, 185, 183, 186]
+    expected_ids: [182, 186, 187, 185, 188]
     any_of: true
     k: 5
     comment: "Hebrew 'agent memory' — memory branch resources"
