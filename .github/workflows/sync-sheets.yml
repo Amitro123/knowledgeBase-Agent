@@ -18,6 +18,8 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
 
     steps:
       - name: Checkout repo
@@ -44,16 +46,65 @@ jobs:
           echo "Skipping concept embeddings build (fastembed not available)"
 
       - name: Commit & push if changed
+        id: commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/resources.json data/graph.json data/first_seen.json data/resource_ids.json data/concept_embeddings.json llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md
           if git diff --cached --quiet; then
             echo "No changes to resources.json / graph.json — skipping commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: sync resources.json and graph.json from Google Sheets"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Check catalog links for dead URLs
         run: python scripts/check_links.py
+
+  # Pushes made with GITHUB_TOKEN don't trigger other workflows, so the tests
+  # workflow never sees the data this job commits. Check search quality on the
+  # freshly synced data here. Separate job: no secrets, read-only, and the sync
+  # job's hash-locked install stays untouched. A failure doesn't undo the
+  # sync (the data is already pushed); it turns the run red so it gets noticed.
+  eval:
+    needs: sync
+    # Only when the sync pushed new data (even if a later step of that job,
+    # like the dead-link check, failed), or on a manual run.
+    if: ${{ !cancelled() && (needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout main (including the commit the sync just pushed)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: pip install -r scripts/requirements.txt -r scripts/requirements-mcp.txt pytest
+
+      - name: Search-quality eval on synced data
+        working-directory: scripts
+        run: |
+          # bash -e is the default: capture the status instead of exiting early,
+          # so the summary is written either way.
+          status=0
+          python -m pytest -q test_eval_queries.py test_mcp_server.py > eval.log 2>&1 || status=$?
+          cat eval.log
+          {
+            echo "## Search-quality eval on synced data"
+            echo '```'
+            grep -E "AssertionError: |passed|failed" eval.log | head -40
+            echo '```'
+            if [ "$status" -ne 0 ]; then
+              echo "New or changed rows broke an eval case. If the result is correct (e.g. a new resource now answers a negative query), update scripts/eval_queries.yaml; otherwise fix the row in the sheet."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
