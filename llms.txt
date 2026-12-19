@@ -1,6 +1,6 @@
 # Amit's AI Knowledge Base
 
-> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet every 30 minutes. 202 resources across 17 branches.
+> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet every 30 minutes. 204 resources across 17 branches.
 
 ## Links
 
@@ -43,6 +43,11 @@
 - agent harness (1)
 - reference (1)
 
+### Security (10 resources)
+- ai security / iam (8)
+- reference (1)
+- skill security (1)
+
 ### Harness (9 resources)
 - agent harness (6)
 - agent workflow (1)
@@ -62,11 +67,6 @@
 ### Claude (8 resources)
 - claude code (5)
 - cost & models (3)
-
-### Security (8 resources)
-- ai security / iam (6)
-- reference (1)
-- skill security (1)
 
 ### RAG (7 resources)
 - frameworks & tools (4)

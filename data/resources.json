@@ -427,6 +427,7 @@
       "llms",
       "llms training",
       "processing",
+      "reliable",
       "training"
     ]
   },
@@ -503,12 +504,12 @@
       "repo"
     ],
     "auto_tags": [
-      "audit",
       "coding agent",
       "designing",
       "instructions",
       "learn",
       "prompts",
+      "reliable",
       "state",
       "writing"
     ]
@@ -2386,6 +2387,7 @@
     ],
     "auto_tags": [
       "detection",
+      "injection",
       "layer",
       "skill claude",
       "useful",
@@ -3335,6 +3337,7 @@
       "network",
       "node",
       "openai",
+      "private",
       "security",
       "servers"
     ]
@@ -4499,6 +4502,7 @@
     ],
     "auto_tags": [
       "agent memory",
+      "include",
       "maps",
       "memory",
       "records",
@@ -4567,7 +4571,7 @@
     "auto_tags": [
       "control",
       "grok",
-      "integration",
+      "private",
       "react",
       "runtime",
       "teams",
@@ -4792,11 +4796,11 @@
       "agent skill",
       "claude codex",
       "docker",
+      "injection",
       "needs",
       "nvidia",
       "package",
-      "quality",
-      "semantic"
+      "quality"
     ]
   },
   {
@@ -5608,6 +5612,74 @@
   },
   {
     "id": 174,
+    "url": "https://github.com/protectai/llm-guard",
+    "title": "protectai / llm-guard",
+    "summary": "Protect AI's Python library of input and output scanners that detect prompt injection, secrets, toxicity and sensitive data to guard LLM prompts and responses.",
+    "category": "other",
+    "tags": [
+      "security",
+      "ai security / iam"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "AI Security / IAM"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-19",
+    "added_at": "2026-12-19",
+    "date_source": "sheet",
+    "notes": "~3.2k stars; MIT; Python; pip install llm-guard. Archived: no longer maintained. Input scanners include PromptInjection, Secrets, Anonymize and InvisibleText; output scanners include Sensitive, Deanonymize and MaliciousURLs. Not installed or run.",
+    "kinds": [
+      "library",
+      "repo"
+    ],
+    "auto_tags": [
+      "include",
+      "injection",
+      "installed",
+      "prompts",
+      "security iam"
+    ]
+  },
+  {
+    "id": 175,
+    "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta",
+    "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication — Simon Willison (Simon Willison's Weblog)",
+    "summary": "Simon Willison's article on the lethal trifecta: agents combining private data, untrusted content and external communication are vulnerable to prompt injection and data exfiltration.",
+    "category": "other",
+    "tags": [
+      "security",
+      "ai security / iam"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "AI Security / IAM"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-19",
+    "added_at": "2026-12-19",
+    "date_source": "sheet",
+    "notes": "Published 2025-06-16. Takeaways: LLMs cannot reliably tell operator instructions from instructions inside untrusted content; mixing MCP tools from different sources makes the trifecta easy to hit; guardrail products claiming to catch ~95% of attacks are not reliable protection.",
+    "kinds": [
+      "article"
+    ],
+    "auto_tags": [
+      "content",
+      "external",
+      "injection",
+      "instructions",
+      "private",
+      "reliable",
+      "security iam",
+      "takeaways"
+    ]
+  },
+  {
+    "id": 176,
     "url": "https://github.com/alexgreensh/token-optimizer#how-it-compares",
     "title": "alexgreensh / token-optimizer",
     "summary": "Library to optimize tokens and reduce LLM context costs",
@@ -5637,7 +5709,7 @@
     ]
   },
   {
-    "id": 175,
+    "id": 177,
     "url": "https://github.com/tzachbon/claude-model-advisor",
     "title": "Tzach Bonfil / claude-model-advisor",
     "summary": "Tool to recommend the right Claude model based on requirements and budget",
@@ -5665,7 +5737,7 @@
     ]
   },
   {
-    "id": 176,
+    "id": 178,
     "url": "https://github.com/onmyway133/claude-code-tips-tricks",
     "title": "Claude Code Tips (onmyway133)",
     "summary": "Collection of onmyway133's favorite Claude Code tips, grouped into short notes on sessions, commands, agents, skills, MCP, prompts, hooks, workflow, and context. It is a curated tip list with examples and reference links, not a step-by-step course.",
@@ -5699,7 +5771,7 @@
     ]
   },
   {
-    "id": 177,
+    "id": 179,
     "url": "https://github.com/rsaryev/tokendoctor",
     "title": "rsaryev / tokendoctor",
     "summary": "Claude Code plugin that shows where tokens go, audits settings against the docs, and applies approved diffs so the same work costs less.",
@@ -5734,7 +5806,7 @@
     ]
   },
   {
-    "id": 178,
+    "id": 180,
     "url": "https://github.com/alexeyw/lot-map",
     "title": "alexeyw / lot-map",
     "summary": "Claude Code plugin that draws a local live map beside the chat, lighting up tool calls, model steps, hooks, skills and subagents as they happen.",
@@ -5760,7 +5832,7 @@
     "auto_tags": [
       "because",
       "chat",
-      "content",
+      "chosen",
       "draws",
       "maps",
       "network",
@@ -5769,7 +5841,7 @@
     ]
   },
   {
-    "id": 179,
+    "id": 181,
     "url": "https://github.com/sidharthrajaram/walle",
     "title": "sidharthrajaram / walle",
     "summary": "Local macOS CLI, skill and menu bar app that finds and safely deletes disk clutter left by Claude Code and Codex.",
@@ -5805,7 +5877,7 @@
     ]
   },
   {
-    "id": 180,
+    "id": 182,
     "url": "https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/agents/always-on-memory-agent",
     "title": "Google Cloud Platform (always-on-memory-agent)",
     "summary": "Persistent always-on memory agent architecture for Gemini agents",
@@ -5838,7 +5910,7 @@
     ]
   },
   {
-    "id": 181,
+    "id": 183,
     "url": "https://github.com/yvgude/lean-ctx",
     "title": "lean-ctx / yvgude",
     "summary": "Lightweight, agentic context manager for LLMs optimized for managing token windows over long tasks without losing context structure.",
@@ -5873,7 +5945,7 @@
     ]
   },
   {
-    "id": 182,
+    "id": 184,
     "url": "https://github.com/tinyhumansai/openhuman",
     "title": "OpenHuman / tinyhumansai",
     "summary": "OpenHuman is an early-beta open-source agent harness with a Rust core that ships as a desktop app, a browser UI, a terminal client, and an embeddable library. It lets you plug in your own LLM, memory, and search engines, and includes workflows, MCP, skills, and a small decision model called Jev.",
@@ -5915,7 +5987,7 @@
     ]
   },
   {
-    "id": 183,
+    "id": 185,
     "url": "https://github.com/Coding-Dev-Tools/engraphis",
     "title": "Coding Dev Tools / engraphis",
     "summary": "Local-first memory for coding agents, with code-aware recall, history, MCP, and a self-hosted graph UI.",
@@ -5946,7 +6018,7 @@
     ]
   },
   {
-    "id": 184,
+    "id": 186,
     "url": "https://github.com/aru-labs/lossless-memory",
     "title": "aru-labs / lossless-memory",
     "summary": "Local lossless long-term memory for a personal AI: keeps every conversation line with timestamps, never summarizes, and searches by time first.",
@@ -5974,7 +6046,7 @@
     ]
   },
   {
-    "id": 185,
+    "id": 187,
     "url": "https://github.com/deeplethe/utopia",
     "title": "deeplethe / utopia",
     "summary": "Self-hosted enterprise world model: a bitemporal knowledge graph with ontology, GraphRAG, and agent memory on PostgreSQL.",
@@ -6009,7 +6081,7 @@
     ]
   },
   {
-    "id": 186,
+    "id": 188,
     "url": "https://github.com/mksglu/context-mode",
     "title": "mksglu / context-mode",
     "summary": "MCP server and hooks that keep raw tool output out of coding agents' context and restore session state after compaction via SQLite FTS5 search.",
@@ -6045,7 +6117,7 @@
     ]
   },
   {
-    "id": 187,
+    "id": 189,
     "url": "https://github.com/liliang-cn/cortexdb",
     "title": "liliang-cn / cortexdb",
     "summary": "Embedded pure-Go agent memory and knowledge graph in one SQLite file, with vectors, RAG, SPARQL/Cypher and MCP tools; no embedding model required.",
@@ -6080,7 +6152,7 @@
     ]
   },
   {
-    "id": 188,
+    "id": 190,
     "url": "https://github.com/EXXETA/exxperts",
     "title": "EXXETA / exxperts",
     "summary": "Open-source desktop AI assistant that shows a draft of what it would remember and lets you edit or discard it before saving to a local memory file.",
@@ -6115,7 +6187,7 @@
     ]
   },
   {
-    "id": 189,
+    "id": 191,
     "url": "https://github.com/huggingface/relore",
     "title": "huggingface / relore",
     "summary": "Self-hosted service that indexes a GitHub repo's issue and pull-request history so coding agents can find past decisions and verify them against current code.",
@@ -6150,7 +6222,7 @@
     ]
   },
   {
-    "id": 190,
+    "id": 192,
     "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
     "title": "TypeSafe / Diogo Almeida",
     "summary": "TypeSafe company-news post announcing Jev, its first public System One Model, in early access. System One models are a class of frontier models built to make fast, structured decisions that software can use directly, trained with Reinforcement Learning for Calibrated Decisions (RLCD). The page calls Jev a frontier-intelligence function call: unstructured state in, typed probabilistic decisions out. It gives up string generation, is optimized for structured outputs, and can't hallucinate. The class name draws on Kahneman's fast System 1 thinking; Jev is named after William Stanley Jevons.",
@@ -6190,7 +6262,7 @@
     ]
   },
   {
-    "id": 191,
+    "id": 193,
     "url": "https://github.com/dzhng/jevgrep",
     "title": "jevgrep / dzhng",
     "summary": "CLI for coding agents: ask what code does and get relevant files plus verbatim excerpts, judged by Vercel Jev. Install with npm i -g @dzhng/jevgrep, then jg skill so Claude Code, Codex, or OpenCode actually use it.",
@@ -6231,7 +6303,7 @@
     ]
   },
   {
-    "id": 192,
+    "id": 194,
     "url": "https://github.com/Tracer-Cloud/opensre",
     "title": "Tracer-Cloud / opensre",
     "summary": "Open-source framework for AI SRE agents that connect to existing observability tools and run production incident workflows.",
@@ -6266,7 +6338,7 @@
     ]
   },
   {
-    "id": 193,
+    "id": 195,
     "url": "https://github.com/CtrlSpice/otel-desktop-viewer",
     "title": "CtrlSpice / otel-desktop-viewer",
     "summary": "A local OpenTelemetry desktop app for traces, metrics, and logs, with a collector, DuckDB, UI, and CLI.",
@@ -6298,7 +6370,7 @@
     ]
   },
   {
-    "id": 194,
+    "id": 196,
     "url": "https://github.com/respanai/respan-gateway",
     "title": "respanai / respan-gateway",
     "summary": "Single Rust binary LLM gateway: one endpoint translating OpenAI, Anthropic and Gemini APIs to any model, with fallback, MCP tools and request logging.",
@@ -6332,7 +6404,7 @@
     ]
   },
   {
-    "id": 195,
+    "id": 197,
     "url": "https://github.com/earendil-works/pi",
     "title": "Pi — earendil-works",
     "summary": "Pi is a minimal, extensible agent harness that you can customize with extensions, skills, prompt templates, and themes. It ships a unified multi-provider LLM API, an agent runtime, a terminal UI, and an interactive coding-agent CLI.",
@@ -6358,6 +6430,7 @@
     ],
     "auto_tags": [
       "coding agent",
+      "include",
       "interactive",
       "node",
       "permissions",
@@ -6366,7 +6439,7 @@
     ]
   },
   {
-    "id": 196,
+    "id": 198,
     "url": "https://github.com/coldteadotai/abide",
     "title": "coldteadotai / abide",
     "summary": "Abide hooks Claude Code, Codex, OpenCode, and Pi, and uses TypeSafe's Jev to check each edit against project rules so the agent can repair breaks.",
@@ -6397,7 +6470,7 @@
     ]
   },
   {
-    "id": 197,
+    "id": 199,
     "url": "https://github.com/Clearailhc/clearai-dsh",
     "title": "Clearailhc / clearai-dsh",
     "summary": "DeepSeek Harness plugin that grows a domain ontology through an epistemic loop of question, test, evidence, and conclusion.",
@@ -6428,7 +6501,7 @@
     ]
   },
   {
-    "id": 198,
+    "id": 200,
     "url": "https://github.com/mvschwarz/openrig",
     "title": "mvschwarz / openrig",
     "summary": "CLI for defining persistent multi-agent teams of Claude Code and Codex in YAML, run in tmux with roles, shared context and a lead agent.",
@@ -6464,7 +6537,7 @@
     ]
   },
   {
-    "id": 199,
+    "id": 201,
     "url": "https://github.com/swe-agent/mini-swe-agent",
     "title": "SWE-agent / mini-swe-agent",
     "summary": "Minimal ~100-line Python coding agent that solves GitHub issues or works in the CLI; bash-only tools, linear history, scores >74% on SWE-bench verified.",
@@ -6500,7 +6573,7 @@
     ]
   },
   {
-    "id": 200,
+    "id": 202,
     "url": "https://github.com/Picrew/awesome-agent-harness",
     "title": "Picrew / awesome-agent-harness",
     "summary": "Curated list of agent-harness engineering resources: GitHub projects, tools, benchmarks and practical guides.",
@@ -6535,7 +6608,7 @@
     ]
   },
   {
-    "id": 201,
+    "id": 203,
     "url": "https://github.com/realZachi/pg-jev",
     "title": "pg-jev / realZachi",
     "summary": "PostgreSQL extension that lets you filter, rank, and classify rows with plain-language conditions. Each row is judged by TypeSafe's Jev, a System One model that returns calibrated probabilities instead of generated text, with no index, embeddings, or vector column.",
@@ -6570,7 +6643,7 @@
     ]
   },
   {
-    "id": 202,
+    "id": 204,
     "url": "https://github.com/extend-hq/jevbox",
     "title": "extend-hq / jevbox",
     "summary": "Permission-aware document library that searches with JEV and answers source-grounded questions through an AI chat.",
