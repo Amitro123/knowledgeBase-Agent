@@ -831,6 +831,7 @@ def _resolve_concepts(
         return []
 
     expanded = _expand_keywords(keywords)
+    kw_expansions = {kw: _expand_keywords({kw}) for kw in keywords}
     total_resource_count = len(resources) or 1
 
     import math
@@ -861,9 +862,14 @@ def _resolve_concepts(
             if coverage < 0.5:
                 continue
 
-        original_hits = keywords & labels
-        expanded_only = hits - keywords
-        hit_score = len(original_hits) * 1.0 + len(expanded_only) * 0.6
+        # Score per query word, not per expanded form: one word whose
+        # synonyms/stems hit several label forms is still one match.
+        hit_score = 0.0
+        for kw in keywords:
+            if kw in labels or _stem_en(kw) in labels:
+                hit_score += 1.0
+            elif kw_expansions[kw] & labels:
+                hit_score += 0.6
 
         is_curated = cinfo["is_curated"]
         curated_bonus = 1.5 if is_curated else 1.0
@@ -962,8 +968,19 @@ def _graph_retrieve(
         for _, _, cinfo in resolved
     )
 
+    # Several concepts can be one canonical tag ("evaluation", "mlops &
+    # evaluation", "mlops evaluation"; or the same topic label in two tabs).
+    # Count only the strongest of them per resource, so a resource filed under
+    # an alias-heavy Category isn't credited three times for one idea.
+    alias_canon = _alias_to_canonical()
+    best_by_group: dict[tuple[int, str], float] = {}
+
+    def _group(label: str) -> str:
+        return alias_canon.get(label.lower(), label.lower())
+
     for conf, cid, cinfo in resolved:
         member_count = cinfo["member_count"]
+        group = _group(cinfo["node"]["label"])
         concept_idf = math.log(total / max(member_count, 3))
         concept_idf = max(concept_idf, 0.1)
 
@@ -981,7 +998,10 @@ def _graph_retrieve(
             differentiation = 1.0 + item_bm25 * 2.0
 
             contribution = conf * concept_idf * edge_weight * differentiation
-            item_scores[rid] = item_scores.get(rid, 0) + contribution
+            prev = best_by_group.get((rid, group), 0.0)
+            if contribution > prev:
+                item_scores[rid] = item_scores.get(rid, 0) + contribution - prev
+                best_by_group[(rid, group)] = contribution
             item_concepts.setdefault(rid, [])
             if concept_label not in item_concepts[rid]:
                 item_concepts[rid].append(concept_label)
