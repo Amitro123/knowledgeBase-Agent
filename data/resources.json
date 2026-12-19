@@ -783,10 +783,10 @@
       "embedding",
       "extract",
       "graph",
+      "knowledge",
       "knowledge graph",
       "rag retrieval",
       "retrieval",
-      "takeaways",
       "tutorial"
     ]
   },
@@ -999,7 +999,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "applications",
@@ -1112,6 +1112,7 @@
       "badge",
       "documents",
       "framework",
+      "knowledge",
       "noassertion",
       "search",
       "wiki"
@@ -1910,7 +1911,8 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "learning material"
+      "learning material",
+      "llm-fundamentals"
     ],
     "placements": [
       {
@@ -2213,7 +2215,8 @@
     "category": "other",
     "tags": [
       "repos-in-github",
-      "learning material"
+      "learning material",
+      "llm-fundamentals"
     ],
     "placements": [
       {
@@ -2232,7 +2235,6 @@
     ],
     "auto_tags": [
       "learning",
-      "llm-fundamentals",
       "llms",
       "scratch"
     ]
@@ -3240,6 +3242,7 @@
       "core",
       "framework",
       "graph",
+      "knowledge",
       "knowledge graph",
       "mcp servers",
       "servers"
@@ -3496,9 +3499,9 @@
       "repo"
     ],
     "auto_tags": [
-      "database",
       "deterministic",
       "gogoymh",
+      "knowledge",
       "ontology",
       "ontology mcp",
       "operations",
@@ -3528,33 +3531,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
-    ],
-    "auto_tags": []
-  },
-  {
-    "id": 108,
-    "url": "https://bhindi.io/c/new",
-    "title": "agentTool",
-    "summary": "No-code agent creation.",
-    "category": "other",
-    "tags": [
-      "tools",
-      "agents"
-    ],
-    "placements": [
-      {
-        "branch": "tools",
-        "topic": "AI Apps & Agents"
-      }
-    ],
-    "source_file": "",
-    "created": "",
-    "added_at": "2026-06-13",
-    "date_source": "first_seen",
-    "notes": "",
-    "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": []
   },
@@ -3566,7 +3543,8 @@
     "category": "other",
     "tags": [
       "tools",
-      "evaluation"
+      "evaluation",
+      "llm-fundamentals"
     ],
     "placements": [
       {
@@ -3611,7 +3589,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": []
   },
@@ -3623,7 +3601,8 @@
     "category": "other",
     "tags": [
       "tools",
-      "tutorials"
+      "tutorials",
+      "llm-fundamentals"
     ],
     "placements": [
       {
@@ -3642,7 +3621,6 @@
     ],
     "auto_tags": [
       "chatgpt",
-      "llm-fundamentals",
       "scratch"
     ]
   },
@@ -3668,7 +3646,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "documents"
@@ -3755,39 +3733,14 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "extract",
+      "knowledge",
       "rag",
       "relevant"
     ]
-  },
-  {
-    "id": 116,
-    "url": "https://alterbase.co/",
-    "title": "Alterbase",
-    "summary": "AI-powered knowledge management.",
-    "category": "other",
-    "tags": [
-      "tools",
-      "data & knowledge"
-    ],
-    "placements": [
-      {
-        "branch": "tools",
-        "topic": "Data & Knowledge"
-      }
-    ],
-    "source_file": "",
-    "created": "",
-    "added_at": "2026-06-13",
-    "date_source": "first_seen",
-    "notes": "",
-    "kinds": [
-      "article"
-    ],
-    "auto_tags": []
   },
   {
     "id": 117,
@@ -3812,7 +3765,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "mlops",
@@ -3843,7 +3796,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "chat",
@@ -3905,7 +3858,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "llms",
@@ -3935,7 +3888,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": []
   },
@@ -3961,7 +3914,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "specific"
@@ -3989,7 +3942,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": []
   },
@@ -4072,7 +4025,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": []
   },
@@ -4246,10 +4199,10 @@
       "goal",
       "graph",
       "graphrag",
+      "knowledge",
       "knowledge graph",
       "llms",
-      "protocol",
-      "query"
+      "protocol"
     ]
   },
   {
@@ -4290,9 +4243,9 @@
       "edges",
       "gemini",
       "graphify",
+      "knowledge",
       "parsing",
       "query",
-      "skill claude",
       "store"
     ]
   },
@@ -4324,6 +4277,7 @@
     "auto_tags": [
       "decision",
       "graph",
+      "knowledge",
       "knowledge graph",
       "ontology",
       "turns",
@@ -4356,6 +4310,7 @@
       "cli"
     ],
     "auto_tags": [
+      "knowledge",
       "teams"
     ]
   },
@@ -4382,7 +4337,7 @@
     "date_source": "sheet",
     "notes": "Commercial product by BAND (CEO Arick Goomanovsky, CTO Vlad Luzin). Free to start on macOS/Windows/Linux; Free $0 (personal non-commercial, up to 20 agents, 2-week retention), Pro $17.99/mo, Enterprise custom. Not open source — distinct from unrelated MIT repo band-app/band (getband.app).",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "claude codex",
@@ -4501,8 +4456,8 @@
       "anything",
       "builds",
       "coding agent",
-      "graph",
       "interactive",
+      "knowledge",
       "knowledge graph",
       "understand",
       "wiki"
@@ -4537,11 +4492,11 @@
       "repo"
     ],
     "auto_tags": [
-      "brew",
       "builds",
       "coding agent",
       "graph",
       "graphify",
+      "knowledge",
       "past",
       "plus",
       "sessions"
@@ -4574,8 +4529,8 @@
     ],
     "auto_tags": [
       "graph",
-      "graphrag",
       "json",
+      "knowledge",
       "knowledge graph",
       "ontologies",
       "ontology",
@@ -4612,11 +4567,11 @@
       "articles",
       "edges",
       "json",
+      "knowledge",
       "knowledge-graph",
       "learn",
       "learning",
       "partial",
-      "software",
       "topics"
     ]
   },
@@ -4791,8 +4746,8 @@
       "claude codex",
       "dependencies",
       "draws",
-      "graphify",
       "interactive",
+      "knowledge",
       "plain",
       "understand"
     ]
@@ -6229,6 +6184,7 @@
       "enterprise",
       "graph",
       "graphrag",
+      "knowledge",
       "knowledge graph",
       "ontology",
       "rag",
@@ -6301,6 +6257,7 @@
       "agent memory",
       "embedding",
       "graph",
+      "knowledge",
       "knowledge graph",
       "mcp",
       "optional",
