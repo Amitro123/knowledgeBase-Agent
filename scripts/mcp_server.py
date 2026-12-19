@@ -1180,7 +1180,7 @@ mcp = MCPServer(
         "Title and tag matches score higher than notes. "
         "Full detail of the top match is included. "
         "Optional kind filter narrows to a resource type: "
-        "repo, skill, mcp-server, cli, library, article, paper, course, dataset."
+        "repo, skill, mcp-server, cli, library, article, product, paper, course, dataset."
     )
 )
 def query_kb(query: str = "", max_results: int = 10, kind: str = "",
@@ -1420,7 +1420,7 @@ def search_tags(query: str = "", max_results: int = 10,
 @mcp.tool(
     description=(
         "List every resource carrying a specific tag (curated or auto-derived concept tag). "
-        "Also accepts a kind name (repo, skill, mcp-server, cli, library, article, paper, course, dataset). "
+        "Also accepts a kind name (repo, skill, mcp-server, cli, library, article, product, paper, course, dataset). "
         "Use search_tags first if you don't know the exact tag name."
     )
 )

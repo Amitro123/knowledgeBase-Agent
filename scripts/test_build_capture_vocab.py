@@ -65,6 +65,34 @@ def test_data_ingestion_signal_tags_ingestion_tools():
     for r in resources:
         r.pop("auto_tags", None)
     apply_auto_tags(resources)
-    tagged = {r["title"] for r in resources if "data-ingestion" in r.get("auto_tags", [])}
+    # Count curated tags too: rows tagged in the sheet don't get the auto-tag.
+    tagged = {r["title"] for r in resources
+              if "data-ingestion" in r.get("auto_tags", []) + r.get("tags", [])}
     assert {"FireCrawl", "run-llama / liteparse", "tensorlake"} <= tagged
     assert "Pinecone" not in tagged and "NVIDIA / SkillSpector" not in tagged
+
+
+def test_llm_fundamentals_signal():
+    import copy
+    from build_auto_tags import apply_auto_tags
+    resources = copy.deepcopy(json.loads(RESOURCES_FILE.read_text(encoding="utf-8")))
+    titles = {"llms-from-scratch", "Unsloth Integration", "Build your own ChatGPT from scratch"}
+    if not titles <= {r["title"] for r in resources}:
+        import pytest
+        pytest.skip("reference resources not in snapshot")
+    for r in resources:
+        r.pop("auto_tags", None)
+    apply_auto_tags(resources)
+    from build_auto_tags import canonical_tag
+    # The sync canonicalises Category tags ("llms & training" -> llm-fundamentals).
+    tagged = {r["title"] for r in resources
+              if "llm-fundamentals" in r.get("auto_tags", [])
+              + [canonical_tag(t) for t in r.get("tags", [])]}
+    assert titles <= tagged
+    assert not any("Tool Calling" in t for t in tagged)
+
+
+def test_vocab_allows_up_to_three_kinds():
+    text = _real_prompt()
+    assert "1–3 kinds" in text and "1–2 kinds" not in text
+    assert "| `product` |" in text
