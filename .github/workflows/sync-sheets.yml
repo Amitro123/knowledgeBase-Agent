@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/resources.json data/graph.json data/first_seen.json data/concept_embeddings.json llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md
+          git add data/resources.json data/graph.json data/first_seen.json data/resource_ids.json data/concept_embeddings.json llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md
           if git diff --cached --quiet; then
             echo "No changes to resources.json / graph.json — skipping commit."
           else
