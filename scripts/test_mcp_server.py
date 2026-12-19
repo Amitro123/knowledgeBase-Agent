@@ -592,3 +592,73 @@ class TestConceptHitScoring:
         for conf, _cid, cinfo in resolved:
             idf = max(math.log(total / max(cinfo["member_count"], 3)), 0.1)
             assert conf <= 1.5 * idf + 1e-3, (cinfo["node"]["label"], conf)
+
+
+class TestHostedMode:
+    """Data refresh, cache reset, query log and health payload (Cloud Run)."""
+
+    def _remote(self, kb, resources):
+        graph = kb.build_graph(resources)
+        files = {
+            "resources.json": json.dumps(resources).encode(),
+            "graph.json": json.dumps(graph).encode(),
+            "tag_aliases.json": b"{}",
+            "synonyms.json": b"{}",
+        }
+        return lambda url: files[url.rsplit("/", 1)[1]]
+
+    def _new_resource(self):
+        return {"id": 99, "url": "https://example.com/zeta", "title": "Zeta Observability Kit",
+                "summary": "Tracing for LLM apps", "tags": ["observability"],
+                "notes": "", "category": "tool"}
+
+    def test_refresh_swaps_files_and_resets_caches(self, kb):
+        data_dir = kb.RESOURCES_FILE.parent
+        before = kb._load_resources()
+        kb._build_concept_index(kb._load_graph(), before)  # warm the cache
+        assert kb._concept_index_cache is not None
+
+        updated = before + [self._new_resource()]
+        assert kb.refresh_data_once("https://x/data", data_dir, fetch=self._remote(kb, updated))
+        assert len(kb._load_resources()) == len(before) + 1
+        assert kb._concept_index_cache is None, "concept index must be rebuilt after a refresh"
+        assert "id=99" in kb.query_kb(query="Zeta observability")
+        # Same data again: nothing changes.
+        assert not kb.refresh_data_once("https://x/data", data_dir, fetch=self._remote(kb, updated))
+
+    def test_invalid_remote_data_keeps_last_good_files(self, kb):
+        data_dir = kb.RESOURCES_FILE.parent
+        original = kb.RESOURCES_FILE.read_bytes()
+        graph_before = kb.GRAPH_FILE.read_bytes() if kb.GRAPH_FILE.exists() else None
+        good = self._remote(kb, kb._load_resources() + [self._new_resource()])
+
+        def bad(url):
+            return b"[]" if url.endswith("resources.json") else good(url)
+
+        with pytest.raises(ValueError):
+            kb.refresh_data_once("https://x/data", data_dir, fetch=bad)
+        assert kb.RESOURCES_FILE.read_bytes() == original
+        # graph.json must not have been replaced either (all-or-nothing).
+        assert (kb.GRAPH_FILE.read_bytes() if kb.GRAPH_FILE.exists() else None) == graph_before
+
+    def test_refresher_off_without_url(self, kb, monkeypatch):
+        monkeypatch.delenv("KB_DATA_URL", raising=False)
+        assert kb.start_data_refresher() is False
+
+    def test_query_log_line(self, kb, monkeypatch, capsys):
+        monkeypatch.setenv("KB_QUERY_LOG", "1")
+        kb.query_kb(query="RAG retrieval")
+        kb.query_kb(query="")
+        lines = [json.loads(l) for l in capsys.readouterr().err.splitlines() if l.startswith("{")]
+        assert lines[0]["event"] == "query_kb" and lines[0]["outcome"] == "ok"
+        assert lines[0]["results"] >= 1 and lines[0]["top_id"] == 1
+        assert lines[1]["outcome"] == "empty_query"
+
+    def test_query_log_off_by_default(self, kb, monkeypatch, capsys):
+        monkeypatch.delenv("KB_QUERY_LOG", raising=False)
+        kb.query_kb(query="RAG retrieval")
+        assert capsys.readouterr().err == ""
+
+    def test_health_payload(self, kb):
+        payload = kb.health_payload()
+        assert payload["status"] == "ok" and payload["resources"] == len(kb._load_resources())

@@ -23,7 +23,11 @@ A restart is always safe.
 Run via stdio (default for Claude Code / Cursor):
     python scripts/mcp_server.py
 
-Or set MCP_TRANSPORT=streamable-http to serve over HTTP.
+Or set MCP_TRANSPORT=streamable-http to serve over HTTP (endpoint /mcp,
+health check /healthz).  Hosted settings (see docs/deploy-cloud-run.md):
+    KB_DATA_URL         base URL to refresh data/*.json from (off if unset)
+    KB_REFRESH_SECONDS  refresh interval, default 900
+    KB_QUERY_LOG=1      one JSON line per query_kb call on stderr
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
@@ -100,7 +105,7 @@ def _git_version() -> str:
             cwd=str(ROOT), stderr=subprocess.DEVNULL, text=True,
         ).strip()
     except Exception:
-        return "unknown"
+        return os.environ.get("KB_COMMIT", "unknown")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -1170,6 +1175,123 @@ def _format_resource_full(r: dict) -> str:
 
 # ── MCP server ────────────────────────────────────────────────────────────────
 
+# ── Hosted mode: data refresh, cache reset, query log ────────────────────────
+#
+# A long-running server (Cloud Run) must pick up the data the sync job pushes
+# to main without a redeploy.  With KB_DATA_URL set, a background thread
+# fetches the data files every KB_REFRESH_SECONDS, validates them, swaps them
+# in atomically and drops every in-memory cache derived from them.
+
+_REMOTE_DATA_FILES = ("resources.json", "graph.json", "tag_aliases.json", "synonyms.json")
+_refresh_lock = threading.Lock()
+_refresh_state: dict = {"last_ok": None, "last_error": None, "last_changed": None}
+
+
+def _reset_caches() -> None:
+    """Drop every cache derived from the data files."""
+    global _TAG_ALIASES_CACHE, _concept_index_cache, _concept_embed_cache
+    global _SYNONYM_MAP, _STRUCTURAL_TAGS
+    _TAG_ALIASES_CACHE = None
+    _concept_index_cache = None
+    _concept_embed_cache = None
+    _resource_words_cache.clear()
+    _SYNONYM_MAP, _STRUCTURAL_TAGS = _load_synonyms()
+
+
+def _validate_data(name: str, data: object) -> None:
+    if name == "resources.json":
+        if not isinstance(data, list) or not data:
+            raise ValueError("resources.json must be a non-empty list")
+        if not all(isinstance(r, dict) and "id" in r and "url" in r for r in data):
+            raise ValueError("resources.json entries need id and url")
+    elif name == "graph.json":
+        if not isinstance(data, dict) or not isinstance(data.get("nodes"), list):
+            raise ValueError("graph.json must have a nodes list")
+    elif not isinstance(data, dict):
+        raise ValueError(f"{name} must be a JSON object")
+
+
+def _fetch(url: str, timeout: float = 20.0) -> bytes:
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "kb-mcp-refresh"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (operator-set URL)
+        return resp.read()
+
+
+def refresh_data_once(base_url: str, data_dir: Path | None = None, fetch=_fetch) -> bool:
+    """Fetch, validate and swap in the data files.  Returns True if any changed.
+
+    All files are fetched and validated before any is replaced, so a failed or
+    partial fetch never leaves resources.json and graph.json out of step.
+    """
+    data_dir = data_dir or RESOURCES_FILE.parent
+    fetched: dict[str, bytes] = {}
+    for name in _REMOTE_DATA_FILES:
+        body = fetch(f"{base_url.rstrip('/')}/{name}")
+        _validate_data(name, json.loads(body.decode("utf-8")))
+        fetched[name] = body
+
+    changed = [
+        name for name, body in fetched.items()
+        if not (data_dir / name).exists() or (data_dir / name).read_bytes() != body
+    ]
+    if changed:
+        with _refresh_lock:
+            for name in changed:
+                tmp = data_dir / f".{name}.tmp"
+                tmp.write_bytes(fetched[name])
+                os.replace(tmp, data_dir / name)
+            _reset_caches()
+    return bool(changed)
+
+
+def _refresh_tick(base_url: str) -> None:
+    try:
+        if refresh_data_once(base_url):
+            _refresh_state["last_changed"] = _utc_now()
+            _log_event("data_refresh", changed=True)
+        _refresh_state["last_ok"] = _utc_now()
+        _refresh_state["last_error"] = None
+    except Exception as exc:  # keep serving the last good data
+        _refresh_state["last_error"] = f"{type(exc).__name__}: {exc}"[:300]
+        _log_event("data_refresh_error", severity="WARNING",
+                   error=_refresh_state["last_error"])
+
+
+def _refresh_loop(base_url: str, interval: float) -> None:
+    import time
+    while True:
+        time.sleep(interval)
+        _refresh_tick(base_url)
+
+
+def start_data_refresher() -> bool:
+    """Refresh once before serving (a new instance never answers from the
+    image's baked-in snapshot), then keep refreshing in the background."""
+    base_url = os.environ.get("KB_DATA_URL", "").strip()
+    if not base_url:
+        return False
+    interval = max(float(os.environ.get("KB_REFRESH_SECONDS", "900")), 60.0)
+    _refresh_tick(base_url)
+    threading.Thread(target=_refresh_loop, args=(base_url, interval),
+                     name="kb-data-refresh", daemon=True).start()
+    return True
+
+
+def _utc_now() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _log_event(event: str, severity: str = "INFO", **fields) -> None:
+    """One JSON line on stderr (stdout is the stdio protocol channel).
+    Cloud Logging parses it as a structured entry.  Off unless KB_QUERY_LOG=1."""
+    if os.environ.get("KB_QUERY_LOG") != "1":
+        return
+    entry = {"severity": severity, "event": event, **fields}
+    print(json.dumps(entry, ensure_ascii=False), file=sys.stderr, flush=True)
+
+
 mcp = MCPServer(
     "knowledgebase-agent",
     version="1.0.0",
@@ -1210,8 +1332,30 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
     ``query`` is the primary parameter name; ``question`` is accepted as a
     backward-compatible alias.
     """
+    import time
+    started = time.perf_counter()
+    meta: dict = {}
+    text = _query_kb(query, max_results, kind, question, meta)
+    # What agents ask and how well the KB answers: empty and low-confidence
+    # results show what to add or what ranking misses.  Query text only.
+    _log_event(
+        "query_kb",
+        query=(query or question).strip()[:200],
+        kind=kind or None,
+        outcome=meta.get("outcome", "error"),
+        results=meta.get("results", 0),
+        top_confidence=meta.get("top_confidence"),
+        top_id=meta.get("top_id"),
+        ms=round((time.perf_counter() - started) * 1000),
+    )
+    return text
+
+
+def _query_kb(query: str, max_results: int, kind: str, question: str,
+              meta: dict) -> str:
     question = (query or question).strip()
     if not question:
+        meta["outcome"] = "empty_query"
         return "Error: 'query' cannot be empty."
 
     resources = _load_resources()
@@ -1222,6 +1366,7 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         resources = [r for r in resources if kind_lower in r.get("kinds", [])]
         if not resources:
             all_kinds = sorted({k for r in _load_resources() for k in r.get("kinds", [])})
+            meta["outcome"] = "unknown_kind"
             return (
                 f"No resources with kind '{kind}'. "
                 f"Available kinds: {', '.join(all_kinds)}"
@@ -1235,6 +1380,7 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
     if not results:
         keywords = set(re.findall(r"\w+", question.lower()))
         if keywords.issubset(_STOP):
+            meta["outcome"] = "stop_words"
             return (
                 f"All words in '{question}' are common stop words. "
                 "Use topic-specific terms like 'RAG', 'agents', 'MCP', "
@@ -1246,6 +1392,7 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         if "Matching tags" in tag_result or "Matching concept tags" in tag_result:
             suggestion = f"\n\nClosest existing concepts:\n{tag_result}"
 
+        meta["outcome"] = "no_match"
         return (
             f"No relevant resources for '{question}'"
             f"{f' (kind={kind})' if kind else ''}. "
@@ -1300,6 +1447,8 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         )
 
     top_score, top, top_fields, top_concepts = results[0]
+    meta.update(outcome="ok", results=len(results), top_id=top.get("id"),
+                top_confidence=_confidence(top_score, top))
     lines.append(f"\n---\n### Top match (id={top.get('id')}, score={top_score})\n")
     top_related = _find_related_items(top.get("id"), graph, all_resources, 3)
     lines.append(_format_entity_card(top, top_concepts, top_related))
@@ -2192,18 +2341,42 @@ def _self_test() -> bool:
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 
+def health_payload() -> dict:
+    """Liveness plus data freshness, for /healthz and uptime checks."""
+    resources = _load_resources()
+    return {
+        "status": "ok" if resources else "no_data",
+        "resources": len(resources),
+        "graph_generated_at": _load_graph().get("generated_at"),
+        "git_commit": _git_version(),
+        "refresh": {"enabled": bool(os.environ.get("KB_DATA_URL")), **_refresh_state},
+    }
+
+
+@mcp.custom_route("/healthz", methods=["GET"], include_in_schema=False)
+async def _healthz(request):  # pragma: no cover - exercised via HTTP test
+    from starlette.responses import JSONResponse
+    payload = health_payload()
+    return JSONResponse(payload, status_code=200 if payload["resources"] else 503)
+
+
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         sys.exit(0 if _self_test() else 1)
     if "--download-embed-model" in sys.argv:
         sys.exit(0 if download_embed_model() else 1)
 
+    start_data_refresher()
     transport = os.environ.get("MCP_TRANSPORT", "stdio")
     if transport == "streamable-http":
+        # Stateless + JSON responses: any instance can answer any request, so
+        # Cloud Run can scale to zero and out without session affinity.
         mcp.run(
             transport="streamable-http",
             host=os.environ.get("MCP_HOST", "0.0.0.0"),
-            port=int(os.environ.get("MCP_PORT", "8765")),
+            port=int(os.environ.get("MCP_PORT") or os.environ.get("PORT") or "8765"),
+            stateless_http=True,
+            json_response=True,
         )
     else:
         mcp.run(transport="stdio")

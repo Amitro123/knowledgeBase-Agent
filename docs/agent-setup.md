@@ -11,6 +11,20 @@ or recommending AI/ML tools — across all your projects, not just this repo.
 
 ---
 
+## Hosted server (no install)
+
+If the server is deployed to Cloud Run (see
+[`deploy-cloud-run.md`](deploy-cloud-run.md)), connecting by URL is all an
+agent needs. The hosted data refreshes itself from `main`:
+
+```bash
+claude mcp add --transport http knowledgebase https://<service-url>/mcp
+```
+
+The local setup below is for offline use or development.
+
+---
+
 ## Quick Start — One-Command Bootstrap
 
 The bootstrap script detects your environment, installs dependencies, prints

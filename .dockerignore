@@ -1,0 +1,11 @@
+.git
+.github
+.kb-mcp-venv
+**/__pycache__
+**/.pytest_cache
+inbox
+docs
+skills
+*.md
+index.html
+llms*.txt
