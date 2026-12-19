@@ -405,6 +405,65 @@ def apply_kinds(resources: list[dict]) -> list[dict]:
     return resources
 
 
+QUALITY_REPORT_FILE = REPO_ROOT / "data" / "quality_report.json"
+
+
+def build_quality_report(resources: list[dict]) -> dict:
+    """Analyse data quality and return a report dict for curator review.
+
+    The report is written to data/quality_report.json by main() and by
+    sync_sheets.py so curators can fix problems in the Google Sheet.
+    The server never writes this file at runtime.
+    """
+    no_summary = [r["id"] for r in resources if not r.get("summary")]
+    short_summary = [
+        r["id"] for r in resources
+        if r.get("summary") and len(r["summary"]) < 50
+    ]
+
+    tag_counts: dict[str, int] = {}
+    for r in resources:
+        for t in r.get("tags", []):
+            tag_counts[t.lower()] = tag_counts.get(t.lower(), 0) + 1
+    single_use_tags = sorted(t for t, c in tag_counts.items() if c == 1)
+
+    structural = []
+    for t, c in sorted(tag_counts.items(), key=lambda x: -x[1]):
+        if c > len(resources) * 0.2:
+            structural.append({"tag": t, "count": c})
+
+    security_ids = {
+        r["id"] for r in resources
+        if any(p.get("branch") == "security" for p in r.get("placements", []))
+    }
+    missing_security_tag = sorted(
+        rid for rid in security_ids
+        if rid not in {
+            r["id"] for r in resources
+            if "security" in [t.lower() for t in r.get("tags", [])]
+        }
+    )
+
+    return {
+        "total_resources": len(resources),
+        "no_summary": no_summary,
+        "short_summary_under_50_chars": short_summary,
+        "single_use_tags": single_use_tags,
+        "high_frequency_structural_tags": structural,
+        "security_branch_missing_security_tag": missing_security_tag,
+    }
+
+
+def write_quality_report(resources: list[dict],
+                         path: Path = QUALITY_REPORT_FILE) -> dict:
+    report = build_quality_report(resources)
+    path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return report
+
+
 def main() -> None:
     if not RESOURCES_FILE.exists():
         print(f"ERROR: {RESOURCES_FILE} not found", file=sys.stderr)
@@ -419,6 +478,14 @@ def main() -> None:
     multi_kind = sum(1 for r in resources if len(r.get("kinds", [])) >= 2)
     print(f"Applied auto_tags: {tagged}/{len(resources)} resources, {total_tags} concept tags")
     print(f"Applied kinds: {multi_kind} resources have 2+ kinds")
+
+    report = write_quality_report(resources)
+    print(f"\nQuality report written to {QUALITY_REPORT_FILE}")
+    print(f"  No summary: {len(report['no_summary'])} resources")
+    print(f"  Short summary (<50 chars): {len(report['short_summary_under_50_chars'])} resources")
+    print(f"  Single-use tags: {len(report['single_use_tags'])}")
+    print(f"  High-frequency structural tags: {len(report['high_frequency_structural_tags'])}")
+    print(f"  Security branch missing 'security' tag: {report['security_branch_missing_security_tag']}")
 
 
 if __name__ == "__main__":
