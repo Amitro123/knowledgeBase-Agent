@@ -116,8 +116,10 @@ older versions) and add a User Rule:
 
 ```
 Before planning, designing, or recommending AI/ML tools, libraries, or
-frameworks, consult the knowledge base skill (knowledge-base-query) to find
-reviewed resources. List any relevant KB entries with links in your plan.
+frameworks, consult the knowledge base. Recommended workflow: call list_tags
+once to see the tag vocabulary, map your question to tags, call query_by_tags
+with those tags, then get_entity for details. Fall back to query_kb for
+free-text search. List any relevant KB entries with links in your plan.
 If nothing relevant exists, say so explicitly.
 ```
 

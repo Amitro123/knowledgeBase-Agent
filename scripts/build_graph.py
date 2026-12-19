@@ -46,6 +46,14 @@ GRAPH_FILE = REPO_ROOT / "data" / "graph.json"
 
 SCHEMA_VERSION = 1
 
+TAG_ALIASES_FILE = REPO_ROOT / "data" / "tag_aliases.json"
+
+_TOPIC_SIGNAL_TAGS: set[str] = set()
+if TAG_ALIASES_FILE.exists():
+    import json as _json
+    _ta = _json.loads(TAG_ALIASES_FILE.read_text(encoding="utf-8"))
+    _TOPIC_SIGNAL_TAGS = set(_ta.get("topic_signals", {}).keys())
+
 # Category values that carry no topic information
 _EMPTY_TOPICS = {"", "other", "misc", "-", "n/a"}
 
@@ -239,7 +247,15 @@ def build_graph(resources: list[dict],
                 curated_tag_counts.setdefault(tn, set()).add(rid)
         for t in r.get("auto_tags", []):
             tn = t.strip().lower()
-            if tn and tn not in curated_tag_counts:
+            if not tn:
+                continue
+            if tn in curated_tag_counts:
+                # Topic-signal auto-tags (security, rag, etc.) that match a
+                # curated tag name: add resource to the curated tag's edges
+                # so query_by_tags can find them via canonical tags.
+                if tn in _TOPIC_SIGNAL_TAGS:
+                    curated_tag_counts[tn].add(rid)
+            else:
                 auto_tag_counts.setdefault(tn, set()).add(rid)
 
     for tag, rids in sorted(curated_tag_counts.items()):

@@ -42,10 +42,54 @@ from mcp.server.mcpserver import MCPServer
 ROOT = Path(__file__).resolve().parent.parent
 RESOURCES_FILE = ROOT / "data" / "resources.json"
 GRAPH_FILE = ROOT / "data" / "graph.json"
+TAG_ALIASES_FILE = ROOT / "data" / "tag_aliases.json"
 EMBEDDINGS_FILE = ROOT / "data" / "concept_embeddings.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_graph import build_graph, github_repo, slugify  # noqa: E402
+
+
+# ── Tag aliases (canonical vocabulary) ────────────────────────────────────────
+
+_TAG_ALIASES_CACHE: dict | None = None
+
+
+def _load_tag_aliases() -> dict:
+    global _TAG_ALIASES_CACHE
+    if _TAG_ALIASES_CACHE is not None:
+        return _TAG_ALIASES_CACHE
+    if TAG_ALIASES_FILE.exists():
+        _TAG_ALIASES_CACHE = json.loads(TAG_ALIASES_FILE.read_text(encoding="utf-8"))
+    else:
+        _TAG_ALIASES_CACHE = {}
+    return _TAG_ALIASES_CACHE
+
+
+def _alias_to_canonical() -> dict[str, str]:
+    """Reverse map: any alias or canonical label (lowercase) -> canonical slug."""
+    data = _load_tag_aliases()
+    mapping: dict[str, str] = {}
+    for canonical, aliases in data.get("canonical", {}).items():
+        mapping[canonical] = canonical
+        for alias in aliases:
+            mapping[alias.lower()] = canonical
+    return mapping
+
+
+def _structural_tags() -> set[str]:
+    data = _load_tag_aliases()
+    return {t.lower() for t in data.get("structural", [])}
+
+
+def _canonical_to_graph_tags(canonical: str, g: '_Graph') -> list[dict]:
+    """Find all graph tag nodes that map to a canonical slug."""
+    data = _load_tag_aliases()
+    aliases = data.get("canonical", {}).get(canonical, [canonical])
+    result = []
+    for tn in g.of_type("tag"):
+        if tn["label"].lower() in [a.lower() for a in aliases] or tn["label"].lower() == canonical:
+            result.append(tn)
+    return result
 
 
 def _git_version() -> str:
@@ -1328,6 +1372,267 @@ def get_tag(tag: str) -> str:
     return "\n".join(lines)
 
 
+def _build_canonical_tag_counts(g: '_Graph') -> dict[str, dict]:
+    """Aggregate graph tag nodes into canonical tags.
+
+    Returns {canonical_slug: {count, rids, aliases, is_structural}}.
+    Tags not in the alias map keep their original label as the canonical.
+    """
+    a2c = _alias_to_canonical()
+    structural = _structural_tags()
+
+    tag_data: dict[str, dict] = {}
+    for tn in g.of_type("tag"):
+        label = tn["label"].lower()
+        canonical = a2c.get(label, label)
+        rids: set[str] = set()
+        for e in g.inc.get(tn["id"], []):
+            if e["type"] == "HAS_TAG":
+                rids.add(e["source"])
+
+        if canonical not in tag_data:
+            tag_data[canonical] = {
+                "count": 0, "rids": set(), "aliases": set(),
+                "is_structural": canonical in structural or label in structural,
+            }
+        entry = tag_data[canonical]
+        entry["rids"] |= rids
+        entry["count"] = len(entry["rids"])
+        if label != canonical:
+            entry["aliases"].add(label)
+
+    return tag_data
+
+
+@mcp.tool(
+    description=(
+        "List the canonical tag vocabulary and available kinds. "
+        "Tags are deduplicated: aliases like 'rag & retrieval', 'rag retrieval' "
+        "and 'retrieval' are merged under the canonical 'rag'. "
+        "Structural/branch tags are listed separately. "
+        "Default: topical tags with count >= 2. Set include_all=true for everything. "
+        "Use this FIRST to discover tags, then call query_by_tags."
+    )
+)
+def list_tags(kind: str = "", min_count: int = 2,
+              include_all: bool = False) -> str:
+    """List canonical tags and kinds with counts."""
+    g = _Graph(_load_graph())
+    kind_nodes = sorted(g.of_type("kind"), key=lambda k: (-k.get("count", 0), k["label"]))
+
+    kind_filter = kind.strip().lower() if kind else ""
+    if kind_filter:
+        kind_rids: set[str] = set()
+        for kn in kind_nodes:
+            if kn["label"].lower() == kind_filter:
+                for e in g.inc.get(kn["id"], []):
+                    kind_rids.add(e["source"])
+        if not kind_rids:
+            available = ", ".join(kn["label"] for kn in kind_nodes)
+            return f"Unknown kind '{kind}'. Available: {available}"
+
+    tag_data = _build_canonical_tag_counts(g)
+
+    if kind_filter:
+        for canonical, entry in tag_data.items():
+            entry["rids"] = entry["rids"] & kind_rids
+            entry["count"] = len(entry["rids"])
+
+    effective_min = 1 if include_all else min_count
+    topical = {k: v for k, v in tag_data.items()
+               if not v["is_structural"] and v["count"] >= effective_min}
+    structural_items = {k: v for k, v in tag_data.items()
+                        if v["is_structural"] and v["count"] >= 1}
+
+    topical_sorted = sorted(topical.items(), key=lambda t: (-t[1]["count"], t[0]))
+    structural_sorted = sorted(structural_items.items(), key=lambda t: (-t[1]["count"], t[0]))
+
+    lines = []
+    if kind_filter:
+        lines.append(f"## Topical tags on kind '{kind_filter}' ({len(topical_sorted)}):\n")
+    else:
+        lines.append(f"## Topical tags ({len(topical_sorted)}, min_count={effective_min}):\n")
+    for canonical, entry in topical_sorted:
+        alias_str = ""
+        if entry["aliases"]:
+            alias_str = f" (aliases: {', '.join(sorted(entry['aliases'])[:3])})"
+        lines.append(f"- {canonical} ({entry['count']}){alias_str}")
+
+    if structural_sorted:
+        lines.append(f"\n## Structural tags ({len(structural_sorted)}):\n")
+        for canonical, entry in structural_sorted:
+            lines.append(f"- {canonical} ({entry['count']})")
+
+    kinds_line = ", ".join(f"{k['label']} ({k.get('count', 0)})" for k in kind_nodes)
+    lines.append(f"\n**Kinds:** {kinds_line}")
+    return "\n".join(lines)
+
+
+@mcp.tool(
+    description=(
+        "Find resources matching specific tags via exact graph intersection. "
+        "Accepts canonical tags or any alias (e.g. 'rag & retrieval' → 'rag'). "
+        "mode='all' (default) requires ALL tags, mode='any' requires at least one. "
+        "Ranked by: matched-tag count, curated preference, BM25 tie-break. "
+        "Optional kind filter (repo, skill, mcp-server, etc.). "
+        "Unknown tags return edit-distance suggestions. "
+        "Use list_tags first to discover the tag vocabulary."
+    )
+)
+def query_by_tags(tags: list[str], kind: str = "", mode: str = "all",
+                  limit: int = 10) -> str:
+    """Graph-intersection query by canonical tags."""
+    import difflib
+
+    if not tags:
+        return "Error: 'tags' cannot be empty."
+    if mode not in ("all", "any"):
+        return "Error: mode must be 'all' or 'any'."
+
+    g = _Graph(_load_graph())
+    resources = _load_resources()
+    res_by_id = {r["id"]: r for r in resources}
+
+    tag_data = _build_canonical_tag_counts(g)
+    a2c = _alias_to_canonical()
+
+    all_tag_labels = set()
+    for tn in g.of_type("tag"):
+        all_tag_labels.add(tn["label"].lower())
+
+    resolved: dict[str, set[int]] = {}
+    unknown: list[str] = []
+
+    for t in tags:
+        tl = t.strip().lower()
+        canonical = a2c.get(tl)
+        if canonical and canonical in tag_data:
+            resolved[canonical] = tag_data[canonical]["rids"]
+            continue
+
+        if tl in tag_data:
+            resolved[tl] = tag_data[tl]["rids"]
+            continue
+
+        if tl in all_tag_labels:
+            canon = a2c.get(tl, tl)
+            if canon in tag_data:
+                resolved[canon] = tag_data[canon]["rids"]
+                continue
+
+        stem = _stem_en(tl)
+        found = False
+        for label in all_tag_labels:
+            if stem == _stem_en(label) or tl in label or label in tl:
+                canon = a2c.get(label, label)
+                if canon in tag_data:
+                    resolved[canon] = tag_data[canon]["rids"]
+                    found = True
+                    break
+        if not found:
+            unknown.append(tl)
+
+    if unknown:
+        all_vocab = sorted(set(tag_data.keys()) | set(a2c.keys()))
+        lines = [f"Unknown tag(s): {', '.join(unknown)}\n"]
+        for unk in unknown:
+            matches = difflib.get_close_matches(unk, all_vocab, n=5, cutoff=0.5)
+            deduped: list[str] = []
+            seen_canonical: set[str] = set()
+            for m in matches:
+                c = a2c.get(m, m)
+                if c not in seen_canonical:
+                    seen_canonical.add(c)
+                    deduped.append(c)
+            if deduped:
+                lines.append(f"  '{unk}' → did you mean: {', '.join(deduped[:5])}?")
+            else:
+                stem = _stem_en(unk)
+                stem_matches = [k for k in tag_data if stem in k or k in stem]
+                if stem_matches:
+                    lines.append(f"  '{unk}' → did you mean: {', '.join(stem_matches[:5])}?")
+                else:
+                    lines.append(f"  '{unk}' → no similar tags found. Use list_tags to see available tags.")
+        if resolved:
+            lines.append(f"\nResolved: {', '.join(sorted(resolved.keys()))}")
+            lines.append("Continuing with resolved tags.\n")
+        else:
+            return "\n".join(lines)
+
+    if not resolved:
+        return "No resolved tags to query."
+
+    # Collect resource ids per canonical tag by unioning graph node rids
+    canon_rids: dict[str, set[int]] = {}
+    for canon, rid_strs in resolved.items():
+        rids = set()
+        for rid_str in rid_strs:
+            if isinstance(rid_str, int):
+                rids.add(rid_str)
+            elif isinstance(rid_str, str) and rid_str.startswith("resource:"):
+                rids.add(int(rid_str.split(":", 1)[-1]))
+        canon_rids[canon] = rids
+
+    if mode == "all":
+        result_rids = set.intersection(*canon_rids.values()) if canon_rids else set()
+    else:
+        result_rids = set.union(*canon_rids.values()) if canon_rids else set()
+
+    if kind:
+        kind_lower = kind.strip().lower()
+        result_rids = {
+            rid for rid in result_rids
+            if rid in res_by_id and kind_lower in res_by_id[rid].get("kinds", [])
+        }
+
+    if not result_rids:
+        tag_names = ", ".join(sorted(resolved.keys()))
+        return f"No resources match {mode.upper()}({tag_names}){f' kind={kind}' if kind else ''}."
+
+    scored: list[tuple[int, float, int, dict]] = []
+    for rid in result_rids:
+        r = res_by_id.get(rid)
+        if not r:
+            continue
+        matched_count = sum(1 for c, rids in canon_rids.items() if rid in rids)
+        scored.append((matched_count, 0.0, rid, r))
+
+    scored.sort(key=lambda t: (-t[0], t[2]))
+
+    needs_bm25 = (
+        len(scored) > 1 and
+        scored[0][0] == scored[min(limit, len(scored)) - 1][0]
+    )
+    if needs_bm25:
+        bm25_text = " ".join(sorted(resolved.keys()))
+        bm25_results = _search_resources(bm25_text, resources, 200)
+        bm25_scores: dict[int, float] = {}
+        for score, r, _ in bm25_results:
+            bm25_scores[r.get("id")] = score
+        scored = [
+            (mc, bm25_scores.get(rid, 0.0), rid, r)
+            for mc, _, rid, r in scored
+        ]
+        scored.sort(key=lambda t: (-t[0], -t[1]))
+
+    canon_names = sorted(resolved.keys())
+    tag_header = f"{'ALL' if mode == 'all' else 'ANY'}({', '.join(canon_names)})"
+    lines = [f"## {tag_header}{f' kind={kind}' if kind else ''} — {len(scored)} results\n"]
+
+    for matched_count, bm25_score, rid, r in scored[:limit]:
+        kinds_str = f" [{', '.join(r.get('kinds', []))}]" if r.get("kinds") else ""
+        item_canons = [c for c, rids in canon_rids.items() if rid in rids]
+        lines.append(
+            f"{_format_resource_short(r)}{kinds_str} "
+            f"(matched tags: {', '.join(item_canons)})"
+        )
+
+    if unknown:
+        lines.append(f"\n> Unknown tags skipped: {', '.join(unknown)}")
+
+    return "\n".join(lines)
+
+
 @mcp.tool(
     description=(
         "List the knowledge base's branches (one per Google Sheet tab) with "
@@ -1735,6 +2040,16 @@ def _self_test() -> bool:
     ok = "id=" in result
     checks.append(("query_kb(query='security', kind='skill')", ok,
                    "kind-filtered results" if ok else result[:80]))
+
+    result = list_tags(min_count=3)
+    ok = "Topical tags" in result and "Kinds:" in result
+    checks.append(("list_tags(min_count=3)", ok,
+                   "tags listed" if ok else result[:80]))
+
+    result = query_by_tags(tags=["security"], limit=3)
+    ok = "id=" in result and "matched tags:" in result
+    checks.append(("query_by_tags(tags=['security'])", ok,
+                   "tag query works" if ok else result[:80]))
 
     print("  Checks:")
     all_ok = True

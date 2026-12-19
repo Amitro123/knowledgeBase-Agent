@@ -83,32 +83,23 @@ A typed graph with `nodes` (branch / topic / resource) and `edges`
 
 Before proposing a plan, design, or architecture for any AI/ML-related task:
 
-1. **Translate to English keywords first.**  The KB data is mostly English.
-   If the task uses Hebrew terms, translate them before searching:
-   - אונטולוגיה → ontology
-   - גרף ידע → knowledge graph
-   - אבטחה → security
-   - סקיל / סקילס → skill
-   - זיכרון → memory
-   - סוכן / סוכנים → agent
-   - אוטומציה → automation
-   Then search both the English translation and the Hebrew term.
-2. **Think about synonyms and variants.**  Many concepts have multiple
-   names in the KB data.  Try synonyms and related terms:
-   - security scanning → also try: malicious, vulnerability, prompt injection,
-     scanner, supply-chain (with hyphen), supply chain (with space)
-   - agent skill → also try: skill quality, skill security, skill evaluation
-   - RAG → also try: retrieval, vector database, embedding
-   The recipes below match both `supply-chain` and `supply chain` forms.
-3. **Search the KB** using the keyword recipe below.  Try broad terms first,
-   then narrow ones.  Check multiple related branches.
-4. **List what you found** — show the user the relevant resources with their
+1. **Call `list_tags()` once** (MCP) or fetch the tag vocabulary from the
+   data files.  This gives you every tag with its count and source.
+2. **Map your question to tags** — pick the tags that match your task from
+   the vocabulary.  For example: "security scanning for agent skills" →
+   tags `security`, `skill quality`.
+3. **Call `query_by_tags(tags=[...])` ** — exact graph intersection returns
+   the items connected to those tags.  Use `mode='any'` for broader results.
+4. **Drill into results** with `get_entity(id)` for full detail and related
+   items.
+5. **Fall back to `query_kb(query)`** (free-text) when you can't map to
+   tags.  This runs entity-first graph retrieval with stemming and synonyms.
+6. **List what you found** — show the user the relevant resources with their
    URLs and one-line summaries.  Group by relevance to the task.
-5. **Say explicitly if nothing is relevant** — "The knowledge base has no
+7. **Say explicitly if nothing is relevant** — "The knowledge base has no
    entries related to [topic]" is better than silence.
-6. **Incorporate into the plan** — reference KB resources when they inform
-   the design (e.g. "The KB lists 3 ontology frameworks; ontology-anything
-   fits because…").
+8. **Incorporate into the plan** — reference KB resources when they inform
+   the design.
 
 This ensures plans are grounded in the team's reviewed resource collection
 rather than general knowledge alone.

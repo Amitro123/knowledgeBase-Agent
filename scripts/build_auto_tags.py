@@ -35,10 +35,33 @@ from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESOURCES_FILE = REPO_ROOT / "data" / "resources.json"
+TAG_ALIASES_FILE = REPO_ROOT / "data" / "tag_aliases.json"
 
 MIN_RESOURCES = 3
-MAX_PERCENT = 15
+MAX_PERCENT = 12
 MAX_TAGS_PER_ITEM = 8
+
+
+def _load_tag_aliases() -> dict:
+    if TAG_ALIASES_FILE.exists():
+        return json.loads(TAG_ALIASES_FILE.read_text(encoding="utf-8"))
+    return {}
+
+
+def _build_alias_to_canonical() -> dict[str, str]:
+    """Build a reverse map: alias (lowercase) -> canonical slug."""
+    data = _load_tag_aliases()
+    mapping: dict[str, str] = {}
+    for canonical, aliases in data.get("canonical", {}).items():
+        mapping[canonical] = canonical
+        for alias in aliases:
+            mapping[alias.lower()] = canonical
+    return mapping
+
+
+def _get_topic_signals() -> dict[str, list[str]]:
+    data = _load_tag_aliases()
+    return data.get("topic_signals", {})
 
 # ── Stop words ────────────────────────────────────────────────────────────────
 # English common + Hebrew common + generic software/repo boilerplate.
@@ -96,6 +119,33 @@ _STOP = {
     "input", "output", "result", "results", "value", "values",
     "name", "key", "keys", "call", "calls", "process",
     "real", "related", "ships", "single",
+    # Noise words that survive TF-IDF but carry no topical signal.
+    # Single generic words that aren't a technology or concept.
+    "rather", "instead", "author", "allows", "provides",
+    "designed", "building", "running", "working", "doing", "testing",
+    "powered", "approach", "method", "methods",
+    "managed", "shared", "hosted", "local", "self",
+    "platform", "resources", "projects", "material", "curated",
+    "plugin", "plugins", "library", "libraries", "desktop",
+    "post", "posts", "decisions", "tasks", "multi",
+    "aware", "auto", "driven", "engine", "changes",
+    "collection", "deploy", "labs", "inside", "complete",
+    "generation", "generated", "handling", "implementation",
+    "level", "pattern", "patterns", "purpose", "reference",
+    "request", "requests", "response", "responses", "standard",
+    "structure", "structured", "ready", "step",
+    "linkedin",
+    "session", "team", "developer", "guide", "engineering",
+    "document", "server", "markdown",
+    "analysis", "answers", "commands",
+    "dashboard", "demo", "hooks",
+    "review", "topic", "token", "stable", "rules",
+    "sourced", "agnostic", "identity", "claims", "policy",
+    "report", "reports", "schema", "codebase",
+    "live", "toolkit", "description", "management",
+    "check", "client", "cursor", "opencode",
+    "pipelines", "prompt", "trust", "zero",
+    "caveat", "course",
     # Hebrew common
     "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
     "איפה", "איזה", "איזו", "איך", "כיצד",
@@ -255,6 +305,18 @@ def derive_auto_tags(resources: list[dict],
         and (len(t) > 3 or " " in t)
     }
 
+    # Normalize: merge plural/singular duplicates into the shorter form
+    _MERGE_MAP: dict[str, str] = {}
+    sorted_terms = sorted(valid_terms)
+    for term in sorted_terms:
+        if term.endswith("s") and term[:-1] in valid_terms:
+            _MERGE_MAP[term] = term[:-1]
+        elif term.endswith("es") and term[:-2] in valid_terms:
+            _MERGE_MAP[term] = term[:-2]
+
+    def _normalize_tag(tag: str) -> str:
+        return _MERGE_MAP.get(tag, tag)
+
     # For each resource, rank valid terms by TF-IDF and take top-k
     result: dict[int, list[str]] = {}
     for r in resources:
@@ -272,9 +334,45 @@ def derive_auto_tags(resources: list[dict],
             scored.append((tf_idf, term))
 
         scored.sort(key=lambda x: (-x[0], x[1]))
-        result[rid] = [term for _, term in scored[:max_per_item]]
+        seen_normalized: set[str] = set()
+        tags: list[str] = []
+        for _, term in scored:
+            normed = _normalize_tag(term)
+            if normed not in seen_normalized:
+                seen_normalized.add(normed)
+                tags.append(normed)
+            if len(tags) >= max_per_item:
+                break
+        result[rid] = tags
 
     return result
+
+
+def _inject_topic_signal_tags(resources: list[dict],
+                              rid_tags: dict[int, list[str]]) -> None:
+    """Add canonical topic tags from title/summary using topic_signals map."""
+    signals = _get_topic_signals()
+    alias_map = _build_alias_to_canonical()
+
+    for r in resources:
+        rid = r.get("id", 0)
+        title_summary = f"{r.get('title', '')} {r.get('summary', '')}".lower()
+        existing = set(rid_tags.get(rid, []))
+        curated = {t.strip().lower() for t in r.get("tags", [])}
+
+        for canonical, signal_words in signals.items():
+            if canonical in existing or canonical in curated:
+                continue
+            canon_in_curated = any(
+                alias_map.get(t, t) == canonical for t in curated
+            )
+            if canon_in_curated:
+                continue
+            for phrase in signal_words:
+                if phrase in title_summary:
+                    existing.add(canonical)
+                    rid_tags.setdefault(rid, []).append(canonical)
+                    break
 
 
 def apply_auto_tags(resources: list[dict],
@@ -284,6 +382,7 @@ def apply_auto_tags(resources: list[dict],
                     ) -> list[dict]:
     """Add `auto_tags` field to each resource.  Returns the mutated list."""
     rid_tags = derive_auto_tags(resources, min_resources, max_percent, max_per_item)
+    _inject_topic_signal_tags(resources, rid_tags)
 
     for r in resources:
         rid = r.get("id", 0)
@@ -444,6 +543,21 @@ def build_quality_report(resources: list[dict]) -> dict:
         }
     )
 
+    # Items with no topical tag (only structural tags like branch slugs)
+    structural_tag_set = {t["tag"] for t in structural}
+    branch_slugs = {
+        p.get("branch", "").lower()
+        for r in resources for p in r.get("placements", [])
+    }
+    non_topical_names = structural_tag_set | branch_slugs
+    no_topical_tag = sorted(
+        r["id"] for r in resources
+        if not any(
+            t.strip().lower() not in non_topical_names
+            for t in r.get("tags", [])
+        ) and not r.get("auto_tags")
+    )
+
     return {
         "total_resources": len(resources),
         "no_summary": no_summary,
@@ -451,6 +565,7 @@ def build_quality_report(resources: list[dict]) -> dict:
         "single_use_tags": single_use_tags,
         "high_frequency_structural_tags": structural,
         "security_branch_missing_security_tag": missing_security_tag,
+        "no_topical_tag": no_topical_tag,
     }
 
 

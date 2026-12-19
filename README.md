@@ -175,13 +175,23 @@ python scripts/build_embeddings.py             # regenerate after graph changes
 The `kb_info` tool and `--self-test` report the active mode:
 `search_mode: entity` (keyword/synonym only) or `entity-hybrid` (+ embeddings).
 
+### Recommended agent workflow
+
+1. **`list_tags()`** — call once to get the full tag vocabulary and kinds with counts.
+2. **Map your question to tags** — the LLM picks the relevant tags from the vocabulary.
+3. **`query_by_tags(tags, kind?, mode?)`** — exact graph intersection by those tags.
+4. **`get_entity(resource_id)`** — drill into any result for full detail and related items.
+5. **`query_kb(query)`** — free-text fallback when you can't map to tags.
+
 ### Tools
 
-- `query_kb(query, kind?)` — entity-first graph retrieval with concept resolution, relevance scores, confidence labels, matched-concept info, entity cards with related items, and optional kind filter. Supports English, Hebrew, stemming, and cross-language synonyms. `question` is accepted as a backward-compatible alias for `query`.
+- `list_tags(kind?, min_count?)` — list the tag vocabulary with counts and sources (curated/auto), plus available kinds. Use this first to discover what tags exist.
+- `query_by_tags(tags, kind?, mode?, limit?)` — exact graph intersection: find resources matching ALL (or ANY) of the given tags. Ranked by matched-tag count, curated preference, then BM25 tie-break. Unknown tags return suggestions.
+- `query_kb(query, kind?)` — entity-first graph retrieval with concept resolution, relevance scores, confidence labels, matched-concept info, entity cards with related items, and optional kind filter. Supports stemming and synonym expansion. `question` is accepted as a backward-compatible alias for `query`.
 - `get_entity(resource_id)` — full entity card: kinds, tags (curated vs auto), branch, related items with shared concepts. Accepts a bare number or `resource:N`.
 - `explore_concept(concept)` — explore a concept node (tag, kind, branch, topic): its member items and adjacent concepts.
 - `get_resource(resource_id)` — fetch one resource by ID. Accepts a bare number (`150`) or the graph-style id (`resource:150`).
-- `search_tags(query)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches. `question` is accepted as a backward-compatible alias for `query`.
+- `search_tags(query)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches.
 - `get_tag(tag)` — list resources carrying a given tag, concept tag, or kind
 - `list_branches()` — every branch with its resource/topic counts
 - `get_branch(branch)` — a branch's topics and their resources (slug or tab title)
