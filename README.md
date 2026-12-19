@@ -151,9 +151,9 @@ Lists tools, runs sample queries, prints version/commit, exits 0/1.
 
 ### Tools
 
-- `query_kb(question, kind?)` — ranked keyword search with relevance scores, matched-field info, and optional kind filter (`repo`, `skill`, `mcp-server`, `cli`, `library`, `article`, `paper`, `course`, `dataset`). Supports English, Hebrew, and cross-language synonyms.
+- `query_kb(query, kind?)` — ranked keyword search with relevance scores, confidence labels, matched-field info, and optional kind filter (`repo`, `skill`, `mcp-server`, `cli`, `library`, `article`, `paper`, `course`, `dataset`). Supports English, Hebrew, stemming, and cross-language synonyms. `question` is accepted as a backward-compatible alias for `query`.
 - `get_resource(resource_id)` — fetch one resource by ID. Accepts a bare number (`150`) or the graph-style id (`resource:150`).
-- `search_tags(question)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches
+- `search_tags(query)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches. `question` is accepted as a backward-compatible alias for `query`.
 - `get_tag(tag)` — list resources carrying a given tag, concept tag, or kind
 - `list_branches()` — every branch with its resource/topic counts
 - `get_branch(branch)` — a branch's topics and their resources (slug or tab title)

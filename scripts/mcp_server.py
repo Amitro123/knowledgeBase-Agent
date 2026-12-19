@@ -3,10 +3,10 @@
 mcp_server.py — Read-only MCP server for the knowledgeBase-Agent.
 
 Exposes data/resources.json (generated from Google Sheets) as MCP tools:
-  - query_kb(question)         — keyword-search resources, return matches
+  - query_kb(query)            — keyword-search resources, return matches
                                  + full detail of the top hit
   - get_resource(resource_id)  — return full detail of one resource by id
-  - search_tags(question, max_results)  — keyword-search the tag index
+  - search_tags(query, max_results)  — keyword-search the tag index
   - get_tag(tag)               — list every resource carrying a given tag
   - list_branches()            — the branches (sheet tabs) with their topics
   - get_branch(branch)         — one branch: its topics and their resources
