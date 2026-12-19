@@ -240,7 +240,6 @@
     "date_source": "sheet",
     "notes": "",
     "kinds": [
-      "article",
       "course"
     ],
     "auto_tags": [
@@ -289,7 +288,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "llms & training"
+      "llm-fundamentals"
     ],
     "placements": [
       {
@@ -355,7 +354,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "llms & training"
+      "llm-fundamentals"
     ],
     "placements": [
       {
@@ -416,7 +415,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "llms & training",
+      "llm-fundamentals",
       "llm-infrastructure"
     ],
     "placements": [
@@ -451,7 +450,7 @@
       "coding-agent",
       "harness",
       "learning",
-      "llms & training",
+      "llm-fundamentals",
       "research",
       "trends"
     ],
@@ -536,7 +535,7 @@
     "tags": [
       "knowledge-graph",
       "learning",
-      "llms & training",
+      "llm-fundamentals",
       "memory",
       "reference"
     ],
@@ -724,7 +723,7 @@
     "category": "other",
     "tags": [
       "learning",
-      "llms & training",
+      "llm-fundamentals",
       "evaluation",
       "rag",
       "agents"
@@ -2233,6 +2232,7 @@
     ],
     "auto_tags": [
       "learning",
+      "llm-fundamentals",
       "llms",
       "scratch"
     ]
@@ -3642,6 +3642,7 @@
     ],
     "auto_tags": [
       "chatgpt",
+      "llm-fundamentals",
       "scratch"
     ]
   },
@@ -5081,7 +5082,6 @@
     "notes": "Specific skill file in anthropics/skills (~180k stars), not the whole repo. Claude API and Claude Code configs. Last parent push Oct 2026.",
     "kinds": [
       "article",
-      "repo",
       "skill"
     ],
     "auto_tags": [
@@ -5337,7 +5337,6 @@
     "notes": "Parent repo caldoai/skills: 1,107 stars (~1.1k), MIT, no language detected (markdown skills pack). Not a fork or archived; last push Nov 2026. File kept as this SKILL.md URL because the user sent this specific skill, not the whole pack; check_link.py did not collapse it, and neither the file URL nor https://github.com/caldoai/skills was already in the sheet. Frontmatter: name untangle-codebase, disable-model-invocation true. Workflow: list hidden/needless links and surplus, redesign from first principles, then fix everything; optional comment and test cleanup. Skill was not run. Close call: Workflows & Apps (it is an end-to-end refactor process); Skill Libraries chosen because it is an installable agent skill, like ub-mode and security-audit-skill.",
     "kinds": [
       "article",
-      "repo",
       "skill"
     ],
     "auto_tags": [
@@ -5556,8 +5555,7 @@
     "date_source": "first_seen",
     "notes": "Delegating Access to AI Workloads",
     "kinds": [
-      "article",
-      "repo"
+      "article"
     ],
     "auto_tags": [
       "access",
