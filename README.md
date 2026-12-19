@@ -80,6 +80,7 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 │   └── sync-sheets.yml            ← GitHub Action (Sheet → JSON)
 ├── data/resources.json            ← Auto-managed data file
 ├── data/graph.json                ← Auto-managed branch/topic graph
+├── data/concept_embeddings.json   ← Optional: multilingual concept embeddings
 ├── data/first_seen.json           ← Auto-managed: first sync date per URL
 ├── scripts/
 │   ├── sync_sheets.py             ← Sync script (Sheet → JSON)
@@ -88,7 +89,9 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 │   ├── requirements-sheets.txt    ← Python dependencies for sync
 │   ├── test_sync_sheets.py        ← Unit tests for field mapping
 │   ├── mcp_server.py              ← Read-only MCP server (optional)
+│   ├── build_embeddings.py        ← Precompute multilingual concept embeddings
 │   ├── requirements-mcp.txt       ← Dependencies for MCP server
+│   ├── requirements-embeddings.txt← Optional: fastembed + numpy for entity-hybrid
 │   ├── test_mcp_server.py         ← MCP server tests
 │   ├── check_link.py              ← Pre-flight link check for the capture skill
 │   ├── test_check_link.py         ← Link check tests
@@ -149,11 +152,46 @@ python scripts/mcp_server.py --self-test
 
 Lists tools, runs sample queries, prints version/commit, exits 0/1.
 
+### Entity-first graph retrieval
+
+The server uses **concept-based graph retrieval**: queries are first mapped
+to concept nodes in the knowledge graph (tags, kinds, branches, topics), then
+items are scored by how many resolved concepts they connect to, weighted by
+concept IDF and curated-edge preference.  BM25 keyword search is used as a
+secondary signal.  This means the server understands WHAT an entity is from
+its tags, kinds and graph context, not just keyword overlap.
+
+Optionally, concept-level multilingual embeddings enhance concept resolution
+for queries that don't match any concept by keyword/synonym alone.  The
+embedding model (`paraphrase-multilingual-MiniLM-L12-v2`, ONNX, ~220 MB) is
+installed via `--with-embeddings`; without it the server falls back to
+keyword/synonym concept matching, which works offline with no extra deps.
+
+```sh
+bash scripts/setup_mcp.sh --with-embeddings   # install + enable entity-hybrid
+python scripts/build_embeddings.py             # regenerate after graph changes
+```
+
+The `kb_info` tool and `--self-test` report the active mode:
+`search_mode: entity` (keyword/synonym only) or `entity-hybrid` (+ embeddings).
+
+### Recommended agent workflow
+
+1. **`list_tags()`** — call once to get the full tag vocabulary and kinds with counts.
+2. **Map your question to tags** — the LLM picks the relevant tags from the vocabulary.
+3. **`query_by_tags(tags, kind?, mode?)`** — exact graph intersection by those tags.
+4. **`get_entity(resource_id)`** — drill into any result for full detail and related items.
+5. **`query_kb(query)`** — free-text fallback when you can't map to tags.
+
 ### Tools
 
-- `query_kb(question, kind?)` — ranked keyword search with relevance scores, matched-field info, and optional kind filter (`repo`, `skill`, `mcp-server`, `cli`, `library`, `article`, `paper`, `course`, `dataset`). Supports English, Hebrew, and cross-language synonyms.
+- `list_tags(kind?, min_count?)` — list the tag vocabulary with counts and sources (curated/auto), plus available kinds. Use this first to discover what tags exist.
+- `query_by_tags(tags, kind?, mode?, limit?)` — exact graph intersection: find resources matching ALL (or ANY) of the given tags. Ranked by matched-tag count, curated preference, then BM25 tie-break. Unknown tags return suggestions.
+- `query_kb(query, kind?)` — entity-first graph retrieval with concept resolution, relevance scores, confidence labels, matched-concept info, entity cards with related items, and optional kind filter. Supports stemming and synonym expansion. `question` is accepted as a backward-compatible alias for `query`.
+- `get_entity(resource_id)` — full entity card: kinds, tags (curated vs auto), branch, related items with shared concepts. Accepts a bare number or `resource:N`.
+- `explore_concept(concept)` — explore a concept node (tag, kind, branch, topic): its member items and adjacent concepts.
 - `get_resource(resource_id)` — fetch one resource by ID. Accepts a bare number (`150`) or the graph-style id (`resource:150`).
-- `search_tags(question)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches
+- `search_tags(query)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches.
 - `get_tag(tag)` — list resources carrying a given tag, concept tag, or kind
 - `list_branches()` — every branch with its resource/topic counts
 - `get_branch(branch)` — a branch's topics and their resources (slug or tab title)

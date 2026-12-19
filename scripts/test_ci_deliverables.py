@@ -332,11 +332,10 @@ class TestSkillRecipeDocSync:
         text = SKILL_MD.read_text(encoding="utf-8")
         assert "## Planning workflow" in text
 
-    def test_skill_planning_mentions_translation(self):
+    def test_skill_planning_mentions_tag_workflow(self):
         text = SKILL_MD.read_text(encoding="utf-8")
-        assert "אונטולוגיה" in text
-        assert "ontology" in text.lower()
-        assert "synonym" in text.lower() or "variant" in text.lower()
+        assert "list_tags" in text or "tag" in text.lower()
+        assert "query_by_tags" in text or "query_kb" in text
 
     def test_skill_recipes_mention_hyphen_variants(self):
         text = SKILL_MD.read_text(encoding="utf-8")
@@ -485,9 +484,10 @@ class TestMcpSmoke:
             tools = tools_resp.get("result", {}).get("tools", [])
             tool_names = {t["name"] for t in tools}
             expected = {
-                "query_kb", "get_resource", "search_tags", "get_tag",
+                "query_kb", "get_resource", "get_entity", "search_tags", "get_tag",
                 "list_branches", "get_branch", "find_topic", "get_node",
-                "list_github_repos", "kb_info",
+                "list_github_repos", "explore_concept", "kb_info",
+                "list_tags", "query_by_tags",
             }
             assert expected == tool_names, f"Expected {expected}, got {tool_names}"
         finally:

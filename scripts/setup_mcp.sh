@@ -17,6 +17,7 @@ REQ_FILE="$SCRIPT_DIR/requirements-mcp.txt"
 MCP_SERVER="$SCRIPT_DIR/mcp_server.py"
 MIN_PYTHON_MINOR=10
 DEFAULT_VENV_DIR="$REPO_ROOT/.kb-mcp-venv"
+EMB_REQ_FILE="$SCRIPT_DIR/requirements-embeddings.txt"
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -27,10 +28,12 @@ ok()   { echo "  ✓ $*"; }
 # ── Parse args ────────────────────────────────────────────────────────────────
 
 VENV_DIR="$DEFAULT_VENV_DIR"
+WITH_EMBEDDINGS=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --venv-dir) VENV_DIR="$2"; shift 2 ;;
-    --help|-h) echo "Usage: $0 [--venv-dir PATH]"; exit 0 ;;
+    --with-embeddings) WITH_EMBEDDINGS=true; shift ;;
+    --help|-h) echo "Usage: $0 [--venv-dir PATH] [--with-embeddings]"; exit 0 ;;
     *) die "Unknown argument: $1" ;;
   esac
 done
@@ -117,7 +120,21 @@ else
   info "Installing dependencies with pip …"
   "$VENV_DIR/bin/pip" install -q -r "$REQ_FILE"
 fi
-ok "Dependencies installed"
+ok "Core dependencies installed"
+
+# ── Optional: embeddings extras ───────────────────────────────────────────────
+
+if $WITH_EMBEDDINGS; then
+  info "Installing embedding dependencies (fastembed + numpy) …"
+  if $USE_UV && [[ ! -d "$VENV_DIR" ]]; then
+    "$UV_CMD" pip install --system -r "$EMB_REQ_FILE" 2>/dev/null || "$UV_CMD" pip install -r "$EMB_REQ_FILE"
+  elif [[ -d "$VENV_DIR" ]]; then
+    "$VENV_DIR/bin/pip" install -q -r "$EMB_REQ_FILE"
+  else
+    pip install -q -r "$EMB_REQ_FILE"
+  fi
+  ok "Embedding dependencies installed (entity-hybrid mode enabled)"
+fi
 
 # ── Print MCP config ─────────────────────────────────────────────────────────
 
