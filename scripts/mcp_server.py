@@ -42,6 +42,7 @@ from mcp.server.mcpserver import MCPServer
 ROOT = Path(__file__).resolve().parent.parent
 RESOURCES_FILE = ROOT / "data" / "resources.json"
 GRAPH_FILE = ROOT / "data" / "graph.json"
+EMBEDDINGS_FILE = ROOT / "data" / "concept_embeddings.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_graph import build_graph, github_repo, slugify  # noqa: E402
@@ -281,7 +282,30 @@ def _expand_keywords(keywords: set[str]) -> set[str]:
         if heb_norm != kw:
             expanded.add(heb_norm)
 
-        for form in (kw, stem, heb_norm):
+        # Suffix-only Hebrew normalization (no prefix stripping) for cases
+        # where the first letter is both a valid prefix and part of the root
+        # (e.g. ש in שליפת is not a prefix but _normalize_hebrew strips it).
+        heb_suffix_only = kw
+        if len(kw) >= 3:
+            if kw.endswith("ים") or kw.endswith("ות"):
+                heb_suffix_only = kw[:-2]
+            elif kw.endswith("ת"):
+                heb_suffix_only = kw[:-1] + "ה"
+        if heb_suffix_only != kw and heb_suffix_only != heb_norm:
+            expanded.add(heb_suffix_only)
+
+        # Intermediate English stem forms: the stemmer can double-apply
+        # rules (e.g. -ies then -ity), losing the intermediate form that
+        # has a synonym entry (e.g. "vulnerabilities" → "vulnerability"
+        # → "vulnerabile", but "vulnerability" maps to "security").
+        intermediate_forms: set[str] = set()
+        if kw.endswith("ies") and len(kw) > 4:
+            intermediate_forms.add(kw[:-3] + "y")
+        if kw.endswith("ing") and len(kw) > 5:
+            intermediate_forms.add(kw[:-3])
+
+        all_forms = {kw, stem, heb_norm, heb_suffix_only} | intermediate_forms
+        for form in all_forms:
             for syn in _SYNONYM_MAP.get(form, ()):
                 expanded.add(syn)
                 syn_stem = _stem_en(syn)
@@ -483,6 +507,478 @@ def _search_resources(question: str, resources: list[dict],
     return filtered[:max_results]
 
 
+# ── Concept-based graph retrieval ─────────────────────────────────────────────
+
+_concept_index_cache: dict | None = None
+_concept_embed_cache: dict | None = None
+_embed_model_cache: object | None = None
+_embed_available: bool | None = None
+_skip_embeddings: bool = False
+
+_CONCEPT_CONFIDENCE_MIN = 0.3
+
+
+def _build_concept_index(graph: dict, resources: list[dict]) -> dict:
+    """Build a lookup from concept labels to graph concept nodes.
+
+    A "concept" is any tag, kind, branch, or topic node in the graph.
+    Each concept gets:
+      - all_labels: set of lowercase label forms (label, slug, synonyms, stems)
+      - node: the graph node dict
+      - member_count: number of resources connected
+      - is_curated: True for curated tags, branches, topics, kinds
+      - resource_ids: set of connected resource ids
+    """
+    global _concept_index_cache
+    if _concept_index_cache is not None:
+        return _concept_index_cache
+
+    concept_types = {"tag", "kind", "branch", "topic"}
+    nodes_by_id = {n["id"]: n for n in graph.get("nodes", [])}
+
+    res_by_concept: dict[str, set[int]] = {}
+    for e in graph.get("edges", []):
+        src, tgt, etype = e["source"], e["target"], e["type"]
+        if etype == "HAS_TAG":
+            res_id = tgt.split(":", 1)[-1] if tgt.startswith("tag:") else None
+            src_node = nodes_by_id.get(src)
+            if src_node and src_node["type"] == "resource":
+                rid = int(src_node["id"].split(":", 1)[-1])
+                res_by_concept.setdefault(tgt, set()).add(rid)
+        elif etype == "HAS_KIND":
+            src_node = nodes_by_id.get(src)
+            if src_node and src_node["type"] == "resource":
+                rid = int(src_node["id"].split(":", 1)[-1])
+                res_by_concept.setdefault(tgt, set()).add(rid)
+        elif etype == "HAS_RESOURCE":
+            tgt_node = nodes_by_id.get(tgt)
+            if tgt_node and tgt_node["type"] == "resource":
+                rid = int(tgt_node["id"].split(":", 1)[-1])
+                res_by_concept.setdefault(src, set()).add(rid)
+        elif etype == "HAS_TOPIC":
+            pass
+
+    concepts: dict[str, dict] = {}
+    for n in graph.get("nodes", []):
+        if n["type"] not in concept_types:
+            continue
+        nid = n["id"]
+        label = n.get("label", "").lower()
+        slug = n.get("slug", "")
+
+        all_labels: set[str] = set()
+        for form in (label, slug):
+            if form:
+                all_labels.add(form)
+                for token in _tokenize(form):
+                    all_labels.add(token)
+                    stem = _stem_en(token)
+                    if stem != token:
+                        all_labels.add(stem)
+                    heb = _normalize_hebrew(token)
+                    if heb != token:
+                        all_labels.add(heb)
+
+        for lbl_form in list(all_labels):
+            for syn in _SYNONYM_MAP.get(lbl_form, ()):
+                all_labels.add(syn)
+                syn_stem = _stem_en(syn)
+                if syn_stem != syn:
+                    all_labels.add(syn_stem)
+
+        is_curated = n.get("source") != "auto" and n["type"] != "tag" or \
+                     (n["type"] == "tag" and n.get("source", "curated") == "curated")
+        if n["type"] in ("branch", "topic", "kind"):
+            is_curated = True
+
+        rids = res_by_concept.get(nid, set())
+        if n["type"] == "topic":
+            for e in graph.get("edges", []):
+                if e["source"] == nid and e["type"] == "HAS_RESOURCE":
+                    tgt_node = nodes_by_id.get(e["target"])
+                    if tgt_node and tgt_node["type"] == "resource":
+                        rids.add(int(tgt_node["id"].split(":", 1)[-1]))
+
+        concepts[nid] = {
+            "node": n,
+            "all_labels": all_labels,
+            "is_curated": is_curated,
+            "member_count": len(rids),
+            "resource_ids": rids,
+        }
+
+    _concept_index_cache = concepts
+    return concepts
+
+
+def _load_concept_embeddings() -> dict | None:
+    """Load concept-level embeddings. Returns None if unavailable."""
+    global _concept_embed_cache
+    if _concept_embed_cache is not None:
+        return _concept_embed_cache
+    if not EMBEDDINGS_FILE.exists():
+        return None
+    try:
+        data = json.loads(EMBEDDINGS_FILE.read_text(encoding="utf-8"))
+        _concept_embed_cache = data
+        return data
+    except (json.JSONDecodeError, ValueError, OSError):
+        return None
+
+
+def _get_embed_model():
+    """Lazy-load the embedding model. Returns None if unavailable."""
+    global _embed_model_cache, _embed_available
+    if _embed_available is False:
+        return None
+    if _embed_model_cache is not None:
+        return _embed_model_cache
+    try:
+        from fastembed import TextEmbedding
+        _embed_model_cache = TextEmbedding(
+            "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+        )
+        _embed_available = True
+        return _embed_model_cache
+    except Exception:
+        _embed_available = False
+        return None
+
+
+def _search_mode() -> str:
+    """Return 'entity-hybrid' if concept embeddings + model available, else 'entity'."""
+    if _load_concept_embeddings() is not None and _embed_available is not False:
+        return "entity-hybrid"
+    return "entity"
+
+
+def _cosine_sim(a: list[float], b: list[float]) -> float:
+    """Cosine similarity between two vectors."""
+    import math
+    dot = sum(x * y for x, y in zip(a, b))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(x * x for x in b))
+    if na == 0 or nb == 0:
+        return 0.0
+    return dot / (na * nb)
+
+
+def _resolve_concepts(
+    question: str, graph: dict, resources: list[dict],
+) -> list[tuple[float, str, dict]]:
+    """Map a query to concept nodes in the graph.
+
+    Returns (confidence, concept_id, concept_info) sorted by confidence desc.
+    Uses stemming + synonyms for keyword matching, and optionally
+    multilingual embeddings of concept labels for semantic matching.
+    """
+    concepts = _build_concept_index(graph, resources)
+    keywords = {w for w in _tokenize(question) if w not in _STOP}
+    if not keywords:
+        return []
+
+    expanded = _expand_keywords(keywords)
+    total_resource_count = len(resources) or 1
+
+    import math
+    broad_threshold = max(total_resource_count * 0.05, 10)
+
+    scored: list[tuple[float, str, dict]] = []
+    for cid, cinfo in concepts.items():
+        labels = cinfo["all_labels"]
+        member_count = cinfo["member_count"]
+        if member_count == 0:
+            continue
+
+        concept_idf = math.log(total_resource_count / max(member_count, 3))
+        concept_idf = max(concept_idf, 0.1)
+
+        hits = expanded & labels
+        if not hits:
+            continue
+
+        label_text = cinfo["node"].get("label", "")
+        label_tokens = set(_tokenize(label_text))
+        if len(label_tokens) >= 2:
+            matched_label_tokens = sum(
+                1 for lt in label_tokens
+                if lt in expanded or _stem_en(lt) in expanded
+            )
+            coverage = matched_label_tokens / len(label_tokens)
+            if coverage < 0.5:
+                continue
+
+        original_hits = keywords & labels
+        expanded_only = hits - keywords
+        hit_score = len(original_hits) * 1.0 + len(expanded_only) * 0.6
+
+        is_curated = cinfo["is_curated"]
+        curated_bonus = 1.5 if is_curated else 1.0
+
+        confidence = hit_score * curated_bonus * concept_idf
+
+        is_broad = member_count >= broad_threshold
+        if cinfo["node"]["type"] == "branch":
+            confidence *= 0.1
+        elif is_broad:
+            confidence *= 0.15
+
+        if confidence >= _CONCEPT_CONFIDENCE_MIN:
+            scored.append((round(confidence, 3), cid, cinfo))
+
+    emb_data = None if _skip_embeddings else _load_concept_embeddings()
+    model = _get_embed_model() if emb_data else None
+    if emb_data and model:
+        emb_by_id = {e["id"]: e["embedding"] for e in emb_data.get("concepts", [])}
+        query_text = _expand_query_for_embedding(question)
+        query_emb = list(model.embed([query_text]))[0].tolist()
+
+        matched_cids = {cid for _, cid, _ in scored}
+        for cid, cinfo in concepts.items():
+            if cid in matched_cids or cinfo["member_count"] == 0:
+                continue
+            cemb = emb_by_id.get(cid)
+            if cemb is None:
+                continue
+            cos = _cosine_sim(query_emb, cemb)
+            if cos >= 0.55:
+                import math
+                concept_idf = math.log(total_resource_count / max(cinfo["member_count"], 1))
+                concept_idf = max(concept_idf, 0.1)
+                confidence = cos * concept_idf * (1.5 if cinfo["is_curated"] else 1.0)
+                if confidence >= _CONCEPT_CONFIDENCE_MIN:
+                    scored.append((round(confidence, 3), cid, cinfo))
+
+    scored.sort(key=lambda t: -t[0])
+    return scored[:15]
+
+
+def _expand_query_for_embedding(question: str) -> str:
+    """Expand query text for concept-level embedding matching."""
+    keywords = {w for w in _tokenize(question) if w not in _STOP}
+    expanded = _expand_keywords(keywords)
+    additions = expanded - keywords
+    if not additions:
+        return question
+    return f"{question} {' '.join(sorted(additions))}"
+
+
+def _graph_retrieve(
+    question: str, resources: list[dict], graph: dict,
+    max_results: int = 10, kind: str = "",
+) -> tuple[list[tuple[float, dict, list[str], list[str]]], list[tuple[float, str]], str]:
+    """Entity-first graph-based retrieval.
+
+    Returns:
+      - results: list of (score, resource, matched_fields, matched_concepts)
+      - resolved_concepts: list of (confidence, concept_label) for the header
+      - mode: 'entity' or 'entity-hybrid'
+    """
+    resolved = _resolve_concepts(question, graph, resources)
+    if not resolved:
+        bm25_fallback = _search_resources(question, resources, max_results)
+        fallback_results = [(s, r, f, []) for s, r, f in bm25_fallback]
+        return fallback_results, [], _search_mode()
+
+    resolved_labels = [(conf, cinfo["node"]["label"]) for conf, _, cinfo in resolved]
+
+    import math
+    total = len(resources) or 1
+    broad_threshold = max(total * 0.05, 10)
+
+    query_terms = {w for w in _tokenize(question) if w not in _STOP}
+    expanded_by_term: dict[str, set[str]] = {}
+    for qt in query_terms:
+        qt_expanded = _expand_keywords({qt})
+        expanded_by_term[qt] = qt_expanded
+
+    concept_covers_terms: dict[str, set[str]] = {}
+    for conf, cid, cinfo in resolved:
+        labels = cinfo["all_labels"]
+        covered = set()
+        for qt, qt_exp in expanded_by_term.items():
+            if qt_exp & labels:
+                covered.add(qt)
+        concept_covers_terms[cid] = covered
+
+    item_scores: dict[int, float] = {}
+    item_concepts: dict[int, list[str]] = {}
+    item_covered_terms: dict[int, set[str]] = {}
+
+    res_by_id = {r["id"]: r for r in resources}
+
+    bm25_results = _search_resources(question, resources, 50)
+    bm25_scores: dict[int, float] = {}
+    bm25_fields: dict[int, list[str]] = {}
+    bm25_max = 1.0
+    for rank, (score, r, fields) in enumerate(bm25_results):
+        rid = r.get("id")
+        bm25_scores[rid] = score
+        bm25_fields[rid] = fields
+        if rank == 0:
+            bm25_max = max(score, 1.0)
+
+    has_specific = any(
+        cinfo["member_count"] < broad_threshold
+        for _, _, cinfo in resolved
+    )
+
+    for conf, cid, cinfo in resolved:
+        member_count = cinfo["member_count"]
+        concept_idf = math.log(total / max(member_count, 3))
+        concept_idf = max(concept_idf, 0.1)
+
+        is_curated = cinfo["is_curated"]
+        edge_weight = 1.5 if is_curated else 1.0
+
+        is_broad = member_count >= broad_threshold
+        if is_broad and has_specific:
+            edge_weight *= 0.1
+
+        concept_label = cinfo["node"]["label"]
+
+        for rid in cinfo["resource_ids"]:
+            item_bm25 = bm25_scores.get(rid, 0) / bm25_max if bm25_max > 0 else 0
+            differentiation = 1.0 + item_bm25 * 2.0
+
+            contribution = conf * concept_idf * edge_weight * differentiation
+            item_scores[rid] = item_scores.get(rid, 0) + contribution
+            item_concepts.setdefault(rid, [])
+            if concept_label not in item_concepts[rid]:
+                item_concepts[rid].append(concept_label)
+            item_covered_terms.setdefault(rid, set()).update(
+                concept_covers_terms.get(cid, set())
+            )
+
+    if len(query_terms) > 1:
+        for rid in item_scores:
+            covered = item_covered_terms.get(rid, set())
+            coverage = len(covered) / len(query_terms) if query_terms else 1
+            item_scores[rid] *= (coverage ** 1.5) * 2.5
+
+    for rid in list(item_scores.keys()):
+        if rid in bm25_scores:
+            norm_bm25 = bm25_scores[rid] / bm25_max
+            item_scores[rid] += norm_bm25 * 10.0
+            if norm_bm25 >= 0.5:
+                item_covered_terms.setdefault(rid, set()).update(query_terms)
+
+    concept_max = max(item_scores.values()) if item_scores else 0
+    for rid, bm25_score in bm25_scores.items():
+        norm_bm25 = bm25_score / bm25_max
+        if rid not in item_scores and norm_bm25 >= 0.3:
+            item_scores[rid] = max(norm_bm25 * concept_max * 0.8, norm_bm25 * 10.0)
+            item_concepts.setdefault(rid, [])
+            item_covered_terms.setdefault(rid, query_terms.copy())
+
+    if kind:
+        kind_lower = kind.strip().lower()
+        item_scores = {
+            rid: s for rid, s in item_scores.items()
+            if rid in res_by_id and kind_lower in res_by_id[rid].get("kinds", [])
+        }
+
+    ranked = sorted(
+        item_scores.items(),
+        key=lambda t: (-t[1], -bm25_scores.get(t[0], 0)),
+    )
+
+    results: list[tuple[float, dict, list[str], list[str]]] = []
+    for rid, score in ranked[:max_results]:
+        r = res_by_id.get(rid)
+        if r is None:
+            continue
+        fields = bm25_fields.get(rid, [])
+        concepts = item_concepts.get(rid, [])
+        results.append((round(score, 2), r, fields, concepts))
+
+    return results, resolved_labels, _search_mode()
+
+
+def _find_related_items(resource_id: int, graph: dict, resources: list[dict],
+                        max_related: int = 3) -> list[tuple[dict, list[str]]]:
+    """Find items sharing the most concept nodes with a given resource."""
+    concepts = _build_concept_index(graph, resources)
+    my_concepts = set()
+    for cid, cinfo in concepts.items():
+        if resource_id in cinfo["resource_ids"]:
+            my_concepts.add(cid)
+
+    if not my_concepts:
+        return []
+
+    res_by_id = {r["id"]: r for r in resources}
+    peer_scores: dict[int, tuple[int, list[str]]] = {}
+    for cid in my_concepts:
+        cinfo = concepts[cid]
+        label = cinfo["node"]["label"]
+        for rid in cinfo["resource_ids"]:
+            if rid == resource_id:
+                continue
+            if rid not in peer_scores:
+                peer_scores[rid] = (0, [])
+            count, labels = peer_scores[rid]
+            peer_scores[rid] = (count + 1, labels + [label])
+
+    ranked = sorted(peer_scores.items(), key=lambda t: -t[1][0])
+    result = []
+    for rid, (count, shared_labels) in ranked[:max_related]:
+        r = res_by_id.get(rid)
+        if r:
+            unique_labels = []
+            seen = set()
+            for lbl in shared_labels:
+                if lbl not in seen:
+                    unique_labels.append(lbl)
+                    seen.add(lbl)
+            result.append((r, unique_labels[:5]))
+    return result
+
+
+def _format_entity_card(r: dict, matched_concepts: list[str],
+                        related: list[tuple[dict, list[str]]]) -> str:
+    """Format a resource as an entity card with kinds, tags, matched-via, related."""
+    kinds = r.get("kinds", [])
+    tags = r.get("tags", [])
+    auto_tags = r.get("auto_tags", [])
+
+    lines = [
+        f"id: {r.get('id')}",
+        f"title: {r.get('title', '')}",
+        f"url: {r.get('url', '')}",
+        f"kinds: {', '.join(kinds) if kinds else '—'}",
+        f"tags: {', '.join(tags) if tags else '—'}",
+    ]
+    if auto_tags:
+        lines.append(f"concept_tags: {', '.join(auto_tags)}")
+    lines.extend([
+        f"summary: {r.get('summary', '')}",
+        f"notes: {r.get('notes', '') or '—'}",
+        f"matched via: {', '.join(matched_concepts) if matched_concepts else '—'}",
+    ])
+
+    placements = r.get("placements", [])
+    if placements:
+        branches = [f"{p.get('branch', '')} › {p.get('topic') or '(root)'}" for p in placements]
+        lines.append(f"branch: {'; '.join(branches)}")
+
+    lines.extend([
+        f"added_at: {r.get('added_at', '')}"
+        f"{' (first seen by the sync; the sheet row has no Date)' if not r.get('created') else ''}",
+        f"created: {r.get('created', '')}",
+    ])
+
+    if related:
+        lines.append(f"\nrelated ({len(related)}):")
+        for rel_r, shared in related:
+            shared_str = f" (shared: {', '.join(shared[:3])})" if shared else ""
+            lines.append(
+                f"  - **id={rel_r.get('id')}** — {rel_r.get('title', '')}{shared_str}"
+            )
+
+    return "\n".join(lines)
+
+
 def _format_resource_short(r: dict) -> str:
     tags = ", ".join(r.get("tags", []))
     return (
@@ -564,6 +1060,7 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         return "Error: 'query' cannot be empty."
 
     resources = _load_resources()
+    all_resources = resources
 
     if kind:
         kind_lower = kind.strip().lower()
@@ -575,7 +1072,10 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
                 f"Available kinds: {', '.join(all_kinds)}"
             )
 
-    results = _search_resources(question, resources, max_results)
+    graph = _load_graph()
+    results, resolved_concepts, mode = _graph_retrieve(
+        question, resources, graph, max_results, kind,
+    )
 
     if not results:
         keywords = set(re.findall(r"\w+", question.lower()))
@@ -586,12 +1086,10 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
                 "'vector database', 'כלים', 'מחקר'."
             )
 
-        # Suggest nearby tags so the agent can retry
-        all_resources = _load_resources()
         tag_result = search_tags(query=question, max_results=5)
         suggestion = ""
         if "Matching tags" in tag_result or "Matching concept tags" in tag_result:
-            suggestion = f"\n\nClosest existing tags:\n{tag_result}"
+            suggestion = f"\n\nClosest existing concepts:\n{tag_result}"
 
         return (
             f"No relevant resources for '{question}'"
@@ -608,17 +1106,31 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
             return "medium"
         return "low"
 
-    lines = ["## Matching resources\n"]
+    concept_header = ", ".join(
+        f"{label} ({conf:.1f})" for conf, label in resolved_concepts[:8]
+    )
+    lines = [f"## Matching resources (search_mode: {mode})\n"]
+    if concept_header:
+        lines.append(f"**Resolved concepts:** {concept_header}\n")
     has_low = False
-    for score, m, matched_fields in results:
+    for score, m, matched_fields, matched_concepts in results:
         conf = _confidence(score)
         if conf == "low":
             has_low = True
-        fields_str = ", ".join(matched_fields)
         kinds_str = f" [{', '.join(m.get('kinds', []))}]" if m.get("kinds") else ""
+        key_tags = ", ".join((m.get("tags", []) or [])[:3])
+        concepts_str = ", ".join(matched_concepts[:3]) if matched_concepts else ""
+        related = _find_related_items(m.get("id"), graph, all_resources, 2)
+        related_str = ""
+        if related:
+            rel_parts = [f"id={rr.get('id')}" for rr, _ in related[:2]]
+            related_str = f" | related: {', '.join(rel_parts)}"
         lines.append(
             f"{_format_resource_short(m)}{kinds_str} "
-            f"(score: {score}, confidence: {conf}, matched: {fields_str})"
+            f"(score: {score}, confidence: {conf}"
+            f"{f', matched via: {concepts_str}' if concepts_str else ''}"
+            f"{f', tags: {key_tags}' if key_tags else ''}"
+            f"{related_str})"
         )
 
     if has_low:
@@ -627,9 +1139,10 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
             "Do not recommend them as answers."
         )
 
-    top_score, top, top_fields = results[0]
+    top_score, top, top_fields, top_concepts = results[0]
     lines.append(f"\n---\n### Top match (id={top.get('id')}, score={top_score})\n")
-    lines.append(_format_resource_full(top))
+    top_related = _find_related_items(top.get("id"), graph, all_resources, 3)
+    lines.append(_format_entity_card(top, top_concepts, top_related))
 
     return "\n".join(lines)
 
@@ -998,6 +1511,121 @@ def list_github_repos(branch: str = "") -> str:
 
 @mcp.tool(
     description=(
+        "Return the full entity card for a resource: all fields, kinds, "
+        "tags (curated vs auto), branch, and related items with shared concepts. "
+        "Accepts a bare number (150) or graph-style id ('resource:150'). "
+        "Use query_kb to find resources first; use this for deep inspection."
+    )
+)
+def get_entity(resource_id: int | str) -> str:
+    """Full entity card with related items and graph context."""
+    if isinstance(resource_id, str):
+        cleaned = resource_id.strip()
+        if cleaned.startswith("resource:"):
+            cleaned = cleaned[len("resource:"):]
+        try:
+            resource_id = int(cleaned)
+        except ValueError:
+            return f"Invalid resource id: '{resource_id}'."
+
+    resources = _load_resources()
+    r = None
+    for res in resources:
+        if res.get("id") == resource_id:
+            r = res
+            break
+    if r is None:
+        return f"Resource not found: id={resource_id}."
+
+    graph = _load_graph()
+    concepts = _build_concept_index(graph, resources)
+    my_concepts = []
+    for cid, cinfo in concepts.items():
+        if resource_id in cinfo["resource_ids"]:
+            my_concepts.append(cinfo["node"]["label"])
+
+    related = _find_related_items(resource_id, graph, resources, 5)
+    return _format_entity_card(r, my_concepts, related)
+
+
+@mcp.tool(
+    description=(
+        "Explore a concept (tag, kind, branch, or topic) in the knowledge base. "
+        "Returns the concept's member items and adjacent concepts. "
+        "Use this to understand what a concept covers and find related concepts. "
+        "Accepts a concept name like 'security', 'skill', 'mcp', 'repo'."
+    )
+)
+def explore_concept(concept: str) -> str:
+    """Explore a concept node and its neighbourhood."""
+    concept = concept.strip().lower()
+    if not concept:
+        return "Error: 'concept' cannot be empty."
+
+    resources = _load_resources()
+    graph = _load_graph()
+    concepts = _build_concept_index(graph, resources)
+    res_by_id = {r["id"]: r for r in resources}
+
+    keywords = {concept}
+    keywords.update(_tokenize(concept))
+    expanded = _expand_keywords(keywords)
+
+    matches = []
+    for cid, cinfo in concepts.items():
+        overlap = expanded & cinfo["all_labels"]
+        if overlap:
+            matches.append((len(overlap), cid, cinfo))
+
+    if not matches:
+        return f"No concept matching '{concept}'. Try search_tags or query_kb."
+
+    matches.sort(key=lambda t: (-t[0], -t[2]["member_count"]))
+    best = matches[0]
+    _, cid, cinfo = best
+
+    node = cinfo["node"]
+    lines = [
+        f"## {node['label']} ({node['type']})",
+        f"id: {cid}",
+        f"curated: {'yes' if cinfo['is_curated'] else 'no (auto-derived)'}",
+        f"member resources: {cinfo['member_count']}",
+    ]
+
+    rids = sorted(cinfo["resource_ids"])
+    lines.append(f"\n### Resources ({len(rids)}):\n")
+    for rid in rids[:20]:
+        r = res_by_id.get(rid)
+        if r:
+            lines.append(_format_resource_short(r))
+
+    adjacent: dict[str, int] = {}
+    for rid in rids:
+        for other_cid, other_cinfo in concepts.items():
+            if other_cid == cid:
+                continue
+            if rid in other_cinfo["resource_ids"]:
+                label = other_cinfo["node"]["label"]
+                adjacent[label] = adjacent.get(label, 0) + 1
+
+    if adjacent:
+        top_adj = sorted(adjacent.items(), key=lambda t: -t[1])[:10]
+        lines.append(f"\n### Adjacent concepts ({len(adjacent)} total, top 10):\n")
+        for label, count in top_adj:
+            lines.append(f"- {label} ({count} shared resources)")
+
+    if len(matches) > 1:
+        lines.append(f"\n### Also matching '{concept}':\n")
+        for _, other_cid, other_cinfo in matches[1:5]:
+            olabel = other_cinfo["node"]["label"]
+            otype = other_cinfo["node"]["type"]
+            lines.append(f"- {olabel} ({otype}, {other_cinfo['member_count']} resources)")
+
+    return "\n".join(lines)
+
+
+@mcp.tool(
+    description=(
         "Return server metadata: git commit, resource count, data timestamps, "
         "and auto-tag statistics. Use this to verify which version of the "
         "knowledge base and server you are running against."
@@ -1014,9 +1642,15 @@ def kb_info() -> str:
     multi_kind = sum(1 for r in resources if len(r.get("kinds", [])) >= 2)
     tag_nodes = sum(1 for n in graph.get("nodes", []) if n.get("type") == "tag")
     kind_nodes = sum(1 for n in graph.get("nodes", []) if n.get("type") == "kind")
+    mode = _search_mode()
+    concepts = _build_concept_index(graph, resources)
+    concept_count = len(concepts)
+
     return (
         f"server_version: {mcp.version}\n"
         f"git_commit: {_git_version()}\n"
+        f"search_mode: {mode}\n"
+        f"concept_nodes: {concept_count}\n"
         f"resource_count: {len(resources)}\n"
         f"graph_generated_at: {generated_at}\n"
         f"schema_version: {graph.get('schema_version', 'unknown')}\n"
@@ -1034,6 +1668,8 @@ def kb_info() -> str:
 
 def _self_test() -> bool:
     """Run in-process self-test: list tools, run sample queries, exit 0/1."""
+    global _skip_embeddings
+    _skip_embeddings = True
     import importlib
 
     print(f"Knowledge Base MCP Server — self-test")
@@ -1054,6 +1690,10 @@ def _self_test() -> bool:
 
     auto_tagged = sum(1 for r in resources if r.get("auto_tags"))
     print(f"  auto-tagged: {auto_tagged}/{len(resources)}")
+    mode = _search_mode()
+    concepts = _build_concept_index(graph, resources)
+    print(f"  search_mode: {mode}")
+    print(f"  concepts   : {len(concepts)}")
     print()
 
     registered_tools = list(mcp._tool_manager._tools.keys())

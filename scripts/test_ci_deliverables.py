@@ -485,9 +485,9 @@ class TestMcpSmoke:
             tools = tools_resp.get("result", {}).get("tools", [])
             tool_names = {t["name"] for t in tools}
             expected = {
-                "query_kb", "get_resource", "search_tags", "get_tag",
+                "query_kb", "get_resource", "get_entity", "search_tags", "get_tag",
                 "list_branches", "get_branch", "find_topic", "get_node",
-                "list_github_repos", "kb_info",
+                "list_github_repos", "explore_concept", "kb_info",
             }
             assert expected == tool_names, f"Expected {expected}, got {tool_names}"
         finally:

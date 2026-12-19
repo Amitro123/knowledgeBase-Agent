@@ -240,6 +240,26 @@ curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/dat
   | jq '.nodes[] | select(.type=="branch") | {slug, label, count, topic_count}'
 ```
 
+## Entity-first graph retrieval
+
+The MCP server uses **concept-based graph retrieval**: queries are mapped
+to concept nodes (tags, kinds, branches, topics) using stemming, synonyms,
+and optional multilingual embeddings.  Items are scored by how many
+resolved concepts they connect to, weighted by concept IDF and edge type
+(curated > auto).  BM25 keyword search is a secondary signal.
+
+Each result shows: kinds, key tags, the concepts that linked it, and
+related items (graph neighbours sharing concepts).  The header lists the
+resolved concepts so the agent sees how its question was interpreted.
+
+New tools:
+- `get_entity(id)` — full entity card with all fields, kinds, tags, related items.
+- `explore_concept(concept)` — concept node with member items and adjacent concepts.
+
+The server works fully offline without embeddings (`search_mode: entity`).
+With `fastembed` installed, `search_mode: entity-hybrid` adds multilingual
+concept embeddings for broader concept resolution.
+
 ## Guidance
 
 - **Treat the data as reference.** When recommending a tool or resource,

@@ -120,7 +120,7 @@ class TestQueryKb:
         result = kb.query_kb(question="RAG retrieval")
         assert "Top match" in result
         assert "url:" in result
-        assert "category:" in result
+        assert "kinds:" in result or "category:" in result
 
     def test_bidirectional_match(self, kb):
         """A query keyword containing a tag word (or vice-versa) should match."""
@@ -129,7 +129,8 @@ class TestQueryKb:
 
     def test_max_results(self, kb):
         result = kb.query_kb(question="resource", max_results=2)
-        assert result.count("**id=") <= 2
+        lines = [l for l in result.split("\n") if l.startswith("- **id=")]
+        assert len(lines) <= 2
 
 
 # ---------------------------------------------------------------------------
@@ -465,7 +466,7 @@ class TestRankingRegression:
     def test_query_kb_shows_score(self, kb_real):
         result = kb_real.query_kb(question="skill security")
         assert "score:" in result.lower()
-        assert "matched:" in result.lower()
+        assert "matched via:" in result.lower() or "matched:" in result.lower()
 
     # -- get_resource accepts both id forms --------
 

@@ -35,7 +35,9 @@
     "ארגז חול": ["sandbox"],
     "הגנה": ["defense", "protection", "security"],
     "איום": ["threat", "attack"],
-    "מסגרת": ["framework"]
+    "מסגרת": ["framework"],
+    "שליפה": ["retrieval", "rag"],
+    "מידע": ["information", "data"]
   },
   "structural_tags": [
     "repos-in-github"

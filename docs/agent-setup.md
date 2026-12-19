@@ -42,6 +42,21 @@ Both scripts accept `--venv-dir PATH` to customise the venv location
 (default: `.kb-mcp-venv` in the repo root).  They are idempotent: safe to
 re-run after updates.
 
+### Optional: entity-hybrid mode with multilingual concept embeddings
+
+Pass `--with-embeddings` to also install `fastembed` and `numpy`, enabling
+entity-hybrid mode where concept resolution uses multilingual embeddings
+in addition to keyword/synonym matching:
+
+```bash
+bash scripts/setup_mcp.sh --with-embeddings
+```
+
+Without `--with-embeddings`, the server uses entity-first graph retrieval
+with keyword + synonym concept matching, which works fully offline with no
+extra dependencies.  The self-test and `kb_info` tool report
+`search_mode: entity-hybrid|entity`.
+
 ---
 
 ## Verify
