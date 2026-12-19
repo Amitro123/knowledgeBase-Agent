@@ -297,7 +297,7 @@ def build_graph(resources: list[dict],
                 "label": tag,
                 "source": "curated",
             }
-        for rid in rids:
+        for rid in sorted(rids, key=_resource_sort_key):
             add_edge(rid, tid, "HAS_TAG")
 
     for tag, rids in sorted(auto_tag_counts.items()):
@@ -309,7 +309,7 @@ def build_graph(resources: list[dict],
                 "label": tag,
                 "source": "auto",
             }
-        for rid in rids:
+        for rid in sorted(rids, key=_resource_sort_key):
             add_edge(rid, tid, "HAS_TAG")
 
     for n in nodes.values():
@@ -334,7 +334,7 @@ def build_graph(resources: list[dict],
                 "type": "kind",
                 "label": kind,
             }
-        for rid in rids:
+        for rid in sorted(rids, key=_resource_sort_key):
             add_edge(rid, kid, "HAS_KIND")
 
     for n in nodes.values():
@@ -360,9 +360,31 @@ def build_graph(resources: list[dict],
     }
 
 
+def _resource_sort_key(node_id: str) -> tuple[int, str]:
+    """resource:9 before resource:10.  Sets of node ids iterate in an order
+    that changes from process to process (string hashing is randomised), so
+    every edge list built from one is sorted."""
+    _, _, num = node_id.partition(":")
+    return (int(num), node_id) if num.isdigit() else (1 << 62, node_id)
+
+
 def write_graph(resources: list[dict], path: Path = GRAPH_FILE,
                 branch_labels: dict[str, str] | None = None) -> dict:
+    """Build and write graph.json.
+
+    generated_at is when the graph's content last changed: if the new graph
+    equals the one on disk apart from the timestamp, the old timestamp is
+    kept, so a sync with no sheet changes leaves the file byte-identical
+    (no commit, no Pages deploy, no "new data" for the servers)."""
     graph = build_graph(resources, branch_labels)
+    if path.exists():
+        try:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = None
+        if previous and {k: v for k, v in previous.items() if k != "generated_at"} == \
+                {k: v for k, v in graph.items() if k != "generated_at"}:
+            graph["generated_at"] = previous.get("generated_at", graph["generated_at"])
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(graph, f, ensure_ascii=False, indent=2)

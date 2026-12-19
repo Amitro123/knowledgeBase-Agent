@@ -61,7 +61,9 @@ def _concept_embedding_text(
     parts = [label]
 
     for token in label.lower().split():
-        for syn in syn_map.get(token, ()):
+        # sorted: a set's order changes between processes, and a different
+        # word order gives a different vector on every rebuild.
+        for syn in sorted(syn_map.get(token, ())):
             parts.append(syn)
 
     for title in member_titles[:5]:
