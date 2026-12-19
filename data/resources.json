@@ -444,7 +444,7 @@
     "id": 15,
     "url": "https://huggingface.co/spaces/FineEnvs/multi-harness-rl",
     "title": "FineEnvs / Adithya S Kolavi et al. (Hugging Face, Liquid AI)",
-    "summary": "The ultimate guide to multi-harness RL: אותו מודל מתנהג אחרת בכל agent harness. המדריך מראה איך לאמן מודלים פתוחים ב-RL בתוך harnesses אמיתיים (Claude Code, Codex, OpenCode) כדי לשפר אותם בכולם.",
+    "summary": "Guide to multi-harness RL: the same model behaves differently in each agent harness, and RL training of open models inside real harnesses (Claude Code, Codex, OpenCode) improves them across all.",
     "category": "other",
     "tags": [
       "coding-agent",
@@ -473,14 +473,14 @@
       "article"
     ],
     "auto_tags": [
+      "across",
       "agent harness",
       "claude codex",
       "face",
       "harness",
       "hugging",
       "hugging face",
-      "model",
-      "מודלים"
+      "training"
     ]
   },
   {
@@ -705,9 +705,9 @@
       "course"
     ],
     "auto_tags": [
-      "cross",
       "database",
       "explaining",
+      "partial",
       "rag retrieval",
       "retrieval",
       "vector",
@@ -744,8 +744,8 @@
     ],
     "auto_tags": [
       "applications",
-      "articles",
       "designing",
+      "evaluating",
       "llms",
       "llms training",
       "machine",
@@ -820,7 +820,7 @@
       "agents context",
       "business",
       "catalog",
-      "control",
+      "compatible",
       "enterprise",
       "governed",
       "layer",
@@ -831,7 +831,7 @@
     "id": 25,
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7432001407060242433/",
     "title": "LinkedIn Post",
-    "summary": "מדדים ומטריקות להערכת ביצועים של מערכות AI",
+    "summary": "LinkedIn post on metrics for evaluating AI systems, arguing vendor dashboards measure platform usage, not how much AI-written code survives, based on Copilot, Claude, Cursor and Codex data.",
     "category": "other",
     "tags": [
       "ai-solutions-linkedin",
@@ -852,13 +852,21 @@
     "kinds": [
       "article"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "claude codex",
+      "copilot",
+      "evaluating",
+      "metrics",
+      "usage",
+      "vendor",
+      "written"
+    ]
   },
   {
     "id": 26,
     "url": "https://www.linkedin.com/posts/buzagloidan_%D7%9B%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%9E%D7%91%D7%95%D7%A1%D7%A1%D7%95%D7%AA-llm-%D7%91%D7%97%D7%99%D7%A8%D7%AA-%D7%94-stack-activity-7416033637629927424-iYok",
     "title": "Idan Buzaglo",
-    "summary": "בחירת Tech Stack לאפליקציות מבוססות LLM כהחלטה אסטרטגית וטכנולוגית",
+    "summary": "LinkedIn post on choosing the tech stack for LLM-based applications as a strategic and technological decision.",
     "category": "other",
     "tags": [
       "ai-solutions-linkedin",
@@ -881,7 +889,9 @@
       "article"
     ],
     "auto_tags": [
+      "applications",
       "architecture",
+      "decision",
       "stack",
       "tech"
     ]
@@ -890,7 +900,7 @@
     "id": 27,
     "url": "https://www.linkedin.com/posts/osherove_reposwarm-give-ai-agents-context-across-activity-7374297774332272640-OynJ",
     "title": "Roy Osherove (Reposwarm)",
-    "summary": "Reposwarm - מתן קונטקסט רוחבי לסוכני AI על פני מספר מאגרי קוד",
+    "summary": "LinkedIn post introducing RepoSwarm, an open-source project that scans all of an organization's repositories and gives AI agents cross-repository context.",
     "category": "other",
     "tags": [
       "ai-solutions-linkedin",
@@ -913,7 +923,8 @@
     ],
     "auto_tags": [
       "agents context",
-      "לסוכני"
+      "cross",
+      "gives"
     ]
   },
   {
@@ -969,7 +980,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "product",
@@ -2243,7 +2254,7 @@
     "id": 70,
     "url": "https://github.com/maximhq/bifrost",
     "title": "https://github.com/maximhq/bifrost",
-    "summary": "Bifrost הוא AI Gateway (או LLM Proxy) מהיר במיוחד שנכתב ב-Go.",
+    "summary": "Bifrost is an AI gateway (or LLM proxy) written in Go.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2268,7 +2279,8 @@
       "gateway",
       "infrastructure",
       "llm infrastructure",
-      "proxy"
+      "proxy",
+      "written"
     ]
   },
   {
@@ -2595,7 +2607,6 @@
       "repo"
     ],
     "auto_tags": [
-      "לסוכני",
       "רלוונטי"
     ]
   },
@@ -2633,7 +2644,7 @@
     "id": 82,
     "url": "https://github.com/HarnessRouter/harnessrouter",
     "title": "HarnessRouter / harnessrouter",
-    "summary": "שכבת תשתית self-hosted שמאחדת harnesses של סוכנים (Codex, Claude Code, Hermes, PI, DSH ועוד) תחת API אחד תואם OpenAI Responses, עם sessions, streaming, קבצים, ביטול וטיפול בכשלים. מממש את UHP.",
+    "summary": "Self-hosted infrastructure unifying agent harnesses (Codex, Claude Code, Hermes, PI, DSH and others) under one OpenAI Responses-compatible API with sessions, streaming, files, cancellation and failure handling; implements UHP.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2656,13 +2667,13 @@
       "repo"
     ],
     "auto_tags": [
-      "agent frameworks",
+      "compatible",
       "docker",
-      "framework",
       "harness",
       "hermes",
-      "language",
+      "infrastructure",
       "openai",
+      "others",
       "sessions"
     ]
   },
@@ -2840,8 +2851,8 @@
       "graph",
       "grounded",
       "lean",
-      "ontology",
-      "ontology mcp"
+      "meta",
+      "ontology"
     ]
   },
   {
@@ -2870,10 +2881,10 @@
       "repo"
     ],
     "auto_tags": [
-      "anything",
       "checks",
       "gogoymh",
       "lean",
+      "meta",
       "ontologies",
       "ontology",
       "ontology mcp",
@@ -2967,7 +2978,8 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "article",
+      "product"
     ],
     "auto_tags": [
       "browser",
@@ -3033,7 +3045,8 @@
     "date_source": "sheet",
     "notes": "Self-hosted AI agent infrastructure platform",
     "kinds": [
-      "article"
+      "cli",
+      "product"
     ],
     "auto_tags": [
       "infrastructure",
@@ -3357,8 +3370,8 @@
     "auto_tags": [
       "claude codex",
       "clients",
-      "coding agent",
       "connect",
+      "gives",
       "mcp clients",
       "retrieval",
       "semantic",
@@ -3463,11 +3476,11 @@
       "repo"
     ],
     "auto_tags": [
+      "compatible",
       "google",
       "locally",
       "mcp servers",
       "network",
-      "node",
       "openai",
       "private",
       "servers"
@@ -3539,7 +3552,7 @@
     "id": 109,
     "url": "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch?utm_campaign=akshay&utm_medium=newsletter",
     "title": "Monarch",
-    "summary": "אימון אינטראקטיבי של מודל Llama",
+    "summary": "Hosted Lightning Studio template for interactive multi-node distributed training of Llama models using Meta's Monarch and TorchTitan.",
     "category": "other",
     "tags": [
       "tools",
@@ -3558,13 +3571,16 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
+      "interactive",
+      "meta",
       "mlops",
       "mlops evaluation",
-      "model",
-      "אימון"
+      "node",
+      "template",
+      "training"
     ]
   },
   {
@@ -3825,7 +3841,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
-      "article"
+      "product"
     ],
     "auto_tags": [
       "mlops",
@@ -4033,7 +4049,7 @@
     "id": 127,
     "url": "https://github.com/NandhaKishorM/laya",
     "title": "Nandha Kishor / laya",
-    "summary": "מנוע החלטות System 1 לא-אוטורגרסיבי: תשובות typed (choice, score, noul) ב-forward pass אחד, כ-33ms, ב-100+ שפות. Router בוחר checkpoint לפי שפה.",
+    "summary": "Non-autoregressive System 1 decision engine returning typed answers (choice, score, noul) in one forward pass, about 33 ms, in 100+ languages; a router picks the checkpoint by language.",
     "category": "other",
     "tags": [
       "tools",
@@ -4055,13 +4071,11 @@
       "repo"
     ],
     "auto_tags": [
+      "decision",
       "langchain",
-      "language",
-      "model",
       "pass",
       "score",
       "typed",
-      "אימון",
       "רישיון"
     ]
   },
@@ -4069,7 +4083,7 @@
     "id": 128,
     "url": "https://github.com/braedonsaunders/codeflow",
     "title": "Braedon Saunders / CodeFlow",
-    "summary": "מפה אינטראקטיבית של ארכיטקטורת ריפו: תלויות, blast radius, בעלות לפי git, סריקת סודות, דפוסים וציון בריאות. רץ בדפדפן, בלי שרת.",
+    "summary": "Interactive map of repository architecture showing dependencies, blast radius, git ownership, secret scanning, patterns and a health score, running in the browser without a server.",
     "category": "other",
     "tags": [
       "tools",
@@ -4091,9 +4105,14 @@
       "repo"
     ],
     "auto_tags": [
+      "architecture",
+      "browser",
+      "dependencies",
+      "health",
       "html",
-      "memory",
-      "רישיון"
+      "interactive",
+      "score",
+      "showing"
     ]
   },
   {
@@ -4134,9 +4153,9 @@
       "claude marketplace",
       "loop",
       "marketplace",
-      "needs",
       "optional",
-      "quickly"
+      "quickly",
+      "usage"
     ]
   },
   {
@@ -4344,8 +4363,8 @@
       "coding agent",
       "copilot",
       "custom",
-      "enterprise",
       "free",
+      "others",
       "personal",
       "product"
     ]
@@ -4675,9 +4694,9 @@
       "private",
       "react",
       "runtime",
+      "showing",
       "teams",
-      "vercel",
-      "visual"
+      "usage"
     ]
   },
   {
@@ -4744,11 +4763,11 @@
     "auto_tags": [
       "anything",
       "claude codex",
-      "dependencies",
       "draws",
+      "health",
       "interactive",
-      "knowledge",
       "plain",
+      "showing",
       "understand"
     ]
   },
@@ -4788,7 +4807,7 @@
     "id": 148,
     "url": "https://github.com/microsoft/waza",
     "title": "Microsoft / waza",
-    "summary": "CLI ב-Go להערכת Agent Skills: פיגום eval suites, הרצת benchmarks, והשוואת תוצאות בין מודלים.",
+    "summary": "Go CLI for evaluating agent skills: scaffolds eval suites, runs benchmarks and compares results across models.",
     "category": "other",
     "tags": [
       "skills",
@@ -4811,21 +4830,21 @@
       "skill"
     ],
     "auto_tags": [
+      "across",
       "agent skill",
       "benchmarks",
-      "copilot",
       "eval",
+      "evaluating",
       "microsoft",
       "quality",
-      "skill quality",
-      "מודלים"
+      "skill quality"
     ]
   },
   {
     "id": 149,
     "url": "https://github.com/microsoft/SkillOpt",
     "title": "Microsoft Research / SkillOpt",
-    "summary": "אופטימיזציה של מסמך skill כפרמטר ניתן לאימון, בלי לגעת במשקולות המודל. עריכות על best_skill.md מתקבלות רק אם הן משפרות validation.",
+    "summary": "Optimizes a skill document as a trainable parameter without touching model weights, accepting edits to best_skill.md only if they improve validation.",
     "category": "other",
     "tags": [
       "evaluation",
@@ -4854,7 +4873,6 @@
     "auto_tags": [
       "chat",
       "microsoft",
-      "model",
       "quality",
       "research",
       "skill quality",
@@ -5335,11 +5353,11 @@
       "agent skill",
       "compatibility",
       "detection",
+      "evaluating",
       "framework",
       "nvidia",
       "quality",
-      "skill quality",
-      "skill security"
+      "skill quality"
     ]
   },
   {
@@ -5407,10 +5425,10 @@
       "agent skill",
       "architecture",
       "cost",
-      "cross",
       "explaining",
       "hidden",
       "parent",
+      "permissions",
       "workflow"
     ]
   },
@@ -5483,9 +5501,9 @@
       "claude codex",
       "html",
       "interactive",
+      "others",
       "skill claude",
-      "turns",
-      "workflow"
+      "turns"
     ]
   },
   {
@@ -5646,7 +5664,7 @@
       "security iam",
       "tagged",
       "uber",
-      "verified"
+      "vendor"
     ]
   },
   {
@@ -5980,7 +5998,7 @@
       "macos",
       "scan",
       "scratch",
-      "utilities"
+      "written"
     ]
   },
   {
@@ -6049,7 +6067,7 @@
       "llms",
       "optimized",
       "windows",
-      "לסוכני"
+      "רלוונטי"
     ]
   },
   {
@@ -6364,10 +6382,10 @@
       "article"
     ],
     "auto_tags": [
-      "access",
       "class",
       "company",
       "draws",
+      "gives",
       "optimized",
       "outputs",
       "software",
