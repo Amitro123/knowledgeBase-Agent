@@ -61,16 +61,24 @@ class TestPositiveQueries:
             expected = case.get("expected_ids", [])
             k = case.get("k", 10)
             min_results = case.get("min_results", 0)
+            any_of = case.get("any_of", False)
             comment = case.get("comment", "")
 
             ids = _top_ids(kb, query, k)
 
             if expected:
-                missing = [eid for eid in expected if eid not in ids]
-                assert not missing, (
-                    f"Query '{query}': expected ids {missing} not in top-{k} {ids}. "
-                    f"{comment}"
-                )
+                if any_of:
+                    overlap = [eid for eid in expected if eid in ids]
+                    assert overlap, (
+                        f"Query '{query}': none of expected ids {expected} "
+                        f"in top-{k} {ids}. {comment}"
+                    )
+                else:
+                    missing = [eid for eid in expected if eid not in ids]
+                    assert not missing, (
+                        f"Query '{query}': expected ids {missing} not in top-{k} {ids}. "
+                        f"{comment}"
+                    )
             if min_results:
                 assert len(ids) >= min_results, (
                     f"Query '{query}': expected >= {min_results} results, got {len(ids)}. "
