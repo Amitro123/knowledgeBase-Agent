@@ -50,3 +50,21 @@ def test_tiny_graph():
     assert "Skill Security (1)" in text
     assert "(empty: create the first Category)" in text
     assert "| `security` | 1 | skill security |" in text
+
+
+def test_data_ingestion_signal_tags_ingestion_tools():
+    # The auto-tagger must give data-ingestion to parsers/crawlers/ingestion
+    # APIs from their summaries, and not to unrelated resources.
+    import copy
+    from build_auto_tags import apply_auto_tags
+    resources = copy.deepcopy(json.loads(RESOURCES_FILE.read_text(encoding="utf-8")))
+    by_title = {r["title"]: r for r in resources}
+    if not {"FireCrawl", "run-llama / liteparse", "tensorlake"} <= set(by_title):
+        import pytest
+        pytest.skip("reference resources not in snapshot")
+    for r in resources:
+        r.pop("auto_tags", None)
+    apply_auto_tags(resources)
+    tagged = {r["title"] for r in resources if "data-ingestion" in r.get("auto_tags", [])}
+    assert {"FireCrawl", "run-llama / liteparse", "tensorlake"} <= tagged
+    assert "Pinecone" not in tagged and "NVIDIA / SkillSpector" not in tagged

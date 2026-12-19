@@ -11,6 +11,8 @@ on:
       - scripts/build_graph.py
       - scripts/build_llms_txt.py
       - scripts/build_capture_vocab.py
+      - scripts/build_auto_tags.py
+      - data/tag_aliases.json
 
 permissions:
   contents: write

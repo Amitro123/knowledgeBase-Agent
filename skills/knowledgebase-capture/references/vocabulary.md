@@ -82,6 +82,7 @@ Write the canonical tag (first column), not an alias.
 | `openai` | 5 |  |
 | `browser-automation` | 3 | browser automation |
 | `classic-ml` | 3 | classic ml |
+| `data-ingestion` | 0 | data ingestion, document parsing, parsing & ingestion |
 
 Rules:
 - Tag what the resource is **mainly** about, not every word in the README.

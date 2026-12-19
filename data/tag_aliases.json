@@ -17,6 +17,7 @@
     "browser-automation": ["browser automation"],
     "observability": ["observability", "opentelemetry", "ai sre"],
     "vector-db": ["vector", "vector database", "vector databases", "vector db"],
+    "data-ingestion": ["data ingestion", "document parsing", "parsing & ingestion"],
     "cost": ["cost", "cost & models"],
     "classic-ml": ["classic ml"],
     "docker": ["docker"],
@@ -33,6 +34,7 @@
     "observability": ["observability", "monitoring", "tracing", "telemetry", "opentelemetry", "otel"],
     "vector-db": ["vector database", "vector db", "embedding database", "pinecone", "faiss", "chromadb"],
     "automation": ["automation", "orchestration"],
+    "data-ingestion": ["ingestion", "document parser", "document parsing", "crawl", "scraping", "scraper"],
     "browser-automation": ["browser automation", "web scraping", "playwright", "puppeteer", "selenium"]
   }
 }
