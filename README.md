@@ -7,8 +7,21 @@ A personal technical-link knowledge base for AI resources — tools, research pa
 This is a personal knowledge-base project and a portfolio/reference implementation.
 
 It is publicly viewable for learning and reference purposes.
-It is not a hosted product and does not include guaranteed support,
-production deployment guidance, or a commercial-use license.
+It does not include guaranteed support or a commercial-use license.
+
+## Use it from an agent
+
+One command, nothing to clone (needs [uv](https://docs.astral.sh/uv/)):
+
+```sh
+uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude   # or --client cursor
+```
+
+This fetches the latest data, runs a self-test and registers the read-only
+MCP server with Claude Code or Cursor. The data refreshes itself from `main`.
+Agents that can't run MCP can read [`llms.txt`](https://amitro123.github.io/knowledgeBase-Agent/llms.txt)
+or [`resources.json`](https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json)
+(see [AI-Agent Access](#ai-agent-access-without-mcp)).
 
 ## Graph View
 
@@ -35,20 +48,24 @@ You share a GitHub URL, and a card is added to the Google Sheet (each tab become
 ## How It Works
 
 ```
-Google Sheet (source of truth)
-  ↓  GitHub Action (every 30 min / manual trigger)
-  ↓  scripts/sync_sheets.py
+Capture agent (skills/knowledgebase-capture) → Google Sheet (source of truth)
+  ↓  GitHub Action (every 30 min / manual trigger / sync code changes)
+  ↓  scripts/sync_sheets.py  (+ build_auto_tags, build_graph, build_llms_txt, build_capture_vocab)
   ↓
-data/resources.json  — one entry per URL, with its (tab, Category) placements
-  ↓  scripts/build_graph.py
-data/graph.json      — branch → topic → resource graph
+data/resources.json  — one entry per URL: placements, tags, kinds, relations, status
+data/graph.json      — branch → topic → resource graph, plus tag / kind nodes and relation edges
+llms.txt, llms-full.txt, skills/knowledgebase-capture/references/vocabulary.md
+  ↓  eval job: scripts/eval_queries.yaml must pass
   ↓                         ↓
-index.html (Pages)        scripts/mcp_server.py (agent tools)
+index.html (Pages)        MCP server (uvx kb-mcp, a repo clone, or Cloud Run)
 ```
 
-1. **Edit the Google Sheet** — add or update rows in any tab (each tab becomes a branch, the Category column its topic).
-2. **GitHub Action** runs every 30 minutes, on manual trigger, and right after the sync/graph code changes on `main`, and writes `data/resources.json` and `data/graph.json`.
-3. **GitHub Pages** renders the data automatically — no build step needed.
+1. **Add rows to the Google Sheet**, usually through the capture skill: each tab becomes a branch, the Category column its topic, and the optional Tags / Relations / Status columns come from a closed vocabulary.
+2. **The GitHub Action** runs every 30 minutes, on manual trigger and right after the sync code changes on `main`. It writes the data files and commits them. Runs are serialised (`concurrency`), and a push rejected by a concurrent commit is retried on the new `main`.
+3. **The eval job** then runs the search-quality evals (`scripts/eval_queries.yaml`) and the MCP tests against the new data, so a data change that breaks search shows up red in Actions.
+4. **GitHub Pages** renders the data with no build step, and MCP servers pick it up on their next refresh.
+
+Resource ids are stable: `data/resource_ids.json` maps each normalised URL to its id. New links get the next id, and the id of a removed link is never reused, so `resource:N` citations stay valid.
 
 ### Graph model (`data/graph.json`)
 
@@ -58,7 +75,10 @@ index.html (Pages)        scripts/mcp_server.py (agent tools)
 | Topic | `topic:<tab-slug>/<topic-slug>` | the Category text of rows in that tab |
 | Resource | `resource:<id>` | a URL (deduplicated across tabs); `github_repo` = `owner/repo` when the link is a GitHub project |
 
-Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or branch → resource for rows without a Category). Topics are scoped to their branch on purpose: generic values like "tool" appear on many tabs, and merging them would tie every branch to every other. Whether a resource is a GitHub project comes from its URL, not from the "Repos in github" tab, so the GitHub filter and `list_github_repos` cover repos filed on any tab. Rebuild offline with `python scripts/build_graph.py`.
+| Tag | `tag:<slug>` | curated tags (tab, Category, Tags column) and auto-derived concept tags |
+| Kind | `kind:<kind>` | what a resource is: `repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `product`, `paper`, `course`, `dataset` |
+
+Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or branch → resource for rows without a Category), `HAS_TAG`, `HAS_KIND`, and the resource → resource relations from the Relations column: `ALTERNATIVE_TO`, `BUILT_ON`, `INTEGRATES_WITH`, `SUPERSEDED_BY`. A resource node also carries `status` when it isn't active. Topics are scoped to their branch on purpose: generic values like "tool" appear on many tabs, and merging them would tie every branch to every other. Whether a resource is a GitHub project comes from its URL, not from the "Repos in github" tab, so the GitHub filter and `list_github_repos` cover repos filed on any tab. Rebuild offline with `python scripts/build_graph.py`.
 
 ## Sheet Structure
 
@@ -70,35 +90,48 @@ Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or br
 | Function/Summary | `summary`            | Short description         |
 | Category         | `category` + topic   | Free text; becomes the resource's topic in the graph (`category` keeps the old tool/tutorial/… mapping) |
 | Review/Notes     | `notes`              | Detailed notes            |
+| Tags *(optional)* | `tags` + `kinds`    | 1–3 kinds and 1–4 topic tags from the canonical vocabulary (`data/tag_aliases.json`); aliases are mapped to their canonical tag |
+| Relations *(optional)* | `relations`    | `alternative_to`, `built_on`, `integrates_with`, `superseded_by`, followed by target links (or ids) that are rows in the sheet, e.g. `superseded_by: https://github.com/org/new-lib`. Unknown targets are reported as warnings in the sync log |
+| Status *(optional)* | `status`          | Empty = active, `deprecated` or `archived`. Rows are marked instead of deleted, so agents stop recommending a dead tool but still see what replaced it |
 
-The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on every resource in that tab.
+The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on every resource in that tab. Tabs without the optional columns keep syncing. The vocabulary the capture agent uses is regenerated on every sync in [`skills/knowledgebase-capture/references/vocabulary.md`](skills/knowledgebase-capture/references/vocabulary.md).
 
 ## Project Layout
 
 ```
 ├── .github/workflows/
-│   └── sync-sheets.yml            ← GitHub Action (Sheet → JSON)
-├── data/resources.json            ← Auto-managed data file
-├── data/graph.json                ← Auto-managed branch/topic graph
-├── data/concept_embeddings.json   ← Optional: multilingual concept embeddings
-├── data/first_seen.json           ← Auto-managed: first sync date per URL
+│   ├── sync-sheets.yml            ← Sheet → JSON, then the eval job
+│   └── tests.yml                  ← pytest, lock check, uvx package self-test
+├── data/
+│   ├── resources.json             ← Auto-managed data file
+│   ├── graph.json                 ← Auto-managed graph (branches, topics, tags, kinds, relations)
+│   ├── resource_ids.json          ← Auto-managed: stable URL → id map
+│   ├── first_seen.json            ← Auto-managed: first sync date per URL
+│   ├── tag_aliases.json           ← Canonical tag vocabulary: aliases, topic signals
+│   ├── synonyms.json              ← Query synonyms for search
+│   └── concept_embeddings.json    ← Optional: multilingual concept embeddings
 ├── scripts/
 │   ├── sync_sheets.py             ← Sync script (Sheet → JSON)
-│   ├── build_graph.py             ← resources.json → graph.json
-│   ├── test_build_graph.py        ← Graph builder tests
-│   ├── requirements-sheets.txt    ← Python dependencies for sync
-│   ├── test_sync_sheets.py        ← Unit tests for field mapping
-│   ├── mcp_server.py              ← Read-only MCP server (optional)
+│   ├── build_graph.py             ← resources.json → graph.json (relation and status types live here)
+│   ├── build_auto_tags.py         ← Concept tags and kinds
+│   ├── build_llms_txt.py          ← llms.txt / llms-full.txt
+│   ├── build_capture_vocab.py     ← Capture skill vocabulary
+│   ├── mcp_server.py              ← Read-only MCP server
+│   ├── kb_cli.py                  ← `kb-mcp` command: serve, init, refresh, self-test, info
+│   ├── eval_queries.yaml          ← Search-quality evals (run after every sync)
 │   ├── build_embeddings.py        ← Precompute multilingual concept embeddings
-│   ├── requirements-mcp.txt       ← Dependencies for MCP server
-│   ├── requirements-embeddings.txt← Optional: fastembed + numpy for entity-hybrid
-│   ├── test_mcp_server.py         ← MCP server tests
 │   ├── check_link.py              ← Pre-flight link check for the capture skill
-│   ├── test_check_link.py         ← Link check tests
+│   ├── setup_mcp.sh / .ps1        ← Development bootstrap (clone + venv)
+│   ├── requirements-*.txt         ← Pinned dependencies (sync uses the hashed lock)
+│   ├── test_*.py                  ← Tests (sync, graph, server, evals, packaging, ...)
 │   ├── capture.py                 ← (legacy) Obsidian enrichment script
 │   └── requirements.txt           ← (legacy) Dependencies for capture.py
 ├── skills/knowledgebase-capture/  ← Agent skill: save a link to the sheet
 ├── skills/knowledge-base/         ← Agent skill: query the KB read-only (no MCP)
+├── docs/agent-setup.md            ← Use the KB from every project
+├── docs/deploy-cloud-run.md       ← Hosted MCP server on Cloud Run
+├── pyproject.toml                 ← uvx / uv tool package (`kb-mcp`)
+├── Dockerfile                     ← Hosted MCP server image
 ├── inbox/_TEMPLATE.md             ← (legacy) Hermes note template
 ├── llms.txt                       ← Auto-managed: llmstxt.org summary for AI agents
 ├── llms-full.txt                  ← Auto-managed: full resource listing for AI agents
@@ -108,7 +141,13 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 
 ## MCP Server
 
-A read-only MCP server (`scripts/mcp_server.py`) exposes the knowledge base as tools for Claude / Cursor. Claude Code or Cursor opened in this repository picks it up from `.mcp.json` (it asks before enabling a project server).
+A read-only MCP server (`scripts/mcp_server.py`) exposes the knowledge base as tools for Claude, Cursor and any other MCP client. There are three ways to run it, all from the same code:
+
+| Way | For | Data |
+|---|---|---|
+| `uvx ... kb-mcp` | anyone with uv; nothing to clone | `~/.cache/kb-mcp`, refreshed from `main` |
+| This repo's `.mcp.json` | development in a clone | the clone's `data/` |
+| Cloud Run (`Dockerfile`) | a URL for web clients and cloud agents | refreshed from `main` |
 
 ### Quick start — uvx, no clone
 
@@ -116,12 +155,34 @@ A read-only MCP server (`scripts/mcp_server.py`) exposes the knowledge base as t
 uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude   # or --client cursor
 ```
 
-This fetches fresh data into `~/.cache/kb-mcp`, runs the self-test and
-registers the server. The data refreshes itself from `main`. Details:
-[`docs/agent-setup.md`](docs/agent-setup.md). For a hosted URL (web clients,
-cloud agents), see [`docs/deploy-cloud-run.md`](docs/deploy-cloud-run.md).
+`init` fetches fresh data into `~/.cache/kb-mcp`, runs the self-test and
+registers the server (without `--client`, it prints the config to paste).
+The data is refreshed from `main` when the server starts, if the last
+refresh is more than 15 minutes old, and in the background while it runs.
+New server code: `uvx --refresh --from ...`.
+
+| Command | What it does |
+|---|---|
+| `kb-mcp` | run the server over stdio (what clients launch) |
+| `kb-mcp serve --http --port 8765` | run it over HTTP (`/mcp`, `/healthz`) |
+| `kb-mcp init [--client claude\|cursor] [--launch tool] [--offline]` | refresh, self-test, configure a client |
+| `kb-mcp refresh` / `self-test` / `info` | fetch data now / verify / show data dir and refresh status |
+
+Settings: `KB_OFFLINE=1`, `KB_DATA_DIR`, `KB_DATA_URL`, `KB_REFRESH_SECONDS`.
+Details: [`docs/agent-setup.md`](docs/agent-setup.md).
+
+### Hosted — Cloud Run
+
+`Dockerfile` serves the server over streamable HTTP. It is stateless, so it
+scales to zero, and it refreshes its data from `main` without redeploys. It
+adds `GET /healthz` and a JSON query log (outcome, result count, top
+confidence) to find what agents ask that the KB answers badly. For this
+traffic it fits the free tier. Steps, cost and log queries:
+[`docs/deploy-cloud-run.md`](docs/deploy-cloud-run.md).
 
 ### Development — bootstrap script
+
+Claude Code or Cursor opened in this repository picks the server up from `.mcp.json` (it asks before enabling a project server).
 
 ```sh
 bash scripts/setup_mcp.sh          # Linux / macOS
@@ -134,7 +195,7 @@ runs the self-test.  If `python3 -m venv` fails (common on fresh Ubuntu),
 it prints the exact OS-specific install command.  Idempotent and safe to
 re-run after updates.
 
-### Quick start (uv — no bootstrap needed)
+### In this repo — uv, no bootstrap
 
 `.mcp.json` uses [uv](https://docs.astral.sh/uv/) to auto-install dependencies in an isolated environment. No manual `pip install` or virtualenv needed:
 
@@ -196,6 +257,14 @@ needs the result to cover at least 60% of the query's terms weighted by
 rarity, so a query about something the KB lacks (e.g. "secrets leakage in
 coding agents") returns only `low` results rather than a confident wrong one.
 
+**Relations and status** come from the sheet's Relations and Status columns.
+Resource cards (`get_resource`, `get_entity`, the top match in `query_kb`)
+list relations in both directions: alternatives, built on / used by,
+integrates with, superseded by / replaces. A relation written on one row
+shows on both resources. In `query_kb`, `deprecated` (×0.5) and `archived`
+(×0.3) resources rank below active ones and are marked `⚠ deprecated`,
+with the id of the resource that replaced them.
+
 ### Recommended agent workflow
 
 1. **`list_tags()`** — call once to get the full tag vocabulary and kinds with counts.
@@ -208,8 +277,8 @@ coding agents") returns only `low` results rather than a confident wrong one.
 
 - `list_tags(kind?, min_count?)` — list the tag vocabulary with counts and sources (curated/auto), plus available kinds. Use this first to discover what tags exist.
 - `query_by_tags(tags, kind?, mode?, limit?)` — exact graph intersection: find resources matching ALL (or ANY) of the given tags. Ranked by matched-tag count, curated preference, then BM25 tie-break. Unknown tags return suggestions.
-- `query_kb(query, kind?)` — entity-first graph retrieval with concept resolution, relevance scores, confidence labels, matched-concept info, entity cards with related items, and optional kind filter. Supports stemming and synonym expansion. `question` is accepted as a backward-compatible alias for `query`.
-- `get_entity(resource_id)` — full entity card: kinds, tags (curated vs auto), branch, related items with shared concepts. Accepts a bare number or `resource:N`.
+- `query_kb(query, kind?)` — entity-first graph retrieval with concept resolution, relevance scores, confidence labels, matched-concept info, entity cards with related items and relations, status markers, and optional kind filter. Supports stemming and synonym expansion. `question` is accepted as a backward-compatible alias for `query`.
+- `get_entity(resource_id)` — full entity card: kinds, tags (curated vs auto), branch, status, relations, related items with shared concepts. Accepts a bare number or `resource:N`.
 - `explore_concept(concept)` — explore a concept node (tag, kind, branch, topic): its member items and adjacent concepts.
 - `get_resource(resource_id)` — fetch one resource by ID. Accepts a bare number (`150`) or the graph-style id (`resource:150`).
 - `search_tags(query)` — search curated and auto-derived concept tags; falls back to full-text search when no tag matches.
@@ -217,7 +286,7 @@ coding agents") returns only `low` results rather than a confident wrong one.
 - `list_branches()` — every branch with its resource/topic counts
 - `get_branch(branch)` — a branch's topics and their resources (slug or tab title)
 - `find_topic(name)` — a topic name across all branches; falls back to full-text search
-- `get_node(node_id)` — any graph node (branch, topic, resource, tag, or kind) with its edges
+- `get_node(node_id)` — any graph node (branch, topic, resource, tag, or kind) with its edges, relation edges included
 - `list_github_repos(branch)` — every GitHub project, optionally within one branch
 - `kb_info()` — server version, git commit, resource count, data timestamp, tag/kind stats
 
@@ -231,7 +300,7 @@ and kind nodes appear in `data/graph.json` with `HAS_TAG` / `HAS_KIND`
 edges, searchable through all MCP tools.  Curated tags stay untouched;
 auto-derived ones are marked `source: "auto"`.
 
-The server never writes data. Run it via stdio or set `MCP_TRANSPORT=streamable-http` for HTTP.
+The server never writes to the sheet or the repository. In uvx and Cloud Run mode it only refreshes its own copy of the data files.
 
 ## AI-Agent Access (without MCP)
 
@@ -341,7 +410,14 @@ python scripts/sync_sheets.py
 ```bash
 pip install pytest -r scripts/requirements-sheets.txt -r scripts/requirements-mcp.txt
 pytest scripts -v
+KB_OFFLINE=1 uvx --from . kb-mcp self-test     # the uvx package, from a clean install
 ```
+
+`scripts/eval_queries.yaml` holds the search-quality evals: positive queries
+(expected ids in the top results), negative queries (must return nothing),
+entity queries, weak matches that must stay `low`, and kind filters. They run in pytest and in
+the sync workflow after every data change. Fix ranking generically rather
+than loosening an eval.
 
 ## Required Secrets
 
