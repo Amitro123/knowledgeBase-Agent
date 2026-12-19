@@ -61,27 +61,28 @@ Write the canonical tag (first column), not an alias.
 | Tag | Resources | Means the same as |
 |---|---|---|
 | `agents` | 42 | agents & context, agents context, agent frameworks |
-| `coding-agent` | 40 | coding agent, claude codex, claude code |
+| `coding-agent` | 37 | coding agent, claude codex, claude code |
 | `rag` | 36 | rag & retrieval, rag retrieval, data & rag |
-| `developer-tools` | 29 | developer tools, dev utilities, data & knowledge |
-| `automation` | 24 | automation-flow, workflow, workflows & apps |
+| `developer-tools` | 29 | developer tools, dev utilities |
+| `automation` | 24 | automation-flow, lead generation / automation |
 | `skills` | 24 | skill libraries, agent skill, agent skills |
 | `memory` | 22 | agent memory, memory & context |
-| `knowledge-graph` | 21 | knowledge graph, graph, graphs |
-| `vector-db` | 18 | vector, database, databases |
+| `knowledge-graph` | 19 | knowledge graph, ontology, ontologies |
 | `harness` | 16 | agent harness, agent workflow |
 | `evaluation` | 14 | mlops & evaluation, mlops evaluation, mlops |
 | `security` | 13 | ai security / iam, security iam, skill security |
-| `llm-infrastructure` | 12 | llm infrastructure, infrastructure |
+| `llm-infrastructure` | 12 | llm infrastructure, infrastructure, llm gateways |
 | `mcp` | 12 | mcp servers, mcp server, mcp apps & clients |
+| `vector-db` | 8 | vector, vector database, vector databases |
 | `docker` | 6 |  |
 | `microsoft` | 6 |  |
-| `browser-automation` | 5 | browser automation, browser |
 | `copilot` | 5 |  |
 | `cost` | 5 | cost & models |
-| `observability` | 5 |  |
+| `observability` | 5 | opentelemetry, ai sre |
 | `openai` | 5 |  |
+| `browser-automation` | 3 | browser automation |
 | `classic-ml` | 3 | classic ml |
+| `data-ingestion` | 0 | data ingestion, document parsing, parsing & ingestion |
 
 Rules:
 - Tag what the resource is **mainly** about, not every word in the README.

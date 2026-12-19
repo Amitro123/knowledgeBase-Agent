@@ -4,19 +4,20 @@
     "security": ["security", "ai security / iam", "security iam", "skill security"],
     "rag": ["rag", "rag & retrieval", "rag retrieval", "data & rag", "retrieval"],
     "mcp": ["mcp", "mcp servers", "mcp server", "mcp apps & clients"],
-    "skills": ["skills", "skill libraries", "agent skill", "agent skills", "skill claude"],
-    "agents": ["agents & context", "agents context", "agent frameworks", "ai apps & agents", "agentic"],
+    "skills": ["skills", "skill libraries", "agent skill", "agent skills", "skill claude", "skill optimization"],
+    "agents": ["agents & context", "agents context", "agent frameworks", "ai apps & agents", "agentic", "ai agents / context"],
     "memory": ["memory", "agent memory", "memory & context"],
-    "knowledge-graph": ["knowledge graph", "knowledge-graph", "graph", "graphs", "ontology", "ontologies"],
+    "knowledge-graph": ["knowledge graph", "knowledge-graph", "ontology", "ontologies"],
     "evaluation": ["mlops & evaluation", "mlops evaluation", "mlops", "skill quality"],
-    "coding-agent": ["coding agent", "claude codex", "claude code", "claude", "codex"],
-    "automation": ["automation", "automation-flow", "workflow", "workflows & apps"],
+    "coding-agent": ["coding agent", "claude codex", "claude code", "codex"],
+    "automation": ["automation", "automation-flow", "lead generation / automation"],
     "harness": ["harness", "agent harness", "agent workflow"],
-    "developer-tools": ["developer tools", "dev utilities", "data & knowledge"],
-    "llm-infrastructure": ["llm infrastructure", "infrastructure"],
-    "browser-automation": ["browser automation", "browser"],
-    "observability": ["observability"],
-    "vector-db": ["vector", "database", "databases", "embedding", "semantic"],
+    "developer-tools": ["developer tools", "dev utilities"],
+    "llm-infrastructure": ["llm infrastructure", "infrastructure", "llm gateways"],
+    "browser-automation": ["browser automation"],
+    "observability": ["observability", "opentelemetry", "ai sre"],
+    "vector-db": ["vector", "vector database", "vector databases", "vector db"],
+    "data-ingestion": ["data ingestion", "document parsing", "parsing & ingestion"],
     "cost": ["cost", "cost & models"],
     "classic-ml": ["classic ml"],
     "docker": ["docker"],
@@ -24,11 +25,7 @@
     "copilot": ["copilot"],
     "openai": ["openai"]
   },
-  "structural": [
-    "repos-in-github", "tools", "learning", "infrastructure",
-    "jev", "ai-solutions-linkedin", "trends", "finops",
-    "reference", "news", "tutorial", "learning material"
-  ],
+  "structural": ["repos-in-github", "tools", "learning", "jev", "ai-solutions-linkedin", "trends", "finops", "reference", "news", "tutorial", "learning material", "guides", "tutorials", "research"],
   "topic_signals": {
     "security": ["security", "secure", "vulnerability", "prompt injection", "exfiltration", "threat", "attack", "zero-trust", "zero trust", "malicious", "exploit", "security audit", "security scan"],
     "rag": ["rag", "retrieval augmented", "retrieval-augmented"],
@@ -36,7 +33,8 @@
     "knowledge-graph": ["knowledge graph", "ontology", "taxonomy"],
     "observability": ["observability", "monitoring", "tracing", "telemetry", "opentelemetry", "otel"],
     "vector-db": ["vector database", "vector db", "embedding database", "pinecone", "faiss", "chromadb"],
-    "automation": ["automation", "workflow", "orchestration"],
+    "automation": ["automation", "orchestration"],
+    "data-ingestion": ["ingestion", "document parser", "document parsing", "crawl", "scraping", "scraper"],
     "browser-automation": ["browser automation", "web scraping", "playwright", "puppeteer", "selenium"]
   }
 }
