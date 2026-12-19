@@ -2844,6 +2844,16 @@
       "cli",
       "repo"
     ],
+    "relations": [
+      {
+        "type": "integrates_with",
+        "id": 88
+      },
+      {
+        "type": "integrates_with",
+        "id": 106
+      }
+    ],
     "auto_tags": [
       "anything",
       "documents",
@@ -3250,6 +3260,12 @@
       "library",
       "repo"
     ],
+    "relations": [
+      {
+        "type": "integrates_with",
+        "id": 131
+      }
+    ],
     "auto_tags": [
       "agent memory",
       "core",
@@ -3510,6 +3526,12 @@
     "kinds": [
       "mcp-server",
       "repo"
+    ],
+    "relations": [
+      {
+        "type": "built_on",
+        "id": 136
+      }
     ],
     "auto_tags": [
       "deterministic",
@@ -4510,6 +4532,12 @@
       "mcp-server",
       "repo"
     ],
+    "relations": [
+      {
+        "type": "built_on",
+        "id": 132
+      }
+    ],
     "auto_tags": [
       "builds",
       "coding agent",
@@ -4759,6 +4787,16 @@
     "notes": "3,488 stars (~3.5k); MIT; JavaScript; version 0.7.3; Node 18+; zero npm dependencies. Install: claude plugin marketplace add haydenschmitty/floorplan && claude plugin install floorplan@floorplan (also Codex plugin). Demo: haydenschmitty.github.io/floorplan-demo/. Claude or Codex names parts; local scan matches imports and frontend-to-backend requests, including across repos. Writes a local floorplan/ folder (not committed). Also draws a dashed blueprint from a PRD. README compares it with Understand-Anything and Archify. Not a fork or archived; last push Nov 2026. Close call: Developer Tools (it is a coding-agent plugin); Data & Knowledge chosen because it is a codebase map, next to Understand-Anything, Graphify and Graphicle. Not installed or run.",
     "kinds": [
       "repo"
+    ],
+    "relations": [
+      {
+        "type": "alternative_to",
+        "id": 138
+      },
+      {
+        "type": "alternative_to",
+        "id": 166
+      }
     ],
     "auto_tags": [
       "anything",
@@ -5349,6 +5387,12 @@
       "repo",
       "skill"
     ],
+    "relations": [
+      {
+        "type": "integrates_with",
+        "id": 150
+      }
+    ],
     "auto_tags": [
       "agent skill",
       "compatibility",
@@ -5827,6 +5871,12 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "relations": [
+      {
+        "type": "alternative_to",
+        "id": 188
+      }
     ],
     "auto_tags": [
       "cost",
