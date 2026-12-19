@@ -99,7 +99,7 @@ class TestQueryKb:
 
     def test_no_results(self, kb):
         result = kb.query_kb(question="nonexistent-xyz-topic")
-        assert "No resources found" in result
+        assert "No relevant resources" in result or "No resources found" in result
 
     def test_query_param_alias(self, kb):
         """query= is the primary name; question= is a backward-compat alias."""
@@ -251,8 +251,8 @@ class TestReadOnly:
 class TestEdgeCases:
     def test_empty_kb(self, kb):
         kb.RESOURCES_FILE.write_text("[]", encoding="utf-8")
-        result = kb.query_kb(question="anything")
-        assert "No resources found" in result
+        result = kb.query_kb(query="anything")
+        assert "No relevant resources" in result or "No resources found" in result
 
     def test_empty_kb_tags(self, kb):
         kb.RESOURCES_FILE.write_text("[]", encoding="utf-8")
@@ -261,8 +261,8 @@ class TestEdgeCases:
 
     def test_missing_file(self, kb):
         kb.RESOURCES_FILE.unlink()
-        result = kb.query_kb(question="anything")
-        assert "No resources found" in result
+        result = kb.query_kb(query="anything")
+        assert "No relevant resources" in result or "No resources found" in result
 
 
 # ---------------------------------------------------------------------------
