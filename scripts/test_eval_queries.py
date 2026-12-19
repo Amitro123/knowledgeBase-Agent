@@ -350,3 +350,17 @@ class TestNormalization:
             stems = {kb._stem_en(w) for w in group}
             assert len(stems) == 1, f"{group} -> {stems}"
 
+
+
+def test_benchmark_runs_and_graph_is_not_worse_than_bm25():
+    """Smoke test for scripts/benchmark_retrieval.py, and the reason the graph
+    machinery exists: on the golden queries it must not rank worse than
+    plain BM25."""
+    import benchmark_retrieval as b
+    rows = {r["mode"]: r for r in b.benchmark(("bm25", "graph"))}
+    for mode in ("bm25", "graph"):
+        r = rows[mode]
+        assert r["available"] and r["cases"] > 0 and r["negatives"] > 0
+        assert 0 <= r["mrr@10"] <= 1 and r["p50_ms"] > 0
+    assert rows["graph"]["mrr@10"] >= rows["bm25"]["mrr@10"]
+    assert "| graph |" in b.to_markdown(list(rows.values()))

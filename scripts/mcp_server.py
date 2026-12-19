@@ -1310,6 +1310,24 @@ def _validate_data(name: str, data: object) -> None:
         raise ValueError(f"{name} must be a JSON object")
 
 
+def _check_same_snapshot(resources: list, graph: dict) -> None:
+    """resources.json and graph.json must come from the same sync.
+
+    They are fetched one by one, and raw.githubusercontent.com caches each
+    file separately for a few minutes, so right after a sync one can be new
+    and the other old.  Swapping in such a pair would pair resources with a
+    graph that doesn't describe them; keep the last good data instead and
+    try again on the next round."""
+    ids = {f"resource:{r['id']}" for r in resources}
+    nodes = {n["id"] for n in graph.get("nodes", []) if n.get("type") == "resource"}
+    if ids != nodes:
+        only_res, only_graph = len(ids - nodes), len(nodes - ids)
+        raise ValueError(
+            f"resources.json and graph.json are from different syncs "
+            f"({only_res} resources missing from the graph, {only_graph} graph "
+            f"resources missing from resources.json); keeping the current data")
+
+
 def _fetch(url: str, timeout: float = 10.0) -> bytes:
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "kb-mcp-refresh"})
@@ -1325,10 +1343,13 @@ def refresh_data_once(base_url: str, data_dir: Path | None = None, fetch=_fetch)
     """
     data_dir = data_dir or RESOURCES_FILE.parent
     fetched: dict[str, bytes] = {}
+    parsed: dict[str, object] = {}
     for name in _REMOTE_DATA_FILES:
         body = fetch(f"{base_url.rstrip('/')}/{name}")
-        _validate_data(name, json.loads(body.decode("utf-8")))
+        parsed[name] = json.loads(body.decode("utf-8"))
+        _validate_data(name, parsed[name])
         fetched[name] = body
+    _check_same_snapshot(parsed["resources.json"], parsed["graph.json"])
 
     changed = [
         name for name, body in fetched.items()

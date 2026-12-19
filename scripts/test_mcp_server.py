@@ -799,3 +799,26 @@ def test_concept_embedding_text_is_order_stable():
     spec.loader.exec_module(mod)
     a = mod._concept_embedding_text({"label": "eval"}, ["T1"], {"eval": {"zeta", "alpha", "mid"}})
     assert a == "eval alpha mid zeta T1"
+
+
+class TestSnapshotConsistency:
+    def test_mismatched_resources_and_graph_are_not_swapped_in(self, kb):
+        data_dir = kb.RESOURCES_FILE.parent
+        before = kb._load_resources()
+        original = kb.RESOURCES_FILE.read_bytes()
+        newer = before + [{"id": 99, "url": "https://example.com/z", "title": "Z",
+                           "summary": "", "tags": [], "notes": "", "category": "tool"}]
+        files = {
+            "resources.json": json.dumps(newer).encode(),        # new
+            "graph.json": json.dumps(kb.build_graph(before)).encode(),  # still old (cache)
+            "tag_aliases.json": b"{}",
+            "synonyms.json": b"{}",
+        }
+        with pytest.raises(ValueError, match="different syncs"):
+            kb.refresh_data_once("https://x/data", data_dir,
+                                 fetch=lambda url: files[url.rsplit("/", 1)[1]])
+        assert kb.RESOURCES_FILE.read_bytes() == original
+
+    def test_matching_pair_passes(self, kb):
+        resources = kb._load_resources()
+        kb._check_same_snapshot(resources, kb.build_graph(resources))
