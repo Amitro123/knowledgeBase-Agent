@@ -601,6 +601,10 @@ def _search_resources(question: str, resources: list[dict],
 
         scored.append((round(total_score, 2), r, matched_fields))
 
+    weights = _partial_topic_weights(question, resources)
+    if weights is not None:
+        scored = [t for t in scored if _weighted_coverage(t[1], weights) >= 0.5]
+
     scored.sort(key=lambda t: -t[0])
 
     # Apply relevance thresholds
@@ -666,6 +670,26 @@ def _query_term_weights(question: str, resources: list[dict]) -> dict[str, float
         df = sum(1 for r in resources if _term_covered_by(t, *_resource_words(r)))
         weights[t] = math.log((n + 1) / (df + 0.5))
     return weights
+
+
+def _partial_topic_weights(question: str,
+                           resources: list[dict]) -> dict[str, float] | None:
+    """Term weights when part of a multi-word query is outside the KB, else None.
+
+    A term no resource contains (after synonyms) means part of the query is a
+    topic the KB does not cover: "weather forecast" when no resource mentions
+    weather.  That term carries the top weight, so a result missing it covers
+    under half of the query's weight and answers a different question; callers
+    drop such results.
+    """
+    terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
+    if len(terms) < 2:
+        return None
+    weights = _query_term_weights(question, resources)
+    for t in weights:
+        if not any(_term_covered_by(t, *_resource_words(r)) for r in resources):
+            return weights
+    return None
 
 
 def _weighted_coverage(r: dict, weights: dict[str, float]) -> float:
@@ -1069,11 +1093,17 @@ def _graph_retrieve(
     # Rarity-weighted coverage: a resource matching only generic terms
     # ("agent", "MCP", "tool") must not outrank one matching the intent term.
     if len(query_terms) > 1:
-        weights = _query_term_weights(question, resources)
+        partial = _partial_topic_weights(question, resources)
+        weights = partial or _query_term_weights(question, resources)
         for rid in list(item_scores.keys()):
             r = res_by_id.get(rid)
-            if r is not None:
-                item_scores[rid] *= _weighted_coverage(r, weights) ** 2 * 2.5
+            if r is None:
+                continue
+            cov = _weighted_coverage(r, weights)
+            if partial is not None and cov < 0.5:
+                del item_scores[rid]
+                continue
+            item_scores[rid] *= cov ** 2 * 2.5
 
     if kind:
         kind_lower = kind.strip().lower()
