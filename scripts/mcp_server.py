@@ -1330,6 +1330,221 @@ def get_tag(tag: str) -> str:
 
 @mcp.tool(
     description=(
+        "List the tag vocabulary and available kinds from the knowledge base graph. "
+        "Returns every tag (curated and auto-derived) with its resource count and source, "
+        "sorted by count descending, plus the kind facets with counts. "
+        "Use this FIRST to discover the tag space, then map your question to tags "
+        "and call query_by_tags. Optional kind filter shows only tags on resources "
+        "of that kind. Optional min_count filters out rare tags."
+    )
+)
+def list_tags(kind: str = "", min_count: int = 1) -> str:
+    """List all tags and kinds with counts."""
+    g = _Graph(_load_graph())
+    resources = _load_resources()
+    res_by_id = {r["id"]: r for r in resources}
+
+    kind_filter = kind.strip().lower() if kind else ""
+
+    tag_nodes = sorted(g.of_type("tag"), key=lambda t: (-t.get("count", 0), t["label"]))
+    kind_nodes = sorted(g.of_type("kind"), key=lambda k: (-k.get("count", 0), k["label"]))
+
+    if kind_filter:
+        kind_rids: set[str] = set()
+        for kn in kind_nodes:
+            if kn["label"].lower() == kind_filter:
+                for e in g.inc.get(kn["id"], []):
+                    kind_rids.add(e["source"])
+        if not kind_rids:
+            available = ", ".join(kn["label"] for kn in kind_nodes)
+            return f"Unknown kind '{kind}'. Available: {available}"
+
+        filtered_tags = []
+        for tn in tag_nodes:
+            tag_rids = {e["source"] for e in g.inc.get(tn["id"], []) if e["type"] == "HAS_TAG"}
+            overlap = tag_rids & kind_rids
+            if len(overlap) >= min_count:
+                filtered_tags.append((tn, len(overlap)))
+        filtered_tags.sort(key=lambda t: (-t[1], t[0]["label"]))
+
+        lines = [f"Tags on kind '{kind_filter}' ({len(filtered_tags)} tags):\n"]
+        for tn, count in filtered_tags:
+            source = tn.get("source", "curated")
+            lines.append(f"- {tn['label']} ({count}) [{source}]")
+        kinds_line = ", ".join(f"{k['label']} ({k.get('count', 0)})" for k in kind_nodes)
+        lines.append(f"\n**Kinds:** {kinds_line}")
+        return "\n".join(lines)
+
+    tags = [(tn, tn.get("count", 0)) for tn in tag_nodes if tn.get("count", 0) >= min_count]
+    lines = [f"Tags ({len(tags)}, min_count={min_count}):\n"]
+    for tn, count in tags:
+        source = tn.get("source", "curated")
+        lines.append(f"- {tn['label']} ({count}) [{source}]")
+    kinds_line = ", ".join(f"{k['label']} ({k.get('count', 0)})" for k in kind_nodes)
+    lines.append(f"\n**Kinds:** {kinds_line}")
+    return "\n".join(lines)
+
+
+@mcp.tool(
+    description=(
+        "Find resources matching specific tags via exact graph intersection. "
+        "Pass a list of tag names; mode='all' (default) requires ALL tags, "
+        "mode='any' requires at least one. Results are ranked by: number of "
+        "matched tags, then curated-tag matches over auto, then BM25 text "
+        "score as tie-break. Optional kind filter (repo, skill, mcp-server, etc.). "
+        "For an unknown tag, returns the closest existing tags as suggestions. "
+        "Use list_tags first to discover the tag vocabulary."
+    )
+)
+def query_by_tags(tags: list[str], kind: str = "", mode: str = "all",
+                  limit: int = 10) -> str:
+    """Graph-intersection query by tags."""
+    if not tags:
+        return "Error: 'tags' cannot be empty."
+    if mode not in ("all", "any"):
+        return "Error: mode must be 'all' or 'any'."
+
+    g = _Graph(_load_graph())
+    resources = _load_resources()
+    res_by_id = {r["id"]: r for r in resources}
+
+    all_tag_nodes = {tn["label"].lower(): tn for tn in g.of_type("tag")}
+    all_kind_nodes = {kn["label"].lower(): kn for kn in g.of_type("kind")}
+
+    resolved_tags: list[tuple[str, dict]] = []
+    unknown: list[str] = []
+    for t in tags:
+        tl = t.strip().lower()
+        if tl in all_tag_nodes:
+            resolved_tags.append((tl, all_tag_nodes[tl]))
+        else:
+            stem = _stem_en(tl)
+            found = False
+            for label, tn in all_tag_nodes.items():
+                if stem == _stem_en(label) or tl in label or label in tl:
+                    resolved_tags.append((label, tn))
+                    found = True
+                    break
+            if not found:
+                unknown.append(tl)
+
+    if unknown:
+        suggestions: dict[str, list[str]] = {}
+        for unk in unknown:
+            unk_stem = _stem_en(unk)
+            candidates = []
+            for label in sorted(all_tag_nodes.keys()):
+                label_stem = _stem_en(label)
+                score = 0
+                if unk in label or label in unk:
+                    score = 3
+                elif unk_stem == label_stem:
+                    score = 2
+                elif unk_stem in label_stem or label_stem in unk_stem:
+                    score = 1
+                if score > 0:
+                    candidates.append((score, label))
+            candidates.sort(key=lambda c: (-c[0], c[1]))
+            suggestions[unk] = [c[1] for c in candidates[:5]]
+
+        lines = [f"Unknown tag(s): {', '.join(unknown)}\n"]
+        for unk, sugg in suggestions.items():
+            if sugg:
+                lines.append(f"  '{unk}' → did you mean: {', '.join(sugg)}?")
+            else:
+                lines.append(f"  '{unk}' → no similar tags found")
+        if resolved_tags:
+            lines.append(f"\nResolved tags: {', '.join(t for t, _ in resolved_tags)}")
+            lines.append("Continuing with resolved tags only.\n")
+        else:
+            return "\n".join(lines)
+
+    tag_rids: dict[str, set[int]] = {}
+    for label, tn in resolved_tags:
+        rids: set[int] = set()
+        for e in g.inc.get(tn["id"], []):
+            if e["type"] == "HAS_TAG":
+                src = g.nodes.get(e["source"])
+                if src and src["type"] == "resource":
+                    rids.add(int(src["id"].split(":", 1)[-1]))
+        tag_rids[label] = rids
+
+    if not tag_rids:
+        return "No resolved tags to query."
+
+    if mode == "all":
+        result_rids = set.intersection(*tag_rids.values()) if tag_rids else set()
+    else:
+        result_rids = set.union(*tag_rids.values()) if tag_rids else set()
+
+    if kind:
+        kind_lower = kind.strip().lower()
+        result_rids = {
+            rid for rid in result_rids
+            if rid in res_by_id and kind_lower in res_by_id[rid].get("kinds", [])
+        }
+
+    if not result_rids:
+        tag_names = ", ".join(t for t, _ in resolved_tags)
+        return f"No resources match {mode.upper()}({tag_names}){f' kind={kind}' if kind else ''}."
+
+    curated_tag_set = {label for label, tn in resolved_tags if tn.get("source") != "auto"}
+
+    scored: list[tuple[int, int, float, int, dict]] = []
+    for rid in result_rids:
+        r = res_by_id.get(rid)
+        if not r:
+            continue
+        matched_count = sum(1 for label, _ in resolved_tags if rid in tag_rids.get(label, set()))
+        curated_matches = sum(
+            1 for label in curated_tag_set
+            if rid in tag_rids.get(label, set())
+        )
+        scored.append((matched_count, curated_matches, 0.0, rid, r))
+
+    scored.sort(key=lambda t: (-t[0], -t[1]))
+
+    # BM25 tie-break: only run if top items have equal tag/curated counts
+    needs_bm25 = (
+        len(scored) > 1 and
+        scored[0][0] == scored[min(limit, len(scored)) - 1][0] and
+        scored[0][1] == scored[min(limit, len(scored)) - 1][1]
+    )
+    if needs_bm25:
+        bm25_text = " ".join(t for t, _ in resolved_tags)
+        bm25_results = _search_resources(bm25_text, resources, 200)
+        bm25_rank: dict[int, float] = {}
+        for _, r, _ in bm25_results:
+            bm25_rank[r.get("id")] = bm25_rank.get(r.get("id"), 0) or _
+        bm25_rank_scores: dict[int, float] = {}
+        for rank, (score, r, _) in enumerate(bm25_results):
+            bm25_rank_scores[r.get("id")] = score
+        scored = [
+            (mc, cc, bm25_rank_scores.get(rid, 0.0), rid, r)
+            for mc, cc, _, rid, r in scored
+        ]
+        scored.sort(key=lambda t: (-t[0], -t[1], -t[2]))
+
+    matched_tag_names = [t for t, _ in resolved_tags]
+    tag_header = f"{'ALL' if mode == 'all' else 'ANY'}({', '.join(matched_tag_names)})"
+    lines = [f"## {tag_header}{f' kind={kind}' if kind else ''} — {len(scored)} results\n"]
+
+    for matched_count, curated_matches, bm25_score, rid, r in scored[:limit]:
+        kinds_str = f" [{', '.join(r.get('kinds', []))}]" if r.get("kinds") else ""
+        item_tags = [t for t, _ in resolved_tags if rid in tag_rids.get(t, set())]
+        lines.append(
+            f"{_format_resource_short(r)}{kinds_str} "
+            f"(matched tags: {', '.join(item_tags)})"
+        )
+
+    if unknown:
+        lines.append(f"\n> Unknown tags skipped: {', '.join(unknown)}")
+
+    return "\n".join(lines)
+
+
+@mcp.tool(
+    description=(
         "List the knowledge base's branches (one per Google Sheet tab) with "
         "resource and topic counts and their largest topics. Start here to "
         "see how the knowledge base is organised."
@@ -1735,6 +1950,16 @@ def _self_test() -> bool:
     ok = "id=" in result
     checks.append(("query_kb(query='security', kind='skill')", ok,
                    "kind-filtered results" if ok else result[:80]))
+
+    result = list_tags(min_count=3)
+    ok = "Tags (" in result and "Kinds:" in result
+    checks.append(("list_tags(min_count=3)", ok,
+                   "tags listed" if ok else result[:80]))
+
+    result = query_by_tags(tags=["security"], limit=3)
+    ok = "id=" in result and "matched tags:" in result
+    checks.append(("query_by_tags(tags=['security'])", ok,
+                   "tag query works" if ok else result[:80]))
 
     print("  Checks:")
     all_ok = True

@@ -37,7 +37,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RESOURCES_FILE = REPO_ROOT / "data" / "resources.json"
 
 MIN_RESOURCES = 3
-MAX_PERCENT = 15
+MAX_PERCENT = 12
 MAX_TAGS_PER_ITEM = 8
 
 # ── Stop words ────────────────────────────────────────────────────────────────
@@ -96,6 +96,21 @@ _STOP = {
     "input", "output", "result", "results", "value", "values",
     "name", "key", "keys", "call", "calls", "process",
     "real", "related", "ships", "single",
+    # Noise words that survive TF-IDF but carry no topical signal
+    "rather", "instead", "author", "allows", "provides", "based",
+    "designed", "building", "running", "working", "doing", "testing",
+    "powered", "approach", "approach", "method", "methods",
+    "managed", "shared", "hosted", "local", "self",
+    "platform", "resources", "projects", "material", "curated",
+    "plugin", "plugins", "library", "desktop",
+    "post", "posts", "decisions", "tasks", "multi",
+    "aware", "auto", "driven", "engine", "changes",
+    "collection", "deploy", "labs", "inside", "complete",
+    "generation", "generated", "handling", "implementation",
+    "level", "pattern", "patterns", "purpose", "reference",
+    "request", "requests", "response", "responses", "standard",
+    "structure", "structured", "ready", "step",
+    "linkedin",
     # Hebrew common
     "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
     "איפה", "איזה", "איזו", "איך", "כיצד",
@@ -255,6 +270,18 @@ def derive_auto_tags(resources: list[dict],
         and (len(t) > 3 or " " in t)
     }
 
+    # Normalize: merge plural/singular duplicates into the shorter form
+    _MERGE_MAP: dict[str, str] = {}
+    sorted_terms = sorted(valid_terms)
+    for term in sorted_terms:
+        if term.endswith("s") and term[:-1] in valid_terms:
+            _MERGE_MAP[term] = term[:-1]
+        elif term.endswith("es") and term[:-2] in valid_terms:
+            _MERGE_MAP[term] = term[:-2]
+
+    def _normalize_tag(tag: str) -> str:
+        return _MERGE_MAP.get(tag, tag)
+
     # For each resource, rank valid terms by TF-IDF and take top-k
     result: dict[int, list[str]] = {}
     for r in resources:
@@ -272,7 +299,16 @@ def derive_auto_tags(resources: list[dict],
             scored.append((tf_idf, term))
 
         scored.sort(key=lambda x: (-x[0], x[1]))
-        result[rid] = [term for _, term in scored[:max_per_item]]
+        seen_normalized: set[str] = set()
+        tags: list[str] = []
+        for _, term in scored:
+            normed = _normalize_tag(term)
+            if normed not in seen_normalized:
+                seen_normalized.add(normed)
+                tags.append(normed)
+            if len(tags) >= max_per_item:
+                break
+        result[rid] = tags
 
     return result
 
@@ -444,6 +480,21 @@ def build_quality_report(resources: list[dict]) -> dict:
         }
     )
 
+    # Items with no topical tag (only structural tags like branch slugs)
+    structural_tag_set = {t["tag"] for t in structural}
+    branch_slugs = {
+        p.get("branch", "").lower()
+        for r in resources for p in r.get("placements", [])
+    }
+    non_topical_names = structural_tag_set | branch_slugs
+    no_topical_tag = sorted(
+        r["id"] for r in resources
+        if not any(
+            t.strip().lower() not in non_topical_names
+            for t in r.get("tags", [])
+        ) and not r.get("auto_tags")
+    )
+
     return {
         "total_resources": len(resources),
         "no_summary": no_summary,
@@ -451,6 +502,7 @@ def build_quality_report(resources: list[dict]) -> dict:
         "single_use_tags": single_use_tags,
         "high_frequency_structural_tags": structural,
         "security_branch_missing_security_tag": missing_security_tag,
+        "no_topical_tag": no_topical_tag,
     }
 
 

@@ -477,3 +477,86 @@ class TestRankingRegression:
     def test_get_resource_accepts_bare_int(self, kb_real):
         result = kb_real.get_resource(resource_id=150)
         assert "SkillSpector" in result
+
+
+# ---------------------------------------------------------------------------
+# list_tags
+# ---------------------------------------------------------------------------
+
+class TestListTags:
+    def test_returns_tags_and_kinds(self, kb_real):
+        result = kb_real.list_tags()
+        assert "Tags (" in result
+        assert "Kinds:" in result
+        assert "repo" in result.lower()
+
+    def test_min_count_filter(self, kb_real):
+        result_all = kb_real.list_tags(min_count=1)
+        result_5 = kb_real.list_tags(min_count=5)
+        count_all = result_all.count("\n- ")
+        count_5 = result_5.count("\n- ")
+        assert count_5 < count_all, "min_count=5 should return fewer tags"
+
+    def test_kind_filter(self, kb_real):
+        result = kb_real.list_tags(kind="skill")
+        assert "skill" in result.lower()
+        assert "Tags on kind" in result
+
+    def test_kind_filter_unknown(self, kb_real):
+        result = kb_real.list_tags(kind="nonexistent-xyz")
+        assert "Unknown kind" in result
+
+    def test_source_shown(self, kb_real):
+        result = kb_real.list_tags(min_count=3)
+        assert "[curated]" in result or "[auto]" in result
+
+
+# ---------------------------------------------------------------------------
+# query_by_tags
+# ---------------------------------------------------------------------------
+
+class TestQueryByTags:
+    def test_security_and_skill_includes_150_157(self, kb_real):
+        """tags=[security, skill quality] should include SkillSpector (150)."""
+        result = kb_real.query_by_tags(tags=["security", "skill quality"])
+        assert "id=150" in result, f"SkillSpector not found: {result[:200]}"
+
+    def test_security_tag_finds_items(self, kb_real):
+        result = kb_real.query_by_tags(tags=["security"])
+        assert "id=" in result
+        assert "matched tags:" in result
+
+    def test_any_mode(self, kb_real):
+        result_all = kb_real.query_by_tags(tags=["security", "rag"], mode="all")
+        result_any = kb_real.query_by_tags(tags=["security", "rag"], mode="any")
+        count_all = result_all.count("**id=")
+        count_any = result_any.count("**id=")
+        assert count_any >= count_all, "ANY should return >= ALL results"
+
+    def test_kind_filter(self, kb_real):
+        result = kb_real.query_by_tags(tags=["security"], kind="mcp-server")
+        # may return 0 results, but shouldn't error
+        assert "id=" in result or "No resources" in result
+
+    def test_unknown_tag_gives_suggestions(self, kb_real):
+        result = kb_real.query_by_tags(tags=["securiyt"])
+        assert "Unknown tag" in result or "did you mean" in result
+
+    def test_empty_tags_error(self, kb_real):
+        result = kb_real.query_by_tags(tags=[])
+        assert "Error" in result
+
+    def test_matched_tags_shown(self, kb_real):
+        result = kb_real.query_by_tags(tags=["rag"])
+        assert "matched tags:" in result
+        if "id=" in result:
+            assert "rag" in result.lower()
+
+    def test_output_format(self, kb_real):
+        """Output must use the entity-card line format."""
+        result = kb_real.query_by_tags(tags=["security"], limit=3)
+        lines = [l for l in result.split("\n") if l.startswith("- **id=")]
+        assert len(lines) > 0, "No entity-card format lines found"
+        for line in lines:
+            assert "**id=" in line
+            assert " — " in line

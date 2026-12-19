@@ -98,5 +98,6 @@
       "count": 42
     }
   ],
-  "security_branch_missing_security_tag": []
+  "security_branch_missing_security_tag": [],
+  "no_topical_tag": []
 }
