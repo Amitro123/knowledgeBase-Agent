@@ -268,6 +268,7 @@
     ],
     "auto_tags": [
       "connect",
+      "data-ingestion",
       "integration",
       "rag retrieval",
       "retrieval",
@@ -581,7 +582,6 @@
     ],
     "auto_tags": [
       "agents context",
-      "automation",
       "badge",
       "detected",
       "google",
@@ -687,7 +687,6 @@
       "course"
     ],
     "auto_tags": [
-      "automation",
       "cross",
       "database",
       "explaining",
@@ -834,8 +833,8 @@
     "auto_tags": []
   },
   {
-    "id": 26,
-    "url": "https://www.linkedin.com/posts/buzagloidan_%D7%9B%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%9E%D7%91%D7%95%D7%A1%D7%A1%D7%95%D7%AA-llm-%D7%91%D7%97%D7%99%D7%A8%D7%AA-%D7%94-stack...",
+    "id": 205,
+    "url": "https://www.linkedin.com/posts/buzagloidan_%D7%9B%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%9D-%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%9E%D7%91%D7%95%D7%A1%D7%A1%D7%95%D7%AA-llm-%D7%91%D7%97%D7%99%D7%A8%D7%AA-%D7%94-stack-activity-7416033637629927424-iYok",
     "title": "Idan Buzaglo",
     "summary": "בחירת Tech Stack לאפליקציות מבוססות LLM כהחלטה אסטרטגית וטכנולוגית",
     "category": "other",
@@ -851,7 +850,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-12-19",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -871,7 +870,7 @@
     "category": "other",
     "tags": [
       "ai-solutions-linkedin",
-      "ai agents / context"
+      "agents"
     ],
     "placements": [
       {
@@ -961,7 +960,7 @@
     "category": "other",
     "tags": [
       "rag",
-      "vector databases"
+      "vector-db"
     ],
     "placements": [
       {
@@ -983,7 +982,7 @@
       "search",
       "semantic",
       "vector",
-      "vector-db"
+      "vector databases"
     ]
   },
   {
@@ -1023,7 +1022,7 @@
     "summary": "Standalone open-source document parser (Rust) for fast local spatial text parsing with bounding boxes, without proprietary LLM features or cloud dependencies. GitHub description: A fast, helpful, and open-source document parser. Outputs Markdown, JSON, and text; README says Markdown is for feeding LLMs and RAG pipelines. Bindings for Rust, Node.js/TypeScript, Python, and WASM; CLI is lit.",
     "category": "other",
     "tags": [
-      "developer-tools",
+      "data & knowledge",
       "frameworks & tools",
       "rag",
       "tools"
@@ -1049,6 +1048,7 @@
     ],
     "auto_tags": [
       "cloud",
+      "data-ingestion",
       "dependencies",
       "json",
       "llms",
@@ -1450,6 +1450,7 @@
     "auto_tags": [
       "apis",
       "automation",
+      "data-ingestion",
       "orchestration",
       "processing"
     ]
@@ -1953,7 +1954,6 @@
       "repo"
     ],
     "auto_tags": [
-      "automation",
       "framework",
       "workflow"
     ]
@@ -2823,7 +2823,7 @@
     "category": "other",
     "tags": [
       "automation-flow",
-      "lead generation / automation"
+      "automation"
     ],
     "placements": [
       {
@@ -2840,7 +2840,6 @@
       "article"
     ],
     "auto_tags": [
-      "automation",
       "lead"
     ]
   },
@@ -3182,9 +3181,9 @@
     "summary": "Full-stack TypeScript and React framework for MCP Apps and ChatGPT apps. Type-safe tools-to-views, a local emulator with HMR, and one app that runs in Claude, ChatGPT, and other MCP UI clients.",
     "category": "other",
     "tags": [
-      "automation",
       "mcp",
-      "skills"
+      "skills",
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -3627,7 +3626,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -3644,6 +3643,7 @@
       "article"
     ],
     "auto_tags": [
+      "data-ingestion",
       "extract",
       "rag",
       "relevant"
@@ -3657,7 +3657,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4102,7 +4102,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4138,7 +4138,7 @@
     "summary": "Turn any codebase (plus docs, SQL schemas, configs, and PDFs) into a queryable knowledge graph via local deterministic AST parsing—no vector store. Ships as a /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI, with explained edges and path/query/explain tooling.",
     "category": "other",
     "tags": [
-      "developer-tools",
+      "data & knowledge",
       "skills",
       "tools"
     ],
@@ -4181,7 +4181,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4215,7 +4215,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4278,7 +4278,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4350,7 +4350,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4386,7 +4386,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4421,7 +4421,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4457,7 +4457,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4632,7 +4632,7 @@
     "category": "other",
     "tags": [
       "tools",
-      "developer-tools"
+      "data & knowledge"
     ],
     "placements": [
       {
@@ -4737,7 +4737,6 @@
     "tags": [
       "evaluation",
       "harness",
-      "skill optimization",
       "skills"
     ],
     "placements": [
@@ -4756,8 +4755,7 @@
     "date_source": "sheet",
     "notes": "~18k stars. מאמר: https://arxiv.org/abs/2605.23904 · עמוד: https://microsoft.github.io/SkillOpt/ · pip install skillopt. עובד מול chat, Codex CLI ו-Claude Code. v0.2 כולל SkillOpt-Sleep (אבולוציה לילית). רישיון MIT. Python 3.10+.",
     "kinds": [
-      "repo",
-      "skill"
+      "repo"
     ],
     "auto_tags": [
       "chat",
@@ -4856,9 +4854,9 @@
     "summary": "romiluz13's MIT-licensed workflow layer for the Pi coding agent: a Coach menu and typed workflow machine that routes work through a pinned Matt Pocock ask-matt skill.",
     "category": "other",
     "tags": [
-      "automation",
       "harness",
-      "skills"
+      "skills",
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -4913,7 +4911,6 @@
       "repo"
     ],
     "auto_tags": [
-      "automation",
       "public",
       "research",
       "workflow",
@@ -4999,7 +4996,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "automation"
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -5018,11 +5015,11 @@
       "skill"
     ],
     "auto_tags": [
+      "automation",
       "copilot",
       "copilot cli",
       "electron",
       "microsoft",
-      "pinned",
       "records",
       "steps",
       "workflow"
@@ -5106,7 +5103,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "automation"
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -5141,7 +5138,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "automation"
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -5247,7 +5244,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "automation"
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -5281,7 +5278,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "automation"
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -5353,7 +5350,7 @@
     "category": "other",
     "tags": [
       "skills",
-      "automation"
+      "workflows & apps"
     ],
     "placements": [
       {
@@ -5752,7 +5749,6 @@
       "repo"
     ],
     "auto_tags": [
-      "automation",
       "package",
       "prompts",
       "sessions",
@@ -5965,7 +5961,6 @@
     ],
     "auto_tags": [
       "agent harness",
-      "automation",
       "browser",
       "core",
       "decision",
@@ -6296,8 +6291,7 @@
     "summary": "Open-source framework for AI SRE agents that connect to existing observability tools and run production incident workflows.",
     "category": "other",
     "tags": [
-      "observability",
-      "ai sre"
+      "observability"
     ],
     "placements": [
       {
@@ -6314,7 +6308,6 @@
       "repo"
     ],
     "auto_tags": [
-      "automation",
       "cloud",
       "connect",
       "existing",
@@ -6331,8 +6324,7 @@
     "summary": "A local OpenTelemetry desktop app for traces, metrics, and logs, with a collector, DuckDB, UI, and CLI.",
     "category": "other",
     "tags": [
-      "observability",
-      "opentelemetry"
+      "observability"
     ],
     "placements": [
       {
@@ -6364,7 +6356,7 @@
     "category": "other",
     "tags": [
       "infrastructure",
-      "llm gateways"
+      "llm-infrastructure"
     ],
     "placements": [
       {
