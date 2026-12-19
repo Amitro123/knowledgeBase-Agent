@@ -46,6 +46,14 @@ def _top_ids(mod, query, n=10):
     return [r.get("id") for _, r, _ in results]
 
 
+def _top_ids_entity(mod, query, n=10):
+    """Return top-k ids using entity-first graph retrieval."""
+    resources = json.loads(mod.RESOURCES_FILE.read_text(encoding="utf-8"))
+    graph = mod._load_graph()
+    results, _, _ = mod._graph_retrieve(query, resources, graph, n)
+    return [r.get("id") for _, r, _, _ in results]
+
+
 def _top_ids_kind(mod, query, kind, n=10):
     resources = json.loads(mod.RESOURCES_FILE.read_text(encoding="utf-8"))
     resources = [r for r in resources if kind in r.get("kinds", [])]
@@ -178,3 +186,58 @@ class TestKindChecks:
                 assert forbidden not in kinds, (
                     f"id={rid}: forbidden kind '{forbidden}' found in {kinds}. {comment}"
                 )
+
+
+def _hybrid_available(mod) -> bool:
+    """Check if hybrid search (concept embeddings + model) is functional."""
+    return mod._search_mode() == "entity-hybrid"
+
+
+@pytest.mark.hybrid
+class TestHybridPositiveQueries:
+    """Entity-hybrid mode positive queries — require concept embeddings."""
+
+    def test_hybrid_positive_queries(self, kb, eval_config):
+        if not _hybrid_available(kb):
+            pytest.skip("Entity-hybrid mode not available (missing embeddings or model)")
+
+        for case in eval_config.get("hybrid_positive", []):
+            query = case["query"]
+            expected = case.get("expected_ids", [])
+            k = case.get("k", 10)
+            any_of = case.get("any_of", False)
+            comment = case.get("comment", "")
+
+            ids = _top_ids_entity(kb, query, k)
+
+            if expected:
+                if any_of:
+                    found = [eid for eid in expected if eid in ids]
+                    assert found, (
+                        f"Query '{query}': none of {expected} in top-{k} {ids}. "
+                        f"{comment}"
+                    )
+                else:
+                    missing = [eid for eid in expected if eid not in ids]
+                    assert not missing, (
+                        f"Query '{query}': expected ids {missing} not in top-{k} {ids}. "
+                        f"{comment}"
+                    )
+
+
+@pytest.mark.hybrid
+class TestHybridNegativeQueries:
+    """Entity-hybrid mode negative queries."""
+
+    def test_hybrid_negative_queries(self, kb, eval_config):
+        if not _hybrid_available(kb):
+            pytest.skip("Entity-hybrid mode not available (missing embeddings or model)")
+
+        for case in eval_config.get("hybrid_negative", []):
+            query = case["query"]
+            comment = case.get("comment", "")
+            ids = _top_ids_entity(kb, query, 10)
+            assert len(ids) == 0, (
+                f"Query '{query}': expected 0 results but got {len(ids)}: {ids}. "
+                f"{comment}"
+            )
