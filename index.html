@@ -28,6 +28,8 @@
       --c-branch:    #199e70;
       --c-topic:     #3987e5;
       --c-resource:  #d95926;
+      --c-tag:       #9b59b6;
+      --c-kind:      #e67e22;
       --sidebar-w:   240px;
       --detail-w:    320px;
       --header-h:    42px;
@@ -729,13 +731,16 @@
 
   <script>
     // ── Constants ───────────────────────────────────────────────
-    const COLORS = { branch: '#199e70', topic: '#3987e5', resource: '#d95926' };
-    const LIGHT  = { branch: '#5fd3a8', topic: '#8ab8f2', resource: '#f0a07a' };
-    const TEXT   = { branch: '#ffffff', topic: '#cfe0fa', resource: '#f3d9cb' };
+    const COLORS = { branch: '#199e70', topic: '#3987e5', resource: '#d95926', tag: '#9b59b6', kind: '#e67e22' };
+    const LIGHT  = { branch: '#5fd3a8', topic: '#8ab8f2', resource: '#f0a07a', tag: '#c39bd3', kind: '#f0b27a' };
+    const TEXT   = { branch: '#ffffff', topic: '#cfe0fa', resource: '#f3d9cb', tag: '#e8d5f5', kind: '#fde3c8' };
     const EDGE = {
       HAS_TOPIC:    { color: COLORS.branch, width: 2,   dashes: false },
       HAS_RESOURCE: { color: COLORS.topic,  width: 1.2, dashes: [5, 4] },
+      HAS_TAG:      { color: COLORS.tag,    width: 0.8, dashes: [3, 3] },
+      HAS_KIND:     { color: COLORS.kind,   width: 0.8, dashes: [3, 3] },
     };
+    const GRAPH_NODE_TYPES = new Set(['branch', 'topic', 'resource']);
     const FONT = 'Inter, system-ui, sans-serif';
     const DIM = 0.12;
     // Labels are sized in screen px: vis-network drops labels under 5px, and
@@ -792,6 +797,7 @@
     function indexGraph() {
       graph.nodes.forEach(n => nodeById.set(n.id, n));
       graph.edges.forEach(e => {
+        if (e.type === 'HAS_TAG' || e.type === 'HAS_KIND') return;
         if (!children.has(e.source)) children.set(e.source, []);
         if (!parents.has(e.target)) parents.set(e.target, []);
         children.get(e.source).push(e.target);
@@ -803,6 +809,7 @@
         viewsOf.get(did).push(vid);
       };
       graph.nodes.forEach(n => {
+        if (!GRAPH_NODE_TYPES.has(n.type)) return;
         if (n.type === 'branch') addView(n.id, n.id, n.id);
         else if (n.type === 'topic') addView(n.id, n.id, n.branch);
         else n.branches.forEach(b => addView(`${n.id}@${b}`, n.id, 'branch:' + b));
@@ -810,6 +817,7 @@
     }
 
     const ofType = t => graph.nodes.filter(n => n.type === t);
+    const ofGraphType = t => graph.nodes.filter(n => n.type === t && GRAPH_NODE_TYPES.has(n.type));
     const kids = (id, type) => (children.get(id) || []).filter(c => !type || nodeById.get(c)?.type === type);
     const branchSlug = bid => bid.slice('branch:'.length);
     const branchOfData = id => {
@@ -950,7 +958,8 @@
 
       const layout = computeLayout(area.clientWidth, area.clientHeight);
       visNodes = new vis.DataSet([...views.values()].map(v => ({ ...baseNode(v), ...(layout.get(v.vid) || { x: 0, y: 0 }) })));
-      visEdges = new vis.DataSet(graph.edges.map((e, i) => {
+      const drawableEdges = graph.edges.filter(e => e.type === 'HAS_TOPIC' || e.type === 'HAS_RESOURCE');
+      visEdges = new vis.DataSet(drawableEdges.map((e, i) => {
         const to = e.type === 'HAS_RESOURCE' ? resourceView(e.target, e.source) : e.target;
         return {
           id: i, from: e.source, to, _type: e.type,
@@ -1346,11 +1355,24 @@
           const pn = nodeById.get(p);
           return pn.type === 'topic' ? `${crumb(pn.branch)}<span class="sep">›</span>${crumb(p)}` : crumb(p);
         });
+        const rData = graph.nodes.find(x => x.id === did) || {};
+        const rTags = (graph.edges || []).filter(e => e.source === did && e.type === 'HAS_TAG')
+          .map(e => nodeById.get(e.target)).filter(Boolean);
+        const rKinds = (graph.edges || []).filter(e => e.source === did && e.type === 'HAS_KIND')
+          .map(e => nodeById.get(e.target)).filter(Boolean);
+        const tagBadges = rTags.map(t =>
+          `<span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:.68rem;margin:2px;border:1px solid ${t.source === 'auto' ? 'var(--c-tag)' : 'var(--c-topic)'};color:${t.source === 'auto' ? 'var(--c-tag)' : 'var(--c-topic)'}">${esc(t.label)}</span>`
+        ).join('');
+        const kindBadges = rKinds.map(k =>
+          `<span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:.68rem;margin:2px;background:var(--c-kind);color:#fff">${esc(k.label)}</span>`
+        ).join('');
         html = `${back}<div class="crumbs">${paths.join('<br>')}</div>
           <span class="type-badge resource">Resource</span>
           <h3>${esc(n.label)}</h3>
           ${n.summary ? `<div class="summary">${esc(n.summary)}</div>` : ''}
           ${n.notes ? `<div class="notes">${esc(n.notes)}</div>` : ''}
+          ${kindBadges ? `<div style="margin:6px 0"><b style="font-size:.68rem;color:var(--text-dim)">Kind:</b> ${kindBadges}</div>` : ''}
+          ${tagBadges ? `<div style="margin:6px 0"><b style="font-size:.68rem;color:var(--text-dim)">Tags:</b> ${tagBadges}</div>` : ''}
           ${n.url ? `<div class="actions"><a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">Open link ↗</a></div>` : ''}
           <dl class="meta-grid">
             ${paths.length > 1 ? `<dt>Branches</dt><dd>${paths.length}</dd>` : ''}

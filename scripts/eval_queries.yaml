@@ -1,0 +1,98 @@
+# eval_queries.yaml — Golden queries for relevance regression testing.
+#
+# Each entry is either a "positive" query (expected resource ids must appear
+# in the top-k results) or a "negative" query (must return 0 results).
+#
+# To add a case:
+#   positive:  Add query, expected_ids (at least one), and k (top-k to check).
+#   negative:  Add query and set expected_ids to [].
+#
+# Run:  python -m pytest scripts/test_eval_queries.py -v
+
+positive:
+  - query: "ontology"
+    expected_ids: [83, 87, 88]
+    k: 10
+    comment: "Ontology-related resources must surface via auto-tags"
+
+  - query: "skill security"
+    expected_ids: [150, 157]
+    k: 10
+    comment: "SkillSpector and security-audit-skill"
+
+  - query: "prompt injection"
+    expected_ids: [150]
+    k: 5
+    comment: "SkillSpector covers prompt injection scanning"
+
+  - query: "supply chain"
+    expected_ids: [150]
+    k: 5
+    comment: "SkillSpector covers supply-chain risk in skills"
+
+  - query: "supply-chain"
+    expected_ids: [150]
+    k: 5
+    comment: "Hyphenated variant must match the same resources"
+
+  - query: "RAG retrieval augmented generation"
+    expected_ids: [20]
+    k: 10
+    comment: "RAG resources must surface"
+
+  - query: "agent memory"
+    expected_ids: []
+    k: 10
+    min_results: 3
+    comment: "Must return at least 3 memory-branch items (no specific ids pinned)"
+
+  - query: "אבטחה סקילס"
+    expected_ids: [150]
+    k: 10
+    comment: "Hebrew query for security skills must find SkillSpector"
+
+  - query: "בדיקות אבטחה לסקילס"
+    expected_ids: [150]
+    k: 10
+    comment: "Hebrew: security testing for skills"
+
+  - query: "MCP server"
+    expected_ids: []
+    k: 10
+    min_results: 1
+    comment: "MCP is a major branch; must return something"
+
+  - query: "ontology"
+    expected_ids: [20]
+    k: 15
+    comment: "Bharath S. ontology post should appear within top 15"
+
+negative:
+  - query: "weather forecast"
+    comment: "Completely unrelated to AI/ML knowledge base"
+
+  - query: "xyzzy frobnicator qwplm"
+    comment: "Random gibberish must return 0 results"
+
+# ── Kind eval cases ──────────────────────────────────────────────────────────
+
+kind_checks:
+  - id: 16
+    expected_kinds: ["course", "repo"]
+    not_kinds: ["skill"]
+    comment: "Learn Harness Engineering is a course repo, not a skill"
+
+  - id: 17
+    expected_kinds: ["article"]
+    not_kinds: ["cli", "mcp-server"]
+    comment: "Karpathy LLM Wiki is an article, not a CLI or MCP server"
+
+  - id: 162
+    expected_kinds: ["repo", "skill"]
+    not_kinds: ["dataset"]
+    comment: "SkillEvaluator is a repo+skill, not a dataset despite using datasets internally"
+
+  - id: 150
+    expected_kinds: ["cli", "repo", "skill"]
+    not_kinds: []
+    comment: "SkillSpector is a CLI tool, repo, and skill scanner"

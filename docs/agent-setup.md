@@ -11,6 +11,58 @@ or recommending AI/ML tools — across all your projects, not just this repo.
 
 ---
 
+## Quick Start — One-Command Bootstrap
+
+The bootstrap script detects your environment, installs dependencies, prints
+ready-to-paste MCP configuration, and runs the self-test.
+
+**Linux / macOS:**
+
+```bash
+bash scripts/setup_mcp.sh
+```
+
+**Windows (PowerShell):**
+
+```powershell
+.\scripts\setup_mcp.ps1
+```
+
+The script:
+
+1. Checks for Python >= 3.10
+2. Prefers `uv` if installed; falls back to `python3 -m venv`
+3. If venv creation fails (missing `python3.X-venv` package), prints the
+   exact OS-specific install command
+4. Installs the pinned `scripts/requirements-mcp.txt`
+5. Prints ready-to-paste MCP config JSON (Cursor, Claude Code, Cloud Agents)
+6. Runs `mcp_server.py --self-test` to verify everything works
+
+Both scripts accept `--venv-dir PATH` to customise the venv location
+(default: `.kb-mcp-venv` in the repo root).  They are idempotent: safe to
+re-run after updates.
+
+---
+
+## Verify
+
+After setup (or at any time), run the self-test:
+
+```bash
+python scripts/mcp_server.py --self-test
+```
+
+This starts the server in-process, lists the tools, runs sample queries
+(including an auto-tag and kind-filter check), and exits 0 (pass) or 1
+(fail) with a clear summary.  It also prints the git commit and version so
+you always know which server you're running.
+
+The MCP server also exposes a `kb_info` tool that returns the git commit,
+resource count, data timestamp, tag/kind node counts, and available kinds
+so a client can verify what it's running against at any time.
+
+---
+
 ## Cursor
 
 ### 1. Install the skill (user-level, all projects)
@@ -54,34 +106,55 @@ reviewed resources. List any relevant KB entries with links in your plan.
 If nothing relevant exists, say so explicitly.
 ```
 
-### 3. Add the MCP server (optional, for richer queries)
+### 3. Add the MCP server (local Cursor)
 
-The MCP server needs `mcp==2.3.0`.  Install it in an isolated venv:
-
-```bash
-# One-time setup
-python3 -m venv ~/kb-mcp-venv
-~/kb-mcp-venv/bin/pip install -r /ABSOLUTE/PATH/TO/knowledgeBase-Agent/scripts/requirements-mcp.txt
-```
-
-Create or edit `~/.cursor/mcp.json` (note: this file is read by **local**
-Cursor only, not by Cloud Agents):
+The bootstrap script prints the config; paste it into `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "knowledgebase": {
-      "command": "/HOME/USER/kb-mcp-venv/bin/python3",
+      "command": "/ABSOLUTE/PATH/TO/.kb-mcp-venv/bin/python",
       "args": ["/ABSOLUTE/PATH/TO/knowledgeBase-Agent/scripts/mcp_server.py"]
     }
   }
 }
 ```
 
-Replace `/HOME/USER` and `/ABSOLUTE/PATH/TO` with real paths.
+Replace the paths with the absolute paths the bootstrap script printed.
 
-**Windows:** use `%USERPROFILE%\kb-mcp-venv\Scripts\python.exe` and
+**Windows:** use `%USERPROFILE%\.kb-mcp-venv\Scripts\python.exe` and
 `%USERPROFILE%\.cursor\mcp.json`.
+
+### 4. Cloud Agents MCP config
+
+For Cursor Cloud Agents, add `.cursor/mcp.json` to the repo root (the
+existing `.mcp.json` already does this for local use with `uv`):
+
+```json
+{
+  "mcpServers": {
+    "knowledgebase": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with-requirements",
+        "scripts/requirements-mcp.txt",
+        "python",
+        "scripts/mcp_server.py"
+      ]
+    }
+  }
+}
+```
+
+If your environment doesn't have `uv`, add it to `.cursor/environment.json`:
+
+```json
+{
+  "install": "pip install uv && pip install -r scripts/requirements-mcp.txt"
+}
+```
 
 ---
 
@@ -125,23 +198,17 @@ List any relevant KB entries with links in your plan. If nothing relevant
 exists, say so explicitly.
 ```
 
-### 3. Add the MCP server (optional)
+### 3. Add the MCP server
 
-Install MCP dependencies in a venv first:
-
-```bash
-python3 -m venv ~/kb-mcp-venv
-~/kb-mcp-venv/bin/pip install -r /ABSOLUTE/PATH/TO/knowledgeBase-Agent/scripts/requirements-mcp.txt
-```
-
-Then register the server (use the venv's Python):
+Run the bootstrap script first, then register the server:
 
 ```bash
 claude mcp add --scope user knowledgebase -- \
-  ~/kb-mcp-venv/bin/python3 /ABSOLUTE/PATH/TO/knowledgeBase-Agent/scripts/mcp_server.py
+  /ABSOLUTE/PATH/TO/.kb-mcp-venv/bin/python3 \
+  /ABSOLUTE/PATH/TO/knowledgeBase-Agent/scripts/mcp_server.py
 ```
 
-Replace `/ABSOLUTE/PATH/TO` with the actual path to your clone.
+Replace paths with the absolute paths the bootstrap script printed.
 
 ### 4. Install the UserPromptSubmit hook (optional)
 
@@ -205,9 +272,30 @@ curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/
   -o ~/.claude/skills/knowledge-base/SKILL.md
 ```
 
+To update the MCP server dependencies, re-run the bootstrap script:
+
+```bash
+bash scripts/setup_mcp.sh
+```
+
 The JSON data files (`resources.json`, `graph.json`) and `llms.txt` are
 updated automatically every 30 minutes by the sync workflow — no manual
 update needed.
+
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| `python3 -m venv` fails with `ensurepip is not available` | Install the venv package: `sudo apt-get install python3.X-venv` (replace X with your minor version) |
+| `uv: command not found` | Install uv: `curl -LsSf https://astral.sh/uv/install.sh \| sh` or `pip install uv` |
+| Self-test says "no resources loaded" | Ensure `data/resources.json` exists in the repo (run `git pull`) |
+| MCP server not recognised by Cursor | Check that `~/.cursor/mcp.json` has the correct absolute paths; restart Cursor |
+| Cloud Agent can't find the server | Add `.cursor/mcp.json` to the repo root with the `uv` config shown above |
+| `mcp` module not found | Re-run the bootstrap script or `pip install -r scripts/requirements-mcp.txt` |
+| `--self-test` exits 1 | Read the FAIL lines in the output; usually a missing data file or stale venv |
+| Wrong version / stale data | Run `python scripts/mcp_server.py --self-test` and check the git commit + graph date |
 
 ---
 

@@ -7,8 +7,8 @@ tools, repos, research, tutorials, or references — especially before
 recommending a tool or answering "is there a tool for X" — query the data
 files in `data/`:
 
-- `data/resources.json` — every resource (URL, title, summary, notes, branch/topic placements).
-- `data/graph.json` — the branch → topic → resource graph (same structure the site draws).
+- `data/resources.json` — every resource (URL, title, summary, notes, branch/topic placements, auto_tags, kinds).
+- `data/graph.json` — the branch → topic → resource → tag/kind graph (same structure the site draws).
 
 Public URLs (no auth needed):
 

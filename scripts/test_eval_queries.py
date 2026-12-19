@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Relevance evaluation tests driven by scripts/eval_queries.yaml.
+
+Each positive query asserts that the expected resource ids appear in the
+top-k results from _search_resources.  Negative queries must return 0
+results.  Run with:
+
+    python -m pytest scripts/test_eval_queries.py -v
+
+To add a case, edit scripts/eval_queries.yaml — see the comments in that file.
+"""
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+EVAL_FILE = REPO_ROOT / "scripts" / "eval_queries.yaml"
+
+
+@pytest.fixture(scope="module")
+def kb():
+    """Load mcp_server pointed at the real data/resources.json."""
+    spec = importlib.util.spec_from_file_location(
+        "mcp_server_eval",
+        str(Path(__file__).resolve().parent / "mcp_server.py"),
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    if not mod.RESOURCES_FILE.exists():
+        pytest.skip("data/resources.json not present")
+    return mod
+
+
+@pytest.fixture(scope="module")
+def eval_config():
+    return yaml.safe_load(EVAL_FILE.read_text(encoding="utf-8"))
+
+
+def _top_ids(mod, query, n=10):
+    resources = json.loads(mod.RESOURCES_FILE.read_text(encoding="utf-8"))
+    results = mod._search_resources(query, resources, n)
+    return [r.get("id") for _, r, _ in results]
+
+
+def _top_ids_kind(mod, query, kind, n=10):
+    resources = json.loads(mod.RESOURCES_FILE.read_text(encoding="utf-8"))
+    resources = [r for r in resources if kind in r.get("kinds", [])]
+    results = mod._search_resources(query, resources, n)
+    return [r.get("id") for _, r, _ in results]
+
+
+class TestPositiveQueries:
+    def test_positive_queries(self, kb, eval_config):
+        results_table = []
+        for case in eval_config.get("positive", []):
+            query = case["query"]
+            expected = case.get("expected_ids", [])
+            k = case.get("k", 10)
+            min_results = case.get("min_results", 0)
+            comment = case.get("comment", "")
+
+            ids = _top_ids(kb, query, k)
+
+            if expected:
+                missing = [eid for eid in expected if eid not in ids]
+                assert not missing, (
+                    f"Query '{query}': expected ids {missing} not in top-{k} {ids}. "
+                    f"{comment}"
+                )
+            if min_results:
+                assert len(ids) >= min_results, (
+                    f"Query '{query}': expected >= {min_results} results, got {len(ids)}. "
+                    f"{comment}"
+                )
+
+            results_table.append((query, ids[:5], "PASS"))
+
+        # Print summary table
+        print("\n\nEval results:")
+        print(f"{'Query':<40} {'Top-5 IDs':<30} {'Status'}")
+        print("-" * 80)
+        for query, ids, status in results_table:
+            print(f"{query:<40} {str(ids):<30} {status}")
+
+
+class TestNegativeQueries:
+    def test_negative_queries(self, kb, eval_config):
+        for case in eval_config.get("negative", []):
+            query = case["query"]
+            comment = case.get("comment", "")
+            ids = _top_ids(kb, query, 10)
+            assert len(ids) == 0, (
+                f"Query '{query}': expected 0 results but got {len(ids)}: {ids}. "
+                f"{comment}"
+            )
+
+
+class TestKindFilter:
+    """Verify kind-filtered queries return only resources of that kind."""
+
+    def test_skill_kind_filter(self, kb):
+        ids = _top_ids_kind(kb, "security", "skill", 5)
+        assert 150 in ids, f"SkillSpector (150) not in skill-filtered top 5: {ids}"
+
+    def test_repo_kind_filter(self, kb):
+        ids = _top_ids_kind(kb, "RAG", "repo", 5)
+        assert len(ids) > 0, "No repos found for RAG query"
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        for rid in ids:
+            r = next(x for x in resources if x["id"] == rid)
+            assert "repo" in r.get("kinds", []), f"id={rid} not a repo but in repo-filtered results"
+
+    def test_kind_query_kb_function(self, kb):
+        result = kb.query_kb("security", kind="skill")
+        assert "id=" in result
+        assert "kind" in result.lower() or "skill" in result.lower()
+
+    def test_kind_query_kb_no_match(self, kb):
+        result = kb.query_kb("xyzzy frobnicator", kind="paper")
+        assert "No resources" in result
+
+
+class TestMultiKindItems:
+    """Verify resources can have multiple kinds and they're all searchable."""
+
+    def test_multi_kind_exists(self, kb):
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        multi = [r for r in resources if len(r.get("kinds", [])) >= 2]
+        assert len(multi) > 10, f"Expected >10 multi-kind items, got {len(multi)}"
+
+    def test_repo_and_skill(self, kb):
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        both = [r for r in resources if "repo" in r.get("kinds", []) and "skill" in r.get("kinds", [])]
+        assert len(both) > 0, "No resources are both repo and skill"
+
+    def test_get_tag_returns_kinds(self, kb):
+        result = kb.get_tag("repo")
+        assert "Resources" in result
+        assert "id=" in result
+
+    def test_every_resource_has_kind(self, kb):
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        no_kind = [r["id"] for r in resources if not r.get("kinds")]
+        assert not no_kind, f"Resources with no kind: {no_kind}"
+
+
+class TestKindChecks:
+    """YAML-driven kind assignment checks."""
+
+    def test_kind_assignments(self, kb, eval_config):
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        by_id = {r["id"]: r for r in resources}
+
+        for case in eval_config.get("kind_checks", []):
+            rid = case["id"]
+            r = by_id.get(rid)
+            assert r is not None, f"Resource {rid} not found"
+            kinds = r.get("kinds", [])
+            comment = case.get("comment", "")
+
+            for expected in case.get("expected_kinds", []):
+                assert expected in kinds, (
+                    f"id={rid}: expected kind '{expected}' not in {kinds}. {comment}"
+                )
+            for forbidden in case.get("not_kinds", []):
+                assert forbidden not in kinds, (
+                    f"id={rid}: forbidden kind '{forbidden}' found in {kinds}. {comment}"
+                )

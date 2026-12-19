@@ -487,7 +487,7 @@ class TestMcpSmoke:
             expected = {
                 "query_kb", "get_resource", "search_tags", "get_tag",
                 "list_branches", "get_branch", "find_topic", "get_node",
-                "list_github_repos",
+                "list_github_repos", "kb_info",
             }
             assert expected == tool_names, f"Expected {expected}, got {tool_names}"
         finally:

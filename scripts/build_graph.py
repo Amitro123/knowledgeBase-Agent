@@ -228,16 +228,86 @@ def build_graph(resources: list[dict],
             n["count"] = len(res)
             n["topic_count"] = len(topics)
 
-    order = {"branch": 0, "topic": 1, "resource": 2}
+    # ── Tag nodes: curated + auto ──────────────────────────────────────────
+    curated_tag_counts: dict[str, set[str]] = {}
+    auto_tag_counts: dict[str, set[str]] = {}
+    for r in resources:
+        rid = f"resource:{r.get('id')}"
+        for t in r.get("tags", []):
+            tn = t.strip().lower()
+            if tn:
+                curated_tag_counts.setdefault(tn, set()).add(rid)
+        for t in r.get("auto_tags", []):
+            tn = t.strip().lower()
+            if tn and tn not in curated_tag_counts:
+                auto_tag_counts.setdefault(tn, set()).add(rid)
+
+    for tag, rids in sorted(curated_tag_counts.items()):
+        tid = f"tag:{slugify(tag)}"
+        if tid not in nodes:
+            nodes[tid] = {
+                "id": tid,
+                "type": "tag",
+                "label": tag,
+                "source": "curated",
+            }
+        for rid in rids:
+            add_edge(rid, tid, "HAS_TAG")
+
+    for tag, rids in sorted(auto_tag_counts.items()):
+        tid = f"tag:{slugify(tag)}"
+        if tid not in nodes:
+            nodes[tid] = {
+                "id": tid,
+                "type": "tag",
+                "label": tag,
+                "source": "auto",
+            }
+        for rid in rids:
+            add_edge(rid, tid, "HAS_TAG")
+
+    for n in nodes.values():
+        if n["type"] == "tag":
+            n["count"] = sum(
+                1 for e in edges
+                if e["target"] == n["id"] and e["type"] == "HAS_TAG"
+            )
+
+    # ── Kind nodes ──────────────────────────────────────────────────────────
+    kind_counts: dict[str, set[str]] = {}
+    for r in resources:
+        rid = f"resource:{r.get('id')}"
+        for k in r.get("kinds", []):
+            kind_counts.setdefault(k, set()).add(rid)
+
+    for kind, rids in sorted(kind_counts.items()):
+        kid = f"kind:{kind}"
+        if kid not in nodes:
+            nodes[kid] = {
+                "id": kid,
+                "type": "kind",
+                "label": kind,
+            }
+        for rid in rids:
+            add_edge(rid, kid, "HAS_KIND")
+
+    for n in nodes.values():
+        if n["type"] == "kind":
+            n["count"] = sum(
+                1 for e in edges
+                if e["target"] == n["id"] and e["type"] == "HAS_KIND"
+            )
+
+    order = {"branch": 0, "topic": 1, "resource": 2, "tag": 3, "kind": 4}
     node_list = sorted(nodes.values(),
-                       key=lambda n: (order[n["type"]], -n.get("count", 0), n["id"]))
+                       key=lambda n: (order.get(n["type"], 9), -n.get("count", 0), n["id"]))
 
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": generated_at or datetime.datetime.now(datetime.timezone.utc)
                                          .isoformat(timespec="seconds"),
-        "node_types": ["branch", "topic", "resource"],
-        "edge_types": ["HAS_TOPIC", "HAS_RESOURCE"],
+        "node_types": ["branch", "topic", "resource", "tag", "kind"],
+        "edge_types": ["HAS_TOPIC", "HAS_RESOURCE", "HAS_TAG", "HAS_KIND"],
         "nodes": node_list,
         "edges": edges,
     }
