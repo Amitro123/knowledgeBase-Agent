@@ -56,3 +56,6 @@ node_modules/
 dist/
 build/
 coverage/
+
+# uv (created when uvx builds the package from this checkout)
+uv.lock

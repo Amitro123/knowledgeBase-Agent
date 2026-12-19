@@ -592,3 +592,151 @@ class TestConceptHitScoring:
         for conf, _cid, cinfo in resolved:
             idf = max(math.log(total / max(cinfo["member_count"], 3)), 0.1)
             assert conf <= 1.5 * idf + 1e-3, (cinfo["node"]["label"], conf)
+
+
+class TestHostedMode:
+    """Data refresh, cache reset, query log and health payload (Cloud Run)."""
+
+    def _remote(self, kb, resources):
+        graph = kb.build_graph(resources)
+        files = {
+            "resources.json": json.dumps(resources).encode(),
+            "graph.json": json.dumps(graph).encode(),
+            "tag_aliases.json": b"{}",
+            "synonyms.json": b"{}",
+        }
+        return lambda url: files[url.rsplit("/", 1)[1]]
+
+    def _new_resource(self):
+        return {"id": 99, "url": "https://example.com/zeta", "title": "Zeta Observability Kit",
+                "summary": "Tracing for LLM apps", "tags": ["observability"],
+                "notes": "", "category": "tool"}
+
+    def test_refresh_swaps_files_and_resets_caches(self, kb):
+        data_dir = kb.RESOURCES_FILE.parent
+        before = kb._load_resources()
+        kb._build_concept_index(kb._load_graph(), before)  # warm the cache
+        assert kb._concept_index_cache is not None
+
+        updated = before + [self._new_resource()]
+        assert kb.refresh_data_once("https://x/data", data_dir, fetch=self._remote(kb, updated))
+        assert len(kb._load_resources()) == len(before) + 1
+        assert kb._concept_index_cache is None, "concept index must be rebuilt after a refresh"
+        assert "id=99" in kb.query_kb(query="Zeta observability")
+        # Same data again: nothing changes.
+        assert not kb.refresh_data_once("https://x/data", data_dir, fetch=self._remote(kb, updated))
+
+    def test_invalid_remote_data_keeps_last_good_files(self, kb):
+        data_dir = kb.RESOURCES_FILE.parent
+        original = kb.RESOURCES_FILE.read_bytes()
+        graph_before = kb.GRAPH_FILE.read_bytes() if kb.GRAPH_FILE.exists() else None
+        good = self._remote(kb, kb._load_resources() + [self._new_resource()])
+
+        def bad(url):
+            return b"[]" if url.endswith("resources.json") else good(url)
+
+        with pytest.raises(ValueError):
+            kb.refresh_data_once("https://x/data", data_dir, fetch=bad)
+        assert kb.RESOURCES_FILE.read_bytes() == original
+        # graph.json must not have been replaced either (all-or-nothing).
+        assert (kb.GRAPH_FILE.read_bytes() if kb.GRAPH_FILE.exists() else None) == graph_before
+
+    def test_refresher_off_when_disabled(self, kb, monkeypatch):
+        monkeypatch.setenv("KB_DATA_URL", "")
+        assert kb.start_data_refresher() is False
+        monkeypatch.delenv("KB_DATA_URL")
+        monkeypatch.setenv("KB_OFFLINE", "1")
+        assert kb.start_data_refresher() is False
+
+    def test_data_url_defaults(self, kb, monkeypatch, tmp_path):
+        for var in ("KB_DATA_URL", "KB_OFFLINE", "KB_DATA_DIR"):
+            monkeypatch.delenv(var, raising=False)
+        # Repo checkout: its data/ is the source of truth, no refresh.
+        monkeypatch.setattr(kb, "_is_repo_checkout", lambda: True)
+        assert kb.data_url() == ""
+        # Installed package: refresh from main.
+        monkeypatch.setattr(kb, "_is_repo_checkout", lambda: False)
+        assert kb.data_url() == kb.DEFAULT_DATA_URL
+        monkeypatch.setenv("KB_DATA_URL", "https://mirror/data")
+        assert kb.data_url() == "https://mirror/data"
+
+    def test_installed_mode_uses_seeded_user_cache(self, kb, monkeypatch, tmp_path):
+        for var in ("KB_DATA_DIR",):
+            monkeypatch.delenv(var, raising=False)
+        monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+        monkeypatch.setattr(kb, "_is_repo_checkout", lambda: False)
+        data_dir = kb._resolve_data_dir()
+        assert data_dir == tmp_path / "cache" / "kb-mcp" / "data"
+
+        bundled = tmp_path / "pkg" / "data"
+        bundled.mkdir(parents=True)
+        (bundled / "resources.json").write_text('[{"id": 1, "url": "u"}]')
+        monkeypatch.setattr(kb, "_HERE", tmp_path / "pkg")
+        kb._seed_data_dir(data_dir)
+        assert (data_dir / "resources.json").read_text() == '[{"id": 1, "url": "u"}]'
+        # Never overwrites data that is already there (e.g. refreshed).
+        (bundled / "resources.json").write_text("[]")
+        kb._seed_data_dir(data_dir)
+        assert (data_dir / "resources.json").read_text() == '[{"id": 1, "url": "u"}]'
+
+    def test_kb_data_dir_wins(self, kb, monkeypatch, tmp_path):
+        monkeypatch.setenv("KB_DATA_DIR", str(tmp_path / "custom"))
+        assert kb._resolve_data_dir() == tmp_path / "custom"
+
+    def test_query_log_line(self, kb, monkeypatch, capsys):
+        monkeypatch.setenv("KB_QUERY_LOG", "1")
+        kb.query_kb(query="RAG retrieval")
+        kb.query_kb(query="")
+        lines = [json.loads(l) for l in capsys.readouterr().err.splitlines() if l.startswith("{")]
+        assert lines[0]["event"] == "query_kb" and lines[0]["outcome"] == "ok"
+        assert lines[0]["results"] >= 1 and lines[0]["top_id"] == 1
+        assert lines[1]["outcome"] == "empty_query"
+
+    def test_query_log_off_by_default(self, kb, monkeypatch, capsys):
+        monkeypatch.delenv("KB_QUERY_LOG", raising=False)
+        kb.query_kb(query="RAG retrieval")
+        assert capsys.readouterr().err == ""
+
+    def test_health_payload(self, kb):
+        payload = kb.health_payload()
+        assert payload["status"] == "ok" and payload["resources"] == len(kb._load_resources())
+
+
+class TestKbCli:
+    def _cli(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "kb_cli_test", str(Path(__file__).resolve().parent / "kb_cli.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_launch_commands(self):
+        cli = self._cli()
+        assert cli.launch_command("uvx") == ["uvx", "--from", cli.GIT_SOURCE, "kb-mcp"]
+        assert cli.launch_command("tool") == ["kb-mcp"]
+
+    def test_cursor_merge_keeps_other_servers(self, tmp_path):
+        cli = self._cli()
+        path = tmp_path / "mcp.json"
+        path.write_text('{"mcpServers": {"other": {"command": "x"}}, "theme": 1}')
+        assert cli.merge_cursor_config(path, ["uvx", "a", "b"]) == "updated"
+        config = json.loads(path.read_text())
+        assert config["mcpServers"]["other"] == {"command": "x"} and config["theme"] == 1
+        assert config["mcpServers"]["knowledgebase"] == {"command": "uvx", "args": ["a", "b"]}
+        assert (tmp_path / "mcp.json.bak").exists()
+        assert cli.merge_cursor_config(path, ["uvx", "a", "b"]) == "unchanged"
+
+    def test_cursor_merge_creates_file(self, tmp_path):
+        cli = self._cli()
+        path = tmp_path / "new" / "mcp.json"
+        assert cli.merge_cursor_config(path, ["kb-mcp"]) == "updated"
+        assert json.loads(path.read_text())["mcpServers"]["knowledgebase"]["command"] == "kb-mcp"
+
+    def test_cursor_merge_refuses_invalid_json(self, tmp_path):
+        cli = self._cli()
+        path = tmp_path / "mcp.json"
+        path.write_text("{not json")
+        with pytest.raises(SystemExit):
+            cli.merge_cursor_config(path, ["kb-mcp"])
+        assert path.read_text() == "{not json"

@@ -110,7 +110,18 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 
 A read-only MCP server (`scripts/mcp_server.py`) exposes the knowledge base as tools for Claude / Cursor. Claude Code or Cursor opened in this repository picks it up from `.mcp.json` (it asks before enabling a project server).
 
-### Quick start — bootstrap script
+### Quick start — uvx, no clone
+
+```sh
+uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude   # or --client cursor
+```
+
+This fetches fresh data into `~/.cache/kb-mcp`, runs the self-test and
+registers the server. The data refreshes itself from `main`. Details:
+[`docs/agent-setup.md`](docs/agent-setup.md). For a hosted URL (web clients,
+cloud agents), see [`docs/deploy-cloud-run.md`](docs/deploy-cloud-run.md).
+
+### Development — bootstrap script
 
 ```sh
 bash scripts/setup_mcp.sh          # Linux / macOS

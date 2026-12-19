@@ -11,7 +11,57 @@ or recommending AI/ML tools — across all your projects, not just this repo.
 
 ---
 
-## Quick Start — One-Command Bootstrap
+## Quick Start — uvx, no clone (recommended)
+
+Needs only [uv](https://docs.astral.sh/uv/getting-started/installation/).
+One command fetches the latest data, runs the self-test and registers the
+server:
+
+```bash
+uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude   # Claude Code
+uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client cursor   # Cursor
+uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init                   # print the config
+```
+
+The client then launches the server with
+`uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp`.
+The data lives in `~/.cache/kb-mcp/data`. It is seeded from the snapshot in
+the package and refreshed from `main` when the server starts (at most every
+15 minutes) and while it runs, so it is never stale and there is no repo to
+`git pull`.
+
+| Command | What it does |
+|---------|--------------|
+| `kb-mcp` | run the server over stdio (what clients launch) |
+| `kb-mcp serve --http --port 8765` | run it over HTTP (`/mcp`, `/healthz`) |
+| `kb-mcp init [--client claude\|cursor] [--launch tool] [--offline]` | refresh, self-test, configure a client |
+| `kb-mcp refresh` | fetch the latest data now |
+| `kb-mcp self-test` / `kb-mcp info` | verify / show data dir, resource count, refresh status |
+
+Prefer a permanent install? `uv tool install git+https://github.com/Amitro123/knowledgeBase-Agent`,
+then `kb-mcp init --launch tool --client claude`. Upgrade with `uv tool upgrade kb-mcp`.
+With uvx, `uvx --refresh --from ...` picks up new server code. Data needs neither.
+
+Settings: `KB_OFFLINE=1` (no refresh), `KB_DATA_DIR` (other data dir),
+`KB_DATA_URL` (other source), `KB_REFRESH_SECONDS` (default 900).
+
+---
+
+## Hosted server (no install)
+
+If the server is deployed to Cloud Run (see
+[`deploy-cloud-run.md`](deploy-cloud-run.md)), connecting by URL is all an
+agent needs. The hosted data refreshes itself from `main`:
+
+```bash
+claude mcp add --transport http knowledgebase https://<service-url>/mcp
+```
+
+The clone-based setup below is for development in this repo.
+
+---
+
+## Development setup — bootstrap script (clone)
 
 The bootstrap script detects your environment, installs dependencies, prints
 ready-to-paste MCP configuration, and runs the self-test.
