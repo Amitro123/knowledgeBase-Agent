@@ -157,6 +157,38 @@ negative:
   - query: "guardrails"
     comment: "Correctly empty today; keep it empty unless a guardrails resource is added"
 
+# ── Entity-mode natural-language cases ───────────────────────────────────────
+# Run against _graph_retrieve (what query_kb uses) with NO embeddings, so they
+# guard the default/offline path.  The rare intent term (vulnerabilities,
+# sandbox, injection) must beat generic words (MCP, tool, agent, code).
+
+entity_positive:
+  - query: "is there a tool to scan MCP servers for vulnerabilities"
+    expected_ids: [150]
+    k: 2
+    comment: "SkillSpector; generic 'MCP'/'servers'/'tool' must not outrank 'vulnerabilities'"
+
+  - query: "sandbox for running untrusted agent code"
+    expected_ids: [171]
+    k: 1
+    comment: "substrate runs untrusted agents in gVisor/microVM sandboxes"
+
+  - query: "how do I protect my agent from prompt injection"
+    expected_ids: [150]
+    k: 1
+    comment: "SkillSpector scans for prompt injection"
+
+  - query: "evaluate LLM outputs"
+    expected_ids: [22]
+    k: 3
+    comment: "'evaluate' and 'evaluation' must share a stem"
+
+# Queries where the KB has no resource about the intent term.  query_kb may
+# return results, but must not label any of them `confidence: high`.
+weak_match:
+  - query: "secrets leakage in coding agents"
+    comment: "No resource covers secrets/leakage; 'coding agents' alone is not a match"
+
 # ── Kind eval cases ──────────────────────────────────────────────────────────
 
 kind_checks:

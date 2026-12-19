@@ -173,3 +173,49 @@ def test_build_resources_sheet_date_wins():
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-v"]))
+
+
+# ── Optional Tags column (filled by the capture agent / Grok) ───────────────
+
+_HDR7 = ["Date", "Link", "Name/Author", "Function/Summary", "Category",
+         "Review/Notes", "Tags"]
+
+
+def test_tags_column_topic_tags_are_canonicalised():
+    rows = [_HDR7, ["2026-01-01", "https://github.com/NVIDIA/SkillSpector", "SkillSpector",
+                    "Scanner", "Skill Security", "", "Security, AI Security / IAM, skills"]]
+    e = rows_to_entries("Security", rows)[0]
+    # alias "ai security / iam" -> canonical "security"; no duplicates
+    assert e["tags"].count("security") == 1
+    assert "skills" in e["tags"]
+    assert "ai security / iam" not in e["tags"]
+
+
+def test_tags_column_kind_tags_become_kinds_not_tags():
+    rows = [_HDR7, ["", "https://github.com/a/b", "a / b", "x", "Skill Security", "",
+                    "repo; skill; CLI; security"]]
+    e = rows_to_entries("Security", rows)[0]
+    assert e["sheet_kinds"] == ["cli", "repo", "skill"]
+    assert "repo" not in e["tags"] and "skill" not in e["tags"]
+
+
+def test_tags_column_missing_is_fine():
+    rows = [_HDR7[:6], ["", "https://x.com", "X", "x", "Guides", ""]]
+    e = rows_to_entries("RAG", rows)[0]
+    assert e["sheet_kinds"] == []
+
+
+def test_sheet_kinds_merge_and_reach_resource():
+    a = {"url": "https://a.com", "_norm": "https://a.com", "title": "A", "summary": "",
+         "category": "x", "tags": ["t"], "created": "", "notes": "", "sheet_kinds": ["repo"]}
+    b = dict(a, tags=["u"], sheet_kinds=["skill"])
+    merged = merge_entries([a, b])
+    r = build_resources(merged)[0]
+    assert r["kinds"] == ["repo", "skill"]
+
+
+def test_apply_kinds_keeps_sheet_kinds():
+    from build_auto_tags import apply_kinds
+    r = {"url": "https://example.com/post", "title": "T", "summary": "", "kinds": ["skill"]}
+    apply_kinds([r])
+    assert "skill" in r["kinds"]

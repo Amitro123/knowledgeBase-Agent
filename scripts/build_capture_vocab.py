@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Generate skills/knowledgebase-capture/references/vocabulary.md: the closed
+vocabulary the capture skill (used by Grok and Claude) tags links with.
+
+It lists the *current* tabs with their existing Categories, the canonical
+topic tags (data/tag_aliases.json) and the kind labels.  A closed vocabulary
+keeps the graph connected: two resources are linked only if they share the
+same tag string.  The workflow and column rules live in the skill's SKILL.md;
+this file is only the vocabulary, so the two never contradict each other.
+
+Run after every sync (sync_sheets.py does), or by hand:
+    python scripts/build_capture_vocab.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from build_auto_tags import KIND_LABELS, canonical_tag  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RESOURCES_FILE = REPO_ROOT / "data" / "resources.json"
+GRAPH_FILE = REPO_ROOT / "data" / "graph.json"
+TAG_ALIASES_FILE = REPO_ROOT / "data" / "tag_aliases.json"
+OUT_FILE = REPO_ROOT / "skills" / "knowledgebase-capture" / "references" / "vocabulary.md"
+
+# What each tab is for.  Tabs missing here still appear, without a purpose.
+TAB_PURPOSE = {
+    "Repos in github": "GitHub projects that fit no subject tab below",
+    "Tools": "Products, apps and tools that aren't mainly a GitHub repo",
+    "Learning": "Articles, guides, courses, books, explainers",
+    "Skills": "Agent skills: libraries, evaluation, security, workflows",
+    "Memory": "Agent memory and context management",
+    "Claude": "Claude / Claude Code specific",
+    "MCP": "MCP servers, clients, apps, setup",
+    "RAG": "Retrieval-augmented generation",
+    "Automation flow": "Workflow and browser automation, lead-gen flows",
+    "Harness": "Agent harnesses and coding-agent runtimes",
+    "Jev": "The Jev model and its ecosystem",
+    "AI Solutions-linkedin": "Solution ideas from LinkedIn posts",
+    "Security": "AI / agent security",
+    "Trends": "News and research about where the field is going",
+    "FinOps": "Cost of running AI",
+    "Observability": "Tracing, monitoring, logging for LLM apps",
+    "Infrastructure": "Hosting, serving, GPUs, deployment, gateways",
+}
+
+KIND_HELP = {
+    "repo": "a source-code repository (GitHub, GitLab)",
+    "skill": "an agent skill or skill tooling (SKILL.md, skill libraries, skill scanners)",
+    "mcp-server": "it is (or ships) an MCP server",
+    "cli": "it is used as a command-line tool",
+    "library": "a package you import (pip/npm/cargo)",
+    "paper": "a research paper (arXiv, proceedings)",
+    "course": "a course or structured curriculum",
+    "dataset": "a dataset or benchmark data",
+    "article": "a blog post, guide, docs page or social post",
+}
+
+
+def _load(path: Path) -> object:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def tabs_with_topics(resources: list[dict], graph: dict) -> list[tuple[str, list[tuple[str, int]]]]:
+    """[(tab label, [(category, count), ...most used first])], all tabs incl. empty."""
+    labels = {n["slug"]: n["label"] for n in graph.get("nodes", []) if n.get("type") == "branch"}
+    topics: dict[str, Counter] = {slug: Counter() for slug in labels}
+    for r in resources:
+        for p in r.get("placements", []) or []:
+            slug, topic = p.get("branch"), p.get("topic")
+            if slug and topic:
+                topics.setdefault(slug, Counter())[topic] += 1
+    order = sorted(labels, key=lambda s: -sum(topics[s].values()))
+    return [(labels[s], topics[s].most_common()) for s in order]
+
+
+def canonical_tag_counts(resources: list[dict], canonical: dict) -> list[tuple[str, int, list[str]]]:
+    """[(canonical tag, resources carrying it, sample aliases)], most used first."""
+    counts: Counter = Counter()
+    for r in resources:
+        seen = {canonical_tag(t) for t in (r.get("tags", []) or []) + (r.get("auto_tags", []) or [])}
+        counts.update(t for t in seen if t in canonical)
+    rows = [(tag, counts.get(tag, 0), [a for a in aliases if a != tag][:3])
+            for tag, aliases in canonical.items()]
+    return sorted(rows, key=lambda t: (-t[1], t[0]))
+
+
+def build_prompt(resources: list[dict], graph: dict, aliases: dict) -> str:
+    canonical = aliases.get("canonical", {})
+    snapshot = graph.get("generated_at", "unknown")
+
+    tab_lines = []
+    for label, topics in tabs_with_topics(resources, graph):
+        purpose = TAB_PURPOSE.get(label, "")
+        cats = ", ".join(f"{c} ({n})" for c, n in topics[:8]) or "(empty: create the first Category)"
+        tab_lines.append(f"| {label} | {purpose} | {cats} |")
+
+    tag_lines = [
+        f"| `{tag}` | {n} | {', '.join(al) if al else ''} |"
+        for tag, n, al in canonical_tag_counts(resources, canonical)
+    ]
+    kind_lines = [f"| `{k}` | {KIND_HELP.get(k, '')} |" for k in sorted(KIND_LABELS)]
+
+    return f"""<!-- Generated by scripts/build_capture_vocab.py from the KB snapshot of {snapshot}.
+     Do not edit by hand: change TAB_PURPOSE / data/tag_aliases.json and re-run. -->
+
+# Capture vocabulary
+
+The tabs, Categories and tags to use when writing a row (see SKILL.md for the
+workflow and column rules). Resources are connected in the graph **only
+through identical tags, tabs and Categories**: a tag spelled differently is a
+new, unconnected node. Use these values exactly as written.
+
+Snapshot: {snapshot}. Rows added since then are not counted.
+
+## Tabs and their Categories
+
+Prefer a subject tab. Use `Repos in github` only for a repo that fits no
+subject tab.
+
+| Tab | What goes there | Existing Categories (count) |
+|---|---|---|
+{chr(10).join(tab_lines)}
+
+## Tags column
+
+Comma-separated, lower case: **1–2 kinds** + **1–4 topic tags**.
+Example (NVIDIA / SkillSpector): `repo, cli, skill, security`.
+
+### Kinds (what it *is*, at least one)
+
+| Kind | Use when |
+|---|---|
+{chr(10).join(kind_lines)}
+
+### Topics (what it's *about*, 1–4)
+
+Write the canonical tag (first column), not an alias.
+
+| Tag | Resources | Means the same as |
+|---|---|---|
+{chr(10).join(tag_lines)}
+
+Rules:
+- Tag what the resource is **mainly** about, not every word in the README.
+  A memory library that mentions RAG once is `memory`, not `rag`.
+- Prefer fewer, accurate tags over many loose ones.
+- If no topic tag fits, you may add **one** new tag: lower case, singular,
+  hyphenated (e.g. `prompt-caching`), generic enough that other links will
+  reuse it. Add `NEW TAG: <tag> because <reason>` to the end of Review/Notes
+  so the curator can review it.
+"""
+
+
+def write_capture_vocab() -> str:
+    text = build_prompt(_load(RESOURCES_FILE), _load(GRAPH_FILE), _load(TAG_ALIASES_FILE))
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(text, encoding="utf-8")
+    return text
+
+
+if __name__ == "__main__":
+    out = write_capture_vocab()
+    print(f"Wrote {OUT_FILE.relative_to(REPO_ROOT)} ({len(out)} bytes)")

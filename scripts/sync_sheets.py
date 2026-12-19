@@ -35,9 +35,10 @@ from urllib.parse import urldefrag, urlsplit, urlunsplit
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
-from build_auto_tags import apply_auto_tags, apply_kinds
+from build_auto_tags import KIND_LABELS, apply_auto_tags, apply_kinds, canonical_tag
 from build_graph import write_graph
 from build_llms_txt import write_llms_txt
+from build_capture_vocab import write_capture_vocab
 
 # ── Config ──────────────────────────────────────────────────────────────────
 
@@ -54,6 +55,31 @@ FIRST_SEEN_FILE = REPO_ROOT / "data" / "first_seen.json"
 
 EXPECTED_HEADERS = ["Date", "Link", "Name/Author", "Function/Summary",
                     "Category", "Review/Notes"]
+# Optional 7th column, filled by the capture agent from a closed vocabulary
+# (skills/knowledgebase-capture/references/vocabulary.md).  Tabs without it keep working.
+OPTIONAL_HEADERS = ["Tags"]
+
+
+def parse_sheet_tags(cell: str) -> tuple[list[str], list[str]]:
+    """Split a Tags cell into (topic_tags, kinds).
+
+    Separators: comma or semicolon.  Kind words (repo, skill, cli, ...) become
+    kinds; everything else is mapped to its canonical tag via tag_aliases.json.
+    """
+    topics: list[str] = []
+    kinds: list[str] = []
+    for raw in re.split(r"[,;]", cell or ""):
+        t = raw.strip().lower()
+        if not t:
+            continue
+        if t in KIND_LABELS:
+            if t not in kinds:
+                kinds.append(t)
+            continue
+        t = canonical_tag(t)
+        if t not in topics:
+            topics.append(t)
+    return topics, sorted(kinds)
 
 # ── URL normalisation ───────────────────────────────────────────────────────
 
@@ -150,7 +176,7 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
 
     header = [h.strip() for h in rows[0]]
     col = {}
-    for expected in EXPECTED_HEADERS:
+    for expected in EXPECTED_HEADERS + OPTIONAL_HEADERS:
         for i, h in enumerate(header):
             if h.lower() == expected.lower():
                 col[expected] = i
@@ -179,6 +205,8 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
         tags = [tag]
         if cat_raw and cat_raw.lower() not in ("", "other", tag):
             tags.append(cat_raw.strip().lower())
+        sheet_tags, sheet_kinds = parse_sheet_tags(cell("Tags"))
+        tags += [t for t in sheet_tags if t not in tags]
 
         entries.append({
             "url": link,
@@ -190,6 +218,7 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
             "placements": [{"branch": tag, "topic": cat_raw or None}],
             "created": date_str,
             "notes": cell("Review/Notes"),
+            "sheet_kinds": sheet_kinds,
         })
     return entries
 
@@ -202,6 +231,9 @@ def merge_entries(all_entries: list[dict]) -> list[dict]:
         if norm in by_url:
             existing = by_url[norm]
             existing["tags"] = sorted(set(existing["tags"]) | set(e["tags"]))
+            existing["sheet_kinds"] = sorted(
+                set(existing.get("sheet_kinds", [])) | set(e.get("sheet_kinds", []))
+            )
             existing["placements"] = existing.get("placements", []) + [
                 p for p in e.get("placements", [])
                 if p not in existing.get("placements", [])
@@ -241,6 +273,8 @@ def build_resources(merged: list[dict], first_seen: dict[str, str] | None = None
             "added_at": e["created"] or seen,
             "date_source": "sheet" if e["created"] else "first_seen",
             "notes": e["notes"],
+            # Kinds stated in the sheet; apply_kinds() adds the URL-derived ones.
+            "kinds": sorted(e.get("sheet_kinds", [])),
         })
     return resources
 
@@ -299,6 +333,9 @@ def main() -> None:
 
     llms, llms_full = write_llms_txt(resources, graph)
     print(f"Wrote llms.txt ({len(llms)} bytes), llms-full.txt ({len(llms_full)} bytes)")
+
+    write_capture_vocab()
+    print("Wrote skills/knowledgebase-capture/references/vocabulary.md")
 
 
 if __name__ == "__main__":
