@@ -243,6 +243,8 @@ e.g. after removing tracking parameters or resolving a short link.
 - Don't delete a row because the tool died or was replaced: set Status (and
   `superseded_by`) instead.
 - Don't guess Relations: leave the cell empty unless the source states it.
+  A direct comparison with another project in the source (a comparison table
+  or section) counts as `alternative_to`; a shared topic or tag does not.
 - Don't rename tabs, columns or other people's Categories as a side effect.
   Suggest the change instead.
 - Don't edit the repository's code, workflows or data files. The sheet is the
