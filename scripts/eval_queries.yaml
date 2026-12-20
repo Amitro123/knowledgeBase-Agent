@@ -285,6 +285,16 @@ paraphrase_negative:
   - query: "best hiking trails near Denver"
   - query: "how do I file my taxes"
   - query: "football world cup schedule"
+  # Out-of-scope requests phrased like real ones, with AI words in them: the
+  # short negatives above never reached the dense threshold, these do.
+  - query: "Which AI app can help me pick a good wine for dinner?"
+  - query: "Is there an agent that books cheap flights and hotels for my vacation?"
+  - query: "Recommend a library for tracking my houseplants' watering schedule."
+  - query: "I want an AI tool that teaches my kids to play chess."
+  - query: "What's a good AI assistant for planning my garden layout?"
+  - query: "Is there a smart app that manages my personal stock portfolio?"
+  - query: "Find me an AI tool that designs knitting patterns."
+  - query: "Which agent can help me train my dog?"
 
 # ── Held-out paraphrase cases (NOT for tuning) ───────────────────────────────
 #

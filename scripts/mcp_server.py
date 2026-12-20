@@ -930,6 +930,10 @@ def _search_mode() -> str:
 # paraphrase_heldout; see scripts/benchmark_retrieval.py --sweep.
 DENSE_MIN_COS = float(os.environ.get("KB_DENSE_MIN_COS", "0.45"))
 DENSE_HIGH_COS = 0.55
+# A candidate only the dense path found (no graph or BM25 support) must clear
+# this higher bar: out-of-scope questions phrased like real requests ("an AI
+# tool that designs knitting patterns") reach 0.45-0.52 on generic resources.
+DENSE_ALONE_MIN_COS = float(os.environ.get("KB_DENSE_ALONE_MIN_COS", "0.52"))
 RRF_K = 60
 
 _dense_index_cache: object | None = None
@@ -1004,7 +1008,7 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
 
 
 def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
-                             paths, min_cos, strategy) -> list[dict]:
+                             paths, min_cos, strategy, alone_min_cos=None) -> list[dict]:
     import dense_retrieval
     depth = max(max_results, 20)
     rankings: list[list[int]] = []
@@ -1034,6 +1038,15 @@ def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
         for rank, (cos, r) in enumerate(results, 1):
             note(r["id"], r, "dense", rank, cos=round(cos, 3))
 
+    if "dense" in paths:
+        lexical = {rid for ranking in rankings[:-1] for rid in ranking}
+        alone_min = DENSE_ALONE_MIN_COS if alone_min_cos is None else alone_min_cos
+        # Only when neither graph nor BM25 found anything: the whole question
+        # then rests on cosine alone, which out-of-scope requests can pass.
+        if not lexical:
+            rankings[-1] = [rid for rid in rankings[-1]
+                            if (info[rid]["cos"] or 0) >= alone_min]
+
     ranked = dense_retrieval.rrf(rankings, RRF_K)
     if strategy == "cascade" and "graph" in paths and rankings[0]:
         top = info[rankings[0][0]]["resource"]
@@ -1047,9 +1060,12 @@ def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
             ranked = [(rid, (n - i) / n) for i, rid in enumerate(order)]
 
     fused = []
+    # Shown relative to the best result (1.0), whichever ordering produced it:
+    # raw RRF values (~0.016) read as "barely relevant" to an agent.
+    top_score = ranked[0][1] if ranked and ranked[0][1] > 0 else 1.0
     for rid, score in ranked[:max_results]:
         item = info[rid]
-        item["score"] = round(score, 4)
+        item["score"] = round(score / top_score, 4)
         fused.append(item)
     return fused
 
@@ -1656,6 +1672,7 @@ mcp = MCPServer(
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Search the knowledge base by query (keyword or natural-language question). "
         "Returns a ranked list of matching resources with relevance scores "
@@ -1829,6 +1846,7 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Retrieve the full detail of a specific resource by its numeric id. "
         "Accepts a bare number (150) or the graph-style id ('resource:150'). "
@@ -1860,6 +1878,7 @@ def get_resource(resource_id: int | str) -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Search the tag index by query keyword. Returns matching tags with their "
         "resource counts — useful for discovering what topics the knowledge "
@@ -1959,6 +1978,7 @@ def search_tags(query: str = "", max_results: int = 10,
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "List every resource carrying a specific tag (curated or auto-derived concept tag). "
         "Also accepts a kind name (repo, skill, mcp-server, cli, library, article, product, paper, course, dataset). "
@@ -2042,6 +2062,7 @@ def _build_canonical_tag_counts(g: '_Graph') -> dict[str, dict]:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "List the canonical tag vocabulary and available kinds. "
         "Tags are deduplicated: aliases like 'rag & retrieval', 'rag retrieval' "
@@ -2106,6 +2127,7 @@ def list_tags(kind: str = "", min_count: int = 2,
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Find resources matching specific tags via exact graph intersection. "
         "Accepts canonical tags or any alias (e.g. 'rag & retrieval' → 'rag'). "
@@ -2271,6 +2293,7 @@ def query_by_tags(tags: list[str], kind: str = "", mode: str = "all",
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "List the knowledge base's branches (one per Google Sheet tab) with "
         "resource and topic counts and their largest topics. Start here to "
@@ -2295,6 +2318,7 @@ def list_branches() -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Show one branch: every topic in it with its resources, plus resources "
         "filed directly under the branch. Accepts the branch slug or tab title "
@@ -2328,6 +2352,7 @@ def get_branch(branch: str) -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Find a topic by name across all branches (substring match). The same "
         "topic name can exist in several branches, e.g. 'agent framework' "
@@ -2366,6 +2391,7 @@ def find_topic(name: str) -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Return one graph node (branch, topic or resource) with all its "
         "outgoing and incoming edges and the nodes on the other end. "
@@ -2402,6 +2428,7 @@ def get_node(node_id: str) -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "List every GitHub repository in the knowledge base (owner/repo, title, "
         "and the branch › topic it is filed under). Detected from the link, so "
@@ -2452,6 +2479,7 @@ def list_github_repos(branch: str = "") -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Return the full entity card for a resource: all fields, kinds, "
         "tags (curated vs auto), branch, and related items with shared concepts. "
@@ -2491,6 +2519,7 @@ def get_entity(resource_id: int | str) -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Explore a concept (tag, kind, branch, or topic) in the knowledge base. "
         "Returns the concept's member items and adjacent concepts. "
@@ -2567,6 +2596,7 @@ def explore_concept(concept: str) -> str:
 
 
 @mcp.tool(
+    structured_output=False,
     description=(
         "Return server metadata: git commit, resource count, data timestamps, "
         "and auto-tag statistics. Use this to verify which version of the "

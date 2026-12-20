@@ -59,6 +59,7 @@ With uvx, `uvx --refresh --from ...` picks up new server code. Data needs neithe
 Settings: `KB_OFFLINE=1` (no refresh), `KB_DATA_DIR` (other data dir),
 `KB_DATA_URL` (other source), `KB_REFRESH_SECONDS` (default 900),
 `KB_RETRIEVAL=graph` (graph-only search even with the model),
+`KB_DENSE_ALONE_MIN_COS` (default 0.52; see the README),
 `KB_EMBED_CACHE` (model cache dir, default `~/.cache/kb-fastembed`).
 
 ### Claude Desktop on Windows, server in WSL
