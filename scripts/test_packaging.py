@@ -53,7 +53,8 @@ def test_data_files_the_server_reads_are_shipped():
     refreshed = set(re.search(r"_REMOTE_DATA_FILES = \(([^)]*)\)", src).group(1)
                     .replace('"', "").replace(" ", "").split(","))
     shipped = {Path(dst).name for dst in _force_include().values() if "/data/" in dst}
-    optional = {"concept_embeddings.json"}  # hybrid mode only; not bundled
+    # Embedding modes only; not bundled (the package has no fastembed).
+    optional = {"concept_embeddings.json", "resource_embeddings.json"}
     assert (read - optional) <= shipped
     assert refreshed <= shipped
 

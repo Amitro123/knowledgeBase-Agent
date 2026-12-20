@@ -90,7 +90,8 @@ jobs:
         run: python -c "import sys; sys.path.insert(0, 'scripts'); import mcp_server as m; mode = m._search_mode(); print('search_mode:', mode); sys.exit(mode != 'entity-hybrid')"
       - run: python -m pytest -q -m hybrid
         working-directory: scripts
-      # Measures, doesn't gate: BM25 vs graph vs hybrid on the golden queries.
+      # Measures, does not gate: every retrieval mode on the golden, paraphrase
+      # and held-out suites (see docs/dense-retrieval-experiment.md).
       - name: Retrieval benchmark
         run: python scripts/benchmark_retrieval.py | tee -a "$GITHUB_STEP_SUMMARY"
 

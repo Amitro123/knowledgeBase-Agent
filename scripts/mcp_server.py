@@ -93,6 +93,7 @@ RESOURCES_FILE = DATA_DIR / "resources.json"
 GRAPH_FILE = DATA_DIR / "graph.json"
 TAG_ALIASES_FILE = DATA_DIR / "tag_aliases.json"
 EMBEDDINGS_FILE = DATA_DIR / "concept_embeddings.json"
+RESOURCE_EMBEDDINGS_FILE = DATA_DIR / "resource_embeddings.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_graph import build_graph, github_repo, slugify  # noqa: E402
@@ -878,6 +879,151 @@ def _search_mode() -> str:
     return "entity"
 
 
+# ── Experimental: dense retrieval + rank fusion (KB_RETRIEVAL=fusion) ─────────
+#
+# One embedding per resource (scripts/build_resource_embeddings.py), searched
+# by cosine similarity, fused with the lexical paths by Reciprocal Rank Fusion.
+# Off by default: query_kb uses it only with KB_RETRIEVAL=fusion, and falls
+# back to graph retrieval when the model or the embeddings file is missing.
+# Dense candidates are judged by cosine alone; the lexical coverage penalty
+# and abstention rules apply only to the lexical paths.
+
+# Thresholds chosen on the tuning suites (golden + paraphrase), never on
+# paraphrase_heldout; see scripts/benchmark_retrieval.py --sweep.
+DENSE_MIN_COS = float(os.environ.get("KB_DENSE_MIN_COS", "0.45"))
+DENSE_HIGH_COS = 0.55
+RRF_K = 60
+
+_dense_index_cache: object | None = None
+_query_vec_cache: dict[str, object] = {}
+
+
+def _retrieval_mode() -> str:
+    return "fusion" if os.environ.get("KB_RETRIEVAL", "").lower() == "fusion" else "graph"
+
+
+def _dense_index():
+    """The per-resource embedding index, or None (no file, other model, no numpy)."""
+    global _dense_index_cache
+    if _dense_index_cache is None:
+        try:
+            import dense_retrieval
+        except ImportError:
+            return None
+        _dense_index_cache = dense_retrieval.load_index(
+            RESOURCE_EMBEDDINGS_FILE, EMBED_MODEL_NAME) or False
+    return _dense_index_cache or None
+
+
+def _dense_available() -> bool:
+    return (not _skip_embeddings and _dense_index() is not None
+            and _get_embed_model() is not None)
+
+
+def _embed_query(question: str):
+    vec = _query_vec_cache.get(question)
+    if vec is None:
+        vec = list(_get_embed_model().embed([question]))[0]
+        if len(_query_vec_cache) > 512:
+            _query_vec_cache.clear()
+        _query_vec_cache[question] = vec
+    return vec
+
+
+def _dense_retrieve(question: str, resources: list[dict], max_results: int = 10,
+                    min_cos: float | None = None) -> list[tuple[float, dict]]:
+    """Resources ranked by cosine similarity to the query, at or above min_cos."""
+    if not _dense_available():
+        return []
+    index = _dense_index()
+    res_by_id = {r["id"]: r for r in resources}
+    hits = index.search(_embed_query(question), len(index.ids),
+                        DENSE_MIN_COS if min_cos is None else min_cos)
+    return [(cos, res_by_id[rid]) for rid, cos in hits if rid in res_by_id][:max_results]
+
+
+def _fused_retrieve(question: str, resources: list[dict], graph: dict,
+                    max_results: int = 10, kind: str = "",
+                    paths: tuple[str, ...] = ("graph", "bm25", "dense"),
+                    min_cos: float | None = None,
+                    strategy: str = "rrf") -> list[dict]:
+    """Combine the chosen retrieval paths.
+
+    strategy "rrf": Reciprocal Rank Fusion of all paths.
+    strategy "cascade" (what KB_RETRIEVAL=fusion runs): when the top graph
+    result covers the query lexically (weighted coverage >= 0.6) the graph
+    ranking stands and dense adds only new candidates after it; otherwise RRF.
+    On the tuning suites plain RRF lost golden-set rank to dense noise on
+    queries graph already answers; the cascade kept graph's golden results
+    and the same paraphrase gain.
+
+    Each item: id, resource, score, the rank in each path that found it,
+    cosine (if dense found it), lexical fields and graph concepts."""
+    import dense_retrieval
+    global _skip_embeddings
+    depth = max(max_results, 20)
+    rankings: list[list[int]] = []
+    info: dict[int, dict] = {}
+
+    def note(rid: int, r: dict, path: str, rank: int, **extra) -> None:
+        item = info.setdefault(rid, {"id": rid, "resource": r, "ranks": {},
+                                     "cos": None, "fields": [], "concepts": []})
+        item["ranks"][path] = rank
+        for key, value in extra.items():
+            if value:
+                item[key] = value
+
+    if "graph" in paths:
+        # Concept embeddings stay out: the dense path is the semantic signal.
+        saved, _skip_embeddings = _skip_embeddings, True
+        try:
+            results, _, _ = _graph_retrieve(question, resources, graph, depth, kind)
+        finally:
+            _skip_embeddings = saved
+        rankings.append([r["id"] for _, r, _, _ in results])
+        for rank, (_, r, fields, concepts) in enumerate(results, 1):
+            note(r["id"], r, "graph", rank, fields=fields, concepts=concepts)
+    if "bm25" in paths:
+        results = _search_resources(question, resources, depth)
+        rankings.append([r["id"] for _, r, _ in results])
+        for rank, (_, r, fields) in enumerate(results, 1):
+            note(r["id"], r, "bm25", rank, fields=fields)
+    if "dense" in paths:
+        results = _dense_retrieve(question, resources, depth, min_cos)
+        rankings.append([r["id"] for _, r in results])
+        for rank, (cos, r) in enumerate(results, 1):
+            note(r["id"], r, "dense", rank, cos=round(cos, 3))
+
+    ranked = dense_retrieval.rrf(rankings, RRF_K)
+    if strategy == "cascade" and "graph" in paths and rankings[0]:
+        top = info[rankings[0][0]]["resource"]
+        terms = {w for w in _tokenize(question) if w not in _STOP}
+        weights = _query_term_weights(question, resources) if len(terms) > 1 else None
+        if weights is None or _weighted_coverage(top, weights) >= 0.6:
+            dense_only = [rid for rid in rankings[-1] if rid not in rankings[0]] \
+                if "dense" in paths else []
+            order = rankings[0] + dense_only
+            n = len(order)
+            ranked = [(rid, (n - i) / n) for i, rid in enumerate(order)]
+
+    fused = []
+    for rid, score in ranked[:max_results]:
+        item = info[rid]
+        item["score"] = round(score, 4)
+        fused.append(item)
+    return fused
+
+
+def _semantic_confidence(cos: float | None) -> str | None:
+    if cos is None:
+        return None
+    if cos >= DENSE_HIGH_COS:
+        return "high"
+    if cos >= DENSE_MIN_COS:
+        return "medium"
+    return "low"
+
+
 def _cosine_sim(a: list[float], b: list[float]) -> float:
     """Cosine similarity between two vectors."""
     import math
@@ -1324,6 +1470,8 @@ def _reset_caches() -> None:
     _concept_index_cache = None
     _concept_embed_cache = None
     _resource_words_cache.clear()
+    global _dense_index_cache
+    _dense_index_cache = None
     _SYNONYM_MAP, _STRUCTURAL_TAGS = _load_synonyms()
 
 
@@ -1556,9 +1704,19 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             )
 
     graph = _load_graph()
-    results, resolved_concepts, mode = _graph_retrieve(
-        question, resources, graph, max_results, kind,
-    )
+    semantic: dict[int, float] = {}
+    if _retrieval_mode() == "fusion" and _dense_available():
+        fused = _fused_retrieve(question, resources, graph, max_results, kind,
+                                strategy="cascade")
+        results = [(it["score"], it["resource"], it["fields"],
+                    it["concepts"] + ([f"semantic {it['cos']}"] if it["cos"] else []))
+                   for it in fused]
+        semantic = {it["id"]: it["cos"] for it in fused if it["cos"] is not None}
+        resolved_concepts, mode = [], "fusion"
+    else:
+        results, resolved_concepts, mode = _graph_retrieve(
+            question, resources, graph, max_results, kind,
+        )
 
     if not results:
         keywords = set(re.findall(r"\w+", question.lower()))
@@ -1596,6 +1754,13 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         # (rarity-weighted) terms this resource covers.  Without the absolute
         # part, the best of a bad lot was always labelled "high".
         cov = _weighted_coverage(r, term_weights)
+        if mode == "fusion":
+            # RRF scores carry rank, not relevance: judge the lexical side by
+            # coverage alone and the semantic side by cosine; the better wins.
+            lexical = "high" if cov >= 0.6 else "medium" if cov >= 0.4 else "low"
+            sem = _semantic_confidence(semantic.get(r.get("id")))
+            order = ("low", "medium", "high")
+            return max(lexical, sem or "low", key=order.index)
         if score >= top_score * 0.7 and cov >= 0.6:
             return "high"
         if score >= top_score * 0.4 and cov >= 0.4:

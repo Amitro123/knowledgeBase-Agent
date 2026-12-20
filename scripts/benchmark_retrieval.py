@@ -5,9 +5,15 @@
     python scripts/benchmark_retrieval.py --json     # machine-readable
 
 Modes:
-  bm25    keyword search only (_search_resources)
-  graph   entity-first graph retrieval, no embeddings (what query_kb runs by default)
-  hybrid  graph retrieval + concept embeddings (only when the model is in the cache)
+  bm25              keyword search only (_search_resources)
+  graph             entity-first graph retrieval, no embeddings (query_kb's default)
+  hybrid            graph retrieval + concept embeddings (the current optional mode)
+  dense             per-resource embeddings, cosine >= threshold (experimental)
+  bm25+dense        Reciprocal Rank Fusion of the two
+  graph+bm25+dense  RRF of all three
+  cascade           graph ranking when it covers the query, else RRF of all
+                    three (what KB_RETRIEVAL=fusion runs)
+Embedding modes need the model in the local cache; otherwise "unavailable".
 
 Metrics, per mode:
   Recall@5   share of expected ids found in the top 5 ("any_of" cases: 1 if any is)
@@ -45,7 +51,11 @@ ABSTAIN_SETS = ("negative", "hybrid_negative")
 SUITES = {
     "golden": (RELEVANCE_SETS, ABSTAIN_SETS),
     "paraphrase": (("paraphrase",), ("paraphrase_negative",)),
+    # Never used to choose a parameter: --sweep refuses it.
+    "heldout": (("paraphrase_heldout",), ("paraphrase_heldout_negative",)),
 }
+MODES = ("bm25", "graph", "hybrid", "dense", "bm25+dense", "graph+bm25+dense", "cascade")
+TUNING_SUITES = ("golden", "paraphrase")
 
 
 def load_cases(path: Path = HERE / "eval_queries.yaml",
@@ -66,18 +76,35 @@ def load_cases(path: Path = HERE / "eval_queries.yaml",
     return relevance, negatives
 
 
-def _retriever(m, mode: str, resources: list[dict], graph: dict):
+def _retriever(m, mode: str, resources: list[dict], graph: dict, min_cos=None):
     if mode == "bm25":
         return lambda q: [r.get("id") for _, r, _ in m._search_resources(q, resources, 10)]
-    return lambda q: [r.get("id") for _, r, _, _ in m._graph_retrieve(q, resources, graph, 10)[0]]
+    if mode in ("graph", "hybrid"):
+        return lambda q: [r.get("id") for _, r, _, _ in m._graph_retrieve(q, resources, graph, 10)[0]]
+    if mode == "dense":
+        return lambda q: [r.get("id") for _, r in m._dense_retrieve(q, resources, 10, min_cos)]
+    if mode == "cascade":
+        return lambda q: [it["id"] for it in m._fused_retrieve(
+            q, resources, graph, 10, "", ("graph", "bm25", "dense"), min_cos, "cascade")]
+    paths = tuple(mode.split("+"))
+    return lambda q: [it["id"] for it in m._fused_retrieve(q, resources, graph, 10, "", paths, min_cos)]
 
 
-def run_mode(m, mode: str, relevance: list[dict], negatives: list[str]) -> dict:
-    m._skip_embeddings = mode != "hybrid"
-    if mode == "hybrid" and m._search_mode() != "entity-hybrid":
+def _available(m, mode: str) -> bool:
+    if mode in ("bm25", "graph"):
+        return True
+    if mode == "hybrid":
+        return m._search_mode() == "entity-hybrid"
+    return m._dense_available()
+
+
+def run_mode(m, mode: str, relevance: list[dict], negatives: list[str],
+             min_cos: float | None = None) -> dict:
+    m._skip_embeddings = mode in ("bm25", "graph")
+    if not _available(m, mode):
         return {"mode": mode, "available": False}
     resources, graph = m._load_resources(), m._load_graph()
-    search = _retriever(m, mode, resources, graph)
+    search = _retriever(m, mode, resources, graph, min_cos)
     search("warm up caches")
 
     times: list[float] = []
@@ -122,10 +149,31 @@ def run_mode(m, mode: str, relevance: list[dict], negatives: list[str]) -> dict:
     }
 
 
-def benchmark(modes=("bm25", "graph", "hybrid"), suite: str = "golden") -> list[dict]:
+def benchmark(modes=MODES, suite: str = "golden",
+              min_cos: float | None = None) -> list[dict]:
     import mcp_server as m
     relevance, negatives = load_cases(suite=suite)
-    return [{"suite": suite, **run_mode(m, mode, relevance, negatives)} for mode in modes]
+    rows = [{"suite": suite, **run_mode(m, mode, relevance, negatives, min_cos)}
+            for mode in modes]
+    m._skip_embeddings = False
+    return rows
+
+
+def sweep(thresholds: list[float],
+          modes=("dense", "bm25+dense", "graph+bm25+dense", "cascade")) -> str:
+    """Dense threshold sweep on the tuning suites only (never heldout)."""
+    lines = ["| min cos | mode | golden Hit@k | golden MRR | golden Abstain | "
+             "paraphrase Hit@k | paraphrase MRR | paraphrase Abstain |",
+             "|---|---|---|---|---|---|---|---|"]
+    for t in thresholds:
+        rows = {s: {r["mode"]: r for r in benchmark(modes, s, t)} for s in TUNING_SUITES}
+        for mode in modes:
+            g, p = rows["golden"][mode], rows["paraphrase"][mode]
+            if not g.get("available"):
+                return "(embedding model or resource_embeddings.json not available)"
+            lines.append(f"| {t} | {mode} | {g['hit@k']} | {g['mrr@10']} | {g['abstain']} | "
+                         f"{p['hit@k']} | {p['mrr@10']} | {p['abstain']} |")
+    return "\n".join(lines)
 
 
 def to_markdown(rows: list[dict]) -> str:
@@ -145,7 +193,7 @@ def _suite_table(rows: list[dict], suite: str) -> str:
     ]
     for r in rows:
         if not r.get("available"):
-            lines.append(f"| {r['mode']} | (embedding model not in cache) | | | | | |")
+            lines.append(f"| {r['mode']} | (unavailable: model or embeddings not present) | | | | | |")
             continue
         lines.append(f"| {r['mode']} | {r['recall@5']} | {r['hit@k']} | {r['mrr@10']} | "
                      f"{r['abstain']} | {r['p50_ms']} | {r['p95_ms']} |")
@@ -158,11 +206,19 @@ def _suite_table(rows: list[dict], suite: str) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--modes", default="bm25,graph,hybrid")
+    parser.add_argument("--modes", default=",".join(MODES))
     parser.add_argument("--suites", default=",".join(SUITES))
+    parser.add_argument("--dense-min-cos", type=float, default=None,
+                        help="override the dense threshold (default: the server's)")
+    parser.add_argument("--sweep", default="",
+                        help="comma-separated thresholds to sweep on the tuning suites")
     args = parser.parse_args(argv)
+    if args.sweep:
+        print(sweep([float(t) for t in args.sweep.split(",")]))
+        return 0
     modes = tuple(args.modes.split(","))
-    rows = [row for s in args.suites.split(",") for row in benchmark(modes, s)]
+    rows = [row for s in args.suites.split(",")
+            for row in benchmark(modes, s, args.dense_min_cos)]
     print(json.dumps(rows, indent=2, ensure_ascii=False) if args.json else to_markdown(rows))
     return 0
 
