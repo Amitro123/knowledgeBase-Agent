@@ -96,6 +96,7 @@ Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or br
 | Tags *(optional)* | `tags` + `kinds`    | 1–3 kinds and 1–4 topic tags from the canonical vocabulary (`data/tag_aliases.json`); aliases are mapped to their canonical tag |
 | Relations *(optional)* | `relations`    | `alternative_to`, `built_on`, `integrates_with`, `superseded_by`, followed by target links (or ids) that are rows in the sheet, e.g. `superseded_by: https://github.com/org/new-lib`. Unknown targets are reported as warnings in the sync log |
 | Status *(optional)* | `status`          | Empty = active, `deprecated` or `archived`. Rows are marked instead of deleted, so agents stop recommending a dead tool but still see what replaced it |
+| Use when *(optional)* | `use_when`       | 3–5 task phrases in a searcher's wording, separated by `; ` (e.g. `retry a flaky API call; back off after errors`). Searched like the summary and shown on resource cards and in llms-full.txt; it closes the gap between how a resource describes itself and how agents ask for it |
 
 The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on every resource in that tab. Tabs without the optional columns keep syncing. The vocabulary the capture agent uses is regenerated on every sync in [`skills/knowledgebase-capture/references/vocabulary.md`](skills/knowledgebase-capture/references/vocabulary.md).
 

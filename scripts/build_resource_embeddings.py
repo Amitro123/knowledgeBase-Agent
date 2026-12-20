@@ -55,6 +55,8 @@ def resource_text(r: dict, structural: set[str]) -> str:
             if t.lower() not in structural and t.lower() not in branches]
     topics = sorted({p["topic"] for p in r.get("placements", []) or [] if p.get("topic")})
     parts = [_clean_title(r.get("title", "") or ""), r.get("summary", "") or ""]
+    if r.get("use_when"):
+        parts.append("Use when: " + "; ".join(r["use_when"]))
     if tags:
         parts.append("Tags: " + ", ".join(tags))
     if r.get("kinds"):

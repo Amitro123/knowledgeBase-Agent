@@ -62,7 +62,7 @@ EXPECTED_HEADERS = ["Date", "Link", "Name/Author", "Function/Summary",
                     "Category", "Review/Notes"]
 # Optional 7th column, filled by the capture agent from a closed vocabulary
 # (skills/knowledgebase-capture/references/vocabulary.md).  Tabs without it keep working.
-OPTIONAL_HEADERS = ["Tags", "Relations", "Status"]
+OPTIONAL_HEADERS = ["Tags", "Relations", "Status", "Use when"]
 
 # RELATION_TYPES / STATUS_VALUES live in build_graph.py (no dependencies), so
 # the capture vocabulary and the server share one definition.
@@ -210,6 +210,16 @@ def fetch_all_tabs(service) -> list[tuple[str, list[list[str]]]]:
     return result
 
 
+def parse_use_when(raw: str) -> list[str]:
+    """Split a Use when cell ("phrase; phrase; ...") into its phrases."""
+    seen: list[str] = []
+    for part in re.split(r"[;\n]", raw or ""):
+        phrase = " ".join(part.split()).strip(" .,")
+        if phrase and phrase.lower() not in {x.lower() for x in seen}:
+            seen.append(phrase)
+    return seen
+
+
 def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
     """Convert sheet rows (with header) into intermediate entry dicts."""
     if len(rows) < 2:
@@ -266,6 +276,7 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
             "notes": cell("Review/Notes"),
             "sheet_kinds": sheet_kinds,
             "sheet_relations": relations,
+            "use_when": parse_use_when(cell("Use when")),
             "status": status,
             "warnings": row_warnings,
         })
@@ -291,6 +302,10 @@ def merge_entries(all_entries: list[dict]) -> list[dict]:
             existing["sheet_relations"] = existing.get("sheet_relations", []) + [
                 rel for rel in e.get("sheet_relations", [])
                 if rel not in existing.get("sheet_relations", [])
+            ]
+            existing["use_when"] = existing.get("use_when", []) + [
+                u for u in e.get("use_when", [])
+                if u.lower() not in {x.lower() for x in existing.get("use_when", [])}
             ]
             # A URL on several tabs takes the most severe status any row gives it.
             existing["status"] = max(
@@ -358,6 +373,8 @@ def build_resources(merged: list[dict], first_seen: dict[str, str] | None = None
             # Kinds stated in the sheet; apply_kinds() adds the URL-derived ones.
             "kinds": sorted(e.get("sheet_kinds", [])),
         })
+        if e.get("use_when"):
+            resources[-1]["use_when"] = e["use_when"]
         if e.get("status", "active") != "active":
             resources[-1]["status"] = e["status"]
     resolve_relations(resources, merged, ids)

@@ -386,3 +386,29 @@ def test_every_file_the_sync_writes_is_published():
         assert not missing, f"{missing} in SYNC_FILES but not handed to the next job"
     src = (root / "scripts" / "sync_sheets.py").read_text(encoding="utf-8")
     assert "write_quality_report(resources)" in src
+
+
+# ── Use when column ────────────────────────────────────────────────────────
+
+from sync_sheets import parse_use_when  # noqa: E402
+
+
+def test_parse_use_when_splits_trims_and_dedupes():
+    assert parse_use_when("") == []
+    assert parse_use_when(" transcribe calls ;live captions.; Transcribe calls;; ") == [
+        "transcribe calls", "live captions"]
+
+
+def test_use_when_column_reaches_resources_and_merges_across_tabs():
+    hdr = HDR9 + ["Use when"]
+    a = rows_to_entries("Tools", [hdr, ["", "https://x.io", "X", "s", "Evals", "", "", "", "",
+                                        "retry a flaky API call; back off after errors"],
+                                  ["", "https://y.io", "Y", "s", "Evals", "", "", "", ""]])
+    b = rows_to_entries("RAG", [hdr, ["", "https://x.io", "X", "s", "Retrieval", "", "", "", "",
+                                      "Back off after errors; stop retrying after a limit"]])
+    res = build_resources(merge_entries(a + b), {}, today="2026-01-03", ids={})
+    x = next(r for r in res if r["url"] == "https://x.io")
+    y = next(r for r in res if r["url"] == "https://y.io")
+    assert x["use_when"] == ["retry a flaky API call", "back off after errors",
+                             "stop retrying after a limit"]
+    assert "use_when" not in y

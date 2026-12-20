@@ -65,6 +65,7 @@ Key fields:
 - `placements` — where it sits: `branch` = sheet tab slug, `topic` = Category
   text (or null).  A resource can appear on multiple branches.
 - `notes` — longer review / key facts (may be empty).
+- `use_when` — list of task phrases in a searcher's wording ("retry a flaky API call"); absent when the row has none.
 - `tags` — includes the branch slug and sometimes the category.
 
 Branches are sheet-tab slugs (lowercase, hyphens): `repos-in-github`,
@@ -136,7 +137,7 @@ character) to handle both: `"supply.chain"`, `"prompt.injection"`,
 
 ### Search by keyword (matches all fields)
 
-The search covers `title`, `summary`, `notes`, `tags[]`, and
+The search covers `title`, `summary`, `use_when[]`, `notes`, `tags[]`, and
 `placements[].branch` / `placements[].topic`.  This ensures items filed
 under a branch like "security" are found even when the word doesn't appear
 in their title or summary.

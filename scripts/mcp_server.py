@@ -239,10 +239,19 @@ _FIELD_WEIGHTS = {
     "tags": 4.0,
     "branch_topic": 4.0,
     "summary": 2.0,
+    "use_when": 2.0,
     "notes": 1.0,
     "url": 1.0,
     "category": 1.5,
 }
+
+
+def _use_when_text(r: dict) -> str:
+    """The resource's Use when phrases (searcher-style task wording) as text."""
+    uw = r.get("use_when") or []
+    if isinstance(uw, str):
+        return uw
+    return "; ".join(uw)
 
 
 def _tokenize(text: str) -> list[str]:
@@ -451,6 +460,7 @@ def _build_idf(resources: list[dict]) -> dict[str, float]:
     for r in resources:
         words = set(_tokenize(
             f"{r.get('title', '')} {r.get('summary', '')} "
+            f"{_use_when_text(r)} "
             f"{r.get('notes', '')} {' '.join(r.get('tags', []))} "
             f"{' '.join(r.get('auto_tags', []))} "
             f"{r.get('category', '')} "
@@ -588,6 +598,7 @@ def _search_resources_all(question: str,
             "tags": " ".join(content_tags),
             "branch_topic": placements_text,
             "summary": r.get("summary", ""),
+            "use_when": _use_when_text(r),
             "notes": r.get("notes", "") or "",
             "url": r.get("url", ""),
             "category": r.get("category", ""),
@@ -674,6 +685,7 @@ def _resource_words(r: dict) -> tuple[set[str], set[str]]:
         return cached[1], cached[2]
     text = " ".join([
         r.get("title", "") or "", r.get("summary", "") or "",
+        _use_when_text(r),
         r.get("notes", "") or "", r.get("category", "") or "",
         " ".join(r.get("tags", []) or []), " ".join(r.get("auto_tags", []) or []),
         " ".join(f"{p.get('branch', '')} {p.get('topic') or ''}"
@@ -1370,6 +1382,7 @@ def _format_entity_card(r: dict, matched_concepts: list[str],
         lines.append(f"concept_tags: {', '.join(auto_tags)}")
     lines.extend([
         f"summary: {r.get('summary', '')}",
+        f"use_when: {_use_when_text(r) or '—'}",
         f"notes: {r.get('notes', '') or '—'}",
         f"matched via: {', '.join(matched_concepts) if matched_concepts else '—'}",
     ])
@@ -1423,6 +1436,7 @@ def _format_resource_full(r: dict) -> str:
         lines.append(f"kinds: {', '.join(kinds)}")
     lines.extend([
         f"summary: {r.get('summary', '')}",
+        f"use_when: {_use_when_text(r) or '—'}",
         f"notes: {r.get('notes', '') or '—'}",
         f"added_at: {r.get('added_at', '')}"
         f"{' (first seen by the sync; the sheet row has no Date)' if not r.get('created') else ''}",

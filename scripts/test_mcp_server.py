@@ -839,3 +839,12 @@ class TestSnapshotConsistency:
     def test_matching_pair_passes(self, kb):
         resources = kb._load_resources()
         kb._check_same_snapshot(resources, kb.build_graph(resources))
+
+
+def test_use_when_phrases_are_searched_and_shown(kb):
+    resources = kb._load_resources()
+    resources[1]["use_when"] = ["orchestrate several workers on a shared job"]
+    hits = kb._search_resources("orchestrate workers", resources, 3)
+    assert hits and hits[0][1]["id"] == 2 and "use_when" in hits[0][2]
+    assert "use_when: orchestrate several workers" in kb._format_resource_full(resources[1])
+    assert "use_when: —" in kb._format_resource_full(resources[0])

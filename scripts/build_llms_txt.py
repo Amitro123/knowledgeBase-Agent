@@ -102,11 +102,14 @@ def _clean_text(text: str) -> str:
     return " ".join(text.split())
 
 
-def _format_resource_line(title: str, url: str, summary: str, notes: str) -> str:
+def _format_resource_line(title: str, url: str, summary: str, notes: str,
+                          use_when: str = "") -> str:
     """Format a single resource entry for llms-full.txt."""
     parts = [f"- {title} — {url}"]
     if summary:
         parts.append(f" — {summary}")
+    if use_when:
+        parts.append(f" | Use when: {use_when}")
     if notes:
         parts.append(f" | Notes: {notes}")
     return "".join(parts)
@@ -147,7 +150,8 @@ def build_llms_full_txt(resources: list[dict], graph: dict) -> str:
         url = r.get("url", "")
         summary = _clean_text(r.get("summary", "") or "")
         notes = _clean_text(r.get("notes", "") or "")
-        lines.append(_format_resource_line(title, url, summary, notes))
+        use_when = _clean_text("; ".join(r.get("use_when") or []))
+        lines.append(_format_resource_line(title, url, summary, notes, use_when))
 
     for branch in branches:
         bid = branch["id"]
