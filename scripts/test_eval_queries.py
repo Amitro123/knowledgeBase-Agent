@@ -267,38 +267,40 @@ class TestEntityRegressionGuard:
             )
 
 
-def _hybrid_available(mod) -> bool:
-    """Check if hybrid search (concept embeddings + model) is functional."""
-    return mod._search_mode() == "entity-hybrid"
-
-
-def _require_hybrid(mod) -> None:
-    """Skip when hybrid mode isn't set up locally; fail in the CI job that
-    sets KB_REQUIRE_HYBRID=1, so a missing model can't pass as green."""
-    if _hybrid_available(mod):
+def _require_cascade(mod) -> None:
+    """Skip when the cascade (dense path) isn't set up locally; fail in the CI
+    job that sets KB_REQUIRE_EMBEDDINGS=1, so a missing model can't pass as green."""
+    if mod._search_mode() == "cascade":
         return
-    reason = "Entity-hybrid mode not available (missing embeddings or model)"
-    if os.environ.get("KB_REQUIRE_HYBRID") == "1":
-        pytest.fail(f"{reason}; KB_REQUIRE_HYBRID=1 requires it. "
+    reason = "Cascade search not available (missing resource embeddings or model)"
+    if os.environ.get("KB_REQUIRE_EMBEDDINGS") == "1":
+        pytest.fail(f"{reason}; KB_REQUIRE_EMBEDDINGS=1 requires it. "
                     "Run `python scripts/mcp_server.py --download-embed-model` first.")
     pytest.skip(reason)
 
 
-@pytest.mark.hybrid
-class TestHybridPositiveQueries:
-    """Entity-hybrid mode positive queries — require concept embeddings."""
+def _top_ids_cascade(mod, query, n=10):
+    """Top-k ids from query_kb's default search (cascade)."""
+    resources = json.loads(mod.RESOURCES_FILE.read_text(encoding="utf-8"))
+    fused = mod._fused_retrieve(query, resources, mod._load_graph(), n, strategy="cascade")
+    return [it["id"] for it in fused]
 
-    def test_hybrid_positive_queries(self, kb, eval_config):
-        _require_hybrid(kb)
 
-        for case in eval_config.get("hybrid_positive", []):
+@pytest.mark.embeddings
+class TestCascadePositiveQueries:
+    """Positive queries against query_kb's default cascade search."""
+
+    def test_cascade_positive_queries(self, kb, eval_config):
+        _require_cascade(kb)
+
+        for case in eval_config.get("cascade_positive", []):
             query = case["query"]
             expected = case.get("expected_ids", [])
             k = case.get("k", 10)
             any_of = case.get("any_of", False)
             comment = case.get("comment", "")
 
-            ids = _top_ids_entity(kb, query, k)
+            ids = _top_ids_cascade(kb, query, k)
 
             if expected:
                 if any_of:
@@ -315,17 +317,17 @@ class TestHybridPositiveQueries:
                     )
 
 
-@pytest.mark.hybrid
-class TestHybridNegativeQueries:
-    """Entity-hybrid mode negative queries."""
+@pytest.mark.embeddings
+class TestCascadeNegativeQueries:
+    """Negative queries against the cascade: the dense path must abstain too."""
 
-    def test_hybrid_negative_queries(self, kb, eval_config):
-        _require_hybrid(kb)
+    def test_cascade_negative_queries(self, kb, eval_config):
+        _require_cascade(kb)
 
-        for case in eval_config.get("hybrid_negative", []):
+        for case in eval_config.get("cascade_negative", []):
             query = case["query"]
             comment = case.get("comment", "")
-            ids = _top_ids_entity(kb, query, 10)
+            ids = _top_ids_cascade(kb, query, 10)
             assert len(ids) == 0, (
                 f"Query '{query}': expected 0 results but got {len(ids)}: {ids}. "
                 f"{comment}"
@@ -364,7 +366,7 @@ class TestEntityNaturalLanguage:
 
 
 class TestSearchModeHonesty:
-    """search_mode must say 'entity-hybrid' only when the model really loads."""
+    """search_mode must say 'cascade' only when the model really loads."""
 
     def test_mode_is_entity_when_model_unavailable(self, kb, monkeypatch):
         monkeypatch.setattr(kb, "_get_embed_model", lambda: None)

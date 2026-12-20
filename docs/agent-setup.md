@@ -23,6 +23,19 @@ uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --cl
 uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init                   # print the config
 ```
 
+**Recommended: cascade search.** It also finds resources when the agent's
+wording differs from the KB's.  Run `init` through the `embeddings` extra
+with `--with-embeddings`.  It downloads the embedding model once (~220 MB,
+from huggingface.co) and registers the server with the extra:
+
+```bash
+uvx --from "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent" \
+    kb-mcp init --client claude --with-embeddings
+```
+
+Without it, the server runs graph-only search (`search_mode: entity`), which
+needs no model.  `kb-mcp info` and the self-test show the active mode.
+
 The client then launches the server with
 `uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp`.
 The data lives in `~/.cache/kb-mcp/data`. It is seeded from the snapshot in
@@ -34,16 +47,19 @@ the package and refreshed from `main` when the server starts (at most every
 |---------|--------------|
 | `kb-mcp` | run the server over stdio (what clients launch) |
 | `kb-mcp serve --http --port 8765` | run it over HTTP (`/mcp`, `/healthz`) |
-| `kb-mcp init [--client claude\|cursor] [--launch tool] [--offline]` | refresh, self-test, configure a client |
-| `kb-mcp refresh` | fetch the latest data now |
+| `kb-mcp init [--client claude\|cursor] [--launch tool] [--offline] [--with-embeddings]` | refresh, (download the model,) self-test, configure a client |
+| `kb-mcp refresh` | fetch the latest data now (including `resource_embeddings.json`) |
+| `kb-mcp download-model` | download the embedding model (needs the `embeddings` extra) |
 | `kb-mcp self-test` / `kb-mcp info` | verify / show data dir, resource count, refresh status |
 
-Prefer a permanent install? `uv tool install git+https://github.com/Amitro123/knowledgeBase-Agent`,
-then `kb-mcp init --launch tool --client claude`. Upgrade with `uv tool upgrade kb-mcp`.
+Prefer a permanent install? `uv tool install "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent"`,
+then `kb-mcp init --launch tool --client claude --with-embeddings`. Upgrade with `uv tool upgrade kb-mcp`.
 With uvx, `uvx --refresh --from ...` picks up new server code. Data needs neither.
 
 Settings: `KB_OFFLINE=1` (no refresh), `KB_DATA_DIR` (other data dir),
-`KB_DATA_URL` (other source), `KB_REFRESH_SECONDS` (default 900).
+`KB_DATA_URL` (other source), `KB_REFRESH_SECONDS` (default 900),
+`KB_RETRIEVAL=graph` (graph-only search even with the model),
+`KB_EMBED_CACHE` (model cache dir, default `~/.cache/kb-fastembed`).
 
 ---
 
@@ -92,20 +108,20 @@ Both scripts accept `--venv-dir PATH` to customise the venv location
 (default: `.kb-mcp-venv` in the repo root).  They are idempotent: safe to
 re-run after updates.
 
-### Optional: entity-hybrid mode with multilingual concept embeddings
+### Recommended: cascade search (embedding model)
 
-Pass `--with-embeddings` to also install `fastembed` and `numpy`, enabling
-entity-hybrid mode where concept resolution uses multilingual embeddings
-in addition to keyword/synonym matching:
+Pass `--with-embeddings` to also install `fastembed` and `numpy` and download
+the embedding model.  This turns on cascade search: graph and BM25 plus
+dense retrieval over per-resource embeddings, which finds resources when the
+query's wording differs from the KB's.
 
 ```bash
 bash scripts/setup_mcp.sh --with-embeddings
 ```
 
-Without `--with-embeddings`, the server uses entity-first graph retrieval
-with keyword + synonym concept matching, which works fully offline with no
-extra dependencies.  The self-test and `kb_info` tool report
-`search_mode: entity-hybrid|entity`.
+Without `--with-embeddings`, the server uses graph retrieval only (keyword +
+synonym concept matching), offline and with no extra dependencies.  The
+self-test and `kb_info` report `search_mode: cascade|entity`.
 
 ---
 

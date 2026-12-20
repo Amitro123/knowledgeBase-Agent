@@ -100,8 +100,8 @@ jobs:
           retention-days: 3
 
   # Search quality on the synced data, before it is published.  No secrets,
-  # read-only token.  Also rebuilds the optional concept embeddings, whose
-  # unpinned dependencies stay out of the job that holds the secret.
+  # read-only token.  Also rebuilds the resource embeddings (cascade search),
+  # whose unpinned dependencies stay out of the job that holds the secret.
   eval:
     needs: sync
     if: ${{ needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' }}
@@ -147,20 +147,15 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
-      - name: Rebuild concept embeddings (optional)
+      # The dense half of query_kb's cascade search.  Only resources whose text
+      # changed are re-embedded.  If the build fails, the old file is published
+      # and resources added since then are found by the lexical paths only.
+      - name: Rebuild resource embeddings
         if: ${{ !cancelled() }}
         run: |
           pip install -r scripts/requirements-embeddings.txt && \
-          python scripts/build_embeddings.py || \
-          echo "::warning::Skipping concept embeddings build (fastembed or the model not available)"
-
-      # Experimental dense retrieval (KB_RETRIEVAL=fusion).  Only resources
-      # whose text changed are re-embedded.
-      - name: Rebuild resource embeddings (optional)
-        if: ${{ !cancelled() }}
-        run: |
           python scripts/build_resource_embeddings.py || \
-          echo "::warning::Skipping resource embeddings build (fastembed or the model not available)"
+          echo "::warning::Resource embeddings not rebuilt (fastembed or the model not available)"
 
       - name: Hand the files to the publish job
         if: ${{ !cancelled() }}
@@ -173,7 +168,6 @@ jobs:
             data/first_seen.json
             data/resource_ids.json
             data/quality_report.json
-            data/concept_embeddings.json
             data/resource_embeddings.json
             llms.txt
             llms-full.txt
@@ -216,10 +210,10 @@ jobs:
           # this ran (a merge), put the same snapshot on top of the new main.
           # Generator code changes trigger their own run, queued behind this one.
           for attempt in 1 2 3; do
-            for f in $SYNC_FILES data/concept_embeddings.json data/resource_embeddings.json; do
+            for f in $SYNC_FILES data/resource_embeddings.json; do
               [ -f "$SRC/$f" ] && cp "$SRC/$f" "$f"
             done
-            git add $SYNC_FILES data/concept_embeddings.json data/resource_embeddings.json
+            git add $SYNC_FILES data/resource_embeddings.json
             if git diff --cached --quiet; then
               echo "Nothing to publish."
               exit 0

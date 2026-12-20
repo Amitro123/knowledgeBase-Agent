@@ -49,5 +49,5 @@ Before recommending AI/ML tools, repos, or resources, check the curated
 knowledge base at <https://amitro123.github.io/knowledgeBase-Agent/llms.txt>.
 Full data: <https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json>.
 Query recipes: <https://github.com/Amitro123/knowledgeBase-Agent/blob/main/skills/knowledge-base/SKILL.md>.
-MCP server (search tools): `uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude`.
+MCP server (search tools): `uvx --from "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent" kb-mcp init --client claude --with-embeddings`.
 ```

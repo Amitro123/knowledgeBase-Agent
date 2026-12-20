@@ -1,8 +1,8 @@
-"""Tests for the experimental dense retrieval path (KB_RETRIEVAL=fusion).
+"""Tests for the dense retrieval path and the cascade (query_kb's default search).
 
 Unit tests use small fake vectors, so they run without the embedding model.
-The tests at the bottom need the real model (the pytest-hybrid CI job) and
-guard the "no regression" condition of the experiment.
+The tests at the bottom need the real model (the pytest-embeddings CI job) and
+guard the condition the cascade was adopted on: no regression against graph.
 """
 
 import importlib.util
@@ -106,24 +106,23 @@ def test_dense_candidates_skip_lexical_abstention(kb, fake_dense, monkeypatch):
     # dense path must still answer it.
     q = "automatically zzqx a flaky network call"
     assert 74 not in [r["id"] for _, r, _ in kb._search_resources(q, kb._load_resources())]
-    monkeypatch.setenv("KB_RETRIEVAL", "fusion")
+    monkeypatch.delenv("KB_RETRIEVAL", raising=False)
     out = kb.query_kb(q, max_results=3)
-    assert "search_mode: fusion" in out and "id=74" in out
+    assert "search_mode: cascade" in out and "id=74" in out
     assert "semantic 1.0" in out and "confidence: high" in out
 
 
-def test_default_mode_ignores_dense(kb, fake_dense, monkeypatch):
-    monkeypatch.delenv("KB_RETRIEVAL", raising=False)
-    monkeypatch.setattr(kb, "_load_concept_embeddings", lambda: None)  # fake model can't embed
+def test_kb_retrieval_graph_turns_dense_off(kb, fake_dense, monkeypatch):
+    monkeypatch.setenv("KB_RETRIEVAL", "graph")
     out = kb.query_kb("automatically zzqx a flaky network call", max_results=3)
-    assert "search_mode: fusion" not in out
+    assert "search_mode: cascade" not in out and "id=74" not in out
 
 
-def test_fusion_falls_back_to_graph_without_the_model(kb, monkeypatch):
-    monkeypatch.setenv("KB_RETRIEVAL", "fusion")
+def test_cascade_falls_back_to_graph_without_the_model(kb, monkeypatch):
+    monkeypatch.delenv("KB_RETRIEVAL", raising=False)
     monkeypatch.setattr(kb, "_get_embed_model", lambda: None)
     out = kb.query_kb("agent memory", max_results=3)
-    assert "search_mode: entity" in out and "fusion" not in out
+    assert "search_mode: entity" in out and "cascade" not in out
 
 
 def test_cascade_keeps_graph_order_when_graph_covers_the_query(kb, fake_dense):
@@ -147,13 +146,13 @@ def _cases(name):
 @pytest.fixture()
 def real_dense(kb):
     if not kb._dense_available():
-        if os.environ.get("KB_REQUIRE_HYBRID"):
-            pytest.fail("KB_REQUIRE_HYBRID is set but the dense path is unavailable")
+        if os.environ.get("KB_REQUIRE_EMBEDDINGS"):
+            pytest.fail("KB_REQUIRE_EMBEDDINGS is set but the dense path is unavailable")
         pytest.skip("embedding model or resource_embeddings.json not available")
     return kb
 
 
-@pytest.mark.hybrid
+@pytest.mark.embeddings
 def test_cascade_matches_graph_on_golden_and_abstains(real_dense):
     import benchmark_retrieval as b
     rows = {r["mode"]: r for r in b.benchmark(("graph", "cascade"), "golden")}

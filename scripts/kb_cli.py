@@ -6,12 +6,17 @@
     kb-mcp init                 fetch fresh data, self-test, print client config
     kb-mcp init --client claude register the server with Claude Code (user scope)
     kb-mcp init --client cursor add it to ~/.cursor/mcp.json
+    kb-mcp init --with-embeddings  also download the embedding model (cascade search;
+                                run through the embeddings extra, below)
     kb-mcp refresh              fetch the latest data from main now
+    kb-mcp download-model       download the embedding model
     kb-mcp self-test            run the server's self-test
     kb-mcp info                 data dir, resource count, refresh status (JSON)
 
 Run without installing:
     uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init
+    uvx --from "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent" \
+        kb-mcp init --with-embeddings
 """
 
 from __future__ import annotations
@@ -29,11 +34,31 @@ GIT_SOURCE = "git+https://github.com/Amitro123/knowledgeBase-Agent"
 SERVER_NAME = "knowledgebase"
 
 
-def launch_command(launch: str) -> list[str]:
-    """The command an MCP client runs to start the server."""
-    if launch == "tool":  # after `uv tool install <GIT_SOURCE>`
+def launch_command(launch: str, embeddings: bool = False) -> list[str]:
+    """The command an MCP client runs to start the server.
+
+    With embeddings, uvx installs the `embeddings` extra (fastembed), so the
+    server runs cascade search instead of graph-only search."""
+    if launch == "tool":  # after `uv tool install <GIT_SOURCE>` (add [embeddings] there)
         return ["kb-mcp"]
-    return ["uvx", "--from", GIT_SOURCE, "kb-mcp"]
+    source = f"kb-mcp[embeddings] @ {GIT_SOURCE}" if embeddings else GIT_SOURCE
+    return ["uvx", "--from", source, "kb-mcp"]
+
+
+def cmd_download_model(_args=None) -> int:
+    m = _server()
+    try:
+        import fastembed  # noqa: F401
+    except ImportError:
+        print("fastembed is not installed. Run through the embeddings extra:\n"
+              f'  uvx --from "kb-mcp[embeddings] @ {GIT_SOURCE}" kb-mcp download-model')
+        return 1
+    print(f"Downloading {m.EMBED_MODEL_NAME} to {m.EMBED_CACHE_DIR} (one time, ~220 MB) ...")
+    if not m.download_embed_model():
+        return 1
+    m._embed_available = None  # let the server look again
+    print(f"Done. search_mode: {m._search_mode()}")
+    return 0
 
 
 def _server():
@@ -94,12 +119,15 @@ def cmd_init(args) -> int:
     print(f"Data dir : {m.DATA_DIR}")
     if not args.offline:
         cmd_refresh()
+    if args.with_embeddings and cmd_download_model() != 0:
+        print("\nModel download failed; not configuring a client.")
+        return 1
     print()
     if not m._self_test():
         print("\nSelf-test failed; not configuring a client.")
         return 1
 
-    command = launch_command(args.launch)
+    command = launch_command(args.launch, args.with_embeddings)
     claude_cmd = ["claude", "mcp", "add", "--scope", "user", SERVER_NAME, "--", *command]
     print()
     if args.client == "claude":
@@ -144,8 +172,13 @@ def main(argv: list[str] | None = None) -> int:
     p_init.add_argument("--launch", choices=["uvx", "tool"], default="uvx",
                         help="uvx (default, nothing to install) or tool (after `uv tool install`)")
     p_init.add_argument("--offline", action="store_true", help="skip the data refresh")
+    p_init.add_argument("--with-embeddings", action="store_true",
+                        help="download the embedding model and register the server with "
+                             "fastembed, for cascade search (run init through the "
+                             "embeddings extra)")
 
     sub.add_parser("refresh", help="fetch the latest data now")
+    sub.add_parser("download-model", help="download the embedding model (cascade search)")
     sub.add_parser("self-test", help="run the self-test")
     sub.add_parser("info", help="data dir, resource count, refresh status")
 
@@ -161,6 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     return {
         "init": cmd_init,
         "refresh": cmd_refresh,
+        "download-model": cmd_download_model,
         "self-test": cmd_self_test,
         "info": cmd_info,
     }[args.command](args)

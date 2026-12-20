@@ -46,16 +46,6 @@ positive:
     min_results: 3
     comment: "Must return at least 3 memory-branch items (no specific ids pinned)"
 
-  - query: "אבטחה סקילס"
-    expected_ids: [150]
-    k: 10
-    comment: "Hebrew query for security skills must find SkillSpector"
-
-  - query: "בדיקות אבטחה לסקילס"
-    expected_ids: [150]
-    k: 10
-    comment: "Hebrew: security testing for skills"
-
   - query: "MCP server"
     expected_ids: []
     k: 10
@@ -84,12 +74,6 @@ positive:
     any_of: true
     k: 5
     comment: "Stemming: secure -> security; any security-tagged resource in top 5"
-
-  - query: "אבטחת סוכנים"
-    expected_ids: [150, 168, 169, 170, 171, 172, 173]
-    any_of: true
-    k: 5
-    comment: "Hebrew construct form אבטחת must map to security"
 
   - query: "sandbox for running untrusted agent code"
     expected_ids: [171]
@@ -137,12 +121,6 @@ positive:
     expected_ids: [196]
     k: 5
     comment: "respan-gateway is an LLM gateway"
-
-  - query: "זיכרון סוכנים"
-    expected_ids: [182, 186]
-    any_of: true
-    k: 3
-    comment: "Hebrew 'agent memory' — 182 or 186 must be in top 3"
 
   - query: "guardrails"
     expected_ids: [174]
@@ -215,49 +193,20 @@ kind_checks:
     not_kinds: []
     comment: "SkillSpector is a CLI tool, repo, and skill scanner"
 
-# ── Hybrid-mode eval cases ───────────────────────────────────────────────────
-# These require the embedding model and data/concept_embeddings.json.
-# Skipped in BM25-only mode (default CI path).
-# Run:  python -m pytest scripts/test_eval_queries.py -v -m hybrid
-#       (requires: pip install -r scripts/requirements-embeddings.txt)
+# ── Cascade-mode eval cases (query_kb's default search) ─────────────────────
+# These require the embedding model and data/resource_embeddings.json, and run
+# against query_kb's cascade search.  Skipped when the model isn't cached
+# (the plain pytest CI job); the pytest-embeddings job requires them.
+# Run:  python -m pytest scripts -v -m embeddings
+#       (requires: bash scripts/setup_mcp.sh --with-embeddings)
 
-hybrid_positive:
+cascade_positive:
   - query: "scan MCP servers for vulnerabilities"
     expected_ids: [150]
     k: 2
     comment: "SkillSpector must be top-2 in entity mode (concept + BM25 fusion)"
 
-  - query: "אבטחת סוכנים"
-    expected_ids: [150, 168, 169, 170, 171, 172, 173]
-    any_of: true
-    k: 3
-    comment: "Hebrew 'agent security' — security items in top 3 via concept graph"
-
-  - query: "שליפת מידע בינה מלאכותית"
-    expected_ids: [28, 29, 30, 31, 20, 21]
-    any_of: true
-    k: 10
-    comment: "Hebrew 'AI information retrieval' — RAG/retrieval resources via שליפה→retrieval synonym"
-
-  - query: "זיכרון סוכנים"
-    expected_ids: [182, 186, 187, 185, 188]
-    any_of: true
-    k: 5
-    comment: "Hebrew 'agent memory' — memory branch resources"
-
-  - query: "הערכת מודלים"
-    expected_ids: [148, 15, 109, 41]
-    any_of: true
-    k: 5
-    comment: "Hebrew 'model evaluation' — evaluation resources"
-
-  - query: "כלי סקיל"
-    expected_ids: [150, 149, 148, 162, 151]
-    any_of: true
-    k: 5
-    comment: "Hebrew 'skill tools' — skills branch resources"
-
-hybrid_negative:
+cascade_negative:
   - query: "weather forecast"
     comment: "Must return 0 results in entity mode"
 
@@ -269,9 +218,9 @@ hybrid_negative:
 #
 # How an agent asks when it doesn't know the KB's vocabulary: the query avoids
 # the target resources' own words (no "vector", "tracing", "boosting"...).
-# This is what concept embeddings (hybrid) are supposed to add over keyword and
-# graph retrieval.  benchmark_retrieval.py reports this suite separately; the
-# tests do not assert it.  Move a case to hybrid_positive once hybrid answers
+# This is what the dense path of the cascade adds over keyword and graph
+# retrieval.  benchmark_retrieval.py reports this suite separately; the tests
+# do not assert it.  Move a case to cascade_positive once the cascade answers
 # it reliably, to keep it answered.
 
 paraphrase:
@@ -342,7 +291,8 @@ paraphrase_negative:
 # Written before the dense-retrieval thresholds and fusion weights were chosen,
 # and never used to pick them: tune on `paraphrase` and the golden sets, then
 # read this suite once.  Adding a case here is fine; adjusting a parameter
-# because of a result here turns it into a tuning set.  English and Hebrew.
+# because of a result here turns it into a tuning set.  English only (Hebrew cases were dropped
+# on request; the KB serves agents, which query in English).
 
 paraphrase_heldout:
   - query: "keep tabs on what my team spends on AI tools"
@@ -375,46 +325,8 @@ paraphrase_heldout:
   - query: "clean up leftover junk files coding tools leave on my Mac"
     expected_ids: [181]
     k: 5
-  - query: "איך מריצים מודל שפה גדול מהר על שרת משלי"
-    expected_ids: [50, 60]
-    any_of: true
-    k: 5
-  - query: "כלי שממיר קבצי וורד ו-PDF לטקסט"
-    expected_ids: [36, 32, 45]
-    any_of: true
-    k: 5
-  - query: "ספרייה שמנסה שוב קריאה שנכשלה"
-    expected_ids: [74]
-    k: 5
-  - query: "זיהוי תקיפות של בוטים על הרשת שלי"
-    expected_ids: [173]
-    k: 5
-  - query: "תמלול הקלטות שיחה לטקסט"
-    expected_ids: [110]
-    k: 5
-  - query: "בניית מצגת אוטומטית מתיאור קצר"
-    expected_ids: [112, 126]
-    any_of: true
-    k: 5
-  - query: "השוואה בין מודלים שהופכים משפטים לווקטורים"
-    expected_ids: [114]
-    k: 5
-  - query: "לבודד קוד שסוכן כתב כדי שלא יזיק לשרת"
-    expected_ids: [171, 172, 170]
-    any_of: true
-    k: 5
-  - query: "מפה ויזואלית של מבנה הקוד בפרויקט"
-    expected_ids: [128, 146, 138, 132]
-    any_of: true
-    k: 5
-  - query: "חישוב מסלולי נסיעה מנתוני מפות פתוחים"
-    expected_ids: [145]
-    k: 5
 
 paraphrase_heldout_negative:
   - query: "how to repot a cactus"
   - query: "cheap flights to Lisbon"
   - query: "symptoms of the common cold"
-  - query: "מתכון לעוגת שוקולד"
-  - query: "תחזית מזג אוויר לתל אביב"
-  - query: "שעות פתיחה של סניף הדואר"

@@ -14,11 +14,14 @@ It does not include guaranteed support or a commercial-use license.
 One command, nothing to clone (needs [uv](https://docs.astral.sh/uv/)):
 
 ```sh
-uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude   # or --client cursor
+uvx --from "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent" \
+    kb-mcp init --client claude --with-embeddings   # or --client cursor
 ```
 
-This fetches the latest data, runs a self-test and registers the read-only
-MCP server with Claude Code or Cursor. The data refreshes itself from `main`.
+This fetches the latest data, downloads the embedding model once (~220 MB),
+runs a self-test and registers the read-only MCP server with Claude Code or
+Cursor.  Search then also matches queries worded differently from the KB
+(cascade search).  The data refreshes itself from `main`.
 Agents that can't run MCP can read [`llms.txt`](https://amitro123.github.io/knowledgeBase-Agent/llms.txt)
 or [`resources.json`](https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json)
 (see [AI-Agent Access](#ai-agent-access-without-mcp)).
@@ -109,7 +112,7 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 │   ├── first_seen.json            ← Auto-managed: first sync date per URL
 │   ├── tag_aliases.json           ← Canonical tag vocabulary: aliases, topic signals
 │   ├── synonyms.json              ← Query synonyms for search
-│   └── concept_embeddings.json    ← Optional: multilingual concept embeddings
+│   └── resource_embeddings.json   ← Auto-managed: one embedding per resource (cascade search)
 ├── scripts/
 │   ├── sync_sheets.py             ← Sync script (Sheet → JSON)
 │   ├── build_graph.py             ← resources.json → graph.json (relation and status types live here)
@@ -119,7 +122,9 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 │   ├── mcp_server.py              ← Read-only MCP server
 │   ├── kb_cli.py                  ← `kb-mcp` command: serve, init, refresh, self-test, info
 │   ├── eval_queries.yaml          ← Search-quality evals (run after every sync)
-│   ├── build_embeddings.py        ← Precompute multilingual concept embeddings
+│   ├── build_resource_embeddings.py ← Per-resource embeddings (run by the sync)
+│   ├── dense_retrieval.py         ← In-memory cosine search + rank fusion
+│   ├── benchmark_retrieval.py     ← Compares the retrieval modes (golden / paraphrase / held-out)
 │   ├── check_link.py              ← Pre-flight link check for the capture skill
 │   ├── setup_mcp.sh / .ps1        ← Development bootstrap (clone + venv)
 │   ├── requirements-*.txt         ← Pinned dependencies (sync uses the hashed lock)
@@ -152,8 +157,12 @@ A read-only MCP server (`scripts/mcp_server.py`) exposes the knowledge base as t
 ### Quick start — uvx, no clone
 
 ```sh
-uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude   # or --client cursor
+uvx --from "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent" \
+    kb-mcp init --client claude --with-embeddings   # or --client cursor
 ```
+
+No model (graph-only search, nothing extra to download):
+`uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init --client claude`.
 
 `init` fetches fresh data into `~/.cache/kb-mcp`, runs the self-test and
 registers the server (without `--client`, it prints the config to paste).
@@ -165,10 +174,12 @@ New server code: `uvx --refresh --from ...`.
 |---|---|
 | `kb-mcp` | run the server over stdio (what clients launch) |
 | `kb-mcp serve --http --port 8765` | run it over HTTP (`/mcp`, `/healthz`) |
-| `kb-mcp init [--client claude\|cursor] [--launch tool] [--offline]` | refresh, self-test, configure a client |
-| `kb-mcp refresh` / `self-test` / `info` | fetch data now / verify / show data dir and refresh status |
+| `kb-mcp init [--client claude\|cursor] [--launch tool] [--offline] [--with-embeddings]` | refresh, (download the model,) self-test, configure a client |
+| `kb-mcp download-model` | download the embedding model (needs the `embeddings` extra) |
+| `kb-mcp refresh` / `self-test` / `info` | fetch data now / verify / show data dir, search mode and refresh status |
 
-Settings: `KB_OFFLINE=1`, `KB_DATA_DIR`, `KB_DATA_URL`, `KB_REFRESH_SECONDS`.
+Settings: `KB_OFFLINE=1`, `KB_DATA_DIR`, `KB_DATA_URL`, `KB_REFRESH_SECONDS`,
+`KB_RETRIEVAL=graph` (graph-only), `KB_EMBED_CACHE` (model dir).
 Details: [`docs/agent-setup.md`](docs/agent-setup.md).
 
 ### Hosted — Cloud Run
@@ -233,24 +244,46 @@ concept IDF and curated-edge preference.  BM25 keyword search is used as a
 secondary signal.  This means the server understands WHAT an entity is from
 its tags, kinds and graph context, not just keyword overlap.
 
-Optionally, concept-level multilingual embeddings enhance concept resolution
-for queries that don't match any concept by keyword/synonym alone.  The
-embedding model (`paraphrase-multilingual-MiniLM-L12-v2`, ONNX, ~220 MB) is
-installed via `--with-embeddings`; without it the server falls back to
-keyword/synonym concept matching, which works offline with no extra deps.
+### Cascade search (default, with the embedding model)
+
+Agents often ask in their own words ("turn recorded phone calls into text"),
+not the KB's ("transcription").  For those, `query_kb` adds **dense
+retrieval**: one embedding per resource (title, summary, curated tags, kinds,
+topic) in `data/resource_embeddings.json`, searched in memory by cosine
+similarity (no vector database).  The cascade combines it with the lexical
+paths:
+
+- When graph retrieval covers the query lexically, its ranking stands, and
+  dense candidates are added after it.
+- Otherwise graph, BM25 and dense are combined by Reciprocal Rank Fusion.
+- Dense candidates are judged by cosine only (≥ 0.45 to appear, ≥ 0.55 for
+  `high` confidence).  The lexical abstention rules don't apply to them.
+
+On queries worded without the KB's vocabulary this moved held-out Hit@k from
+0.4 to 0.6 (MRR 0.28 → 0.6).  Golden relevance and abstention were unchanged.
+Method and numbers: [`docs/dense-retrieval-experiment.md`](docs/dense-retrieval-experiment.md);
+re-run with `python scripts/benchmark_retrieval.py`.
+
+What it needs:
+- **The model** (`paraphrase-multilingual-MiniLM-L12-v2`, ONNX, ~220 MB),
+  downloaded once at setup into `~/.cache/kb-fastembed` (override with
+  `KB_EMBED_CACHE`).  Setup needs access to huggingface.co.
+- **`fastembed` + `numpy`**, installed by `--with-embeddings`.
 
 ```sh
-bash scripts/setup_mcp.sh --with-embeddings   # install + enable entity-hybrid
-python scripts/build_embeddings.py             # regenerate after graph changes
+bash scripts/setup_mcp.sh --with-embeddings          # repo checkout
+uvx --from "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent" \
+    kb-mcp init --client claude --with-embeddings    # installed (uvx)
 ```
 
-The `kb_info` tool and `--self-test` report the active mode:
-`search_mode: entity` (keyword/synonym only) or `entity-hybrid` (+ embeddings).
+Without the model the server runs graph retrieval only, offline and with no
+extra dependencies.  `KB_RETRIEVAL=graph` forces graph-only search.  The
+server never downloads at query time.  `kb_info` and `--self-test` report the
+active mode: `search_mode: cascade` or `entity` (graph only).
 
-The model is downloaded once, at setup, into `~/.cache/kb-fastembed`
-(override with `KB_EMBED_CACHE`); setup needs access to huggingface.co.
-The server itself never downloads: if the model is not in the cache it runs
-in `entity` mode and says so, instead of stalling the first query on retries.
+`data/resource_embeddings.json` is rebuilt by the sync after the eval.  Only
+resources whose text changed are re-embedded.  To rebuild by hand, run
+`python scripts/build_resource_embeddings.py`.
 
 Result `confidence` is absolute, not just relative to the top hit: `high`
 needs the result to cover at least 60% of the query's terms weighted by

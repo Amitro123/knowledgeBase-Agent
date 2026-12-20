@@ -62,13 +62,14 @@ jobs:
             exit 1
           }
 
-  # Entity-hybrid search (concept embeddings + the multilingual model). The
-  # server never downloads the model itself, so it is fetched here (cached), and
-  # KB_REQUIRE_HYBRID=1 makes the tests fail rather than skip if it can't load.
-  pytest-hybrid:
+  # Cascade search (query_kb's default: graph + BM25 + resource embeddings).
+  # The server never downloads the model itself, so it is fetched here (cached),
+  # and KB_REQUIRE_EMBEDDINGS=1 makes the tests fail rather than skip if it
+  # can't load.
+  pytest-embeddings:
     runs-on: ubuntu-latest
     env:
-      KB_REQUIRE_HYBRID: "1"
+      KB_REQUIRE_EMBEDDINGS: "1"
       KB_EMBED_CACHE: ${{ github.workspace }}/.kb-fastembed
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -86,9 +87,9 @@ jobs:
           key: kb-fastembed-${{ hashFiles('scripts/requirements-embeddings.txt') }}-paraphrase-multilingual-MiniLM-L12-v2
       - name: Download the embedding model (no-op when cached)
         run: python scripts/mcp_server.py --download-embed-model
-      - name: Hybrid mode is really active
-        run: python -c "import sys; sys.path.insert(0, 'scripts'); import mcp_server as m; mode = m._search_mode(); print('search_mode:', mode); sys.exit(mode != 'entity-hybrid')"
-      - run: python -m pytest -q -m hybrid
+      - name: Cascade search is really active
+        run: python -c "import sys; sys.path.insert(0, 'scripts'); import mcp_server as m; mode = m._search_mode(); print('search_mode:', mode); sys.exit(mode != 'cascade')"
+      - run: python -m pytest -q -m embeddings
         working-directory: scripts
       # Measures, does not gate: every retrieval mode on the golden, paraphrase
       # and held-out suites (see docs/dense-retrieval-experiment.md).

@@ -1,8 +1,11 @@
-# Experiment: resource-level dense retrieval
+# Resource-level dense retrieval (cascade search)
 
-Status: **experimental, off by default.** Turn on with `KB_RETRIEVAL=fusion`
-(repo checkout with the embedding model in the cache).  Without the model or
-`data/resource_embeddings.json`, the server falls back to graph retrieval.
+Status: **adopted, query_kb's default** whenever the embedding model is
+installed (`search_mode: cascade`).  Without the model or
+`data/resource_embeddings.json`, or with `KB_RETRIEVAL=graph`, the server runs
+graph retrieval only (`search_mode: entity`).  The concept-embedding "hybrid"
+mode it replaced has been removed.  This page records how the change was
+evaluated.
 
 ## What it is
 
@@ -20,7 +23,7 @@ Status: **experimental, off by default.** Turn on with `KB_RETRIEVAL=fusion`
   - Confidence for a dense candidate comes from its cosine (≥ 0.55 high,
     ≥ 0.45 medium).  The label shown is the better of the lexical and the
     semantic one.
-- Strategy `cascade`, the one `KB_RETRIEVAL=fusion` runs:
+- Strategy `cascade`, what query_kb runs:
   - If the top graph result covers the query lexically, graph's ranking
     stands and dense appends new candidates after it.
   - Otherwise the paths are combined with RRF.
@@ -30,9 +33,12 @@ Status: **experimental, off by default.** Turn on with `KB_RETRIEVAL=fusion`
 - **Tuning data:** `golden` (the existing eval cases) and `paraphrase` (15
   queries plus 4 negatives).  Every parameter was chosen on these two sets:
   the dense threshold, the strategy and the confidence cut-offs.
-- **Held-out data:** `paraphrase_heldout`, 10 English and 10 Hebrew queries
-  plus 6 negatives.  It was committed on its own, before any threshold
-  existed, and read once after the parameters were frozen.
+- **Held-out data:** `paraphrase_heldout`, written as 10 English and 10
+  Hebrew queries plus 6 negatives.  It was committed on its own, before any
+  threshold existed, and read once after the parameters were frozen.  The
+  Hebrew cases were later removed from every eval set on request, since the
+  KB serves agents, which query in English.  The current suite is 10 English
+  queries and 3 negatives.
 - **Reproduce:** `python scripts/benchmark_retrieval.py` (all modes and
   suites), or `--sweep 0.3,0.35,0.4,0.45,0.5` for the tuning sweep.
 
@@ -49,7 +55,7 @@ Tuning findings:
   - At 0.35, the gain doubles but gibberish returns results.
   - The default is 0.45, the only point with no regression.
 
-## Results (local run, frozen parameters: cascade, threshold 0.45)
+## Results at adoption (CI, frozen parameters: cascade, threshold 0.45)
 
 | suite | graph Hit@k | cascade Hit@k | graph MRR | cascade MRR | abstain (both) |
 |---|---|---|---|---|---|
@@ -58,23 +64,27 @@ Tuning findings:
 | **held-out (20 + 6 neg)** | **0.2** | **0.5** | **0.138** | **0.45** | **1.0** |
 
 - **Held-out by language:** English 4/10 → 6/10, Hebrew 0/10 → 4/10.
+- **After the Hebrew cases were removed** (English only, local run):
+  - Golden: Hit@k 1.0 → 1.0, MRR 0.864 → 0.864.
+  - Held-out: Hit@k 0.4 → 0.6, MRR 0.275 → 0.6.
+  - Abstention 1.0 everywhere.
 - **Dense alone is not enough:** golden Hit@k 0.46.  The value is in
   combining it with the lexical paths.
 - **The current `hybrid` mode** (concept embeddings) adds nothing on any
   suite: held-out 0.2, the same as graph.  It also drops `ontology` from the
   golden set.
-- **Latency:** cascade's p95 was about 2.4× graph's in this run (it runs both
-  lexical paths and dense).  The dense part itself takes about 40 ms.  Most
-  of the extra time is duplicated lexical work and can be reduced.
+- **Latency:** cascade's p95 was about 1.7× graph's in CI at first.  The
+  dense part takes 4–40 ms; the rest was duplicated lexical work.  A
+  per-query memo now computes BM25 and the term weights once per query, and
+  cascade latency is at graph's level.
 
-## Recommendation
+## Decision
 
-1. **Promote the cascade to the default** once the CI benchmark confirms these
-   numbers.  It meets the bar: held-out Hit@k is 0.2 → 0.5, golden relevance
-   is unchanged, and abstention is unchanged.  Before or with that, remove
-   the duplicated lexical work so latency stays close to graph's.
-2. **Remove concept embeddings** (`concept_embeddings.json`,
-   `build_embeddings.py`, the concept part of `_resolve_concepts`).  They
-   cost a model dependency and a 1.7 MB file and showed no measurable value.
-   If the cascade is promoted, the model dependency stays, for resource
-   embeddings only.  If it is not, remove the embedding dependency entirely.
+1. **The cascade is the default.**  It met the bar: a held-out paraphrase gain
+   with no regression in golden relevance or abstention.  The duplicated
+   lexical work was removed with it.
+2. **Concept embeddings were removed** (`concept_embeddings.json`,
+   `build_embeddings.py`, the embedding branch of `_resolve_concepts`).  They
+   showed no measurable value on any suite.  The model dependency stays, for
+   resource embeddings only, and is optional: without it, search is
+   graph-only.

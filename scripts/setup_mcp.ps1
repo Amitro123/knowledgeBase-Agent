@@ -111,7 +111,14 @@ if ($WithEmbeddings) {
     } else {
         & (Join-Path $VenvDir "Scripts\pip.exe") install -q -r $EmbReqFile
     }
-    Write-Ok "Embedding dependencies installed (entity-hybrid mode enabled)"
+    Write-Ok "Embedding dependencies installed"
+    Write-Info "Downloading embedding model (one-time, needs huggingface.co) ..."
+    & $Python $McpServer --download-embed-model
+    if ($LASTEXITCODE -eq 0) {
+        Write-Ok "Embedding model cached (cascade search enabled)"
+    } else {
+        Write-Host "  ! Model download failed; the server will run graph-only (entity) search."
+    }
 }
 
 # ── Print MCP config ─────────────────────────────────────────────────────────

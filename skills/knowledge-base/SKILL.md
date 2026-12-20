@@ -247,9 +247,13 @@ New tools:
 - `get_entity(id)` — full entity card with all fields, kinds, tags, related items.
 - `explore_concept(concept)` — concept node with member items and adjacent concepts.
 
-The server works fully offline without embeddings (`search_mode: entity`).
-With `fastembed` installed, `search_mode: entity-hybrid` adds multilingual
-concept embeddings for broader concept resolution.
+With the embedding model installed, `query_kb` runs **cascade** search
+(`search_mode: cascade`).  It also finds resources for queries worded
+differently from the KB ("turn recorded phone calls into text" →
+transcription APIs).  Results found that way show `matched via: semantic
+<cosine>`.  Without the model it runs graph retrieval only
+(`search_mode: entity`), fully offline.  Phrase queries naturally either
+way; in graph-only mode, KB terms (tag names, tool categories) match best.
 
 ## Guidance
 
