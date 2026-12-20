@@ -24,6 +24,12 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "understand how embeddings are indexed and searched",
+      "choose a store for nearest-neighbor lookup",
+      "learn approximate search algorithms like HNSW",
+      "see why keyword search misses meaning"
+    ],
     "auto_tags": [
       "article",
       "daily",
@@ -60,6 +66,12 @@
       "course",
       "repo"
     ],
+    "use_when": [
+      "follow a structured course on grounding answers in my documents",
+      "learn hybrid and keyword retrieval techniques",
+      "try quantization tricks to shrink an index",
+      "watch video lessons with coding samples"
+    ],
     "auto_tags": [
       "application",
       "augmented",
@@ -95,6 +107,12 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "let a model decide when to look things up",
+      "route questions between search and direct answers",
+      "add grading or validation steps to a retrieval pipeline",
+      "pick a store for a prototype versus production"
     ],
     "auto_tags": [
       "agentic",
@@ -133,6 +151,12 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "keep conversation history across turns",
+      "remember user preferences between chats",
+      "manage what goes into the prompt window",
+      "share state between several agents"
+    ],
     "auto_tags": [
       "agents context",
       "explaining",
@@ -164,6 +188,12 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "let a model call functions in my code",
+      "define schemas for actions an assistant can take",
+      "debug a model picking the wrong function",
+      "build a research assistant that uses external APIs"
     ],
     "auto_tags": [
       "agents context",
@@ -198,6 +228,12 @@
     "kinds": [
       "article",
       "mcp-server"
+    ],
+    "use_when": [
+      "design a system where several agents cooperate",
+      "route requests to the right specialist agent",
+      "discover and register agents centrally",
+      "plan governance and state storage for agent systems"
     ],
     "auto_tags": [
       "agent architecture",
@@ -235,6 +271,12 @@
       "article",
       "cli"
     ],
+    "use_when": [
+      "pick command-line utilities for a home server",
+      "manage containers from the shell",
+      "find terminal multiplexers and file managers",
+      "compare shell tools for sysadmin work"
+    ],
     "auto_tags": [
       "article",
       "automation",
@@ -268,6 +310,11 @@
     "notes": "",
     "kinds": [
       "course"
+    ],
+    "use_when": [
+      "learn how to find B2B prospects",
+      "get outreach templates for sales",
+      "improve prospecting skills with coaching"
     ],
     "auto_tags": [
       "content",
@@ -303,6 +350,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "scrape a page and write results into a spreadsheet automatically",
+      "look up rows in a sheet from another app",
+      "set up a no-code integration between web scraping and tables"
+    ],
     "auto_tags": [
       "connect",
       "google",
@@ -335,6 +387,11 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "understand how a chatbot turns text into tokens",
+      "learn what happens inside a transformer before an answer appears",
+      "explain next-token prediction to someone"
     ],
     "auto_tags": [
       "architecture",
@@ -372,6 +429,11 @@
       "article",
       "course"
     ],
+    "use_when": [
+      "build a voice assistant that answers phone calls",
+      "learn real-time audio pipelines",
+      "connect speech recognition and speech synthesis to telephony"
+    ],
     "auto_tags": [
       "audio",
       "covering",
@@ -407,6 +469,11 @@
     "kinds": [
       "article",
       "library"
+    ],
+    "use_when": [
+      "fine-tune a model on a small GPU",
+      "cut memory use during training",
+      "run LoRA or QLoRA training faster"
     ],
     "auto_tags": [
       "documentation",
@@ -445,6 +512,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "store agent memories with low latency",
+      "combine semantic vectors and relationships in one backend",
+      "speed up recall for chatbots"
+    ],
     "auto_tags": [
       "agents context",
       "backend",
@@ -479,6 +551,11 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "process thousands of documents with a model without losing progress",
+      "recover from timeouts in long jobs",
+      "split work across parallel workers and retry failures"
     ],
     "auto_tags": [
       "architecture",
@@ -523,6 +600,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "train open models with reinforcement learning inside coding agents",
+      "understand why the same model acts differently in different agents",
+      "see how tokens flow during agent rollouts"
+    ],
     "auto_tags": [
       "across",
       "agent harness",
@@ -566,6 +648,11 @@
       "course",
       "repo"
     ],
+    "use_when": [
+      "learn how to design the environment around a coding agent",
+      "set up instructions, state and verification for agents",
+      "practice with projects that improve agent reliability"
+    ],
     "auto_tags": [
       "coding agent",
       "designing",
@@ -608,6 +695,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "have an LLM maintain a personal wiki from my notes",
+      "build a second brain that updates itself",
+      "organize research into interlinked markdown pages"
+    ],
     "auto_tags": [
       "index",
       "operations",
@@ -643,6 +735,11 @@
     "notes": "~4k★, MIT per README badge (no LICENSE detected by GitHub API), Python; uses OpenAI, Anthropic, Google and open-source models",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "find example projects to learn building agents",
+      "copy a working retrieval pipeline",
+      "practice OCR or multimodal apps with code"
     ],
     "auto_tags": [
       "agents agent",
@@ -683,6 +780,11 @@
       "course",
       "dataset"
     ],
+    "use_when": [
+      "build my own benchmark for a coding agent",
+      "check agent changes against hidden tests",
+      "turn production failures into regression tests"
+    ],
     "auto_tags": [
       "benchmarks",
       "custom",
@@ -718,6 +820,11 @@
     "notes": "LinkedIn post, Oct 20, 2026. Takeaways: vector search finds similar info, property graphs (e.g. Neo4j) find connected info, ontologies define what it means; ontologies add inference and validation (RDF facts, OWL rules, SHACL checks); hard part is ongoing business ownership, not tech. Cites ontology work at Grundfos.",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "add formal meaning and rules to retrieved data",
+      "validate graph data with constraints",
+      "understand RDF, OWL and SHACL for retrieval"
     ],
     "auto_tags": [
       "graph",
@@ -755,6 +862,11 @@
     "kinds": [
       "article",
       "course"
+    ],
+    "use_when": [
+      "learn the basics of grounding LLM answers in documents",
+      "understand chunking and reranking",
+      "follow a beginner implementation of retrieval"
     ],
     "auto_tags": [
       "daily",
@@ -794,6 +906,12 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "choose how to score model outputs",
+      "design an LLM judge",
+      "measure retrieval and agent quality",
+      "set up offline and online evals"
+    ],
     "auto_tags": [
       "application",
       "article",
@@ -830,6 +948,11 @@
     "notes": "Takeaways: (1) graph answers corpus-wide questions (e.g. all tasks assigned to a person) that top-k vector search misses; (2) entity resolution merges name variants via embedding similarity (max_distance 0.30) plus LLM confirmation; (3) incremental: LLM extraction is memoized per meeting section, so edits re-extract only changed parts. Uses CocoIndex 1.1.0 Neo4j API; code: github.com/cocoindex-io/cocoindex/tree/main/examples/meeting_notes_graph_neo4j. Published 2025-12-08, updated 2026-11-05.",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "extract people and tasks from meeting notes",
+      "keep a graph database updated when notes change",
+      "build a graph from markdown files"
     ],
     "auto_tags": [
       "extract",
@@ -868,6 +991,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "give agents governed business definitions",
+      "share enterprise context across tools",
+      "let agents read and enrich a semantic layer"
+    ],
     "auto_tags": [
       "business context",
       "catalog",
@@ -903,6 +1031,11 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "measure how much AI-generated code survives over time",
+      "question vendor usage dashboards",
+      "pick metrics for coding assistant adoption"
     ],
     "auto_tags": [
       "claude codex",
@@ -940,6 +1073,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "decide which technologies to use for an LLM app",
+      "weigh architecture choices strategically",
+      "compare options before building an AI product"
+    ],
     "auto_tags": [
       "application",
       "architecture",
@@ -974,6 +1112,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "give agents context across many repositories",
+      "scan an organization's codebases for shared knowledge",
+      "find dependencies between projects"
+    ],
     "auto_tags": [
       "agents context",
       "cross",
@@ -1004,6 +1147,11 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "build a retrieval pipeline from scratch locally",
+      "index documents and search them by similarity",
+      "learn how retrieval and generation fit together"
     ],
     "auto_tags": [
       "augmented",
@@ -1040,6 +1188,11 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "see each step of a retrieval pipeline visually",
+      "compare simple, agentic and hypothetical-question retrieval",
+      "explain retrieval strategies to product managers"
+    ],
     "auto_tags": [
       "product",
       "retrieval",
@@ -1069,6 +1222,11 @@
     "notes": "",
     "kinds": [
       "product"
+    ],
+    "use_when": [
+      "store embeddings in a hosted service",
+      "add semantic search to an app without managing servers",
+      "keep long-term knowledge for AI apps"
     ],
     "auto_tags": [
       "application",
@@ -1102,6 +1260,11 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "build a question-answering bot over documentation",
+      "index and split documents for retrieval",
+      "delegate document analysis to subagents"
     ],
     "auto_tags": [
       "augmented",
@@ -1146,6 +1309,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "extract text from PDFs with positions",
+      "parse documents locally without cloud services",
+      "get bounding boxes for text on a page"
+    ],
     "auto_tags": [
       "cloud",
       "dependencies",
@@ -1182,6 +1350,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "self-host a knowledge base with answers citing sources",
+      "chat with company documents",
+      "keep a wiki updated automatically from files"
+    ],
     "auto_tags": [
       "badge",
       "documents",
@@ -1216,6 +1389,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "build semantic search over documents in Python",
+      "run embedding search with SQL",
+      "chain language-model pipelines and workflows"
     ],
     "auto_tags": [
       "application",
@@ -1256,6 +1434,11 @@
       "mcp-server",
       "repo"
     ],
+    "use_when": [
+      "stop a coding agent using outdated library APIs",
+      "fetch current documentation for a package version",
+      "avoid hallucinated functions in generated code"
+    ],
     "auto_tags": [
       "apis",
       "coding agent",
@@ -1291,6 +1474,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "convert Word, PDF or PowerPoint files to markdown",
+      "prepare office documents for LLM input",
+      "extract text from spreadsheets and HTML"
+    ],
     "auto_tags": [
       "llms"
     ]
@@ -1319,6 +1507,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "find older ready-made agent capabilities now replaced by SDK tools",
+      "migrate off a deprecated tools package",
+      "check what replaced a retired agent add-on"
     ],
     "auto_tags": [
       "agent frameworks",
@@ -1349,6 +1542,12 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "train a model on tabular data",
+      "predict outcomes with boosted trees",
+      "rank items with gradient boosting",
+      "scale training across a cluster"
     ],
     "auto_tags": [
       "boosting",
@@ -1386,6 +1585,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "train on tabular data with categorical columns",
+      "rank search results with boosted trees",
+      "train boosted models on GPU"
+    ],
     "auto_tags": [
       "boosting",
       "classic",
@@ -1421,6 +1625,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "train boosted trees on large tabular datasets",
+      "speed up gradient boosting training",
+      "rank or classify with decision trees"
     ],
     "auto_tags": [
       "boosting",
@@ -1459,6 +1668,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "unit test an LLM app in CI",
+      "measure hallucination and answer relevancy",
+      "score RAG outputs with a judge model"
+    ],
     "auto_tags": [
       "application",
       "eval",
@@ -1493,6 +1707,11 @@
     "notes": "",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "start a backend API project quickly",
+      "get login with tokens and database migrations set up",
+      "scaffold a layered async Python service"
     ],
     "auto_tags": [
       "architecture",
@@ -1531,6 +1750,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "build a small on-disk vector index for personal data",
+      "run retrieval over documents on a laptop with little storage",
+      "search private files locally"
+    ],
     "auto_tags": [
       "index",
       "vector",
@@ -1561,6 +1785,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "compose agent pipelines from small reusable parts",
+      "build agents with typed structured outputs",
+      "keep agent code modular and testable"
     ],
     "auto_tags": [
       "agent frameworks",
@@ -1596,6 +1825,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "parse and extract data from documents at scale",
+      "run serverless document processing jobs",
+      "orchestrate ingestion pipelines"
+    ],
     "auto_tags": [
       "apis",
       "automation",
@@ -1628,6 +1862,12 @@
     "kinds": [
       "cli",
       "repo"
+    ],
+    "use_when": [
+      "write a specification before coding with an agent",
+      "plan features from requirements",
+      "diagnose bugs with a structured process",
+      "assess whether an idea is worth building"
     ],
     "auto_tags": [
       "agent frameworks",
@@ -1666,6 +1906,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "run long multi-step tasks with an agent",
+      "delegate work to sub-agents",
+      "give an agent a filesystem to manage context"
+    ],
     "auto_tags": [
       "agent frameworks",
       "agent harness",
@@ -1702,6 +1947,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "test an agent against business rules",
+      "simulate attacks on a chatbot",
+      "find prompt injection vulnerabilities before release"
+    ],
     "auto_tags": [
       "agent frameworks",
       "attacks",
@@ -1736,6 +1986,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "reduce tokens when sending JSON to a model",
+      "encode tabular data compactly for prompts",
+      "convert JSON to a smaller format"
+    ],
     "auto_tags": [
       "embedding",
       "vector"
@@ -1766,6 +2021,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "serve an open model behind an API on my own GPUs",
+      "speed up text generation",
+      "run many requests at once on one GPU"
+    ],
     "auto_tags": [
       "inference",
       "infrastructure",
@@ -1795,6 +2055,11 @@
     "notes": "",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "deploy agents to production with logs and CI/CD",
+      "run agents in my own cloud",
+      "add tools to agents from any framework"
     ],
     "auto_tags": [
       "agent frameworks",
@@ -1832,6 +2097,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "search across Slack, Drive and Jira with permissions",
+      "get cited answers from company apps",
+      "give agents access to workplace data"
+    ],
     "auto_tags": [
       "across",
       "cited",
@@ -1868,6 +2138,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "learn how to fill the prompt with the right information",
+      "study papers on context design",
+      "move beyond prompt wording to managing context"
+    ],
     "auto_tags": [
       "designing",
       "memory context"
@@ -1897,6 +2172,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "build a customer support chatbot that follows guidelines",
+      "control agent responses with rules",
+      "create a service agent from a coding assistant"
     ],
     "auto_tags": [
       "agent frameworks",
@@ -1930,6 +2210,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "store and process images, video and audio with tables",
+      "compute embeddings incrementally as data changes",
+      "manage multimodal data for AI apps"
+    ],
     "auto_tags": [
       "llms"
     ]
@@ -1958,6 +2243,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "add persistent memory to an LLM app",
+      "remember user details across sessions",
+      "store conversation history for agents"
     ],
     "auto_tags": [
       "framework",
@@ -1989,6 +2279,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "scaffold an API project for an agent",
+      "start an agent backend with a project template",
+      "bootstrap a service that exposes an assistant"
+    ],
     "auto_tags": [
       "agent frameworks",
       "framework",
@@ -2019,6 +2314,11 @@
     "notes": "",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "store billions of embeddings",
+      "run similarity search at large scale",
+      "self-host a vector search engine"
     ],
     "auto_tags": [
       "database",
@@ -2052,6 +2352,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "study how to build applications on foundation models",
+      "review chapter notes on adapting models",
+      "find curated resources for AI engineers"
+    ],
     "auto_tags": [
       "book",
       "learning",
@@ -2082,6 +2387,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "reuse cached attention states across requests",
+      "reduce time to first token for repeated prompts",
+      "offload KV cache to CPU or disk"
     ],
     "auto_tags": [
       "faster",
@@ -2117,6 +2427,11 @@
     "notes": "",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "find hands-on tutorials for LLM apps",
+      "learn by building example RAG projects",
+      "browse agent demos with code"
     ],
     "auto_tags": [
       "application",
@@ -2155,6 +2470,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "sync data from many apps into one search layer",
+      "give agents up-to-date context from connected sources",
+      "retrieve grounded information across tools"
+    ],
     "auto_tags": [
       "framework",
       "workflow"
@@ -2185,6 +2505,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "use an agent workspace for research and analysis",
+      "choose between open models for knowledge work",
+      "run agents locally or in my own cloud"
+    ],
     "auto_tags": [
       "infrastructure",
       "llm infrastructure"
@@ -2214,6 +2539,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "split large documents into chunks quickly",
+      "chunk text without breaking unicode",
+      "stream huge files for indexing"
     ],
     "auto_tags": [
       "deploying",
@@ -2246,6 +2576,11 @@
     "notes": "",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "make an agent stop repeating the same mistakes",
+      "let agents learn from past failures",
+      "build a playbook of lessons across sessions"
     ],
     "auto_tags": [
       "across",
@@ -2281,6 +2616,11 @@
     "notes": "",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "copy workflow templates for agents",
+      "build a daily digest or lead generation automation",
+      "learn agent workflows from video episodes"
     ],
     "auto_tags": [
       "agent frameworks",
@@ -2318,6 +2658,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "let agents browse websites from plain language",
+      "automate browser tasks with multiple agents",
+      "extract content from web pages locally"
+    ],
     "auto_tags": [
       "agent frameworks",
       "automation",
@@ -2351,6 +2696,11 @@
     "notes": "",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "find agent use cases by industry",
+      "browse example agent implementations",
+      "get ideas for healthcare or finance agents"
     ],
     "auto_tags": [
       "across",
@@ -2386,6 +2736,11 @@
       "course",
       "repo"
     ],
+    "use_when": [
+      "learn how language models work by coding one",
+      "implement attention and pretraining in PyTorch",
+      "follow along with a book on building LLMs"
+    ],
     "auto_tags": [
       "book",
       "implementing",
@@ -2420,6 +2775,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "route requests to many model providers through one endpoint",
+      "fail over between providers",
+      "add a proxy in front of LLM APIs"
+    ],
     "auto_tags": [
       "gateway",
       "infrastructure",
@@ -2453,6 +2813,11 @@
     "kinds": [
       "course",
       "repo"
+    ],
+    "use_when": [
+      "start a project with prepared slash commands for planning and building",
+      "set up CLAUDE.md and reference docs",
+      "follow a prime, plan, execute workflow"
     ],
     "auto_tags": [
       "application",
@@ -2491,6 +2856,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "give agents long-term memory across sessions",
+      "turn documents into a knowledge graph",
+      "build a shared company memory"
+    ],
     "auto_tags": [
       "across",
       "documents",
@@ -2528,6 +2898,11 @@
       "course",
       "repo"
     ],
+    "use_when": [
+      "learn what AI agents are as a beginner",
+      "understand how agents differ from chatbots",
+      "get an intro to agent capabilities"
+    ],
     "auto_tags": [
       "agentic",
       "application",
@@ -2563,6 +2938,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "automatically retry a flaky API call",
+      "back off and try again after errors",
+      "stop retrying after a time limit"
     ],
     "auto_tags": [
       "adding",
@@ -2600,6 +2980,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "set up rules and specialist agents for a coding assistant",
+      "add persistent memory to a coding workspace",
+      "block destructive commands from an agent"
+    ],
     "auto_tags": [
       "agent frameworks",
       "framework",
@@ -2632,6 +3017,11 @@
     "notes": "Useful for autonomous coding tasks and research into Claude-style agency.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "see an example repo maintained entirely by agents",
+      "study an agent-managed codebase exhibit",
+      "look at how autonomous maintenance is organized"
     ],
     "auto_tags": [
       "agent frameworks",
@@ -2670,6 +3060,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "write Hebrew text that sounds native",
+      "avoid AI-sounding Hebrew phrasing",
+      "clone a writing voice in Hebrew"
+    ],
     "auto_tags": [
       "detection",
       "dev utilities",
@@ -2706,6 +3101,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "generate synthetic training data with LLMs",
+      "clean and filter datasets for fine-tuning",
+      "build data preparation pipelines"
+    ],
     "auto_tags": [
       "datasets",
       "framework",
@@ -2740,6 +3140,11 @@
     "notes": "מבנה סוכן AI נייד, תאימות בין-פלטפורמית עם מגוון כלי קידוד AI. רלוונטי לארכיטקטורות סוכנים.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "share agent memory and instructions across coding tools",
+      "keep one agent setup portable between assistants",
+      "reuse the same rules in different editors"
     ],
     "auto_tags": [
       "agent architecture",
@@ -2779,6 +3184,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "keep an index updated when source files change",
+      "process only changed data",
+      "feed fresh codebase or document context to agents"
+    ],
     "auto_tags": [
       "application",
       "documents",
@@ -2813,6 +3223,11 @@
       "cli",
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "manage Drive, Gmail or Calendar from the terminal",
+      "let an agent call Workspace APIs",
+      "script Workspace tasks with JSON output"
     ],
     "auto_tags": [
       "agent skill",
@@ -2851,6 +3266,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "run several coding agents behind one API",
+      "manage agent sessions and streaming centrally",
+      "self-host agent infrastructure"
+    ],
     "auto_tags": [
       "compatible",
       "docker",
@@ -2888,6 +3308,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "give agents explainable business context",
+      "combine knowledge graphs and rules for decisions",
+      "build a semantic layer on AWS"
+    ],
     "auto_tags": [
       "business",
       "business context",
@@ -2923,6 +3348,11 @@
     "notes": "~35.7k stars. MIT. TypeScript. Last commit Sep 2026. Best with Claude Code; also Codex, Cursor, OpenCode.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "recreate an existing website as a React app",
+      "clone a site's design with a coding agent",
+      "rebuild a landing page from its URL"
     ],
     "auto_tags": [
       "coding agent",
@@ -2960,6 +3390,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "change an ontology safely in production",
+      "see the blast radius of a schema change",
+      "roll back ontology edits"
+    ],
     "auto_tags": [
       "binary",
       "ontologies",
@@ -2992,6 +3427,11 @@
     "notes": "~133k stars, MIT, last commit Dec 2026. Awesome-list of DESIGN.md files extracted from real sites; drop into a project for agent UI generation. README badge lists 134 files.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "make an agent generate UI consistent with a brand",
+      "give coding agents design system guidance",
+      "find DESIGN.md examples"
     ],
     "auto_tags": [
       "awesome",
@@ -3028,6 +3468,11 @@
     "kinds": [
       "cli",
       "repo"
+    ],
+    "use_when": [
+      "extract entities and relations from PDFs, images or audio",
+      "build a graph from documents with sources",
+      "structure unstructured files"
     ],
     "relations": [
       {
@@ -3075,6 +3520,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "check mappings between two ontologies formally",
+      "find contradictions in schema alignments",
+      "verify ontology matches with a prover"
+    ],
     "auto_tags": [
       "checks",
       "gogoymh",
@@ -3111,6 +3561,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "define an agent as a Python class",
+      "use methods as tools and docstrings as prompts",
+      "build typed agents with state"
+    ],
     "auto_tags": [
       "agent frameworks",
       "class",
@@ -3146,6 +3601,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "collect leads from LinkedIn",
+      "automate outreach to prospects",
+      "capture contact details behind a gated resource"
+    ],
     "auto_tags": [
       "lead"
     ]
@@ -3175,6 +3635,11 @@
     "kinds": [
       "article",
       "product"
+    ],
+    "use_when": [
+      "collect people who commented on a LinkedIn post",
+      "turn post engagement into a prospect list",
+      "automate browser tasks for prospecting"
     ],
     "auto_tags": [
       "browser",
@@ -3207,6 +3672,11 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "see how a fintech automates invoicing with agents",
+      "learn about automating treasury workflows",
+      "read a company example of end-to-end finance automation"
     ],
     "auto_tags": [
       "company",
@@ -3243,6 +3713,11 @@
       "cli",
       "product"
     ],
+    "use_when": [
+      "watch and control many agents on one screen",
+      "manage agents like units in a strategy game",
+      "track agent tasks visually"
+    ],
     "auto_tags": [
       "infrastructure",
       "orchestration"
@@ -3271,6 +3746,11 @@
     "notes": "~7.1k stars. Apache-2.0. TypeScript. Last commit Oct 2026. npm package e2e; replays agent steps until the app changes.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "test a web app by describing the goal in plain language",
+      "run end-to-end checks on mobile apps with an agent",
+      "automate QA without writing scripts"
     ],
     "auto_tags": [
       "automation",
@@ -3306,6 +3786,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "schedule and orchestrate data pipelines",
+      "define workflows in YAML",
+      "trigger jobs on events"
+    ],
     "auto_tags": [
       "copilot",
       "docker",
@@ -3340,6 +3825,11 @@
     "kinds": [
       "cli",
       "repo"
+    ],
+    "use_when": [
+      "let an agent open and read web pages",
+      "scrape pages with a headless browser",
+      "automate clicks and forms from a script"
     ],
     "auto_tags": [
       "automation",
@@ -3377,6 +3867,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "build a scheduled agent that posts a daily brief",
+      "avoid common failures in recurring agent jobs",
+      "connect an agent to chat and code activity"
+    ],
     "auto_tags": [
       "blog",
       "covering",
@@ -3410,6 +3905,11 @@
     "notes": "Critical for future MCP integrations with Google Workspace.",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "connect an assistant to Gmail, Drive or Calendar through MCP",
+      "set up Google Workspace MCP servers",
+      "configure access for agents to Workspace data"
     ],
     "auto_tags": [
       "google",
@@ -3451,6 +3951,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "build a knowledge graph that tracks changes over time",
+      "give agents memory of evolving facts",
+      "query temporal relationships"
+    ],
     "relations": [
       {
         "type": "integrates_with",
@@ -3491,6 +3996,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "call MCP servers from the command line",
+      "test MCP tools in scripts",
+      "keep persistent sessions with MCP servers"
+    ],
     "auto_tags": [
       "clients",
       "json",
@@ -3530,6 +4040,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "build interactive UI apps that run inside chat assistants",
+      "create MCP apps with React",
+      "preview MCP app views locally"
     ],
     "auto_tags": [
       "chatgpt",
@@ -3573,6 +4088,11 @@
       "mcp-server",
       "repo"
     ],
+    "use_when": [
+      "let a coding agent find symbols and references",
+      "refactor code semantically",
+      "navigate a large codebase like an IDE"
+    ],
     "auto_tags": [
       "claude codex",
       "clients",
@@ -3610,6 +4130,11 @@
       "mcp-server",
       "repo"
     ],
+    "use_when": [
+      "reverse engineer a binary or app",
+      "inspect compiled programs with an agent",
+      "understand how a closed-source app works"
+    ],
     "auto_tags": [
       "coding agent",
       "electron",
@@ -3645,6 +4170,11 @@
     "kinds": [
       "mcp-server",
       "repo"
+    ],
+    "use_when": [
+      "let agents query databases safely",
+      "give governed database access through GraphQL",
+      "audit agent queries to data"
     ],
     "auto_tags": [
       "access",
@@ -3683,6 +4213,11 @@
       "mcp-server",
       "repo"
     ],
+    "use_when": [
+      "connect agents across a private network",
+      "let agents discover tools and models securely",
+      "expose remote agents locally"
+    ],
     "auto_tags": [
       "compatible",
       "google",
@@ -3718,6 +4253,11 @@
     "kinds": [
       "mcp-server",
       "repo"
+    ],
+    "use_when": [
+      "query a database with ontology guidance",
+      "keep a personal knowledge base an assistant can search",
+      "store concepts and facts for agents"
     ],
     "relations": [
       {
@@ -3761,6 +4301,11 @@
       "library",
       "product"
     ],
+    "use_when": [
+      "build a web app in Python without JavaScript",
+      "create dashboards and internal tools in Python",
+      "deploy Python web apps"
+    ],
     "auto_tags": [
       "application",
       "deploying",
@@ -3792,6 +4337,11 @@
     "notes": "",
     "kinds": [
       "product"
+    ],
+    "use_when": [
+      "train a model across multiple nodes",
+      "run distributed training interactively",
+      "experiment with large-scale training setups"
     ],
     "auto_tags": [
       "interactive",
@@ -3827,6 +4377,12 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "transcribe recorded calls or meetings",
+      "add speech-to-text to an app",
+      "live captions for audio",
+      "tell speakers apart in a recording"
+    ],
     "auto_tags": [
       "adding",
       "apis",
@@ -3860,6 +4416,11 @@
       "article",
       "course"
     ],
+    "use_when": [
+      "train a small chat model end to end",
+      "learn tokenization, pretraining and finetuning hands-on",
+      "reproduce a minimal ChatGPT-like pipeline"
+    ],
     "auto_tags": [
       "chatgpt",
       "scratch"
@@ -3888,6 +4449,11 @@
     "notes": "",
     "kinds": [
       "product"
+    ],
+    "use_when": [
+      "generate a slide deck from a prompt",
+      "turn notes into a presentation",
+      "create documents or web pages with AI"
     ],
     "auto_tags": [
       "documents"
@@ -3918,6 +4484,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "build an agent that uses web scraping tools",
+      "deploy an agent and charge users per run",
+      "learn to publish an agent"
+    ],
     "auto_tags": [
       "blog",
       "crewai",
@@ -3947,6 +4518,11 @@
     "notes": "",
     "kinds": [
       "dataset"
+    ],
+    "use_when": [
+      "compare embedding models for retrieval",
+      "choose an embedding model for my language or task",
+      "check benchmark scores of embedding models"
     ],
     "auto_tags": [
       "across",
@@ -3985,6 +4561,11 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "scrape websites into clean markdown",
+      "crawl a site for LLM input",
+      "extract structured data from web pages"
+    ],
     "auto_tags": [
       "extract",
       "rag",
@@ -4017,6 +4598,11 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "track how much we spend on AI coding tools",
+      "measure engineering ROI from AI adoption",
+      "govern agent usage and spend"
+    ],
     "auto_tags": [
       "governance",
       "mlops",
@@ -4048,6 +4634,11 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "chat with a diffusion language model",
+      "try fast text generation in a browser",
+      "test quick code and writing prompts"
+    ],
     "auto_tags": [
       "chat",
       "development"
@@ -4076,6 +4667,11 @@
     "notes": "",
     "kinds": [
       "product"
+    ],
+    "use_when": [
+      "compare state-of-the-art model rankings",
+      "see which models lead on benchmarks",
+      "check model performance tables"
     ],
     "auto_tags": [
       "mlops",
@@ -4110,6 +4706,11 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "give an agent web search",
+      "scrape pages for agents through an API",
+      "get cited answers from the web"
+    ],
     "auto_tags": [
       "cited",
       "extraction",
@@ -4143,6 +4744,11 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "build an app from a text description",
+      "generate a website with login and database",
+      "publish a prototype to my domain"
+    ],
     "auto_tags": [
       "database",
       "stack",
@@ -4173,6 +4779,11 @@
     "notes": "",
     "kinds": [
       "product"
+    ],
+    "use_when": [
+      "find and reach out to prospects automatically",
+      "manage deals and pipeline",
+      "predict sales outcomes"
     ],
     "auto_tags": [
       "business",
@@ -4208,6 +4819,11 @@
       "library",
       "product"
     ],
+    "use_when": [
+      "send and receive WhatsApp messages from my app",
+      "build a WhatsApp bot",
+      "connect a business number to an agent"
+    ],
     "auto_tags": [
       "adding",
       "mcp",
@@ -4240,6 +4856,11 @@
     "notes": "",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "trace each step of an LLM request",
+      "debug agent behavior",
+      "log inputs and outputs of model calls"
     ],
     "auto_tags": [
       "application",
@@ -4276,6 +4897,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "build a website without knowing how to code",
+      "deploy a PHP site to shared hosting with an agent",
+      "create a database-backed site from plain language"
+    ],
     "auto_tags": [
       "database",
       "documentation",
@@ -4310,6 +4936,11 @@
     "kinds": [
       "product"
     ],
+    "use_when": [
+      "generate slides or documents with AI",
+      "create images or video from prompts",
+      "do research and writing in one workspace"
+    ],
     "auto_tags": [
       "content",
       "documents",
@@ -4342,6 +4973,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "classify or score text quickly without generating text",
+      "make fast structured decisions in many languages",
+      "route requests by language"
     ],
     "auto_tags": [
       "decision",
@@ -4376,6 +5012,11 @@
     "notes": "קובץ HTML אחד + vendor. אתר: https://codeflow-five.vercel.app/ · גם תיקיית markdown/Obsidian וגם ניתוח תיקייה מקומית. טוקן GitHub נשאר בזיכרון הדפדפן. רישיון MIT. הגיע מפוסט של Farid's AI Empire (23/09): https://www.facebook.com/share/p/1BynKpZ46F/",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "visualize a repository's architecture",
+      "see what breaks if I change a file",
+      "find secrets and code owners in a repo"
     ],
     "auto_tags": [
       "architecture",
@@ -4420,6 +5061,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "get a second model's review of my code",
+      "delegate coding tasks to another agent from chat",
+      "run adversarial review before merging"
+    ],
     "auto_tags": [
       "chatgpt",
       "claude codex",
@@ -4455,6 +5101,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "write parallel code checked by proofs",
+      "run programs on CPU or GPU",
+      "stop AI-written code from breaking invariants"
+    ],
     "auto_tags": [
       "curl",
       "uses"
@@ -4485,6 +5136,11 @@
     "notes": "6,723 stars; license Server Side Public License v1; language Rust. It uses the Redis protocol (GRAPH.QUERY); the README quick start is a Docker image on ports 6379 and 3000.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "store and query a knowledge graph",
+      "run graph queries for GraphRAG",
+      "use a graph database with the Redis protocol"
     ],
     "auto_tags": [
       "database",
@@ -4530,6 +5186,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "map a codebase into a graph for agents",
+      "query code relationships without embeddings",
+      "give a coding agent a map of the repo"
+    ],
     "auto_tags": [
       "deterministic",
       "edges",
@@ -4566,6 +5227,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "extract a knowledge graph from markdown notes",
+      "build a graph guided by my own ontology",
+      "run extraction locally"
+    ],
     "auto_tags": [
       "decision",
       "graph",
@@ -4600,6 +5266,11 @@
     "kinds": [
       "cli"
     ],
+    "use_when": [
+      "set up a lakehouse without a big platform team",
+      "deploy data pipelines on Kubernetes",
+      "run analytics on open table formats"
+    ],
     "auto_tags": [
       "teams"
     ]
@@ -4628,6 +5299,11 @@
     "notes": "Commercial product by BAND (CEO Arick Goomanovsky, CTO Vlad Luzin). Free to start on macOS/Windows/Linux; Free $0 (personal non-commercial, up to 20 agents, 2-week retention), Pro $17.99/mo, Enterprise custom. Not open source — distinct from unrelated MIT repo band-app/band (getband.app).",
     "kinds": [
       "product"
+    ],
+    "use_when": [
+      "coordinate several coding agents in one place",
+      "hand off work between agents with approvals",
+      "manage agent teams from a desktop app"
     ],
     "auto_tags": [
       "claude codex",
@@ -4667,6 +5343,11 @@
       "mcp-server",
       "repo"
     ],
+    "use_when": [
+      "build a semantic catalog from database metadata",
+      "ground natural language to SQL",
+      "give agents schema context"
+    ],
     "auto_tags": [
       "builds",
       "catalog",
@@ -4703,6 +5384,11 @@
     "kinds": [
       "cli",
       "repo"
+    ],
+    "use_when": [
+      "review and test changes before pushing",
+      "block a push if checks fail",
+      "open a pull request only after validation"
     ],
     "auto_tags": [
       "checks",
@@ -4742,6 +5428,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "explore an unfamiliar codebase visually",
+      "ask questions about how code is structured",
+      "onboard to a large repository"
+    ],
     "auto_tags": [
       "anything",
       "builds",
@@ -4780,6 +5471,11 @@
     "kinds": [
       "mcp-server",
       "repo"
+    ],
+    "use_when": [
+      "give a coding agent a map of code and past decisions",
+      "recall earlier agent sessions",
+      "query code relationships with citations"
     ],
     "relations": [
       {
@@ -4823,6 +5519,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "compare two versions of an ontology",
+      "review changes to a knowledge graph",
+      "see renames and merges between graph versions"
+    ],
     "auto_tags": [
       "graph",
       "graphrag",
@@ -4858,6 +5559,11 @@
     "kinds": [
       "dataset",
       "repo"
+    ],
+    "use_when": [
+      "map prerequisite topics for primary school learning",
+      "align curriculum topics to standards",
+      "build learning paths for children"
     ],
     "auto_tags": [
       "article",
@@ -4897,6 +5603,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "find out why a line of code was written",
+      "link commits to agent decisions",
+      "trace reasoning behind changes"
+    ],
     "auto_tags": [
       "agent memory",
       "include",
@@ -4929,6 +5640,11 @@
     "notes": "~7.8k stars, MIT, Python 3.12+. BYO agent: Codex, Claude Code, Hermes, nanobot, DeepSeek Harness, WorkBuddy, Grok Bot. Components: Online Policy Learning, Agent Workspaces, RSI Arena (tests learning, not one-shot score). Goal: better next moves, fewer wasted tokens. Close calls: Harness / Agent Harness; Tools / MLOps & Evaluation (RSI Arena).",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "guide a coding agent on what to try next",
+      "allocate attempts based on past failures",
+      "improve agent problem solving with a strategy model"
     ],
     "auto_tags": [
       "coding agent",
@@ -4964,6 +5680,11 @@
     "notes": "20 stars; MIT; TypeScript; Next.js 16, React 19, three.js 0.187. Not a fork or archived. Last push Nov 2026. README explicitly says demo uses invented data; buttons send nothing and no backend services run in demo. Includes build guidance and reference backend for a private Vercel-based version; this integration was not tested. Local run documented: npm ci; npm run dev (Node 20+). Not installed or executed. Close calls: Observability (dashboard, but not tracing/SRE); Harness (not an agent runtime); Skills / Workflows & Apps (includes build skill, but main artifact is dashboard). Related: BAND Desktop, though that coordinates agents whereas this is a simulated visual control center. Tracking parameter fbclid removed.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "visualize agent teams in a 3D space",
+      "see tasks, approvals and usage in virtual rooms",
+      "demo a bot control center"
     ],
     "auto_tags": [
       "backend",
@@ -5001,6 +5722,12 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "calculate driving or cycling routes",
+      "compute travel time between places",
+      "find areas reachable within a time limit",
+      "snap GPS tracks to roads"
+    ],
     "auto_tags": [
       "apis",
       "core",
@@ -5036,6 +5763,11 @@
     "notes": "3,488 stars (~3.5k); MIT; JavaScript; version 0.7.3; Node 18+; zero npm dependencies. Install: claude plugin marketplace add haydenschmitty/floorplan && claude plugin install floorplan@floorplan (also Codex plugin). Demo: haydenschmitty.github.io/floorplan-demo/. Claude or Codex names parts; local scan matches imports and frontend-to-backend requests, including across repos. Writes a local floorplan/ folder (not committed). Also draws a dashed blueprint from a PRD. README compares it with Understand-Anything and Archify. Not a fork or archived; last push Nov 2026. Close call: Developer Tools (it is a coding-agent plugin); Data & Knowledge chosen because it is a codebase map, next to Understand-Anything, Graphify and Graphicle. Not installed or run.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "see how an app I built works without reading code",
+      "map screens, files and requests visually",
+      "check an app for risky settings"
     ],
     "relations": [
       {
@@ -5082,6 +5814,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "find skills for working with models and datasets",
+      "train or deploy models with agent skills",
+      "browse ready-made skills for ML tasks"
+    ],
     "auto_tags": [
       "agent skill",
       "face",
@@ -5115,6 +5852,11 @@
       "cli",
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "test agent skills with eval suites",
+      "compare skill results across models",
+      "benchmark skill quality"
     ],
     "auto_tags": [
       "across",
@@ -5157,6 +5899,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "improve a skill file automatically",
+      "optimize agent instructions against validation results",
+      "tune prompts without training weights"
+    ],
     "auto_tags": [
       "chat",
       "microsoft",
@@ -5197,6 +5944,11 @@
       "cli",
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "scan a skill before installing it",
+      "detect prompt injection in agent skills",
+      "check skills for malicious behavior"
     ],
     "auto_tags": [
       "agent skill",
@@ -5239,6 +5991,12 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "add reusable workflows to a coding agent",
+      "interview me to clarify requirements",
+      "practice test-driven development with an agent",
+      "triage issues"
+    ],
     "auto_tags": [
       "agent skill",
       "coding agent",
@@ -5277,6 +6035,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "route coding tasks through structured workflows",
+      "add a guided menu to a terminal coding agent",
+      "follow a step-by-step process for development tasks"
+    ],
     "auto_tags": [
       "coding agent",
       "layer",
@@ -5312,6 +6075,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "write LinkedIn posts with an agent",
+      "plan social media content",
+      "analyze post performance"
+    ],
     "auto_tags": [
       "public",
       "research",
@@ -5343,6 +6111,11 @@
     "kinds": [
       "article",
       "skill"
+    ],
+    "use_when": [
+      "find outdated instructions in prompts",
+      "clean up agent configuration files",
+      "review system prompts for stale guidance"
     ],
     "auto_tags": [
       "agent skill",
@@ -5379,6 +6152,11 @@
       "cli",
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "turn a technical book into an agent skill",
+      "make documentation usable by a coding agent",
+      "let an assistant answer from a reference manual"
     ],
     "auto_tags": [
       "agent skill",
@@ -5417,6 +6195,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "record myself doing a task and turn it into a skill",
+      "capture a workflow from screen activity",
+      "create repeatable automations from demonstrations"
+    ],
     "auto_tags": [
       "automation",
       "copilot",
@@ -5452,6 +6235,11 @@
     "kinds": [
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "audit a codebase for vulnerabilities with agents",
+      "verify security findings independently",
+      "produce a security report"
     ],
     "auto_tags": [
       "agent skill",
@@ -5489,6 +6277,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "make a coding agent follow TDD and small commits",
+      "enforce refactoring discipline",
+      "check code quality with mutation testing"
+    ],
     "auto_tags": [
       "agent skill",
       "coding agent",
@@ -5525,6 +6318,11 @@
     "kinds": [
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "write a design spec before coding",
+      "review a design for hidden assumptions",
+      "do spec-driven design with agents"
     ],
     "auto_tags": [
       "coding agent",
@@ -5564,6 +6362,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "guide agents through structured software delivery",
+      "add approval gates to agent development",
+      "follow a lifecycle methodology with coding agents"
+    ],
     "auto_tags": [
       "coding agent",
       "core",
@@ -5599,6 +6402,11 @@
     "kinds": [
       "article",
       "skill"
+    ],
+    "use_when": [
+      "refactor a tangled codebase",
+      "reduce hidden coupling",
+      "make code easier for agents to change"
     ],
     "auto_tags": [
       "agent skill",
@@ -5636,6 +6444,11 @@
     "kinds": [
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "evaluate agent skills before publishing",
+      "check skills for overlap and security",
+      "run live agent tests on skills in CI"
     ],
     "relations": [
       {
@@ -5680,6 +6493,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "split coding work into small verified blocks",
+      "formally verify each change an agent makes",
+      "keep agent-written code correct step by step"
+    ],
     "auto_tags": [
       "agent skill",
       "claude codex",
@@ -5714,6 +6532,11 @@
     "kinds": [
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "estimate cost",
+      "forecast monthly cloud spend for a planned architecture",
+      "include hidden charges in a budget"
     ],
     "auto_tags": [
       "adding",
@@ -5752,6 +6575,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "stop agents using outdated web APIs",
+      "get current browser compatibility guidance",
+      "steer generated frontend code to modern patterns"
+    ],
     "auto_tags": [
       "agent skill",
       "browser",
@@ -5788,6 +6616,11 @@
     "kinds": [
       "repo",
       "skill"
+    ],
+    "use_when": [
+      "draw architecture diagrams from a codebase",
+      "create diagrams for a presentation",
+      "explain a system visually"
     ],
     "auto_tags": [
       "agent skill",
@@ -5826,6 +6659,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "turn a phone video of a room into a 3D model",
+      "reconstruct a space at real-world scale",
+      "recreate a scene for editing and lighting"
+    ],
     "auto_tags": [
       "agent skill",
       "anything",
@@ -5861,6 +6699,11 @@
     "kinds": [
       "article"
     ],
+    "use_when": [
+      "give AI workloads secure access to infrastructure",
+      "delegate credentials to agents safely",
+      "design identity for automated workloads"
+    ],
     "auto_tags": [
       "access",
       "architecture",
@@ -5891,6 +6734,11 @@
     "notes": "478 GitHub stars. License CC-BY-SA-4.0. GitHub primary language: none reported (language null). Topics: aisecurity. README: not a governance framework, not a risk-management framework, and not a tool recommendation list.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "check security requirements for AI applications",
+      "audit an AI system against a standard",
+      "find testable controls for LLM apps"
     ],
     "auto_tags": [
       "application",
@@ -5925,6 +6773,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "detect threats from coding agents",
+      "discover which agents run in an organization",
+      "monitor agent activity for security"
+    ],
     "auto_tags": [
       "coding agent",
       "detection",
@@ -5958,6 +6811,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "keep a tamper-proof log of agent actions",
+      "check tool calls against policy before they run",
+      "verify agent audit logs offline"
+    ],
     "auto_tags": [
       "checks",
       "framework",
@@ -5988,6 +6846,11 @@
     "notes": "7,958 stars (~8k); Apache-2.0; Go; CNCF-tagged. Site: ate.dev. Maps many stateful actors onto a smaller pool of warm worker pods and snapshots idle ones; README claims resume under 500ms and 500+ activations per second (vendor claims, not verified). Per-actor SPIFFE X.509 identity, egress gateway can mint per-actor JWTs, credentials kept from untrusted code. Low-opinion runtime, not an agent SDK; plain Linux containers not supported. Not a fork or archived; last push Nov 2026. Close calls: Harness / Agent Harness (it is a runtime); Infrastructure (only topic there is LLM Gateways); Repos / LLM Infrastructure. Security chosen because sandboxing and identity are its core. Related: Teleport RFD 0238 and Uber ADR in the same topic. Not installed or run.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "run untrusted agents in sandboxes on Kubernetes",
+      "isolate agent workloads",
+      "suspend and resume agent sessions"
     ],
     "auto_tags": [
       "harness",
@@ -6025,6 +6888,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "enforce policies on agent tool calls",
+      "give agents verifiable identities",
+      "sandbox agent execution and keep audit trails"
+    ],
     "auto_tags": [
       "application",
       "audit",
@@ -6058,6 +6926,11 @@
     "notes": "~1.3k stars, MIT, Python. Blue-team content: covers 60+ agentic attack frameworks (PentAGI, HexStrike, Strix, Agent Zero...), framework-agnostic AI-agent behavior rules, 1,800+ sourced indicators, Sentinel/Defender XDR deploy template, Splunk/Elastic packs, WAF rules. Last commit Dec 2026.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "detect attacks launched by AI agents",
+      "hunt for malicious agent activity in logs",
+      "add detection rules to a SIEM"
     ],
     "auto_tags": [
       "agentic",
@@ -6094,6 +6967,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "block prompt injection",
+      "redact personal data from prompts",
+      "scan model outputs for secrets or toxic content"
+    ],
     "auto_tags": [
       "include",
       "injection",
@@ -6124,6 +7002,11 @@
     "notes": "Published 2025-06-16. Takeaways: LLMs cannot reliably tell operator instructions from instructions inside untrusted content; mixing MCP tools from different sources makes the trifecta easy to hit; guardrail products claiming to catch ~95% of attacks are not reliable protection.",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "understand prompt injection risks in agents",
+      "assess data exfiltration risk",
+      "decide if an agent setup is safe"
     ],
     "auto_tags": [
       "article",
@@ -6162,6 +7045,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "reduce token usage in coding sessions",
+      "compress command output before it enters context",
+      "cut LLM spend"
+    ],
     "relations": [
       {
         "type": "alternative_to",
@@ -6198,6 +7086,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "choose which model to use for a task",
+      "balance model quality and budget",
+      "pick a cheaper model when quality allows"
+    ],
     "auto_tags": []
   },
   {
@@ -6224,6 +7117,11 @@
     "kinds": [
       "course",
       "repo"
+    ],
+    "use_when": [
+      "learn shortcuts and workflows for a coding assistant",
+      "manage sessions and context better",
+      "discover useful commands and hooks"
     ],
     "auto_tags": [
       "images",
@@ -6258,6 +7156,11 @@
     "notes": "44 stars, MIT, TypeScript. Local-only; install: claude plugin marketplace add rsaryev/tokendoctor && claude plugin install tokendoctor@tokendoctor. Commands: /tokendoctor:sessions (replay savings), :optimize (31 checks + diffs), :audit, :dashboard, slide on (tool-output slide instead of summarize), undo. Author claims up to −38% on their use. Site: tokendoctor.dev. Close calls: FinOps (wrong existing topic Code Search); Skills / Workflows & Apps; Claude Code topic.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "see where tokens are spent",
+      "audit settings against documentation",
+      "reduce cost of coding sessions"
     ],
     "auto_tags": [
       "audit",
@@ -6295,6 +7198,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "watch what an agent is doing in real time",
+      "visualize tool calls and subagents",
+      "follow agent activity live"
+    ],
     "auto_tags": [
       "because",
       "chat",
@@ -6331,6 +7239,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "free up disk space from coding tools",
+      "find leftover caches and logs",
+      "safely delete clutter"
+    ],
     "auto_tags": [
       "bash",
       "claude codex",
@@ -6366,6 +7279,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "build an agent that remembers continuously",
+      "keep persistent memory running in the background",
+      "store facts an assistant learns over time"
+    ],
     "auto_tags": [
       "agent architecture",
       "agent memory",
@@ -6399,6 +7317,11 @@
     "notes": "כלי קליל לניהול זיכרון (Context Management) לסוכני AI מבוססי פייתון ו-CLI. רלוונטי לניהול משימות ארוכות כדי לא לדרוס חלונות טוקנים.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "keep long tasks within the context window",
+      "manage context over extended sessions",
+      "avoid losing important context"
     ],
     "auto_tags": [
       "agent memory",
@@ -6442,6 +7365,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "run a personal agent with my own model",
+      "use an agent from desktop, browser or terminal",
+      "plug in custom memory"
+    ],
     "auto_tags": [
       "agent harness",
       "browser",
@@ -6478,6 +7406,11 @@
       "mcp-server",
       "repo"
     ],
+    "use_when": [
+      "give a coding agent memory across sessions",
+      "recall past decisions about code",
+      "keep agent memory local"
+    ],
     "auto_tags": [
       "agent memory",
       "coding agent",
@@ -6509,6 +7442,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "remember every past conversation exactly",
+      "search chat history by date",
+      "keep long-term memory without summarization"
+    ],
     "auto_tags": [
       "agent memory",
       "personal"
@@ -6537,6 +7475,11 @@
     "notes": "~8.1k stars. Apache-2.0. Rust. Last commit Oct 2026. Topics: agent-memory, graphrag, temporal knowledge graph.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "build an enterprise knowledge graph with history",
+      "track facts over time",
+      "give agents organizational memory"
     ],
     "auto_tags": [
       "agent memory",
@@ -6575,6 +7518,11 @@
       "mcp-server",
       "repo"
     ],
+    "use_when": [
+      "keep large tool outputs out of context",
+      "restore session state after compaction",
+      "search past session output"
+    ],
     "auto_tags": [
       "agent memory",
       "agents context",
@@ -6612,6 +7560,11 @@
       "library",
       "repo"
     ],
+    "use_when": [
+      "embed memory and a knowledge graph in an app",
+      "store agent memory in a single file",
+      "query memory without an embedding model"
+    ],
     "auto_tags": [
       "agent memory",
       "embedding",
@@ -6645,6 +7598,11 @@
     "notes": "430 stars, Apache-2.0, TypeScript (Electron). Mac/Windows/Linux. One 'room' per project/topic, each with its own plain-file memory; sign in with ChatGPT, Claude or GitHub Copilot, or API key / company gateway. Human-in-the-loop memory. Close calls: Tools / AI Apps & Agents (it is a desktop app).",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "review what an assistant wants to remember",
+      "approve or edit saved memories",
+      "keep assistant memory local"
     ],
     "auto_tags": [
       "agent memory",
@@ -6680,6 +7638,11 @@
     "notes": "74 stars, Apache-2.0, Python. Last commit Dec 2026. Comment-level search with maintainer/contributor/bot trust tiers, plus server-side grep/symbol checks on a clone; needs Postgres and a read-only GitHub token. Useful project memory for coding agents.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "find past decisions in issue and PR history",
+      "let coding agents check why something was changed",
+      "search repository history"
     ],
     "auto_tags": [
       "agent memory",
@@ -6720,6 +7683,11 @@
     "notes": "Company News by Diogo Almeida, founder of TypeSafe, dated Sep 15, 2026. This Jev is TypeSafe's decision model, not a Vercel product.",
     "kinds": [
       "article"
+    ],
+    "use_when": [
+      "learn about models built for fast structured decisions",
+      "understand alternatives to text-generating models for classification",
+      "see how decisions can be returned as probabilities"
     ],
     "auto_tags": [
       "access",
@@ -6764,6 +7732,11 @@
       "repo",
       "skill"
     ],
+    "use_when": [
+      "find code by asking what it does",
+      "locate relevant files with excerpts",
+      "search a codebase by meaning"
+    ],
     "auto_tags": [
       "claude codex",
       "coding agent",
@@ -6799,6 +7772,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "automate incident response with agents",
+      "investigate production issues using observability data",
+      "build an AI on-call assistant"
+    ],
     "auto_tags": [
       "cloud",
       "connect",
@@ -6833,6 +7811,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "view traces locally during development",
+      "inspect metrics and logs on my machine",
+      "debug OpenTelemetry instrumentation"
+    ],
     "auto_tags": [
       "brew",
       "docker",
@@ -6864,6 +7847,11 @@
     "notes": "~240★ (236), Apache-2.0 (README: MIT OR Apache-2.0), Rust; pip install respan-gateway or cargo install; per-call cost/latency/token log; plugin API",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "call different model providers through one endpoint",
+      "translate between provider APIs",
+      "add fallback and logging for model requests"
     ],
     "auto_tags": [
       "apis",
@@ -6900,6 +7888,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "customize a terminal coding agent with extensions",
+      "switch between model providers",
+      "build on a minimal agent runtime"
+    ],
     "auto_tags": [
       "agent harness",
       "coding agent",
@@ -6935,6 +7928,11 @@
     "kinds": [
       "repo"
     ],
+    "use_when": [
+      "check agent edits against project rules",
+      "make an agent fix rule violations automatically",
+      "enforce conventions during coding"
+    ],
     "auto_tags": [
       "agent harness",
       "claude codex",
@@ -6966,6 +7964,11 @@
     "notes": "~1.3k stars. Apache-2.0. JavaScript. Last commit Oct 2026. Install: dsh plugin add clearai-dsh.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "grow a domain ontology with an agent",
+      "build knowledge through questions and evidence",
+      "extend a concept model as new findings appear"
     ],
     "auto_tags": [
       "agent harness",
@@ -6999,6 +8002,11 @@
     "kinds": [
       "cli",
       "repo"
+    ],
+    "use_when": [
+      "run a team of coding agents together",
+      "define agent roles in a config file",
+      "coordinate persistent agents with a lead"
     ],
     "auto_tags": [
       "agent harness",
@@ -7036,6 +8044,11 @@
       "cli",
       "repo"
     ],
+    "use_when": [
+      "let an agent fix GitHub issues automatically",
+      "run a simple coding agent from the shell",
+      "benchmark agents on software tasks"
+    ],
     "auto_tags": [
       "agent harness",
       "agents agent",
@@ -7069,6 +8082,11 @@
     "notes": "1,933 stars; no license on the repository; GitHub language Python (README is generated from data/projects.yaml). Not a fork or archived. Last push Nov 4, 2026. README (as of last verified 2026-10-08) lists 375 entries, 341 of them GitHub. Site: picrew.github.io/LLM-Harness/. Close call: Harness / tutorial (the walkinglabs course is already there); Agent Harness chosen because this is a catalog of harness engineering, next to Pi and mini-swe-agent.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "find resources on building agent harnesses",
+      "discover tools and benchmarks for coding agents",
+      "read practical guides on agent environments"
     ],
     "auto_tags": [
       "agent harness",
@@ -7104,6 +8122,11 @@
     "notes": "472 GitHub stars. License: PostgreSQL License. Language: Shell. Needs PostgreSQL 14–17 with plpython3u, a superuser, and a TypeSafe API key; row contents are sent to the TypeSafe API.",
     "kinds": [
       "repo"
+    ],
+    "use_when": [
+      "filter database rows with plain-language conditions",
+      "classify records without embeddings",
+      "rank query results by meaning"
     ],
     "auto_tags": [
       "embedding",
@@ -7142,6 +8165,11 @@
     "kinds": [
       "library",
       "repo"
+    ],
+    "use_when": [
+      "search documents with access permissions",
+      "ask questions answered with sources",
+      "keep a document library for teams"
     ],
     "auto_tags": [
       "chat",
