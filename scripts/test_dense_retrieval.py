@@ -102,9 +102,9 @@ def fake_dense(kb, monkeypatch):
 
 
 def test_dense_candidates_skip_lexical_abstention(kb, fake_dense, monkeypatch):
-    # "zzqx" is in no resource: the lexical paths abstain on this query, the
+    # No word of the query is in any resource: the lexical paths abstain, the
     # dense path must still answer it.
-    q = "automatically zzqx a flaky network call"
+    q = "zzqx qqvw kkjp"
     assert 74 not in [r["id"] for _, r, _ in kb._search_resources(q, kb._load_resources())]
     monkeypatch.delenv("KB_RETRIEVAL", raising=False)
     out = kb.query_kb(q, max_results=3)
@@ -114,7 +114,7 @@ def test_dense_candidates_skip_lexical_abstention(kb, fake_dense, monkeypatch):
 
 def test_kb_retrieval_graph_turns_dense_off(kb, fake_dense, monkeypatch):
     monkeypatch.setenv("KB_RETRIEVAL", "graph")
-    out = kb.query_kb("automatically zzqx a flaky network call", max_results=3)
+    out = kb.query_kb("zzqx qqvw kkjp", max_results=3)
     assert "search_mode: cascade" not in out and "id=74" not in out
 
 
@@ -165,3 +165,22 @@ def test_cascade_matches_graph_on_golden_and_abstains(real_dense):
         fused = real_dense._fused_retrieve(case["query"], resources, graph, 10,
                                            strategy="cascade")
         assert not fused, f"{case['query']!r} returned {[it['id'] for it in fused]}"
+
+
+def test_dense_alone_needs_the_higher_threshold(kb, fake_dense, monkeypatch):
+    # Out-of-scope requests reach 0.45-0.52 on generic resources; with no
+    # graph or BM25 support a dense candidate must clear DENSE_ALONE_MIN_COS.
+    monkeypatch.delenv("KB_RETRIEVAL", raising=False)
+    monkeypatch.setattr(kb, "_embed_query", lambda q: [0.5, 0.0, 0.866])  # cos 0.5 to 74, 0 to the rest
+    monkeypatch.setattr(kb, "DENSE_MIN_COS", 0.45)
+    monkeypatch.setattr(kb, "DENSE_ALONE_MIN_COS", 0.52)
+    assert "id=74" not in kb.query_kb("zzqx qqvw kkjp", max_results=3)
+    monkeypatch.setattr(kb, "DENSE_ALONE_MIN_COS", 0.45)
+    assert "id=74" in kb.query_kb("zzqx qqvw kkjp", max_results=3)
+
+
+def test_cascade_scores_are_relative_to_the_best_result(kb, fake_dense, monkeypatch):
+    monkeypatch.delenv("KB_RETRIEVAL", raising=False)
+    fused = kb._fused_retrieve("zzqx qqvw kkjp", kb._load_resources(), kb._load_graph(),
+                               3, strategy="cascade")
+    assert fused and fused[0]["score"] == 1.0

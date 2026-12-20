@@ -180,7 +180,9 @@ New server code: `uvx --refresh --from ...`.
 | `kb-mcp refresh` / `self-test` / `info` | fetch data now / verify / show data dir, search mode and refresh status |
 
 Settings: `KB_OFFLINE=1`, `KB_DATA_DIR`, `KB_DATA_URL`, `KB_REFRESH_SECONDS`,
-`KB_RETRIEVAL=graph` (graph-only), `KB_EMBED_CACHE` (model dir).
+`KB_RETRIEVAL=graph` (graph-only), `KB_EMBED_CACHE` (model dir),
+`KB_DENSE_ALONE_MIN_COS` (default 0.52: the cosine a result needs when graph
+and BM25 find nothing for the query).
 Details: [`docs/agent-setup.md`](docs/agent-setup.md).
 
 ### Hosted — Cloud Run

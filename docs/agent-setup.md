@@ -59,7 +59,55 @@ With uvx, `uvx --refresh --from ...` picks up new server code. Data needs neithe
 Settings: `KB_OFFLINE=1` (no refresh), `KB_DATA_DIR` (other data dir),
 `KB_DATA_URL` (other source), `KB_REFRESH_SECONDS` (default 900),
 `KB_RETRIEVAL=graph` (graph-only search even with the model),
+`KB_DENSE_ALONE_MIN_COS` (default 0.52; see the README),
 `KB_EMBED_CACHE` (model cache dir, default `~/.cache/kb-fastembed`).
+
+### Claude Desktop on Windows, server in WSL
+
+`init --client` covers Claude Code and Cursor, not Claude Desktop.  Run
+`init` in WSL first (it downloads the data and the model once), then add the
+server to `%APPDATA%\Claude\claude_desktop_config.json` under `mcpServers`,
+with the full path that `which uvx` prints in WSL:
+
+```json
+"knowledgebase": {
+  "command": "wsl.exe",
+  "args": ["-e", "bash", "-c",
+    "exec /home/<user>/.local/bin/uvx --from 'kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent' kb-mcp"]
+}
+```
+
+Quit Claude Desktop fully (tray icon → Quit) and reopen it: servers load only
+at startup.  Logs: `%APPDATA%\Claude\logs\mcp-server-knowledgebase.log`.
+
+### Behind a corporate TLS proxy (Fortinet, Zscaler, …)
+
+A proxy that inspects TLS re-signs traffic with the company's root
+certificate.  Three layers each need to trust it, and each fails with a
+different error, so fixing one reveals the next.  Never turn verification
+off; point each layer at the system store instead:
+
+| Layer | Error | Fix |
+|-------|-------|-----|
+| The system store (WSL does not share Windows' certificates) | everything below | Export the company root CA from Windows as Base-64 `.cer`, then `sudo cp corp-ca.cer /usr/local/share/ca-certificates/corp-ca.crt && sudo update-ca-certificates` |
+| uv (bundled certificates) | `invalid peer certificate: UnknownIssuer` | `uvx --tls-ca-store system …` (older uv: `--native-tls` or `UV_NATIVE_TLS=1`) |
+| Python 3.13+ (strict X.509) | `Missing Authority Key Identifier` | `uvx --python 3.12 …`.  The real fix is a root certificate reissued with an Authority Key Identifier: ask IT |
+| The model download (fastembed uses `certifi`) | SSL error from huggingface.co | `SSL_CERT_FILE` and `REQUESTS_CA_BUNDLE` = `/etc/ssl/certs/ca-certificates.crt` |
+
+Put the same flags in the client's launch command too: `wsl.exe` does not
+read `~/.bashrc`, so pass the variables inline.  For Claude Desktop:
+
+```json
+"knowledgebase": {
+  "command": "wsl.exe",
+  "args": ["-e", "bash", "-c",
+    "exec env SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt /home/<user>/.local/bin/uvx --tls-ca-store system --python 3.12 --from 'kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent' kb-mcp"]
+}
+```
+
+If huggingface.co is blocked outright, drop `[embeddings]` and
+`--with-embeddings`: the server runs graph-only search, which still uses each
+resource's Use when phrases.
 
 ---
 
@@ -378,6 +426,7 @@ update needed.
 | Cloud Agent can't find the server | Add `.cursor/mcp.json` to the repo root with the `uv` config shown above |
 | `mcp` module not found | Re-run the bootstrap script or `pip install -r scripts/requirements-mcp.txt` |
 | `--self-test` exits 1 | Read the FAIL lines in the output; usually a missing data file or stale venv |
+| `UnknownIssuer`, `Missing Authority Key Identifier` or SSL errors on install | A corporate TLS proxy: see [Behind a corporate TLS proxy](#behind-a-corporate-tls-proxy-fortinet-zscaler-) |
 | Wrong version / stale data | Run `python scripts/mcp_server.py --self-test` and check the git commit + graph date |
 
 ---

@@ -88,3 +88,25 @@ Tuning findings:
    showed no measurable value on any suite.  The model dependency stays, for
    resource embeddings only, and is optional: without it, search is
    graph-only.
+
+## Follow-up: out-of-scope requests (after Use when)
+
+A test run through Claude Desktop questions showed what the short negatives
+never did: out-of-scope requests phrased like real ones ("an AI tool that
+designs knitting patterns") reach cosine 0.45–0.52 on generic collection
+resources, while graph and BM25 find nothing.  Cascade then answered them
+with "medium" confidence.
+
+- Eight such requests were added to `paraphrase_negative` (tuning).  Cascade
+  abstained on 9 of 12 paraphrase negatives.
+- No cosine separates them from the true dense-only hits (0.453, 0.456, 0.6
+  on the paraphrase suite); a hubness correction did not either.
+- `DENSE_ALONE_MIN_COS = 0.52` now applies only when graph and BM25 return
+  nothing.  On the tuning suites: paraphrase abstain 0.75 → 1.0, paraphrase
+  Hit@k 0.8 → 0.667 (two dense-only hits lost), golden unchanged.  A wrong
+  answer with "medium" confidence costs an agent more than a miss it can
+  rephrase.
+- Checked once afterwards: held-out Hit@k 0.9 and abstain 1.0 (unchanged);
+  the Desktop question set abstained on 4 of 5 (was 1 of 5) and found 22 of
+  23 in the top 3.
+
