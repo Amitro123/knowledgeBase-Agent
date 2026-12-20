@@ -116,6 +116,36 @@ class TestNegativeQueries:
             )
 
 
+class TestPartialTopicAbstains:
+    """A query term no resource contains means the KB doesn't cover the topic.
+
+    Data-independent version of the "weather forecast" negative case: a
+    resource mentioning "forecasting" (Reevo's sales forecasting) must not
+    answer it in either retrieval path.
+    """
+
+    def _with_forecasting(self, kb):
+        resources = json.loads(kb.RESOURCES_FILE.read_text(encoding="utf-8"))
+        r = dict(resources[0])
+        r["summary"] = (r.get("summary") or "") + " Includes revenue forecasting."
+        return [r] + resources[1:], r["id"]
+
+    def test_bm25_drops_result_missing_unknown_term(self, kb):
+        resources, _ = self._with_forecasting(kb)
+        assert kb._search_resources("weather forecast", resources, 10) == []
+        assert kb._search_resources("forecasting", resources, 10)
+
+    def test_graph_drops_result_missing_unknown_term(self, kb):
+        resources, rid = self._with_forecasting(kb)
+        kb._skip_embeddings = True
+        try:
+            results, _, _ = kb._graph_retrieve(
+                "weather forecast", resources, kb._load_graph(), 10)
+        finally:
+            kb._skip_embeddings = False
+        assert rid not in [r["id"] for _, r, _, _ in results]
+
+
 class TestKindFilter:
     """Verify kind-filtered queries return only resources of that kind."""
 
@@ -350,3 +380,17 @@ class TestNormalization:
             stems = {kb._stem_en(w) for w in group}
             assert len(stems) == 1, f"{group} -> {stems}"
 
+
+
+def test_benchmark_runs_and_graph_is_not_worse_than_bm25():
+    """Smoke test for scripts/benchmark_retrieval.py, and the reason the graph
+    machinery exists: on the golden queries it must not rank worse than
+    plain BM25."""
+    import benchmark_retrieval as b
+    rows = {r["mode"]: r for r in b.benchmark(("bm25", "graph"))}
+    for mode in ("bm25", "graph"):
+        r = rows[mode]
+        assert r["available"] and r["cases"] > 0 and r["negatives"] > 0
+        assert 0 <= r["mrr@10"] <= 1 and r["p50_ms"] > 0
+    assert rows["graph"]["mrr@10"] >= rows["bm25"]["mrr@10"]
+    assert "| graph |" in b.to_markdown(list(rows.values()))

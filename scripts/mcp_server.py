@@ -601,6 +601,10 @@ def _search_resources(question: str, resources: list[dict],
 
         scored.append((round(total_score, 2), r, matched_fields))
 
+    weights = _partial_topic_weights(question, resources)
+    if weights is not None:
+        scored = [t for t in scored if _weighted_coverage(t[1], weights) >= 0.5]
+
     scored.sort(key=lambda t: -t[0])
 
     # Apply relevance thresholds
@@ -666,6 +670,26 @@ def _query_term_weights(question: str, resources: list[dict]) -> dict[str, float
         df = sum(1 for r in resources if _term_covered_by(t, *_resource_words(r)))
         weights[t] = math.log((n + 1) / (df + 0.5))
     return weights
+
+
+def _partial_topic_weights(question: str,
+                           resources: list[dict]) -> dict[str, float] | None:
+    """Term weights when part of a multi-word query is outside the KB, else None.
+
+    A term no resource contains (after synonyms) means part of the query is a
+    topic the KB does not cover: "weather forecast" when no resource mentions
+    weather.  That term carries the top weight, so a result missing it covers
+    under half of the query's weight and answers a different question; callers
+    drop such results.
+    """
+    terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
+    if len(terms) < 2:
+        return None
+    weights = _query_term_weights(question, resources)
+    for t in weights:
+        if not any(_term_covered_by(t, *_resource_words(r)) for r in resources):
+            return weights
+    return None
 
 
 def _weighted_coverage(r: dict, weights: dict[str, float]) -> float:
@@ -1069,11 +1093,17 @@ def _graph_retrieve(
     # Rarity-weighted coverage: a resource matching only generic terms
     # ("agent", "MCP", "tool") must not outrank one matching the intent term.
     if len(query_terms) > 1:
-        weights = _query_term_weights(question, resources)
+        partial = _partial_topic_weights(question, resources)
+        weights = partial or _query_term_weights(question, resources)
         for rid in list(item_scores.keys()):
             r = res_by_id.get(rid)
-            if r is not None:
-                item_scores[rid] *= _weighted_coverage(r, weights) ** 2 * 2.5
+            if r is None:
+                continue
+            cov = _weighted_coverage(r, weights)
+            if partial is not None and cov < 0.5:
+                del item_scores[rid]
+                continue
+            item_scores[rid] *= cov ** 2 * 2.5
 
     if kind:
         kind_lower = kind.strip().lower()
@@ -1310,6 +1340,24 @@ def _validate_data(name: str, data: object) -> None:
         raise ValueError(f"{name} must be a JSON object")
 
 
+def _check_same_snapshot(resources: list, graph: dict) -> None:
+    """resources.json and graph.json must come from the same sync.
+
+    They are fetched one by one, and raw.githubusercontent.com caches each
+    file separately for a few minutes, so right after a sync one can be new
+    and the other old.  Swapping in such a pair would pair resources with a
+    graph that doesn't describe them; keep the last good data instead and
+    try again on the next round."""
+    ids = {f"resource:{r['id']}" for r in resources}
+    nodes = {n["id"] for n in graph.get("nodes", []) if n.get("type") == "resource"}
+    if ids != nodes:
+        only_res, only_graph = len(ids - nodes), len(nodes - ids)
+        raise ValueError(
+            f"resources.json and graph.json are from different syncs "
+            f"({only_res} resources missing from the graph, {only_graph} graph "
+            f"resources missing from resources.json); keeping the current data")
+
+
 def _fetch(url: str, timeout: float = 10.0) -> bytes:
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "kb-mcp-refresh"})
@@ -1325,10 +1373,13 @@ def refresh_data_once(base_url: str, data_dir: Path | None = None, fetch=_fetch)
     """
     data_dir = data_dir or RESOURCES_FILE.parent
     fetched: dict[str, bytes] = {}
+    parsed: dict[str, object] = {}
     for name in _REMOTE_DATA_FILES:
         body = fetch(f"{base_url.rstrip('/')}/{name}")
-        _validate_data(name, json.loads(body.decode("utf-8")))
+        parsed[name] = json.loads(body.decode("utf-8"))
+        _validate_data(name, parsed[name])
         fetched[name] = body
+    _check_same_snapshot(parsed["resources.json"], parsed["graph.json"])
 
     changed = [
         name for name, body in fetched.items()

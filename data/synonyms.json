@@ -38,6 +38,8 @@
     "איום": ["threat", "attack"],
     "מסגרת": ["framework"],
     "שליפה": ["retrieval", "rag"],
+    "בינה": ["intelligence"],
+    "מלאכותית": ["artificial"],
     "מידע": ["information", "data"]
   },
   "structural_tags": [
