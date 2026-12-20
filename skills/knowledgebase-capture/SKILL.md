@@ -42,10 +42,12 @@ below: English Summary and Category, and Notes in Hebrew or English.
 3. **Pick the tab, the Category and the Tags** from
    [`references/vocabulary.md`](references/vocabulary.md) (see "Choosing tab
    and Category" and the Tags row in "Row format").
-4. **Write the rows**: all new rows in one write, each with all seven columns (six if the tab has no Tags column)
+4. **Write the rows**: all new rows in one write, each with all eight columns (seven if the tab has no Tags column)
    (see "Row format").
-5. **Start the sync and don't wait for it** (see "After writing").
-6. **Reply** in Hebrew right away (see "Reply to the user").
+5. **Reply** in Hebrew right away (see "Reply to the user"). Do not trigger
+   a sync per link or per batch — the row is saved and that's enough for now.
+6. **At the end of the session**, if any new rows were written, start one sync
+   (see "After writing").
 
 Before step 1, send one short Hebrew line so the user knows you started, e.g.
 `מוסיף את <name> לגיליון. קודם אבדוק מה הוא עושה.`
@@ -78,14 +80,15 @@ sync (`snapshot_generated_at`). It prints JSON:
   empty tabs.
 
 Rows added since the last sync are not in the snapshot. If the sync ran more
-than a few minutes ago, read the **Link and Category columns of the target tab
-only** through the Sheets connector, save them as a JSON list of
-`{"tab", "link", "category"}`, and add `--rows <file>`. Never read all the tabs.
+than a few minutes ago, or if rows were written earlier in this session, read
+the **Link column of all tabs** through the Sheets connector, save them as a
+JSON list of `{"tab", "link"}`, and add `--rows <file>`. The snapshot alone
+isn't enough because same-session rows aren't in it yet.
 
 ## Row format
 
 The header row of every tab is:
-`Date | Link | Name/Author | Function/Summary | Category | Review/Notes | Tags | Relations | Status`.
+`Date | Link | Name/Author | Function/Summary | Category | Review/Notes | Tags | Relations | Status | Use when`.
 `Tags` (G), `Relations` (H) and `Status` (I) are optional: tabs that don't
 have them yet still sync. Never rename or reorder columns.
 
@@ -99,7 +102,20 @@ have them yet still sync. Never rename or reorder columns.
 | **Review/Notes** | Key facts and why it's worth keeping (see per-type lists). Hebrew or English. No personal data, no secrets. |
 | **Relations** | Optional. Typed links to other rows you know for sure: `alternative_to`, `built_on`, `integrates_with`, `superseded_by`, followed by the target's Link as it is in the sheet. Format and rules: "Relations column" in [`references/vocabulary.md`](references/vocabulary.md). Leave empty when unsure. |
 | **Status** | Optional. Empty = active. `deprecated` (no longer recommended) or `archived` (gone / read-only). Mark instead of deleting rows. |
+| **Use when** | **Required.** 3–5 short English phrases separated by `; `. Each phrase is a task or problem someone would search for when they need this resource — the searcher's wording, not a product description, no marketing. Use different words from the title and summary (the value is precisely the phrasings not already in the row). Concrete verbs and tasks ("transcribe", "retry", "estimate cost"), not adjectives ("powerful", "fast"). No names of other tools and no tags. Base it on the page/README (what it actually does); if the page is inaccessible, derive from the summary and say so in Review/Notes. See "Use when examples" below. |
 | **Tags** | Comma-separated, lower case: 1–3 kinds, every one that applies (`repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `product`, `paper`, `course`, `dataset`) + 1–4 canonical topic tags. Use only the vocabulary in [`references/vocabulary.md`](references/vocabulary.md), which is regenerated on every sync. Example: `repo, cli, skill, security`. |
+
+### Use when examples
+
+Good:
+
+- **AssemblyAI** → `transcribe recorded calls or meetings; add speech-to-text to an app; live captions for audio; tell speakers apart in a recording`
+- **Tenacity** → `automatically retry a flaky API call; back off and try again after errors; stop retrying after a time limit`
+- **vLLM** → `serve an open model behind an API on my own GPUs; speed up text generation; run many requests at once on one GPU`
+
+Bad (repeats the summary, marketing):
+
+- **AssemblyAI** → `speech AI models; powerful transcription API; voice features`
 
 ## Choosing tab and Category
 
@@ -196,13 +212,13 @@ If the user insists, add it only after they confirm that it may be public.
 
 ## After writing
 
-1. **Start the sync and don't wait for it.** GitHub often delays the 30-minute
-   schedule by hours. If you have GitHub access, trigger the workflow
+1. **One sync at the end of the session.** Don't trigger a sync after every
+   link or every batch write — just save the row and reply. At the end of a
+   session that added new links, trigger the workflow
    "Sync Google Sheets → resources.json + graph.json" in
-   `Amitro123/knowledgeBase-Agent` (workflow_dispatch on `main`), then reply to
-   the user straight away. The sync takes a few minutes and the row is already
-   saved. If you can't trigger it, say it will appear after the next scheduled
-   sync.
+   `Amitro123/knowledgeBase-Agent` (workflow_dispatch on `main`). Wait only
+   for the **publish** job to finish (not the full link-check run). If you
+   can't trigger it, say it will appear after the next scheduled sync.
 2. **Verify only if asked**, or before the next capture: `git pull` and run
    `check_link.py` on the same link. Its `duplicate` should list the tab and
    Category you wrote. With the graph MCP connected, `get_branch("<tab>")`
@@ -235,7 +251,7 @@ e.g. after removing tracking parameters or resolving a short link.
 
 ## Don'ts
 
-- Don't add a row without Name/Author, Date or Category.
+- Don't add a row without Name/Author, Date, Category or Use when.
 - Don't use `tool`, `other`, an empty value or the tab name as Category.
 - Don't put one link on 3 or more tabs, or copy it into `Repos in github` when
   a subject tab fits.
