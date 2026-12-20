@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T05:21:59+00:00",
+  "generated_at": "2026-12-20T06:05:10+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -48,7 +48,7 @@
       "type": "branch",
       "label": "Skills",
       "slug": "skills",
-      "count": 22,
+      "count": 23,
       "topic_count": 3
     },
     {
@@ -205,6 +205,13 @@
       "count": 9
     },
     {
+      "id": "topic:skills/workflows-&-apps",
+      "type": "topic",
+      "label": "workflows & apps",
+      "branch": "branch:skills",
+      "count": 9
+    },
+    {
       "id": "topic:tools/ai-apps-&-agents",
       "type": "topic",
       "label": "ai apps & agents",
@@ -216,13 +223,6 @@
       "type": "topic",
       "label": "ai security / iam",
       "branch": "branch:security",
-      "count": 8
-    },
-    {
-      "id": "topic:skills/workflows-&-apps",
-      "type": "topic",
-      "label": "workflows & apps",
-      "branch": "branch:skills",
       "count": 8
     },
     {
@@ -2531,6 +2531,23 @@
       ]
     },
     {
+      "id": "resource:205",
+      "type": "resource",
+      "label": "TiElixir / blender-anything",
+      "url": "https://github.com/TiElixir/blender-anything",
+      "github_repo": "TiElixir/blender-anything",
+      "summary": "Agent skill and Python scripts that rebuild a real place from a phone video in Blender at real size, labelling measured and guessed parts.",
+      "notes": "~1.1k stars, MIT, Python, last push Dec 2026. Installed as a Claude Code plugin (/plugin marketplace add TiElixir/blender-anything); other agents that read SKILL.md folders can use skills/blender-anything directly, but only Claude Code has been tried. Needs Blender 5, ffmpeg and Python 3.10+. Solves the camera path, scales from one known size, matches light, and lists each object as measured, estimated or guessed. Optional checks: robot vacuum floor plan, phone LiDAR or RealityScan model. Not one-click: a detailed room can take an hour or more. README says it is inspired by morluto/rea (MCP tab), with no shared code.",
+      "added_at": "2026-12-20",
+      "date_source": "sheet",
+      "branches": [
+        "skills"
+      ],
+      "topics": [
+        "workflows & apps"
+      ]
+    },
+    {
       "id": "resource:21",
       "type": "resource",
       "label": "Foundations of RAG systems (RAG crash course, Part 1) — Akshay Pachaar (Daily Dose of Data Science)",
@@ -4004,18 +4021,18 @@
       "count": 64
     },
     {
+      "id": "tag:coding-agent",
+      "type": "tag",
+      "label": "coding-agent",
+      "source": "curated",
+      "count": 55
+    },
+    {
       "id": "tag:repos-in-github",
       "type": "tag",
       "label": "repos-in-github",
       "source": "curated",
       "count": 55
-    },
-    {
-      "id": "tag:coding-agent",
-      "type": "tag",
-      "label": "coding-agent",
-      "source": "curated",
-      "count": 54
     },
     {
       "id": "tag:rag",
@@ -4043,7 +4060,7 @@
       "type": "tag",
       "label": "skills",
       "source": "curated",
-      "count": 25
+      "count": 26
     },
     {
       "id": "tag:learning",
@@ -4071,7 +4088,7 @@
       "type": "tag",
       "label": "workflow",
       "source": "auto",
-      "count": 20
+      "count": 21
     },
     {
       "id": "tag:developer-tools",
@@ -4088,18 +4105,18 @@
       "count": 18
     },
     {
+      "id": "tag:agent-skill",
+      "type": "tag",
+      "label": "agent skill",
+      "source": "auto",
+      "count": 16
+    },
+    {
       "id": "tag:evaluation",
       "type": "tag",
       "label": "evaluation",
       "source": "curated",
       "count": 16
-    },
-    {
-      "id": "tag:agent-skill",
-      "type": "tag",
-      "label": "agent skill",
-      "source": "auto",
-      "count": 15
     },
     {
       "id": "tag:automation",
@@ -4249,17 +4266,17 @@
       "count": 9
     },
     {
-      "id": "tag:embedding",
-      "type": "tag",
-      "label": "embedding",
-      "source": "auto",
-      "count": 9
-    },
-    {
       "id": "tag:google",
       "type": "tag",
       "label": "google",
       "source": "auto",
+      "count": 9
+    },
+    {
+      "id": "tag:workflows-&-apps",
+      "type": "tag",
+      "label": "workflows & apps",
+      "source": "curated",
       "count": 9
     },
     {
@@ -4298,6 +4315,13 @@
       "count": 8
     },
     {
+      "id": "tag:embedding",
+      "type": "tag",
+      "label": "embedding",
+      "source": "auto",
+      "count": 8
+    },
+    {
       "id": "tag:persistent",
       "type": "tag",
       "label": "persistent",
@@ -4308,6 +4332,13 @@
       "id": "tag:security-iam",
       "type": "tag",
       "label": "security iam",
+      "source": "auto",
+      "count": 8
+    },
+    {
+      "id": "tag:sessions",
+      "type": "tag",
+      "label": "sessions",
       "source": "auto",
       "count": 8
     },
@@ -4323,13 +4354,6 @@
       "type": "tag",
       "label": "vector",
       "source": "auto",
-      "count": 8
-    },
-    {
-      "id": "tag:workflows-&-apps",
-      "type": "tag",
-      "label": "workflows & apps",
-      "source": "curated",
       "count": 8
     },
     {
@@ -4361,13 +4385,6 @@
       "count": 7
     },
     {
-      "id": "tag:sessions",
-      "type": "tag",
-      "label": "sessions",
-      "source": "auto",
-      "count": 7
-    },
-    {
       "id": "tag:apis",
       "type": "tag",
       "label": "apis",
@@ -4382,23 +4399,9 @@
       "count": 6
     },
     {
-      "id": "tag:checks",
-      "type": "tag",
-      "label": "checks",
-      "source": "auto",
-      "count": 6
-    },
-    {
       "id": "tag:dev-utilities",
       "type": "tag",
       "label": "dev utilities",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:docker",
-      "type": "tag",
-      "label": "docker",
       "source": "auto",
       "count": 6
     },
@@ -4466,6 +4469,13 @@
       "count": 6
     },
     {
+      "id": "tag:utilities",
+      "type": "tag",
+      "label": "utilities",
+      "source": "auto",
+      "count": 6
+    },
+    {
       "id": "tag:adding",
       "type": "tag",
       "label": "adding",
@@ -4522,6 +4532,13 @@
       "count": 5
     },
     {
+      "id": "tag:docker",
+      "type": "tag",
+      "label": "docker",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:enterprise",
       "type": "tag",
       "label": "enterprise",
@@ -4532,13 +4549,6 @@
       "id": "tag:face",
       "type": "tag",
       "label": "face",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:gemini",
-      "type": "tag",
-      "label": "gemini",
       "source": "auto",
       "count": 5
     },
@@ -4690,13 +4700,6 @@
       "count": 5
     },
     {
-      "id": "tag:utilities",
-      "type": "tag",
-      "label": "utilities",
-      "source": "auto",
-      "count": 5
-    },
-    {
       "id": "tag:vector-db",
       "type": "tag",
       "label": "vector-db",
@@ -4837,6 +4840,13 @@
       "count": 4
     },
     {
+      "id": "tag:gemini",
+      "type": "tag",
+      "label": "gemini",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:gives",
       "type": "tag",
       "label": "gives",
@@ -4910,6 +4920,13 @@
       "id": "tag:operations",
       "type": "tag",
       "label": "operations",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:plus",
+      "type": "tag",
+      "label": "plus",
       "source": "auto",
       "count": 4
     },
@@ -5078,6 +5095,13 @@
       "id": "tag:catalog",
       "type": "tag",
       "label": "catalog",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:checks",
+      "type": "tag",
+      "label": "checks",
       "source": "auto",
       "count": 3
     },
@@ -5362,13 +5386,6 @@
       "count": 3
     },
     {
-      "id": "tag:lists",
-      "type": "tag",
-      "label": "lists",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:logs",
       "type": "tag",
       "label": "logs",
@@ -5467,6 +5484,13 @@
       "count": 3
     },
     {
+      "id": "tag:parts",
+      "type": "tag",
+      "label": "parts",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:pass",
       "type": "tag",
       "label": "pass",
@@ -5491,13 +5515,6 @@
       "id": "tag:plain",
       "type": "tag",
       "label": "plain",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:plus",
-      "type": "tag",
-      "label": "plus",
       "source": "auto",
       "count": 3
     },
@@ -5607,6 +5624,13 @@
       "count": 3
     },
     {
+      "id": "tag:solves",
+      "type": "tag",
+      "label": "solves",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:spec",
       "type": "tag",
       "label": "spec",
@@ -5638,13 +5662,6 @@
       "id": "tag:supporting",
       "type": "tag",
       "label": "supporting",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:symbol",
-      "type": "tag",
-      "label": "symbol",
       "source": "auto",
       "count": 3
     },
@@ -5708,6 +5725,13 @@
       "id": "tag:vector-store",
       "type": "tag",
       "label": "vector store",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:video",
+      "type": "tag",
+      "label": "video",
       "source": "auto",
       "count": 3
     },
@@ -5992,6 +6016,13 @@
       "count": 2
     },
     {
+      "id": "tag:lists",
+      "type": "tag",
+      "label": "lists",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:locally",
       "type": "tag",
       "label": "locally",
@@ -6058,6 +6089,13 @@
       "id": "tag:partial",
       "type": "tag",
       "label": "partial",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:path",
+      "type": "tag",
+      "label": "path",
       "source": "auto",
       "count": 2
     },
@@ -6139,6 +6177,13 @@
       "count": 2
     },
     {
+      "id": "tag:scripts",
+      "type": "tag",
+      "label": "scripts",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:sent",
       "type": "tag",
       "label": "sent",
@@ -6170,6 +6215,13 @@
       "id": "tag:store",
       "type": "tag",
       "label": "store",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:symbol",
+      "type": "tag",
+      "label": "symbol",
       "source": "auto",
       "count": 2
     },
@@ -6226,13 +6278,6 @@
       "id": "tag:verified",
       "type": "tag",
       "label": "verified",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:video",
-      "type": "tag",
-      "label": "video",
       "source": "auto",
       "count": 2
     },
@@ -6436,7 +6481,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 144
+      "count": 145
     },
     {
       "id": "kind:article",
@@ -6460,7 +6505,7 @@
       "id": "kind:skill",
       "type": "kind",
       "label": "skill",
-      "count": 26
+      "count": 27
     },
     {
       "id": "kind:product",
@@ -7569,6 +7614,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:skills/workflows-&-apps",
+      "target": "resource:205",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:security",
       "target": "topic:security/ai-security-iam",
       "type": "HAS_TOPIC"
@@ -8670,6 +8720,11 @@
     },
     {
       "source": "resource:201",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
       "target": "tag:coding-agent",
       "type": "HAS_TAG"
     },
@@ -10474,6 +10529,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:205",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:32",
       "target": "tag:tools",
       "type": "HAS_TAG"
@@ -10765,6 +10825,11 @@
     },
     {
       "source": "resource:166",
+      "target": "tag:workflows-&-apps",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
       "target": "tag:workflows-&-apps",
       "type": "HAS_TAG"
     },
@@ -11104,6 +11169,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:205",
+      "target": "tag:agent-skill",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:3",
       "target": "tag:agentic",
       "type": "HAS_TAG"
@@ -11209,7 +11279,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:146",
+      "source": "resource:205",
       "target": "tag:anything",
       "type": "HAS_TAG"
     },
@@ -11790,21 +11860,6 @@
     },
     {
       "source": "resource:170",
-      "target": "tag:checks",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:179",
-      "target": "tag:checks",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:181",
-      "target": "tag:checks",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:191",
       "target": "tag:checks",
       "type": "HAS_TAG"
     },
@@ -12554,11 +12609,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:201",
-      "target": "tag:docker",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:12",
       "target": "tag:documentation",
       "type": "HAS_TAG"
@@ -12670,11 +12720,6 @@
     },
     {
       "source": "resource:1",
-      "target": "tag:embedding",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:23",
       "target": "tag:embedding",
       "type": "HAS_TAG"
     },
@@ -13075,11 +13120,6 @@
     },
     {
       "source": "resource:103",
-      "target": "tag:gemini",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:132",
       "target": "tag:gemini",
       "type": "HAS_TAG"
     },
@@ -13994,11 +14034,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:152",
-      "target": "tag:lists",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:202",
       "target": "tag:lists",
       "type": "HAS_TAG"
@@ -14794,6 +14829,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:23",
+      "target": "tag:parts",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:146",
+      "target": "tag:parts",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
+      "target": "tag:parts",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:127",
       "target": "tag:pass",
       "type": "HAS_TAG"
@@ -14821,6 +14871,16 @@
     {
       "source": "resource:191",
       "target": "tag:past",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:132",
+      "target": "tag:path",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
+      "target": "tag:path",
       "type": "HAS_TAG"
     },
     {
@@ -14920,6 +14980,11 @@
     },
     {
       "source": "resource:165",
+      "target": "tag:plus",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:191",
       "target": "tag:plus",
       "type": "HAS_TAG"
     },
@@ -15439,6 +15504,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:152",
+      "target": "tag:scripts",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
+      "target": "tag:scripts",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:9",
       "target": "tag:search",
       "type": "HAS_TAG"
@@ -15639,6 +15714,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:179",
+      "target": "tag:sessions",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:151",
       "target": "tag:shell",
       "type": "HAS_TAG"
@@ -15756,6 +15836,21 @@
     {
       "source": "resource:192",
       "target": "tag:software",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:193",
+      "target": "tag:solves",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:201",
+      "target": "tag:solves",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
+      "target": "tag:solves",
       "type": "HAS_TAG"
     },
     {
@@ -15935,11 +16030,6 @@
     },
     {
       "source": "resource:191",
-      "target": "tag:symbol",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:193",
       "target": "tag:symbol",
       "type": "HAS_TAG"
     },
@@ -16319,6 +16409,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:181",
+      "target": "tag:utilities",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:20",
       "target": "tag:validation",
       "type": "HAS_TAG"
@@ -16430,6 +16525,11 @@
     },
     {
       "source": "resource:126",
+      "target": "tag:video",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
       "target": "tag:video",
       "type": "HAS_TAG"
     },
@@ -16610,6 +16710,11 @@
     },
     {
       "source": "resource:194",
+      "target": "tag:workflow",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
       "target": "tag:workflow",
       "type": "HAS_TAG"
     },
@@ -18184,6 +18289,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:205",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:75",
       "target": "kind:skill",
       "type": "HAS_KIND"
@@ -18310,6 +18420,11 @@
     },
     {
       "source": "resource:193",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:205",
       "target": "kind:skill",
       "type": "HAS_KIND"
     }

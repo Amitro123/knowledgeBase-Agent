@@ -1,6 +1,6 @@
 # Amit's AI Knowledge Base
 
-> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet several times a day. 202 resources across 17 branches.
+> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet several times a day. 203 resources across 17 branches.
 
 ## Links
 
@@ -33,9 +33,9 @@
 - llms & training (6)
 - productivity (2)
 
-### Skills (22 resources)
+### Skills (23 resources)
 - skill libraries (9)
-- workflows & apps (8)
+- workflows & apps (9)
 - skill quality (5)
 
 ### Memory (12 resources)

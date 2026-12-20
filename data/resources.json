@@ -832,11 +832,11 @@
       "article"
     ],
     "auto_tags": [
-      "embedding",
       "extract",
       "extraction",
       "graph",
       "knowledge graph",
+      "parts",
       "rag retrieval",
       "retrieval",
       "tutorial"
@@ -4533,9 +4533,9 @@
     "auto_tags": [
       "deterministic",
       "edges",
-      "gemini",
       "graphify",
       "parsing",
+      "path",
       "query",
       "store",
       "vector store"
@@ -5048,11 +5048,11 @@
       }
     ],
     "auto_tags": [
-      "anything",
       "claude codex",
       "draws",
       "health",
       "interactive",
+      "parts",
       "plain",
       "showing",
       "understand"
@@ -5280,9 +5280,9 @@
     "auto_tags": [
       "coding agent",
       "layer",
-      "lists",
       "package",
       "pinned",
+      "scripts",
       "standalone",
       "typed",
       "workflow"
@@ -5801,6 +5801,43 @@
     ]
   },
   {
+    "id": 205,
+    "url": "https://github.com/TiElixir/blender-anything",
+    "title": "TiElixir / blender-anything",
+    "summary": "Agent skill and Python scripts that rebuild a real place from a phone video in Blender at real size, labelling measured and guessed parts.",
+    "category": "other",
+    "tags": [
+      "skills",
+      "workflows & apps",
+      "coding-agent"
+    ],
+    "placements": [
+      {
+        "branch": "skills",
+        "topic": "Workflows & Apps"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-20",
+    "added_at": "2026-12-20",
+    "date_source": "sheet",
+    "notes": "~1.1k stars, MIT, Python, last push Dec 2026. Installed as a Claude Code plugin (/plugin marketplace add TiElixir/blender-anything); other agents that read SKILL.md folders can use skills/blender-anything directly, but only Claude Code has been tried. Needs Blender 5, ffmpeg and Python 3.10+. Solves the camera path, scales from one known size, matches light, and lists each object as measured, estimated or guessed. Optional checks: robot vacuum floor plan, phone LiDAR or RealityScan model. Not one-click: a detailed room can take an hour or more. README says it is inspired by morluto/rea (MCP tab), with no shared code.",
+    "kinds": [
+      "repo",
+      "skill"
+    ],
+    "auto_tags": [
+      "agent skill",
+      "anything",
+      "parts",
+      "path",
+      "scripts",
+      "solves",
+      "video",
+      "workflow"
+    ]
+  },
+  {
     "id": 167,
     "url": "https://github.com/gravitational/teleport/blob/master/rfd/0238-delegating-access-to-ai-workloads.md",
     "title": "Teleport (Gravitational) / RFD 0238",
@@ -6224,11 +6261,11 @@
     ],
     "auto_tags": [
       "audit",
-      "checks",
       "claude marketplace",
       "cost",
       "existing",
       "marketplace",
+      "sessions",
       "shows",
       "tokens"
     ]
@@ -6296,12 +6333,12 @@
     ],
     "auto_tags": [
       "bash",
-      "checks",
       "claude codex",
       "curl",
       "macos",
       "scan",
       "scratch",
+      "utilities",
       "written"
     ]
   },
@@ -6646,10 +6683,10 @@
     ],
     "auto_tags": [
       "agent memory",
-      "checks",
       "coding agent",
       "history",
       "past",
+      "plus",
       "postgres",
       "symbol",
       "useful"
@@ -6734,7 +6771,7 @@
       "relevant",
       "search",
       "skill claude",
-      "symbol",
+      "solves",
       "vercel"
     ]
   },
@@ -7004,8 +7041,8 @@
       "agents agent",
       "bash",
       "coding agent",
-      "docker",
       "history",
+      "solves",
       "verified",
       "works"
     ]

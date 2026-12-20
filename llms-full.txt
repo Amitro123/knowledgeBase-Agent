@@ -1,6 +1,6 @@
 # Amit's AI Knowledge Base — Full Resource Listing
 
-> 202 resources. Each entry: title — url — summary | Notes: notes.
+> 203 resources. Each entry: title — url — summary | Notes: notes.
 
 ## Repos in github
 
@@ -199,6 +199,7 @@
 - DeadInternetStudios / 100x-engineer-skill — https://github.com/DeadInternetStudios/100x-engineer-skill — An open-source agent skill for Claude Code, Cursor and Codex that splits work into small blocks and formally verifies each one. | Notes: ~1.7k stars, MIT, JavaScript, last commit Nov 2026. After the pinned-release 100x tool: npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g then 100x install and /100x-setup. Node ≥ 22.
 - AWS / estimating-aws-workload-costs skill (agent-toolkit-for-aws) — https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs — Agent skill that estimates a planned AWS workload's monthly cost from an architecture description, adding hidden costs and pricing Low/Mid/High via AWS Pricing Calculator. | Notes: Link keeps the /tree/main/... path on purpose: the user meant this one skill folder, not the whole repo. Skill: 10-step workflow with Python scripts (boto3) and references; flags hidden costs like NAT gateway, CloudWatch Logs, cross-AZ transfer, public IPv4. Needs AWS credentials with pricing / bcm-pricing-calculator permissions; AWS MCP server optional. Not for explaining an existing bill. Parent repo aws/agent-toolkit-for-aws (official AWS MCP servers, skills and plugins): ~3.7k stars, Apache-2.0, Python, last commit Dec 2026 (skill folder last changed Nov 2026). Relevant to FinOps.
 - tt-a1i / archify — https://github.com/tt-a1i/archify — Agent skill for Claude Code, Codex, Cursor and others that turns ideas, plans or codebases into interactive HTML diagrams and one-page explanations. | Notes: ~109k stars. Apache-2.0. JavaScript. Last commit Dec 2026 (v3.3.5). 10 diagram types (Mermaid-based), Architecture Diagnosis, story walkthroughs with 1080p video, PR/MR walkthroughs. Listed on skills.sh (README claims 200K+ installs). Site: archify.si. Useful for visualizing system architecture and explaining repos/PRs.
+- TiElixir / blender-anything — https://github.com/TiElixir/blender-anything — Agent skill and Python scripts that rebuild a real place from a phone video in Blender at real size, labelling measured and guessed parts. | Notes: ~1.1k stars, MIT, Python, last push Dec 2026. Installed as a Claude Code plugin (/plugin marketplace add TiElixir/blender-anything); other agents that read SKILL.md folders can use skills/blender-anything directly, but only Claude Code has been tried. Needs Blender 5, ffmpeg and Python 3.10+. Solves the camera path, scales from one known size, matches light, and lists each object as measured, estimated or guessed. Optional checks: robot vacuum floor plan, phone LiDAR or RealityScan model. Not one-click: a detailed room can take an hour or more. README says it is inspired by morluto/rea (MCP tab), with no shared code.
 
 ### skill quality
 
