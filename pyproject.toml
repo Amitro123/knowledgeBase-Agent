@@ -31,6 +31,7 @@ bypass-selection = true
 "scripts/kb_cli.py" = "kb_mcp/kb_cli.py"
 "scripts/mcp_server.py" = "kb_mcp/mcp_server.py"
 "scripts/build_graph.py" = "kb_mcp/build_graph.py"
+"scripts/dense_retrieval.py" = "kb_mcp/dense_retrieval.py"
 "data/resources.json" = "kb_mcp/data/resources.json"
 "data/graph.json" = "kb_mcp/data/graph.json"
 "data/tag_aliases.json" = "kb_mcp/data/tag_aliases.json"
@@ -38,5 +39,6 @@ bypass-selection = true
 
 [tool.hatch.build.targets.sdist]
 include = ["scripts/kb_cli.py", "scripts/mcp_server.py", "scripts/build_graph.py",
+           "scripts/dense_retrieval.py",
            "data/resources.json", "data/graph.json", "data/tag_aliases.json",
            "data/synonyms.json", "docs/agent-setup.md", "LICENSE.txt", "pyproject.toml"]
