@@ -4,7 +4,7 @@ One hosted server that every agent connects to by URL: no clone, no venv,
 and the data is never stale.
 
 ```
-Google Sheet ──sync (30 min)──▶ main: data/*.json ──refresh (15 min)──▶ Cloud Run ──/mcp──▶ agents
+Google Sheet ──sync (hours)──▶ main: data/*.json ──refresh (15 min)──▶ Cloud Run ──/mcp──▶ agents
 ```
 
 - **Transport:** MCP streamable HTTP at `/mcp`, stateless, JSON responses,

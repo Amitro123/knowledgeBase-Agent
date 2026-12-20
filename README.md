@@ -49,7 +49,7 @@ You share a GitHub URL, and a card is added to the Google Sheet (each tab become
 
 ```
 Capture agent (skills/knowledgebase-capture) → Google Sheet (source of truth)
-  ↓  GitHub Action (every 30 min / manual trigger / sync code changes)
+  ↓  GitHub Action (scheduled, a few hours apart / manual trigger / sync code changes)
   ↓  scripts/sync_sheets.py  (+ build_auto_tags, build_graph, build_llms_txt, build_capture_vocab)
   ↓
 data/resources.json  — one entry per URL: placements, tags, kinds, relations, status
@@ -61,7 +61,7 @@ index.html (Pages)        MCP server (uvx kb-mcp, a repo clone, or Cloud Run)
 ```
 
 1. **Add rows to the Google Sheet**, usually through the capture skill: each tab becomes a branch, the Category column its topic, and the optional Tags / Relations / Status columns come from a closed vocabulary.
-2. **The GitHub Action** runs every 30 minutes, on manual trigger and right after the sync code changes on `main`. It writes the data files and commits them. Runs are serialised (`concurrency`), and a push rejected by a concurrent commit is retried on the new `main`.
+2. **The GitHub Action** runs on a schedule, on manual trigger and right after the sync code changes on `main`. The schedule asks for every 30 minutes, but GitHub throttles scheduled runs: in practice they come a few hours apart (median ~7h, gaps up to ~20h). For an immediate sync after a Sheet edit, run the workflow manually. It writes the data files, including `data/quality_report.json` (missing or short summaries, for the curator), and commits them. Runs are serialised (`concurrency`), and a push rejected by a concurrent commit is retried on the new `main`.
 3. **The eval job** then runs the search-quality evals (`scripts/eval_queries.yaml`) and the MCP tests against the new data, so a data change that breaks search shows up red in Actions.
 4. **GitHub Pages** renders the data with no build step, and MCP servers pick it up on their next refresh.
 
