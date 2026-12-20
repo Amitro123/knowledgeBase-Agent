@@ -264,3 +264,75 @@ hybrid_negative:
   - query: "xyzzy frobnicator qwplm"
     comment: "Gibberish must return 0 results"
 
+
+# ── Paraphrase cases (measured, not gating) ─────────────────────────────────
+#
+# How an agent asks when it doesn't know the KB's vocabulary: the query avoids
+# the target resources' own words (no "vector", "tracing", "boosting"...).
+# This is what concept embeddings (hybrid) are supposed to add over keyword and
+# graph retrieval.  benchmark_retrieval.py reports this suite separately; the
+# tests do not assert it.  Move a case to hybrid_positive once hybrid answers
+# it reliably, to keep it answered.
+
+paraphrase:
+  - query: "speed up text generation on my own GPUs"
+    expected_ids: [50, 60]
+    any_of: true
+    k: 5
+  - query: "stop a coding assistant from wasting its context budget"
+    expected_ids: [188, 176, 183, 179]
+    any_of: true
+    k: 5
+  - query: "turn office files and PDFs into plain text a chatbot can read"
+    expected_ids: [36, 32, 45]
+    any_of: true
+    k: 5
+  - query: "automatically try a flaky network call again"
+    expected_ids: [74]
+    k: 5
+  - query: "predict the monthly bill for a planned cloud setup"
+    expected_ids: [164]
+    k: 5
+  - query: "make sure a chatbot cannot be tricked into leaking passwords"
+    expected_ids: [174, 48, 175, 168]
+    any_of: true
+    k: 5
+  - query: "which sentence encoders perform best"
+    expected_ids: [114]
+    k: 5
+  - query: "turn recorded phone calls into text"
+    expected_ids: [110]
+    k: 5
+  - query: "keep code written by an AI from harming my servers"
+    expected_ids: [171, 172, 170]
+    any_of: true
+    k: 5
+  - query: "let a personal assistant recall earlier chats"
+    expected_ids: [186, 182, 56, 72, 185]
+    any_of: true
+    k: 5
+  - query: "classic machine learning on spreadsheet data without neural networks"
+    expected_ids: [38, 39, 40]
+    any_of: true
+    k: 5
+  - query: "see what happens inside each step of my LLM app"
+    expected_ids: [124, 195, 169]
+    any_of: true
+    k: 5
+  - query: "draw a picture of how my codebase fits together"
+    expected_ids: [128, 146, 138, 132]
+    any_of: true
+    k: 5
+  - query: "spot hackers who use AI bots against my network"
+    expected_ids: [173]
+    k: 5
+  - query: "produce a slide deck from a short prompt"
+    expected_ids: [112, 126]
+    any_of: true
+    k: 5
+
+paraphrase_negative:
+  - query: "recipe for chocolate cake"
+  - query: "best hiking trails near Denver"
+  - query: "how do I file my taxes"
+  - query: "football world cup schedule"
