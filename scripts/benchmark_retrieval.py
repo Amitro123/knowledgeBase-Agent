@@ -6,13 +6,12 @@
 
 Modes:
   bm25              keyword search only (_search_resources)
-  graph             entity-first graph retrieval, no embeddings (query_kb's default)
-  hybrid            graph retrieval + concept embeddings (the current optional mode)
-  dense             per-resource embeddings, cosine >= threshold (experimental)
+  graph             entity-first graph retrieval (query_kb's fallback)
+  dense             per-resource embeddings, cosine >= threshold
   bm25+dense        Reciprocal Rank Fusion of the two
   graph+bm25+dense  RRF of all three
   cascade           graph ranking when it covers the query, else RRF of all
-                    three (what KB_RETRIEVAL=fusion runs)
+                    three (query_kb's default)
 Embedding modes need the model in the local cache; otherwise "unavailable".
 
 Metrics, per mode:
@@ -23,7 +22,8 @@ Metrics, per mode:
   p50 / p95  latency per query in ms, after one warm-up query
 
 Suites: "golden" (the eval cases) and "paraphrase" (queries that avoid the
-KB's own words, the case for hybrid), each in its own table.
+KB's own words, the case for dense retrieval) and "heldout" (paraphrases never
+used for tuning), each in its own table.
 
 The question it answers: does the extra machinery (concepts, embeddings) beat
 plain BM25 on the cases we care about?  It measures, it does not gate.
@@ -43,18 +43,18 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-RELEVANCE_SETS = ("positive", "entity_positive", "hybrid_positive")
-ABSTAIN_SETS = ("negative", "hybrid_negative")
+RELEVANCE_SETS = ("positive", "entity_positive", "cascade_positive")
+ABSTAIN_SETS = ("negative", "cascade_negative")
 
 # Each suite is reported in its own table.  "paraphrase" queries avoid the KB's
-# own words: the case for (or against) hybrid retrieval.
+# own words: the case for (or against) dense retrieval.
 SUITES = {
     "golden": (RELEVANCE_SETS, ABSTAIN_SETS),
     "paraphrase": (("paraphrase",), ("paraphrase_negative",)),
     # Never used to choose a parameter: --sweep refuses it.
     "heldout": (("paraphrase_heldout",), ("paraphrase_heldout_negative",)),
 }
-MODES = ("bm25", "graph", "hybrid", "dense", "bm25+dense", "graph+bm25+dense", "cascade")
+MODES = ("bm25", "graph", "dense", "bm25+dense", "graph+bm25+dense", "cascade")
 TUNING_SUITES = ("golden", "paraphrase")
 
 
@@ -79,7 +79,7 @@ def load_cases(path: Path = HERE / "eval_queries.yaml",
 def _retriever(m, mode: str, resources: list[dict], graph: dict, min_cos=None):
     if mode == "bm25":
         return lambda q: [r.get("id") for _, r, _ in m._search_resources(q, resources, 10)]
-    if mode in ("graph", "hybrid"):
+    if mode == "graph":
         return lambda q: [r.get("id") for _, r, _, _ in m._graph_retrieve(q, resources, graph, 10)[0]]
     if mode == "dense":
         return lambda q: [r.get("id") for _, r in m._dense_retrieve(q, resources, 10, min_cos)]
@@ -93,8 +93,6 @@ def _retriever(m, mode: str, resources: list[dict], graph: dict, min_cos=None):
 def _available(m, mode: str) -> bool:
     if mode in ("bm25", "graph"):
         return True
-    if mode == "hybrid":
-        return m._search_mode() == "entity-hybrid"
     return m._dense_available()
 
 

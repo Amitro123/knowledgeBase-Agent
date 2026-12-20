@@ -14,7 +14,14 @@ Google Sheet ──sync (hours)──▶ main: data/*.json ──refresh (15 min
   `resources.json`, `graph.json`, `tag_aliases.json` and `synonyms.json` from
   `KB_DATA_URL` (raw GitHub, `main`). It validates all of them, then swaps
   them in together and rebuilds its caches. A failed or invalid fetch keeps
-  the last good data. **Data changes need no redeploy**; only code changes do.
+  the last good data. It also fetches `resource_embeddings.json` when it can;
+  if that fails, the old copy stays. **Data changes need no redeploy**; only
+  code changes do.
+- **Search:** cascade (graph + BM25 + dense retrieval over per-resource
+  embeddings).  The embedding model (~220 MB) is baked into the image at
+  build time, and the server never downloads it at runtime.  The build
+  fails if Hugging Face can't be reached, rather than ship a graph-only
+  server.  The image is about 1 GB.
 - **Health:** `GET /healthz` returns the resource count, graph timestamp and
   last refresh status (503 if no data).
 - **Query log:** one JSON line per `query_kb` call (query text, outcome,
@@ -30,7 +37,13 @@ personal or team KB. The free tier covers millions of requests a month, and
 logs are free up to a monthly allowance. You still need a billing account
 (a card) to enable Cloud Run. Set a budget alert (step 5) so a surprise
 can't go unnoticed. The trade-off of scaling to zero is a cold start of a
-few seconds on the first request after idle.
+few seconds on the first request after idle.  With cascade search the first
+query on a new instance also loads the model (about a second more).
+
+Memory: the server peaks at about 700 MB once the model is loaded, so it
+needs `--memory 1Gi`.  That uses the free tier's GiB-seconds twice as fast as
+512Mi.  For a personal or team KB that scales to zero it still fits the free
+tier.
 
 Image builds (Cloud Build) and image storage (Artifact Registry) also have
 free quotas that cover occasional deploys. Keep only the latest images (step 4).
@@ -55,7 +68,7 @@ gcloud run deploy kb-mcp \
   --region us-central1 \
   --allow-unauthenticated \
   --min-instances 0 --max-instances 2 \
-  --concurrency 40 --cpu 1 --memory 512Mi \
+  --concurrency 40 --cpu 1 --memory 1Gi \
   --set-env-vars KB_COMMIT=$(git rev-parse --short HEAD)
 ```
 
@@ -68,7 +81,7 @@ Redeploy with the same command after a code change to `scripts/`.
 
 ```bash
 URL=https://kb-mcp-xxxxx-uc.a.run.app
-curl -s $URL/healthz                     # {"status":"ok","resources":...,"refresh":{"last_ok":...}}
+curl -s $URL/healthz                     # {"status":"ok","resources":...,"search_mode":"cascade",...}
 python scripts/mcp_server.py --self-test # local sanity check of the same code
 ```
 
@@ -118,6 +131,8 @@ missed something the KB has. Refresh problems show up as
 | `KB_REFRESH_SECONDS` | `900` | Refresh interval (min 60) |
 | `KB_QUERY_LOG` | `1` | `1` = JSON query log on stderr |
 | `KB_COMMIT` | – | Shown as `git_commit` in `kb_info` and `/healthz` |
+| `KB_EMBED_CACHE` | `/app/.kb-fastembed` | Where the baked-in model lives |
+| `KB_RETRIEVAL` | – | `graph` = graph-only search (model unused) |
 | `PORT` | set by Cloud Run | Listen port (`MCP_PORT` overrides) |
 
 With request-based billing, Cloud Run gives an instance CPU only while it

@@ -233,3 +233,8 @@ def _load_json(path):
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-v"]))
+
+
+def test_resource_line_shows_use_when():
+    line = _format_resource_line("T", "https://x", "summary", "", "retry a call; back off")
+    assert line == "- T — https://x — summary | Use when: retry a call; back off"

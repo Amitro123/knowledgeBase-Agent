@@ -136,9 +136,9 @@ if $WITH_EMBEDDINGS; then
   ok "Embedding dependencies installed"
   info "Downloading embedding model (one-time, needs huggingface.co) …"
   if "$PYTHON" "$MCP_SERVER" --download-embed-model; then
-    ok "Embedding model cached (entity-hybrid mode enabled)"
+    ok "Embedding model cached (cascade search enabled)"
   else
-    echo "  ! Model download failed; the server will run in entity (keyword+graph) mode."
+    echo "  ! Model download failed; the server will run graph-only (entity) search."
   fi
 fi
 

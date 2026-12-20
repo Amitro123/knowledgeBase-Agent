@@ -32,6 +32,7 @@ health check /healthz).  Hosted settings (see docs/deploy-cloud-run.md):
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -92,7 +93,6 @@ _seed_data_dir(DATA_DIR)
 RESOURCES_FILE = DATA_DIR / "resources.json"
 GRAPH_FILE = DATA_DIR / "graph.json"
 TAG_ALIASES_FILE = DATA_DIR / "tag_aliases.json"
-EMBEDDINGS_FILE = DATA_DIR / "concept_embeddings.json"
 RESOURCE_EMBEDDINGS_FILE = DATA_DIR / "resource_embeddings.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -239,10 +239,19 @@ _FIELD_WEIGHTS = {
     "tags": 4.0,
     "branch_topic": 4.0,
     "summary": 2.0,
+    "use_when": 2.0,
     "notes": 1.0,
     "url": 1.0,
     "category": 1.5,
 }
+
+
+def _use_when_text(r: dict) -> str:
+    """The resource's Use when phrases (searcher-style task wording) as text."""
+    uw = r.get("use_when") or []
+    if isinstance(uw, str):
+        return uw
+    return "; ".join(uw)
 
 
 def _tokenize(text: str) -> list[str]:
@@ -451,6 +460,7 @@ def _build_idf(resources: list[dict]) -> dict[str, float]:
     for r in resources:
         words = set(_tokenize(
             f"{r.get('title', '')} {r.get('summary', '')} "
+            f"{_use_when_text(r)} "
             f"{r.get('notes', '')} {' '.join(r.get('tags', []))} "
             f"{' '.join(r.get('auto_tags', []))} "
             f"{r.get('category', '')} "
@@ -517,8 +527,46 @@ def _phrase_bonus(query_lower: str, text_lower: str) -> float:
     return bonus
 
 
+# ── Per-query memo ────────────────────────────────────────────────────────────
+#
+# One query_kb call runs graph retrieval (which runs BM25 and the term
+# weights), BM25 again, and the term weights again for confidence.  Inside a
+# _memo_scope the results are computed once.  The scope lives only for one
+# call, so the resource lists it keys on (by id) stay alive and unchanged.
+
+_query_memo: dict | None = None
+
+
+@contextlib.contextmanager
+def _memo_scope():
+    global _query_memo
+    outer = _query_memo
+    if outer is None:
+        _query_memo = {}
+    try:
+        yield
+    finally:
+        if outer is None:
+            _query_memo = None
+
+
+def _memoized(key: tuple, compute):
+    if _query_memo is None:
+        return compute()
+    if key not in _query_memo:
+        _query_memo[key] = compute()
+    return _query_memo[key]
+
+
 def _search_resources(question: str, resources: list[dict],
                       max_results: int = 10) -> list[tuple[float, dict, list[str]]]:
+    """Ranked keyword search (see _search_resources_all), top max_results."""
+    return _memoized(("bm25", question, id(resources)),
+                     lambda: _search_resources_all(question, resources))[:max_results]
+
+
+def _search_resources_all(question: str,
+                          resources: list[dict]) -> list[tuple[float, dict, list[str]]]:
     """Ranked keyword search with stemming, IDF weighting, and relevance threshold.
 
     Returns a list of (score, resource, matched_fields) tuples, filtered by
@@ -550,6 +598,7 @@ def _search_resources(question: str, resources: list[dict],
             "tags": " ".join(content_tags),
             "branch_topic": placements_text,
             "summary": r.get("summary", ""),
+            "use_when": _use_when_text(r),
             "notes": r.get("notes", "") or "",
             "url": r.get("url", ""),
             "category": r.get("category", ""),
@@ -613,9 +662,7 @@ def _search_resources(question: str, resources: list[dict],
         return []
     top_score = scored[0][0]
     cutoff = max(_MIN_ABSOLUTE_SCORE, top_score * _RELATIVE_SCORE_CUTOFF)
-    filtered = [(s, r, f) for s, r, f in scored if s >= cutoff]
-
-    return filtered[:max_results]
+    return [(s, r, f) for s, r, f in scored if s >= cutoff]
 
 
 # ── Query-term coverage ───────────────────────────────────────────────────────
@@ -638,6 +685,7 @@ def _resource_words(r: dict) -> tuple[set[str], set[str]]:
         return cached[1], cached[2]
     text = " ".join([
         r.get("title", "") or "", r.get("summary", "") or "",
+        _use_when_text(r),
         r.get("notes", "") or "", r.get("category", "") or "",
         " ".join(r.get("tags", []) or []), " ".join(r.get("auto_tags", []) or []),
         " ".join(f"{p.get('branch', '')} {p.get('topic') or ''}"
@@ -663,6 +711,11 @@ def _query_term_weights(question: str, resources: list[dict]) -> dict[str, float
     A term no resource contains gets the highest weight: the KB does not
     cover what the query is about, so results cannot cover it either.
     """
+    return _memoized(("weights", question, id(resources)),
+                     lambda: _compute_term_weights(question, resources))
+
+
+def _compute_term_weights(question: str, resources: list[dict]) -> dict[str, float]:
     import math
     terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
     n = len(resources) or 1
@@ -706,7 +759,6 @@ def _weighted_coverage(r: dict, weights: dict[str, float]) -> float:
 # ── Concept-based graph retrieval ─────────────────────────────────────────────
 
 _concept_index_cache: dict | None = None
-_concept_embed_cache: dict | None = None
 _embed_model_cache: object | None = None
 _embed_available: bool | None = None
 _skip_embeddings: bool = False
@@ -807,21 +859,6 @@ def _build_concept_index(graph: dict, resources: list[dict]) -> dict:
     return concepts
 
 
-def _load_concept_embeddings() -> dict | None:
-    """Load concept-level embeddings. Returns None if unavailable."""
-    global _concept_embed_cache
-    if _concept_embed_cache is not None:
-        return _concept_embed_cache
-    if not EMBEDDINGS_FILE.exists():
-        return None
-    try:
-        data = json.loads(EMBEDDINGS_FILE.read_text(encoding="utf-8"))
-        _concept_embed_cache = data
-        return data
-    except (json.JSONDecodeError, ValueError, OSError):
-        return None
-
-
 EMBED_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 # fastembed defaults to a temp dir that is wiped on reboot; keep the model in a
 # stable cache so `setup_mcp.sh --with-embeddings` downloads it once.
@@ -871,22 +908,23 @@ def download_embed_model() -> bool:
 
 
 def _search_mode() -> str:
-    """'entity-hybrid' only if concept embeddings exist AND the model loads."""
-    if _skip_embeddings:
-        return "entity"
-    if _load_concept_embeddings() is not None and _get_embed_model() is not None:
-        return "entity-hybrid"
+    """What query_kb runs: 'cascade' (graph + BM25 + dense) when the dense
+    path is available and not turned off with KB_RETRIEVAL=graph, otherwise
+    'entity' (graph retrieval only)."""
+    if _retrieval_mode() == "cascade" and _dense_available():
+        return "cascade"
     return "entity"
 
 
-# ── Experimental: dense retrieval + rank fusion (KB_RETRIEVAL=fusion) ─────────
+# ── Dense retrieval + cascade (the default search) ────────────────────────────
 #
 # One embedding per resource (scripts/build_resource_embeddings.py), searched
-# by cosine similarity, fused with the lexical paths by Reciprocal Rank Fusion.
-# Off by default: query_kb uses it only with KB_RETRIEVAL=fusion, and falls
-# back to graph retrieval when the model or the embeddings file is missing.
-# Dense candidates are judged by cosine alone; the lexical coverage penalty
-# and abstention rules apply only to the lexical paths.
+# by cosine similarity and combined with the lexical paths (_fused_retrieve,
+# strategy "cascade").  query_kb runs it whenever the embedding model is in
+# the local cache and data/resource_embeddings.json exists; otherwise, or with
+# KB_RETRIEVAL=graph, it runs graph retrieval alone.  Dense candidates are
+# judged by cosine alone; the lexical coverage penalty and abstention rules
+# apply only to the lexical paths.  See docs/dense-retrieval-experiment.md.
 
 # Thresholds chosen on the tuning suites (golden + paraphrase), never on
 # paraphrase_heldout; see scripts/benchmark_retrieval.py --sweep.
@@ -899,7 +937,8 @@ _query_vec_cache: dict[str, object] = {}
 
 
 def _retrieval_mode() -> str:
-    return "fusion" if os.environ.get("KB_RETRIEVAL", "").lower() == "fusion" else "graph"
+    """KB_RETRIEVAL=graph turns the dense path off; anything else keeps cascade."""
+    return "graph" if os.environ.get("KB_RETRIEVAL", "").lower() == "graph" else "cascade"
 
 
 def _dense_index():
@@ -950,7 +989,7 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
     """Combine the chosen retrieval paths.
 
     strategy "rrf": Reciprocal Rank Fusion of all paths.
-    strategy "cascade" (what KB_RETRIEVAL=fusion runs): when the top graph
+    strategy "cascade" (query_kb's default): when the top graph
     result covers the query lexically (weighted coverage >= 0.6) the graph
     ranking stands and dense adds only new candidates after it; otherwise RRF.
     On the tuning suites plain RRF lost golden-set rank to dense noise on
@@ -959,8 +998,14 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
 
     Each item: id, resource, score, the rank in each path that found it,
     cosine (if dense found it), lexical fields and graph concepts."""
+    with _memo_scope():
+        return _fused_retrieve_in_scope(question, resources, graph, max_results,
+                                        kind, paths, min_cos, strategy)
+
+
+def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
+                             paths, min_cos, strategy) -> list[dict]:
     import dense_retrieval
-    global _skip_embeddings
     depth = max(max_results, 20)
     rankings: list[list[int]] = []
     info: dict[int, dict] = {}
@@ -974,12 +1019,7 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
                 item[key] = value
 
     if "graph" in paths:
-        # Concept embeddings stay out: the dense path is the semantic signal.
-        saved, _skip_embeddings = _skip_embeddings, True
-        try:
-            results, _, _ = _graph_retrieve(question, resources, graph, depth, kind)
-        finally:
-            _skip_embeddings = saved
+        results, _, _ = _graph_retrieve(question, resources, graph, depth, kind)
         rankings.append([r["id"] for _, r, _, _ in results])
         for rank, (_, r, fields, concepts) in enumerate(results, 1):
             note(r["id"], r, "graph", rank, fields=fields, concepts=concepts)
@@ -1022,17 +1062,6 @@ def _semantic_confidence(cos: float | None) -> str | None:
     if cos >= DENSE_MIN_COS:
         return "medium"
     return "low"
-
-
-def _cosine_sim(a: list[float], b: list[float]) -> float:
-    """Cosine similarity between two vectors."""
-    import math
-    dot = sum(x * y for x, y in zip(a, b))
-    na = math.sqrt(sum(x * x for x in a))
-    nb = math.sqrt(sum(x * x for x in b))
-    if na == 0 or nb == 0:
-        return 0.0
-    return dot / (na * nb)
 
 
 def _resolve_concepts(
@@ -1104,41 +1133,8 @@ def _resolve_concepts(
         if confidence >= _CONCEPT_CONFIDENCE_MIN:
             scored.append((round(confidence, 3), cid, cinfo))
 
-    emb_data = None if _skip_embeddings else _load_concept_embeddings()
-    model = _get_embed_model() if emb_data else None
-    if emb_data and model:
-        emb_by_id = {e["id"]: e["embedding"] for e in emb_data.get("concepts", [])}
-        query_text = _expand_query_for_embedding(question)
-        query_emb = list(model.embed([query_text]))[0].tolist()
-
-        matched_cids = {cid for _, cid, _ in scored}
-        for cid, cinfo in concepts.items():
-            if cid in matched_cids or cinfo["member_count"] == 0:
-                continue
-            cemb = emb_by_id.get(cid)
-            if cemb is None:
-                continue
-            cos = _cosine_sim(query_emb, cemb)
-            if cos >= 0.55:
-                import math
-                concept_idf = math.log(total_resource_count / max(cinfo["member_count"], 1))
-                concept_idf = max(concept_idf, 0.1)
-                confidence = cos * concept_idf * (1.5 if cinfo["is_curated"] else 1.0)
-                if confidence >= _CONCEPT_CONFIDENCE_MIN:
-                    scored.append((round(confidence, 3), cid, cinfo))
-
     scored.sort(key=lambda t: -t[0])
     return scored[:15]
-
-
-def _expand_query_for_embedding(question: str) -> str:
-    """Expand query text for concept-level embedding matching."""
-    keywords = {w for w in _tokenize(question) if w not in _STOP}
-    expanded = _expand_keywords(keywords)
-    additions = expanded - keywords
-    if not additions:
-        return question
-    return f"{question} {' '.join(sorted(additions))}"
 
 
 def _graph_retrieve(
@@ -1150,13 +1146,13 @@ def _graph_retrieve(
     Returns:
       - results: list of (score, resource, matched_fields, matched_concepts)
       - resolved_concepts: list of (confidence, concept_label) for the header
-      - mode: 'entity' or 'entity-hybrid'
+      - mode: always 'entity' (graph retrieval; query_kb reports cascade itself)
     """
     resolved = _resolve_concepts(question, graph, resources)
     if not resolved:
         bm25_fallback = _search_resources(question, resources, max_results)
         fallback_results = [(s, r, f, []) for s, r, f in bm25_fallback]
-        return fallback_results, [], _search_mode()
+        return fallback_results, [], "entity"
 
     resolved_labels = [(conf, cinfo["node"]["label"]) for conf, _, cinfo in resolved]
 
@@ -1272,7 +1268,7 @@ def _graph_retrieve(
         concepts = item_concepts.get(rid, [])
         results.append((round(score, 2), r, fields, concepts))
 
-    return results, resolved_labels, _search_mode()
+    return results, resolved_labels, "entity"
 
 
 def _find_related_items(resource_id: int, graph: dict, resources: list[dict],
@@ -1386,6 +1382,7 @@ def _format_entity_card(r: dict, matched_concepts: list[str],
         lines.append(f"concept_tags: {', '.join(auto_tags)}")
     lines.extend([
         f"summary: {r.get('summary', '')}",
+        f"use_when: {_use_when_text(r) or '—'}",
         f"notes: {r.get('notes', '') or '—'}",
         f"matched via: {', '.join(matched_concepts) if matched_concepts else '—'}",
     ])
@@ -1439,6 +1436,7 @@ def _format_resource_full(r: dict) -> str:
         lines.append(f"kinds: {', '.join(kinds)}")
     lines.extend([
         f"summary: {r.get('summary', '')}",
+        f"use_when: {_use_when_text(r) or '—'}",
         f"notes: {r.get('notes', '') or '—'}",
         f"added_at: {r.get('added_at', '')}"
         f"{' (first seen by the sync; the sheet row has no Date)' if not r.get('created') else ''}",
@@ -1458,17 +1456,19 @@ def _format_resource_full(r: dict) -> str:
 # in atomically and drops every in-memory cache derived from them.
 
 _REMOTE_DATA_FILES = ("resources.json", "graph.json", "tag_aliases.json", "synonyms.json")
+# Fetched when present, never required: without it (or with a stale one) the
+# cascade still runs its lexical paths, and resources it lacks are found there.
+_OPTIONAL_REMOTE_FILES = ("resource_embeddings.json",)
 _refresh_lock = threading.Lock()
 _refresh_state: dict = {"last_ok": None, "last_error": None, "last_changed": None}
 
 
 def _reset_caches() -> None:
     """Drop every cache derived from the data files."""
-    global _TAG_ALIASES_CACHE, _concept_index_cache, _concept_embed_cache
+    global _TAG_ALIASES_CACHE, _concept_index_cache
     global _SYNONYM_MAP, _STRUCTURAL_TAGS
     _TAG_ALIASES_CACHE = None
     _concept_index_cache = None
-    _concept_embed_cache = None
     _resource_words_cache.clear()
     global _dense_index_cache
     _dense_index_cache = None
@@ -1484,6 +1484,10 @@ def _validate_data(name: str, data: object) -> None:
     elif name == "graph.json":
         if not isinstance(data, dict) or not isinstance(data.get("nodes"), list):
             raise ValueError("graph.json must have a nodes list")
+    elif name == "resource_embeddings.json":
+        if not isinstance(data, dict) or data.get("model") != EMBED_MODEL_NAME \
+                or not isinstance(data.get("resources"), list):
+            raise ValueError("resource_embeddings.json: wrong model or no resources list")
     elif not isinstance(data, dict):
         raise ValueError(f"{name} must be a JSON object")
 
@@ -1528,6 +1532,14 @@ def refresh_data_once(base_url: str, data_dir: Path | None = None, fetch=_fetch)
         _validate_data(name, parsed[name])
         fetched[name] = body
     _check_same_snapshot(parsed["resources.json"], parsed["graph.json"])
+    for name in _OPTIONAL_REMOTE_FILES:
+        try:
+            body = fetch(f"{base_url.rstrip('/')}/{name}")
+            _validate_data(name, json.loads(body.decode("utf-8")))
+            fetched[name] = body
+        except Exception as exc:  # keep the current copy
+            _log_event("data_refresh_optional_skipped", file=name,
+                       error=f"{type(exc).__name__}: {exc}"[:200])
 
     changed = [
         name for name, body in fetched.items()
@@ -1666,7 +1678,8 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
     import time
     started = time.perf_counter()
     meta: dict = {}
-    text = _query_kb(query, max_results, kind, question, meta)
+    with _memo_scope():
+        text = _query_kb(query, max_results, kind, question, meta)
     # What agents ask and how well the KB answers: empty and low-confidence
     # results show what to add or what ranking misses.  Query text only.
     _log_event(
@@ -1705,14 +1718,14 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
 
     graph = _load_graph()
     semantic: dict[int, float] = {}
-    if _retrieval_mode() == "fusion" and _dense_available():
+    if _search_mode() == "cascade":
         fused = _fused_retrieve(question, resources, graph, max_results, kind,
                                 strategy="cascade")
         results = [(it["score"], it["resource"], it["fields"],
                     it["concepts"] + ([f"semantic {it['cos']}"] if it["cos"] else []))
                    for it in fused]
         semantic = {it["id"]: it["cos"] for it in fused if it["cos"] is not None}
-        resolved_concepts, mode = [], "fusion"
+        resolved_concepts, mode = [], "cascade"
     else:
         results, resolved_concepts, mode = _graph_retrieve(
             question, resources, graph, max_results, kind,
@@ -1754,7 +1767,7 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         # (rarity-weighted) terms this resource covers.  Without the absolute
         # part, the best of a bad lot was always labelled "high".
         cov = _weighted_coverage(r, term_weights)
-        if mode == "fusion":
+        if mode == "cascade":
             # RRF scores carry rank, not relevance: judge the lexical side by
             # coverage alone and the semantic side by cosine; the better wins.
             lexical = "high" if cov >= 0.6 else "medium" if cov >= 0.4 else "low"
@@ -2626,9 +2639,9 @@ def _self_test() -> bool:
     _skip_embeddings = True
     concepts = _build_concept_index(graph, resources)
     print(f"  search_mode: {mode}")
-    if mode == "entity" and _load_concept_embeddings() is not None:
+    if mode == "entity" and RESOURCE_EMBEDDINGS_FILE.exists():
         print("               (embedding model not in local cache: run "
-              "setup_mcp.sh --with-embeddings for entity-hybrid)")
+              "setup_mcp.sh --with-embeddings for cascade search)")
     print(f"  concepts   : {len(concepts)}")
     print()
 
@@ -2707,6 +2720,8 @@ def health_payload() -> dict:
         "status": "ok" if resources else "no_data",
         "resources": len(resources),
         "graph_generated_at": _load_graph().get("generated_at"),
+        # Loads the model on first call: a health check also warms it up.
+        "search_mode": _search_mode(),
         "git_commit": _git_version(),
         "data_dir": str(DATA_DIR),
         "refresh": {"enabled": bool(data_url()), "source": data_url() or None, **_refresh_state},

@@ -1,8 +1,9 @@
-"""Experimental dense retrieval over per-resource embeddings, and rank fusion.
+"""Dense retrieval over per-resource embeddings, and rank fusion.
 
-Isolated from the default search: mcp_server imports this only when
-KB_RETRIEVAL=fusion and the embedding model is in the local cache.  No vector
-database: ~200 vectors of 384 floats are one matrix product per query.
+Part of query_kb's default cascade search; mcp_server imports this only when
+the embedding model is in the local cache (otherwise search is graph-only).
+No vector database: ~200 vectors of 384 floats are one matrix product per
+query.
 
 Dense candidates are judged by cosine similarity alone.  The lexical rules
 (term-coverage penalty, abstaining on query terms the KB lacks) belong to the

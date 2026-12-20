@@ -4,8 +4,8 @@ build_resource_embeddings.py — one multilingual embedding per resource.
 
 The text embedded for a resource is what describes it, not how it was filed:
 its title, summary, curated tags (not the structural ones), kinds and topic
-labels.  Used by the experimental dense retrieval path (KB_RETRIEVAL=fusion);
-the default search does not read this file.
+labels.  Read by query_kb's cascade search (the dense path); the sync
+rebuilds it after the eval.
 
     python scripts/build_resource_embeddings.py
 
@@ -55,6 +55,8 @@ def resource_text(r: dict, structural: set[str]) -> str:
             if t.lower() not in structural and t.lower() not in branches]
     topics = sorted({p["topic"] for p in r.get("placements", []) or [] if p.get("topic")})
     parts = [_clean_title(r.get("title", "") or ""), r.get("summary", "") or ""]
+    if r.get("use_when"):
+        parts.append("Use when: " + "; ".join(r["use_when"]))
     if tags:
         parts.append("Tags: " + ", ".join(tags))
     if r.get("kinds"):

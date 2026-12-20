@@ -79,6 +79,8 @@ def kb(tmp_path):
     mod.ROOT = tmp_path
     mod.RESOURCES_FILE = tmp_path / "data" / "resources.json"
     mod.GRAPH_FILE = tmp_path / "data" / "graph.json"
+    # No resource embeddings for the fake data: graph search, whatever is cached.
+    mod.RESOURCE_EMBEDDINGS_FILE = tmp_path / "data" / "resource_embeddings.json"
 
     return mod
 
@@ -607,6 +609,29 @@ class TestHostedMode:
         }
         return lambda url: files[url.rsplit("/", 1)[1]]
 
+    def test_refresh_fetches_resource_embeddings_when_present(self, kb):
+        data_dir = kb.RESOURCES_FILE.parent
+        resources = kb._load_resources()
+        base = self._remote(kb, resources)
+        emb = {"model": kb.EMBED_MODEL_NAME, "dim": 2,
+               "resources": [{"id": 1, "text_sha": "x", "embedding": [1.0, 0.0]}]}
+        files = {"resource_embeddings.json": json.dumps(emb).encode()}
+        assert kb.refresh_data_once(
+            "https://x/data", data_dir, fetch=lambda url: files.get(url.rsplit("/", 1)[1]) or base(url))
+        assert json.loads((data_dir / "resource_embeddings.json").read_text())["dim"] == 2
+
+    def test_refresh_keeps_going_without_resource_embeddings(self, kb):
+        # The optional file is missing (KeyError) or built with another model.
+        data_dir = kb.RESOURCES_FILE.parent
+        updated = kb._load_resources() + [self._new_resource()]
+        assert kb.refresh_data_once("https://x/data", data_dir, fetch=self._remote(kb, updated))
+        assert not (data_dir / "resource_embeddings.json").exists()
+        bad = {"resource_embeddings.json": json.dumps({"model": "other", "resources": []}).encode()}
+        base = self._remote(kb, updated)
+        kb.refresh_data_once("https://x/data", data_dir,
+                             fetch=lambda url: bad.get(url.rsplit("/", 1)[1]) or base(url))
+        assert not (data_dir / "resource_embeddings.json").exists()
+
     def _new_resource(self):
         return {"id": 99, "url": "https://example.com/zeta", "title": "Zeta Observability Kit",
                 "summary": "Tracing for LLM apps", "tags": ["observability"],
@@ -715,6 +740,8 @@ class TestKbCli:
         cli = self._cli()
         assert cli.launch_command("uvx") == ["uvx", "--from", cli.GIT_SOURCE, "kb-mcp"]
         assert cli.launch_command("tool") == ["kb-mcp"]
+        assert cli.launch_command("uvx", embeddings=True) == [
+            "uvx", "--from", f"kb-mcp[embeddings] @ {cli.GIT_SOURCE}", "kb-mcp"]
 
     def test_cursor_merge_keeps_other_servers(self, tmp_path):
         cli = self._cli()
@@ -791,16 +818,6 @@ class TestRelationsAndStatus:
         assert "relations:" not in out and "status:" not in out
 
 
-def test_concept_embedding_text_is_order_stable():
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "build_embeddings_t", str(Path(__file__).resolve().parent / "build_embeddings.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    a = mod._concept_embedding_text({"label": "eval"}, ["T1"], {"eval": {"zeta", "alpha", "mid"}})
-    assert a == "eval alpha mid zeta T1"
-
-
 class TestSnapshotConsistency:
     def test_mismatched_resources_and_graph_are_not_swapped_in(self, kb):
         data_dir = kb.RESOURCES_FILE.parent
@@ -822,3 +839,12 @@ class TestSnapshotConsistency:
     def test_matching_pair_passes(self, kb):
         resources = kb._load_resources()
         kb._check_same_snapshot(resources, kb.build_graph(resources))
+
+
+def test_use_when_phrases_are_searched_and_shown(kb):
+    resources = kb._load_resources()
+    resources[1]["use_when"] = ["orchestrate several workers on a shared job"]
+    hits = kb._search_resources("orchestrate workers", resources, 3)
+    assert hits and hits[0][1]["id"] == 2 and "use_when" in hits[0][2]
+    assert "use_when: orchestrate several workers" in kb._format_resource_full(resources[1])
+    assert "use_when: —" in kb._format_resource_full(resources[0])
