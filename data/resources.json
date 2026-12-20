@@ -914,12 +914,12 @@
     ],
     "auto_tags": [
       "application",
-      "article",
       "designing",
       "evaluating",
       "llm applications",
       "llms",
       "llms training",
+      "machine",
       "training"
     ]
   },
@@ -997,9 +997,9 @@
       "let agents read and enrich a semantic layer"
     ],
     "auto_tags": [
+      "business",
       "business context",
       "catalog",
-      "compatible",
       "enterprise",
       "governed",
       "introducing",
@@ -1359,7 +1359,6 @@
     "auto_tags": [
       "badge",
       "documents",
-      "framework",
       "noassertion",
       "search",
       "wiki"
@@ -1515,8 +1514,7 @@
       "check what replaced a retired agent add-on"
     ],
     "auto_tags": [
-      "agent frameworks",
-      "framework"
+      "agent frameworks"
     ]
   },
   {
@@ -1874,7 +1872,6 @@
       "agent frameworks",
       "coding agent",
       "development",
-      "framework",
       "gives",
       "reusable",
       "spec",
@@ -1917,7 +1914,6 @@
       "agent harness",
       "agents agent",
       "deep",
-      "framework",
       "langgraph",
       "providing"
     ]
@@ -1957,7 +1953,6 @@
       "agent frameworks",
       "attacks",
       "business",
-      "framework",
       "test"
     ]
   },
@@ -2287,7 +2282,6 @@
     ],
     "auto_tags": [
       "agent frameworks",
-      "framework",
       "template"
     ]
   },
@@ -2627,7 +2621,6 @@
       "agent frameworks",
       "content",
       "covering",
-      "framework",
       "lead",
       "research",
       "template",
@@ -2670,7 +2663,6 @@
       "browser",
       "browser automation",
       "crewai",
-      "framework",
       "workflow"
     ]
   },
@@ -2707,7 +2699,6 @@
       "across",
       "agent frameworks",
       "crewai",
-      "framework",
       "langgraph"
     ]
   },
@@ -2988,7 +2979,6 @@
     ],
     "auto_tags": [
       "agent frameworks",
-      "framework",
       "google",
       "persistent",
       "workflow"
@@ -3027,7 +3017,6 @@
     "auto_tags": [
       "agent frameworks",
       "agentic",
-      "framework",
       "llms",
       "research",
       "style",
@@ -5307,14 +5296,14 @@
       "manage agent teams from a desktop app"
     ],
     "auto_tags": [
+      "approvals",
       "claude codex",
       "coding agent",
       "copilot",
       "custom",
       "free",
       "others",
-      "product",
-      "week"
+      "product"
     ]
   },
   {
@@ -5688,11 +5677,11 @@
       "demo a bot control center"
     ],
     "auto_tags": [
+      "approvals",
       "backend",
       "grok",
       "guidance",
       "private",
-      "react",
       "showing",
       "teams",
       "usage"
@@ -6044,10 +6033,10 @@
     "auto_tags": [
       "coding agent",
       "layer",
+      "machine",
       "package",
       "pinned",
       "scripts",
-      "standalone",
       "typed",
       "workflow"
     ]
@@ -6819,7 +6808,6 @@
     ],
     "auto_tags": [
       "checks",
-      "framework",
       "package",
       "security iam"
     ]
@@ -6940,8 +6928,8 @@
       "content",
       "covers",
       "detection",
-      "framework",
-      "security iam"
+      "security iam",
+      "template"
     ]
   },
   {
@@ -7059,6 +7047,48 @@
       "security iam",
       "shows",
       "terminal"
+    ]
+  },
+  {
+    "id": 207,
+    "url": "https://github.com/NVIDIA/NOCA",
+    "title": "NVIDIA / NOCA",
+    "summary": "Experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals on isolated target machines.",
+    "category": "other",
+    "tags": [
+      "security",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "AI Security / IAM"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-20",
+    "added_at": "2026-12-20",
+    "date_source": "sheet",
+    "notes": "~2.1k stars (2,057), Apache-2.0, Python agent with a Go CLI. Last commit Dec 2026. Marked experimental. The agent runs in an NVIDIA OpenShell sandbox with filesystem and network controls; the target VM is separate (Multipass, or your own machine over SSH) and is driven through HTTPS services. Planner, executor and assessor roles can use different OpenAI-compatible endpoints; configurable tool approvals; MCP tools supported. Built on Pydantic AI. Not installed or run. Close calls: Harness / Agent Harness; Automation flow / Browser Automation; Repos in github / Agent Frameworks.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "let an agent operate a GUI on a separate machine",
+      "compare models that plan and act in a sandboxed setup",
+      "review approvals and recorded actions after a run",
+      "keep provider credentials away from the agent"
+    ],
+    "auto_tags": [
+      "across",
+      "application",
+      "approvals",
+      "automation",
+      "different",
+      "harness",
+      "nvidia",
+      "security iam"
     ]
   },
   {
@@ -7246,8 +7276,8 @@
       "follow agent activity live"
     ],
     "auto_tags": [
-      "because",
       "chat",
+      "different",
       "draws",
       "maps",
       "network",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T15:16:08+00:00",
+  "generated_at": "2026-12-20T18:42:16+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -64,7 +64,7 @@
       "type": "branch",
       "label": "Security",
       "slug": "security",
-      "count": 11,
+      "count": 12,
       "topic_count": 3
     },
     {
@@ -184,6 +184,13 @@
       "count": 10
     },
     {
+      "id": "topic:security/ai-security-iam",
+      "type": "topic",
+      "label": "ai security / iam",
+      "branch": "branch:security",
+      "count": 10
+    },
+    {
       "id": "topic:tools/developer-tools",
       "type": "topic",
       "label": "developer tools",
@@ -195,13 +202,6 @@
       "type": "topic",
       "label": "agents & context",
       "branch": "branch:learning",
-      "count": 9
-    },
-    {
-      "id": "topic:security/ai-security-iam",
-      "type": "topic",
-      "label": "ai security / iam",
-      "branch": "branch:security",
       "count": 9
     },
     {
@@ -2565,6 +2565,23 @@
       ]
     },
     {
+      "id": "resource:207",
+      "type": "resource",
+      "label": "NVIDIA / NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "github_repo": "NVIDIA/NOCA",
+      "summary": "Experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals on isolated target machines.",
+      "notes": "~2.1k stars (2,057), Apache-2.0, Python agent with a Go CLI. Last commit Dec 2026. Marked experimental. The agent runs in an NVIDIA OpenShell sandbox with filesystem and network controls; the target VM is separate (Multipass, or your own machine over SSH) and is driven through HTTPS services. Planner, executor and assessor roles can use different OpenAI-compatible endpoints; configurable tool approvals; MCP tools supported. Built on Pydantic AI. Not installed or run. Close calls: Harness / Agent Harness; Automation flow / Browser Automation; Repos in github / Agent Frameworks.",
+      "added_at": "2026-12-20",
+      "date_source": "sheet",
+      "branches": [
+        "security"
+      ],
+      "topics": [
+        "ai security / iam"
+      ]
+    },
+    {
       "id": "resource:21",
       "type": "resource",
       "label": "Foundations of RAG systems (RAG crash course, Part 1) — Akshay Pachaar (Daily Dose of Data Science)",
@@ -4035,7 +4052,7 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 64
+      "count": 65
     },
     {
       "id": "tag:coding-agent",
@@ -4064,13 +4081,6 @@
       "label": "tools",
       "source": "curated",
       "count": 40
-    },
-    {
-      "id": "tag:framework",
-      "type": "tag",
-      "label": "framework",
-      "source": "auto",
-      "count": 30
     },
     {
       "id": "tag:skills",
@@ -4122,10 +4132,24 @@
       "count": 18
     },
     {
+      "id": "tag:framework",
+      "type": "tag",
+      "label": "framework",
+      "source": "auto",
+      "count": 17
+    },
+    {
       "id": "tag:agent-skill",
       "type": "tag",
       "label": "agent skill",
       "source": "auto",
+      "count": 16
+    },
+    {
+      "id": "tag:automation",
+      "type": "tag",
+      "label": "automation",
+      "source": "curated",
       "count": 16
     },
     {
@@ -4136,10 +4160,17 @@
       "count": 16
     },
     {
-      "id": "tag:automation",
+      "id": "tag:security",
       "type": "tag",
-      "label": "automation",
+      "label": "security",
       "source": "curated",
+      "count": 16
+    },
+    {
+      "id": "tag:application",
+      "type": "tag",
+      "label": "application",
+      "source": "auto",
       "count": 15
     },
     {
@@ -4157,23 +4188,9 @@
       "count": 15
     },
     {
-      "id": "tag:security",
-      "type": "tag",
-      "label": "security",
-      "source": "curated",
-      "count": 15
-    },
-    {
       "id": "tag:agent-frameworks",
       "type": "tag",
       "label": "agent frameworks",
-      "source": "auto",
-      "count": 14
-    },
-    {
-      "id": "tag:application",
-      "type": "tag",
-      "label": "application",
       "source": "auto",
       "count": 14
     },
@@ -4209,6 +4226,13 @@
       "id": "tag:llms",
       "type": "tag",
       "label": "llms",
+      "source": "auto",
+      "count": 12
+    },
+    {
+      "id": "tag:template",
+      "type": "tag",
+      "label": "template",
       "source": "auto",
       "count": 12
     },
@@ -4255,13 +4279,6 @@
       "count": 11
     },
     {
-      "id": "tag:template",
-      "type": "tag",
-      "label": "template",
-      "source": "auto",
-      "count": 11
-    },
-    {
       "id": "tag:llm-fundamentals",
       "type": "tag",
       "label": "llm-fundamentals",
@@ -4272,6 +4289,13 @@
       "id": "tag:retrieval",
       "type": "tag",
       "label": "retrieval",
+      "source": "auto",
+      "count": 10
+    },
+    {
+      "id": "tag:security-iam",
+      "type": "tag",
+      "label": "security iam",
       "source": "auto",
       "count": 10
     },
@@ -4290,18 +4314,18 @@
       "count": 9
     },
     {
-      "id": "tag:security-iam",
-      "type": "tag",
-      "label": "security iam",
-      "source": "auto",
-      "count": 9
-    },
-    {
       "id": "tag:workflows-&-apps",
       "type": "tag",
       "label": "workflows & apps",
       "source": "curated",
       "count": 9
+    },
+    {
+      "id": "tag:across",
+      "type": "tag",
+      "label": "across",
+      "source": "auto",
+      "count": 8
     },
     {
       "id": "tag:agentic",
@@ -4381,13 +4405,6 @@
       "count": 8
     },
     {
-      "id": "tag:across",
-      "type": "tag",
-      "label": "across",
-      "source": "auto",
-      "count": 7
-    },
-    {
       "id": "tag:observability",
       "type": "tag",
       "label": "observability",
@@ -4405,13 +4422,6 @@
       "id": "tag:apis",
       "type": "tag",
       "label": "apis",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:article",
-      "type": "tag",
-      "label": "article",
       "source": "auto",
       "count": 6
     },
@@ -4496,6 +4506,13 @@
       "id": "tag:adding",
       "type": "tag",
       "label": "adding",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:article",
+      "type": "tag",
+      "label": "article",
       "source": "auto",
       "count": 5
     },
@@ -4654,6 +4671,13 @@
       "count": 5
     },
     {
+      "id": "tag:nvidia",
+      "type": "tag",
+      "label": "nvidia",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:ontologies",
       "type": "tag",
       "label": "ontologies",
@@ -4759,6 +4783,13 @@
       "count": 4
     },
     {
+      "id": "tag:business",
+      "type": "tag",
+      "label": "business",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:chat",
       "type": "tag",
       "label": "chat",
@@ -4783,13 +4814,6 @@
       "id": "tag:cloud",
       "type": "tag",
       "label": "cloud",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:compatible",
-      "type": "tag",
-      "label": "compatible",
       "source": "auto",
       "count": 4
     },
@@ -4934,13 +4958,6 @@
       "count": 4
     },
     {
-      "id": "tag:nvidia",
-      "type": "tag",
-      "label": "nvidia",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:openai",
       "type": "tag",
       "label": "openai",
@@ -5081,6 +5098,13 @@
       "count": 3
     },
     {
+      "id": "tag:approvals",
+      "type": "tag",
+      "label": "approvals",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:audio",
       "type": "tag",
       "label": "audio",
@@ -5112,13 +5136,6 @@
       "id": "tag:boosting",
       "type": "tag",
       "label": "boosting",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:business",
-      "type": "tag",
-      "label": "business",
       "source": "auto",
       "count": 3
     },
@@ -5182,6 +5199,13 @@
       "id": "tag:company",
       "type": "tag",
       "label": "company",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:compatible",
+      "type": "tag",
+      "label": "compatible",
       "source": "auto",
       "count": 3
     },
@@ -5592,13 +5616,6 @@
       "count": 3
     },
     {
-      "id": "tag:react",
-      "type": "tag",
-      "label": "react",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:reads",
       "type": "tag",
       "label": "reads",
@@ -5658,13 +5675,6 @@
       "id": "tag:spec",
       "type": "tag",
       "label": "spec",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:standalone",
-      "type": "tag",
-      "label": "standalone",
       "source": "auto",
       "count": 3
     },
@@ -5760,13 +5770,6 @@
       "count": 3
     },
     {
-      "id": "tag:week",
-      "type": "tag",
-      "label": "week",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:wiki",
       "type": "tag",
       "label": "wiki",
@@ -5826,13 +5829,6 @@
       "id": "tag:bash",
       "type": "tag",
       "label": "bash",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:because",
-      "type": "tag",
-      "label": "because",
       "source": "auto",
       "count": 2
     },
@@ -5931,6 +5927,13 @@
       "id": "tag:detected",
       "type": "tag",
       "label": "detected",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:different",
+      "type": "tag",
+      "label": "different",
       "source": "auto",
       "count": 2
     },
@@ -6054,6 +6057,13 @@
       "count": 2
     },
     {
+      "id": "tag:machine",
+      "type": "tag",
+      "label": "machine",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:meta",
       "type": "tag",
       "label": "meta",
@@ -6166,6 +6176,13 @@
       "count": 2
     },
     {
+      "id": "tag:react",
+      "type": "tag",
+      "label": "react",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:reference",
       "type": "tag",
       "label": "reference",
@@ -6243,6 +6260,13 @@
       "count": 2
     },
     {
+      "id": "tag:standalone",
+      "type": "tag",
+      "label": "standalone",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:store",
       "type": "tag",
       "label": "store",
@@ -6313,11 +6337,25 @@
       "count": 2
     },
     {
+      "id": "tag:week",
+      "type": "tag",
+      "label": "week",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:רישיון",
       "type": "tag",
       "label": "רישיון",
       "source": "auto",
       "count": 2
+    },
+    {
+      "id": "tag:because",
+      "type": "tag",
+      "label": "because",
+      "source": "auto",
+      "count": 1
     },
     {
       "id": "tag:code-search",
@@ -6505,7 +6543,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 146
+      "count": 147
     },
     {
       "id": "kind:article",
@@ -6523,7 +6561,7 @@
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 30
+      "count": 31
     },
     {
       "id": "kind:skill",
@@ -7703,6 +7741,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:security/ai-security-iam",
+      "target": "resource:207",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:claude",
       "target": "topic:claude/cost-&-models",
       "type": "HAS_TOPIC"
@@ -8298,6 +8341,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:207",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:25",
       "target": "tag:ai-solutions-linkedin",
       "type": "HAS_TAG"
@@ -8374,6 +8422,11 @@
     },
     {
       "source": "resource:156",
+      "target": "tag:automation",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:207",
       "target": "tag:automation",
       "type": "HAS_TAG"
     },
@@ -10438,6 +10491,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:207",
+      "target": "tag:security",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:98",
       "target": "tag:setup-&-config",
       "type": "HAS_TAG"
@@ -10919,6 +10977,11 @@
     },
     {
       "source": "resource:148",
+      "target": "tag:across",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:207",
       "target": "tag:across",
       "type": "HAS_TAG"
     },
@@ -11423,6 +11486,26 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:207",
+      "target": "tag:application",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:135",
+      "target": "tag:approvals",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:144",
+      "target": "tag:approvals",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:207",
+      "target": "tag:approvals",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:6",
       "target": "tag:architecture",
       "type": "HAS_TAG"
@@ -11489,11 +11572,6 @@
     },
     {
       "source": "resource:14",
-      "target": "tag:article",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:22",
       "target": "tag:article",
       "type": "HAS_TAG"
     },
@@ -11639,11 +11717,6 @@
     },
     {
       "source": "resource:161",
-      "target": "tag:because",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:180",
       "target": "tag:because",
       "type": "HAS_TAG"
     },
@@ -11810,6 +11883,11 @@
     {
       "source": "resource:206",
       "target": "tag:builds",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:24",
+      "target": "tag:business",
       "type": "HAS_TAG"
     },
     {
@@ -12140,11 +12218,6 @@
     {
       "source": "resource:165",
       "target": "tag:compatibility",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:24",
-      "target": "tag:compatible",
       "type": "HAS_TAG"
     },
     {
@@ -12638,6 +12711,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:180",
+      "target": "tag:different",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:207",
+      "target": "tag:different",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:82",
       "target": "tag:docker",
       "type": "HAS_TAG"
@@ -12988,17 +13071,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:33",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:34",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:37",
       "target": "tag:framework",
       "type": "HAS_TAG"
     },
@@ -13018,21 +13091,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:46",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:47",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:48",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:51",
       "target": "tag:framework",
       "type": "HAS_TAG"
@@ -13048,37 +13106,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:57",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:62",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:66",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:67",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:68",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:75",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:76",
       "target": "tag:framework",
       "type": "HAS_TAG"
     },
@@ -13119,16 +13147,6 @@
     },
     {
       "source": "resource:168",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:170",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:173",
       "target": "tag:framework",
       "type": "HAS_TAG"
     },
@@ -14233,6 +14251,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:22",
+      "target": "tag:machine",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:152",
+      "target": "tag:machine",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:96",
       "target": "tag:macos",
       "type": "HAS_TAG"
@@ -14564,6 +14592,11 @@
     },
     {
       "source": "resource:162",
+      "target": "tag:nvidia",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:207",
       "target": "tag:nvidia",
       "type": "HAS_TAG"
     },
@@ -15318,11 +15351,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:144",
-      "target": "tag:react",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:88",
       "target": "tag:reads",
       "type": "HAS_TAG"
@@ -15683,6 +15711,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:207",
+      "target": "tag:security-iam",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:30",
       "target": "tag:semantic",
       "type": "HAS_TAG"
@@ -16018,11 +16051,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:152",
-      "target": "tag:standalone",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:16",
       "target": "tag:state",
       "type": "HAS_TAG"
@@ -16204,6 +16232,11 @@
     },
     {
       "source": "resource:162",
+      "target": "tag:template",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:173",
       "target": "tag:template",
       "type": "HAS_TAG"
     },
@@ -16664,11 +16697,6 @@
     },
     {
       "source": "resource:11",
-      "target": "tag:week",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:135",
       "target": "tag:week",
       "type": "HAS_TAG"
     },
@@ -17264,6 +17292,11 @@
     },
     {
       "source": "resource:206",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:207",
       "target": "kind:cli",
       "type": "HAS_KIND"
     },
@@ -18384,6 +18417,11 @@
     },
     {
       "source": "resource:206",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:207",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },
