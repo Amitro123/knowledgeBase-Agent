@@ -1121,7 +1121,8 @@
       "agents context",
       "cross",
       "gives",
-      "introducing"
+      "introducing",
+      "scan"
     ]
   },
   {
@@ -5072,8 +5073,8 @@
       "claude marketplace",
       "loop",
       "marketplace",
-      "needs",
       "optional",
+      "reviews",
       "usage"
     ]
   },
@@ -5953,10 +5954,10 @@
     "auto_tags": [
       "agent skill",
       "claude codex",
-      "docker",
       "injection",
       "nvidia",
       "quality",
+      "scan",
       "skill quality",
       "skill security"
     ]
@@ -7020,6 +7021,47 @@
     ]
   },
   {
+    "id": 206,
+    "url": "https://github.com/openhackai/openhack",
+    "title": "openhackai / openhack",
+    "summary": "Local AI security scanner that reviews source code and pentests authorized running web apps, then shows findings in a browser dashboard or terminal.",
+    "category": "other",
+    "tags": [
+      "security"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "AI Security / IAM"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-20",
+    "added_at": "2026-12-20",
+    "date_source": "sheet",
+    "notes": "~2.5k stars (2,502), AGPL-3.0-only (v2.0.0 and earlier releases were MIT), TypeScript. Last commit Dec 2026. CLI `openhack` plus a local dashboard at 127.0.0.1:6969; macOS and Linux builds (Windows deferred). Source scans challenge each candidate finding; pentests run in a Docker sandbox limited to in-scope hosts and independently reproduce findings. Uses your own AI provider (API key, Codex or Claude Code login). Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "review a codebase for bugs an attacker could exploit",
+      "probe a live site you are permitted to test",
+      "confirm suspected issues independently",
+      "track open issues across projects"
+    ],
+    "auto_tags": [
+      "browser",
+      "builds",
+      "provider",
+      "reviews",
+      "scan",
+      "security iam",
+      "shows",
+      "terminal"
+    ]
+  },
+  {
     "id": 176,
     "url": "https://github.com/alexgreensh/token-optimizer#how-it-compares",
     "title": "alexgreensh / token-optimizer",
@@ -7604,6 +7646,12 @@
       "approve or edit saved memories",
       "keep assistant memory local"
     ],
+    "relations": [
+      {
+        "type": "built_on",
+        "id": 197
+      }
+    ],
     "auto_tags": [
       "agent memory",
       "company",
@@ -7646,10 +7694,10 @@
     ],
     "auto_tags": [
       "agent memory",
+      "checks",
       "coding agent",
       "history",
       "past",
-      "plus",
       "postgres",
       "symbol",
       "useful"
@@ -7896,8 +7944,8 @@
     "auto_tags": [
       "agent harness",
       "coding agent",
-      "include",
       "interactive",
+      "provider",
       "runtime",
       "template",
       "terminal",
