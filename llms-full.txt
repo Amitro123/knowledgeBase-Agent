@@ -7,18 +7,18 @@
 ### agent frameworks
 
 - tools — https://github.com/strands-agents/tools — A model-driven approach to building AI agents in just a few lines of code.
-- atomic-agents — https://github.com/BrainBlend-AI/atomic-agents — Lightweight framework for building LLM agents.
-- spec-kit — https://github.com/github/spec-kit — A spec kit for Github.
-- deepagents — https://github.com/langchain-ai/deepagents.git — Deep agents and machine learning.
-- rogue — https://github.com/qualifire-dev/rogue.git — A quality agent tool.
-- xpander.ai — https://github.com/xpander-ai/xpander.ai — A tool for expanding AI capabilities.
+- atomic-agents — https://github.com/BrainBlend-AI/atomic-agents — Atomic Agents is a lightweight, modular Python framework for building agentic pipelines from composable agents, tools, and context providers using Instructor and Pydantic.
+- spec-kit — https://github.com/github/spec-kit — Spec Kit is an open-source toolkit that gives AI coding agents structured processes and reusable templates for spec-driven development, bug fixing, and idea assessment.
+- deepagents — https://github.com/langchain-ai/deepagents.git — Deep Agents is an open-source, model-agnostic agent harness built on LangGraph, providing sub-agents, a filesystem, and context management for long-horizon, multi-step tasks.
+- rogue — https://github.com/qualifire-dev/rogue.git — Rogue is an AI agent evaluation and red teaming platform that tests agents against business policies and simulates adversarial attacks to find security vulnerabilities.
+- xpander.ai — https://github.com/xpander-ai/xpander.ai — xpander.ai is a runtime and control plane for building, running, and deploying AI agents from any framework, with tools, CI/CD, logs, and self-hosted deployment.
 - parlant — https://github.com/emcie-co/parlant — A Python library for creating and testing LLM agents. | Notes: ~18k stars, Apache-2.0, Python, last commit 2026-11. Framework for on-policy customer-service/CX agents (guidelines, self-checking responses), managed from Claude Code or similar; bring your own model.
 - agent-api-cookiecutter — https://github.com/neural-maze/agent-api-cookiecutter — A cookiecutter template for quickly starting agent API projects.
-- agentic-context-engine — https://github.com/kayba-ai/agentic-context-engine?tab=readme-ov-file#-the-seahorse-emoji-challenge — An agentic context engine framework.
-- ai_agents_az — https://github.com/gyoridavid/ai_agents_az.git — AI agents and machine learning resources.
-- web-browsing-agent — https://github.com/patchy631/ai-engineering-hub/tree/main/web-browsing-agent — Resources for a web-browsing agent.
-- 500-AI-Agents-Projects — https://github.com/ashishpatel26/500-AI-Agents-Projects — Collection of AI agent projects.
-- antigravity skills — https://github.com/vudovn/antigravity-kit
+- agentic-context-engine — https://github.com/kayba-ai/agentic-context-engine?tab=readme-ov-file#-the-seahorse-emoji-challenge — Agentic Context Engine is an open-source engine adding a persistent learning loop to AI agents, so they learn from failures and successes across sessions.
+- ai_agents_az — https://github.com/gyoridavid/ai_agents_az.git — Repository containing the n8n workflow templates created for episodes of the AI Agents A-Z series, covering agents for digests, research, lead generation, and content creation.
+- web-browsing-agent — https://github.com/patchy631/ai-engineering-hub/tree/main/web-browsing-agent — Example project of a local multi-agent web browsing workflow built with CrewAI and Stagehand, where planner, browser automation, and synthesis agents complete natural-language tasks.
+- 500-AI-Agents-Projects — https://github.com/ashishpatel26/500-AI-Agents-Projects — Curated collection of 500+ AI agent projects, use cases, and open-source implementations across frameworks like LangGraph and CrewAI and many industries.
+- antigravity skills — https://github.com/vudovn/antigravity-kit — AG Kit is an agent engineering kit for Google Antigravity that installs rules, skills, specialist agents, workflows, persistent memory, MCP configuration, and a safety hook.
 - Claw-Code — https://github.com/instructkr/claw-code — A Python implementation of Claude's computer use / agentic coding capabilities, enabling LLMs to interact with environments. | Notes: Useful for autonomous coding tasks and research into Claude-style agency.
 - HarnessRouter / harnessrouter — https://github.com/HarnessRouter/harnessrouter — Self-hosted infrastructure unifying agent harnesses (Codex, Claude Code, Hermes, PI, DSH and others) under one OpenAI Responses-compatible API with sessions, streaming, files, cancellation and failure handling; implements UHP. | Notes: רכיבים: Console (:3000) + Gateway (:8080, Responses API) + Runner (:8081) בקונטיינר Docker אחד; volume /data למסד, קבצים, secrets ו-workspaces. פרוטוקול: Unified Harness Protocol (UHP) + תאימות OpenAI Responses. צריך: Docker ~4GB דיסק + API key של ספק מודלים. רישיון: Apache-2.0 (Community Edition). אתר: https://harnessrouter.ai/ · שפה: Python · ~2.8k stars.
 - NVIDIA-NeMo / labs-OO-Agents — https://github.com/NVIDIA-NeMo/labs-OO-Agents — Model-agnostic Python framework (NOOA) where an agent is a Python class: fields are state, methods are tools, docstrings are prompts. | Notes: ~2.4k stars, Apache-2.0 per README (GitHub API shows NOASSERTION), Python, last commit Dec 2026. Install: uv add nooa. Code-as-action REPL, typed I/O with auto-retry; paper arXiv 2607.20709. Useful as an object-oriented alternative to prompt/tool-schema frameworks.
@@ -32,52 +32,52 @@
 - pixeltable — https://github.com/pixeltable/pixeltable — A fast, easy-to-use, serverless data management system for LLMs.
 - milvus — https://github.com/milvus-io/milvus — A vector database for massive-scale vector embedding search.
 - airweave — https://github.com/airweave-ai/airweave — A framework for building and running AI workflows.
-- https://github.com/OpenDCAI/DataFlow — https://github.com/OpenDCAI/DataFlow
+- https://github.com/OpenDCAI/DataFlow — https://github.com/OpenDCAI/DataFlow — DataFlow is an open-source data preparation framework with LLM-based operators and visual low-code pipelines for generating, cleaning, and preparing LLM training datasets.
 - agentic-stack / codejunkie99 — https://github.com/codejunkie99/agentic-stack — Portable AI agent architecture, cross-platform compatibility with various AI coding tools (Claude Code, Cursor, Hermes). | Notes: מבנה סוכן AI נייד, תאימות בין-פלטפורמית עם מגוון כלי קידוד AI. רלוונטי לארכיטקטורות סוכנים.
-- cocoindex / cocoindex-io — https://github.com/cocoindex-io/cocoindex — Incremental engine for long horizon agents. | Notes: מנוע אינקרמנטלי לסוכני AI ארוכי טווח. רלוונטי לבניית מערכות AI מורכבות יותר שצריכות לשמור הקשר ולהסתגל לאורך זמן.
+- cocoindex / cocoindex-io — https://github.com/cocoindex-io/cocoindex — CocoIndex is an incremental data processing engine that turns codebases, documents, messages, and media into continuously updated context for AI agents and LLM applications. | Notes: מנוע אינקרמנטלי לסוכני AI ארוכי טווח. רלוונטי לבניית מערכות AI מורכבות יותר שצריכות לשמור הקשר ולהסתגל לאורך זמן.
 - fabio-rovai / open-ontologies — https://github.com/fabio-rovai/open-ontologies — Rust tool that plans, applies, and rolls back production ontology changes with a blast-radius report and re-checkable proof. | Notes: 633 stars. MIT. Rust. Last commit Oct 2026. Ships as one binary; MCP package name io.github.fabio-rovai/open-ontologies.
 - gogoymh / ontology-anything — https://github.com/gogoymh/ontology-anything — Rust CLI and HTTP/gRPC service that extracts schema-grounded entities and relations with provenance from text, documents, images, audio and video. | Notes: ~200 stars (195). Apache-2.0. Rust. Last commit Dec 2026 (created Dec 2026, very new). Outputs property graphs/JSON-LD for knowledge graphs, agent memory and RAG; has MCP use. Chapter I of the author's Ontology Trilogy with meta-ontology-lean and auto-ontology-mcp (already in MCP tab).
 - gogoymh / meta-ontology-lean — https://github.com/gogoymh/meta-ontology-lean — Lean 4 tool that reads ontologies in several schema notations and formally checks proposed mappings between them, flagging contradictions and leaving unresolved cases for review. | Notes: ~0 stars (created 2026-12-12), MIT, Lean 4 (no Mathlib), last commit Dec 2026. Part II of the Ontology Trilogy (I: ontology-anything, III: auto-ontology-mcp). Useful for verifying ontology alignment / knowledge-graph mappings between teams with kernel proofs.
 
 ### llm infrastructure
 
-- deepeval — https://github.com/confident-ai/deepeval — The LLM Evaluation Framework.
-- vllm — https://github.com/vllm-project/vllm — An open-source LLM serving engine.
-- pipeshub-ai — https://github.com/pipeshub-ai/pipeshub-ai — AI/ML platform tools.
-- LMCache — https://github.com/LMCache/LMCache — A multi-stage caching solution for LLM inference.
+- deepeval — https://github.com/confident-ai/deepeval — DeepEval is an open-source evaluation framework for unit testing LLM applications, scoring agents, chatbots, and RAG pipelines with metrics such as G-Eval, relevancy, and hallucination.
+- vllm — https://github.com/vllm-project/vllm — vLLM is an open-source library for high-throughput, memory-efficient LLM inference and serving, using PagedAttention and continuous batching to serve models efficiently.
+- pipeshub-ai — https://github.com/pipeshub-ai/pipeshub-ai — PipesHub is an open-source context layer and enterprise search platform providing permission-aware search and cited answers across workplace apps for people and agents via MCP.
+- LMCache — https://github.com/LMCache/LMCache — LMCache is a KV cache management layer for LLM inference that stores and reuses key-value caches to make serving large language models faster and cheaper.
 - mindsdb — https://github.com/mindsdb/mindsdb?tab=readme-ov-file — The platform for you to easily use, manage and deploy generative AI.
 - kiru — https://github.com/bitswired/kiru — Python library for building and deploying production-ready LLM pipelines.
 - https://github.com/maximhq/bifrost — https://github.com/maximhq/bifrost — Bifrost is an AI gateway (or LLM proxy) written in Go.
 
 ### dev utilities
 
-- FastAPIPreset — https://github.com/Iwlj4s/FastAPIPreset — A preset for quickly starting a FastAPI project.
-- https://github.com/coleam00/habit-tracker/tree/workshop — https://github.com/coleam00/habit-tracker/tree/workshop
-- https://github.com/jd/tenacity — https://github.com/jd/tenacity — Retrying library for Python
+- FastAPIPreset — https://github.com/Iwlj4s/FastAPIPreset — FastAPIPreset is a FastAPI project template using async Python, JWT authentication, Alembic database migrations, and layered architecture, supporting SQLite and PostgreSQL.
+- https://github.com/coleam00/habit-tracker/tree/workshop — https://github.com/coleam00/habit-tracker/tree/workshop — Template repository for a Claude Code workshop, providing slash commands, reference documents, and a CLAUDE.md scaffold for building a full-stack application.
+- https://github.com/jd/tenacity — https://github.com/jd/tenacity — Tenacity is a general-purpose Python library for adding retry behavior to functions and operations, with configurable stop conditions, wait strategies, and retry conditions.
 - GitHub - baldiga/hebrew-writer — https://github.com/baldiga/Hebrew-writer — The first Hebrew-native writing skill for Claude Code. Passes all AI detectors. Fools native Israelis. 7-layer system with 55+ pattern detection, Israeli voice injection, and voice cloning. - baldiga/hebrew-writer | Notes: Useful for fixing RTL/LTR issues in coding projects
-- https://github.com/googleworkspace/cli — https://github.com/googleworkspace/cli
+- https://github.com/googleworkspace/cli — https://github.com/googleworkspace/cli — gws is a community command-line interface for Google Workspace APIs such as Drive, Gmail, and Calendar, returning structured JSON output and including agent skills.
 - JCodesMore / ai-website-cloner-template — https://github.com/JCodesMore/ai-website-cloner-template — Next.js template that lets an AI coding agent recreate a website from a URL as a clean React app. | Notes: ~35.7k stars. MIT. TypeScript. Last commit Sep 2026. Best with Claude Code; also Codex, Cursor, OpenCode.
 
 ### learning material
 
-- aie-book — https://github.com/chiphuyen/aie-book — Book: Designing and building AI-powered systems.
-- ai-engineering-hub — https://github.com/patchy631/ai-engineering-hub — Resources and examples for AI engineering.
-- llms-from-scratch — https://github.com/rasbt/llms-from-scratch — Implementing LLMs from scratch.
-- https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course — https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course
+- aie-book — https://github.com/chiphuyen/aie-book — Repository with supporting materials for Chip Huyen's book AI Engineering, including chapter summaries, study notes, case studies, prompt examples, and resources for AI engineers.
+- ai-engineering-hub — https://github.com/patchy631/ai-engineering-hub — AI Engineering Hub is a collection of tutorials and production-ready projects on LLMs, retrieval-augmented generation, and real-world AI agent applications for hands-on learning.
+- llms-from-scratch — https://github.com/rasbt/llms-from-scratch — Code repository for Sebastian Raschka's book Build a Large Language Model (From Scratch), implementing, pretraining, and finetuning a GPT-like LLM in PyTorch.
+- https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course — https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course — Free crash course by Aishwarya Reganti and Kiriti Badam introducing agentic AI, its differences from generative AI, core agent capabilities, and real-world applications.
 - VoltAgent / awesome-design-md — https://github.com/VoltAgent/awesome-design-md — Curated collection of DESIGN.md files from real brand design systems that coding agents use to generate visually consistent UI. | Notes: ~133k stars, MIT, last commit Dec 2026. Awesome-list of DESIGN.md files extracted from real sites; drop into a project for agent UI generation. README badge lists 134 files.
 
 ### memory & context
 
-- context7 — https://github.com/upstash/context7 — In-memory key/value store
-- Context-Engineering — https://github.com/davidkimai/Context-Engineering — Resources for Context Engineering.
+- context7 — https://github.com/upstash/context7 — Context7 pulls up-to-date, version-specific library documentation and code examples from the source and supplies them to coding agents, reducing outdated or hallucinated APIs.
+- Context-Engineering — https://github.com/davidkimai/Context-Engineering — Context Engineering is a handbook and curated collection of papers and resources on designing, orchestrating, and optimizing the information placed in an LLM's context window.
 - memori — https://github.com/GibsonAI/memori — A framework for building LLM-powered memory-aware systems.
-- https://github.com/topoteretes/cognee — https://github.com/topoteretes/cognee
+- https://github.com/topoteretes/cognee — https://github.com/topoteretes/cognee — Cognee is an open-source memory platform that turns documents, code, and conversations into a self-hosted knowledge graph, giving AI agents persistent memory across sessions.
 - Context Ontology Accelerator / AWS — https://github.com/aws/context-ontology-accelerator — An open-source semantic context accelerator for AWS that combines knowledge graphs, formal ontologies, and rule-based systems to help AI agents retrieve context and make accurate, explainable decisions. It is for teams building AI agents that need governed, consistent business context. | Notes: 894 stars; Apache License 2.0; primary language Python. README recommends using a tagged release rather than main; the repository is a read-only mirror and external dependencies have separate license terms.
 
 ### classic ml
 
-- xgboost — https://github.com/dmlc/xgboost — Optimized distributed gradient boosting library.
-- catboost — https://github.com/catboost/catboost — CatBoost models in production
+- xgboost — https://github.com/dmlc/xgboost — XGBoost is an optimized distributed gradient boosting library implementing parallel tree boosting for classification and regression, running on single machines or distributed clusters.
+- catboost — https://github.com/catboost/catboost — CatBoost is a gradient boosting library for decision trees supporting ranking, classification, and regression, with categorical feature handling and CPU or GPU training.
 - LightGBM — https://github.com/microsoft/LightGBM — Gradient boosting framework that uses tree-based learning algorithms.
 
 ## Tools
@@ -100,8 +100,8 @@
 ### developer tools
 
 - Serena / oraios — https://github.com/oraios/serena — Serena is an MCP toolkit that gives coding agents IDE-like semantic code retrieval, editing, refactoring, and debugging tools at the symbol level. It runs as an MCP server that clients such as Claude Code, Codex, Cursor, and JetBrains assistants can launch or connect to over HTTP. | Notes: 29,955 stars. License: GPL-3.0-or-later for the Serena application and MIT for SolidLSP (src/solidlsp); GitHub reports the repo license as Other. Language: Python. Install with uv (`uv tool install -p 3.13 serena-agent`), then connect the client to the Serena MCP server.
-- Reflex — https://reflex.dev/ — Build web apps in pure Python.
-- Kapso — https://kapso.ai
+- Reflex — https://reflex.dev/ — Reflex is an open-source framework and platform for building and deploying web applications in pure Python, including an AI builder, integrations, and app management.
+- Kapso — https://kapso.ai — Kapso is a developer platform for adding official WhatsApp messaging to products, offering phone numbers, a WhatsApp API, webhooks, a TypeScript SDK, and MCP tools.
 - Nandha Kishor / laya — https://github.com/NandhaKishorM/laya — Non-autoregressive System 1 decision engine returning typed answers (choice, score, noul) in one forward pass, about 33 ms, in 100+ languages; a router picks the checkpoint by language. | Notes: pip install laya. Checkpoints: laya (אנגלית, ModernBERT), laya-multilingual (mmBERT, עד 8192), laya-typed-decisions. אקסטרות: serve (HTTP תואם Jev), mcp, langchain, onnx. אימון RLCD. Docs: https://nandhakishorm.github.io/laya/ · מודל: https://huggingface.co/convaiinnovations/laya · רישיון Apache-2.0 · Python 3.10+ וגם laya-ts.
 - Braedon Saunders / CodeFlow — https://github.com/braedonsaunders/codeflow — Interactive map of repository architecture showing dependencies, blast radius, git ownership, secret scanning, patterns and a health score, running in the browser without a server. | Notes: קובץ HTML אחד + vendor. אתר: https://codeflow-five.vercel.app/ · גם תיקיית markdown/Obsidian וגם ניתוח תיקייה מקומית. טוקן GitHub נשאר בזיכרון הדפדפן. רישיון MIT. הגיע מפוסט של Farid's AI Empire (23/09): https://www.facebook.com/share/p/1BynKpZ46F/
 - OpenAI / codex-plugin-cc — https://github.com/openai/codex-plugin-cc — OpenAI's Apache-2.0 Claude Code plugin that runs Codex code reviews and delegated tasks through the local Codex CLI. | Notes: OpenAI. 33787 GitHub stars. Apache-2.0. JavaScript. In Claude Code: /plugin marketplace add openai/codex-plugin-cc, then /plugin install codex@openai-codex, /reload-plugins, and /codex:setup. Needs Node.js 18.18+ and a ChatGPT subscription or API key. Caveat: the optional review gate can loop Claude and Codex and drain usage limits quickly.
@@ -112,12 +112,12 @@
 
 ### ai apps & agents
 
-- assemblyai — https://www.assemblyai.com/ — The best way to build Voice AI apps
+- assemblyai — https://www.assemblyai.com/ — AssemblyAI provides speech AI models and APIs for transcribing pre-recorded and realtime audio, understanding speech, and adding text-to-speech and voice features to products.
 - Gamma — https://gamma.app/ — Create beautiful and engaging presentations and documents.
 - InceptionLabs Chat — https://chat.inceptionlabs.ai/c/f06c8d8a-986d-47d4-8ad6-71cce8876746 — AI Chat/Agent development environment.
-- Blink (New) — https://blink.new/ — https://www.youtube.com/watch?v=Dov9mREvnYk
-- Reevo AI — https://reevo.ai/ — Automated AI agent for specific tasks.
-- https://www.genspark.ai/ — https://www.genspark.ai/
+- Blink (New) — https://blink.new/ — Blink is an AI builder that turns text descriptions into websites and full-stack web or mobile apps with database, logins, and hosting included.
+- Reevo AI — https://reevo.ai/ — Reevo is an AI-native sales platform combining prospecting, outreach, deal management, forecasting, coaching, and CRM, using business context to support sales teams' workflows.
+- https://www.genspark.ai/ — https://www.genspark.ai/ — Genspark is an AI workspace with agents that create slides, documents, images, video, code, and designs, bringing several content-generation tools into one place.
 - BAND / BAND Desktop — https://www.band.ai/use-cases/band-desktop — Desktop app that puts local and org-managed coding agents (Claude Code, Codex, Copilot, OpenCode and others) in shared rooms with one plan, handoffs and human approvals. | Notes: Commercial product by BAND (CEO Arick Goomanovsky, CTO Vlad Luzin). Free to start on macOS/Windows/Linux; Free $0 (personal non-commercial, up to 20 agents, 2-week retention), Pro $17.99/mo, Enterprise custom. Not open source — distinct from unrelated MIT repo band-app/band (getband.app).
 - HKUDS / AgentPilot — https://github.com/HKUDS/AgentPilot — 9B strategy model that guides coding agents on what to try next, allocating trial budget from past successes and failures while a frontier model executes. | Notes: ~7.8k stars, MIT, Python 3.12+. BYO agent: Codex, Claude Code, Hermes, nanobot, DeepSeek Harness, WorkBuddy, Grok Bot. Components: Online Policy Learning, Agent Workspaces, RSI Arena (tests learning, not one-shot score). Goal: better next moves, fewer wasted tokens. Close calls: Harness / Agent Harness; Tools / MLOps & Evaluation (RSI Arena).
 - sarbarshem / grok-bot-3d-campus — https://github.com/sarbarshem/grok-bot-3d-campus — 3D dashboard demo for Grok Bot teams, showing agents, tasks, approvals, schedules and usage in virtual rooms with simulated controls. | Notes: 20 stars; MIT; TypeScript; Next.js 16, React 19, three.js 0.187. Not a fork or archived. Last push Nov 2026. README explicitly says demo uses invented data; buttons send nothing and no backend services run in demo. Includes build guidance and reference backend for a private Vercel-based version; this integration was not tested. Local run documented: npm ci; npm run dev (Node 20+). Not installed or executed. Close calls: Observability (dashboard, but not tracing/SRE); Harness (not an agent runtime); Skills / Workflows & Apps (includes build skill, but main artifact is dashboard). Related: BAND Desktop, though that coordinates agents whereas this is a simulated visual control center. Tracking parameter fbclid removed.
@@ -125,27 +125,27 @@
 ### mlops & evaluation
 
 - Monarch — https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch?utm_campaign=akshay&utm_medium=newsletter — Hosted Lightning Studio template for interactive multi-node distributed training of Llama models using Meta's Monarch and TorchTitan.
-- MTEB Leaderboard — https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29&utm_source=fnf&utm_medium=newsletter&utm_term=daily-dose-data-science&utm_content=embedding-leaderboard-rteb%28beta%29 — Massive Text Embedding Benchmark leaderboard.
-- Mstone AI — https://mstone.ai/ — LLM operations and observability platform.
+- MTEB Leaderboard — https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29&utm_source=fnf&utm_medium=newsletter&utm_term=daily-dose-data-science&utm_content=embedding-leaderboard-rteb%28beta%29 — MTEB leaderboard is a Hugging Face Space comparing text embedding models across benchmark tasks, including retrieval benchmarks such as RTEB, to help choose embedding models.
+- Mstone AI — https://mstone.ai/ — Milestone AI connects AI spend, engineering output, code quality, and governance in one platform to show where AI tools and agents create engineering value.
 - Rival Tech SOTA — https://sota.rival.tech/ — Leaderboard for State-of-the-Art models.
-- LLMLayer — https://llmlayer.ai/ — Build and deploy LLMs with ease.
-- https://mlflow.org/docs/latest/genai/tracing/ — https://mlflow.org/docs/latest/genai/tracing/
+- LLMLayer — https://llmlayer.ai/ — LLMLayer is a web data API for AI agents offering search, scraping, crawling, site mapping, structured extraction, and cited answers through one key.
+- https://mlflow.org/docs/latest/genai/tracing/ — https://mlflow.org/docs/latest/genai/tracing/ — MLflow Tracing is an OpenTelemetry-compatible observability tool for LLM applications and agents that records inputs, outputs, and metadata of each intermediate step.
 
 ### tutorials
 
 - Build your own ChatGPT from scratch — https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch?utm_campaign=akshay&utm_medium=newsletter — Build your own ChatGPT from scratch
-- Apify (AI Agent Blog) — https://blog.apify.com/how-to-build-an-ai-agent/?utm_source=reddit&utm_content=ai_agents — Guide on how to build an AI agent.
-- https://github.com/omegis/Hostinger-PHP-Guide — https://github.com/omegis/Hostinger-PHP-Guide
+- Apify (AI Agent Blog) — https://blog.apify.com/how-to-build-an-ai-agent/?utm_source=reddit&utm_content=ai_agents — Apify blog guide building a Python AI agent with CrewAI and an Apify Actor that summarizes Instagram posts, then deploying it on Apify for monetization.
+- https://github.com/omegis/Hostinger-PHP-Guide — https://github.com/omegis/Hostinger-PHP-Guide — Documentation and guidance that lets Claude Code write, configure, and deploy PHP websites with databases on Hostinger shared hosting from plain-language instructions.
 
 ## Learning
 
 ### agents & context
 
-- Context Engineering: Sessions & Memory — https://drive.google.com/file/d/1JW6Q_wwvBjMz9xzOtTldFfPiF7BrdEeQ/view — Shared Document/Resource
-- Tool Calling from Scratch to Production — https://www.decodingai.com/p/tool-calling-from-scratch-to-production — Tool Calling Implementation
-- Microsoft Multi-Agent Reference Architecture — https://microsoft.github.io/multi-agent-reference-architecture/docs/reference-architecture/Reference-Architecture.html — Agent Architecture Design
+- Context Engineering: Sessions & Memory — https://drive.google.com/file/d/1JW6Q_wwvBjMz9xzOtTldFfPiF7BrdEeQ/view — Google whitepaper by Kimberly Milam and Antonio Gulli on context engineering, explaining sessions and memory for building stateful LLM agents with persistent, personalized context.
+- Tool Calling from Scratch to Production — https://www.decodingai.com/p/tool-calling-from-scratch-to-production — Decoding AI guide to implementing, debugging, and scaling tool calling for AI agents, from a scratch Python implementation to deployment with the Gemini API.
+- Microsoft Multi-Agent Reference Architecture — https://microsoft.github.io/multi-agent-reference-architecture/docs/reference-architecture/Reference-Architecture.html — Microsoft reference architecture for modular, governed multi-agent systems, describing an orchestrator, intent classifier, agent registry, knowledge bases, and MCP tool integration.
 - Miguel Otero Pedrido — https://lnkd.in/dnt-ngJp — This post describes a four-week hands-on course on building an AI Agent Call Center from scratch, covering real-time audio pipelines, data retrieval with Superlinked and Qdrant, upgrading speech-to-text and text-to-speech systems, and deploying with Twilio integration.
-- Build faster AI memory with Cognee and Redis — https://redis.io/blog/build-faster-ai-memory-with-cognee-and-redis/ — Build faster AI memory with Cognee and Redis
+- Build faster AI memory with Cognee and Redis — https://redis.io/blog/build-faster-ai-memory-with-cognee-and-redis/ — Redis blog post on using Cognee, an open-source memory engine with vector and graph storage, with Redis as a fast memory backend for AI agents.
 - Learn Harness Engineering — walkinglabs — https://github.com/walkinglabs/learn-harness-engineering — Project-based course by walkinglabs (14 lectures, 8 projects) on harness engineering: designing the environment, instructions, state, verification, scope, and session lifecycle around an AI coding agent so it produces reliable results, rather than writing better prompts. | Notes: 18273 stars; MIT license; primary language TypeScript (GitHub API). README says you need a coding agent that can edit files and run commands (Claude Code, Codex, or similar); not a zero-code or prompt-only intro. Also includes one skill (skills/harness-creator) and a shell audit script (tools/audit-harness.sh); the repo itself is the course, not a skill pack or a tool.
 - Sumanth077 / Hands-On-AI-Engineering — https://github.com/Sumanth077/Hands-On-AI-Engineering — Curated collection of runnable AI projects with code and setup: AI agents, multi-agent workflows, RAG pipelines, OCR and multimodal apps. | Notes: ~4k★, MIT per README badge (no LICENSE detected by GitHub API), Python; uses OpenAI, Anthropic, Google and open-source models
 - How to Evaluate AI Agents: Benchmarks and Regression Tests — Paul Iusztin (Decoding AI) — https://www.decodingai.com/p/evaluate-ai-agents-benchmarks-regression-tests — Course lesson on building a custom eval harness for a coding agent: sandboxed benchmark tasks with hidden verifiers, plus regression tests grown from production failures. | Notes: Published Sep 22, 2026 (lesson 7 of the free course Building a Coding Agent From Scratch). Takeaways: build your own benchmark, don't trust public leaderboards or model size (his 35B model scored 95% vs 53% for a 120B on his 19 tasks); benchmarks grade the artifact, regression tests grade the trajectory (tool calls, steps); grow the regression suite from repeated production failures (error analysis) with binary pass/fail scores. Uses Opik; Harbor-style design.
@@ -153,10 +153,10 @@
 
 ### rag & retrieval
 
-- Deep Dive on Vector Databases — https://www.dailydoseofds.com/a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases/ — Vector Databases Explained
-- Microsoft RAG-Time — https://github.com/microsoft/rag-time — RAG Framework and Examples
-- LangGraph RAG Agentic — https://www.leanware.co/insights/langgraph-rag-agentic — Agentic RAG with LangGraph
-- Connect FireCrawl as Search — https://apix-drive.com/en/help/how-to-connect-firecrawl-as-search — FireCrawl Integration/Help
+- Deep Dive on Vector Databases — https://www.dailydoseofds.com/a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases/ — Daily Dose of Data Science article explaining vector databases, how they store embeddings for similarity search, their use with LLMs, and a hands-on demo.
+- Microsoft RAG-Time — https://github.com/microsoft/rag-time — Microsoft's RAG Time is a five-week learning series with step-by-step guides, live coding samples, and videos for learning to build retrieval-augmented generation applications.
+- LangGraph RAG Agentic — https://www.leanware.co/insights/langgraph-rag-agentic — Leanware tutorial on building an agentic retrieval-augmented generation system with LangGraph, covering graph orchestration, retrieval, generation, routing, and vector store choices.
+- Connect FireCrawl as Search — https://apix-drive.com/en/help/how-to-connect-firecrawl-as-search — ApiX-Drive help guide on connecting Firecrawl as a data search step in no-code integrations, demonstrated with Google Sheets as source and destination.
 - Bharath S. — https://www.linkedin.com/posts/bharath-s-54b166104_ontologies-are-still-underused-in-rag-and-share-7518294432257830912-korF — LinkedIn post arguing that ontologies (RDF, OWL, SHACL) complement property graphs in RAG by defining meaning, rules and validation for retrieved data. | Notes: LinkedIn post, Oct 20, 2026. Takeaways: vector search finds similar info, property graphs (e.g. Neo4j) find connected info, ontologies define what it means; ontologies add inference and validation (RDF facts, OWL rules, SHACL checks); hard part is ongoing business ownership, not tech. Cites ontology work at Grundfos.
 - Foundations of RAG systems (RAG crash course, Part 1) — Akshay Pachaar (Daily Dose of Data Science) — https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-1-with-implementations — Beginner crash course part 1 explaining why RAG is needed, how vector databases fit in, and the step-by-step RAG workflow from chunking to re-ranking. | Notes: Published Nov 3, 2024 (22 min read), Part 1 of the RAG Systems Course. Free part covers vector DB recap, ANN search, and RAG workflow: chunk, embed, store, embed query, retrieve top-k, re-rank with cross-encoder. Stated aim: build RAG from scratch with Qdrant, LlamaIndex and Ollama. Unverified: partial paywall (rest for paying subscribers).
 - Build a Knowledge Graph from Meeting Notes with Neo4j — Linghua Jin (CocoIndex) — https://cocoindex.io/blogs/meeting-notes-graph — Tutorial building a self-updating Neo4j graph of meetings, people and tasks from Markdown meeting notes, using CocoIndex with LLM extraction. | Notes: Takeaways: (1) graph answers corpus-wide questions (e.g. all tasks assigned to a person) that top-k vector search misses; (2) entity resolution merges name variants via embedding similarity (max_distance 0.30) plus LLM confirmation; (3) incremental: LLM extraction is memoized per meeting section, so edits re-extract only changed parts. Uses CocoIndex 1.1.0 Neo4j API; code: github.com/cocoindex-io/cocoindex/tree/main/examples/meeting_notes_graph_neo4j. Published 2025-12-08, updated 2026-11-05.
@@ -164,16 +164,16 @@
 ### llms & training
 
 - Anurag(Anu) Karuparti — https://lnkd.in/esF52fm5 — This post explains the step-by-step internal process of how large language models (LLMs) like ChatGPT generate responses, focusing on the underlying Transformer architecture. It breaks down the journey from tokenization to final output generation, demystifying the 'magic' behind instant AI answers.
-- Unsloth Integration — https://huggingface.co/docs/trl/unsloth_integration — how to train Unsloth models
-- Building Reliable LLM Batch Processing — https://theneuralmaze.substack.com/p/building-reliable-llm-batch-processing — Building Reliable LLM Batch Processing Systems
+- Unsloth Integration — https://huggingface.co/docs/trl/unsloth_integration — Hugging Face TRL documentation page on integrating Unsloth, an open-source framework for faster, lower-memory fine-tuning and reinforcement learning of LLMs with SFTTrainer.
+- Building Reliable LLM Batch Processing — https://theneuralmaze.substack.com/p/building-reliable-llm-batch-processing — The Neural Maze guest article describing a fan-out architecture for reliable LLM batch processing, handling failures in long-running document processing and enrichment jobs.
 - FineEnvs / Adithya S Kolavi et al. (Hugging Face, Liquid AI) — https://huggingface.co/spaces/FineEnvs/multi-harness-rl — Guide to multi-harness RL: the same model behaves differently in each agent harness, and RL training of open models inside real harnesses (Claude Code, Codex, OpenCode) improves them across all. | Notes: פורסם 1 באוקטובר 2026. פרקים: מבוא, יסודות, למה multi-harness, OpenEnv, אימון, מסקנות. כלים: GRPO, Harbor, TRL, OpenEnv. מקור: https://github.com/adithya-s-k/FineEnvs (תחת content/articles/multi-harness-rl). Space על Hugging Face, לא ריפו בפני עצמו.
 - Andrej Karpathy (LLM Wiki) — https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f — Idea file for a personal knowledge base: an LLM incrementally maintains a persistent, interlinked markdown wiki (summaries, entity and concept pages, index.md, and an append-only log.md) between the user and immutable raw sources, instead of re-deriving answers from retrieved chunks on every query. Operations named in the file: ingest, query (file useful answers back into the wiki), and lint. The file says it is abstract and not a specific implementation. | Notes: Public GitHub gist by karpathy (id 442a6bf555914893e9891c11519de94f), not a repository. Three layers named in the file: raw sources, the wiki, and a schema (examples given: CLAUDE.md, AGENTS.md). Optional local search tool cited: qmd, which the gist says has a CLI and an MCP server. Related idea cited: Vannevar Bush's Memex (1945). The file says an index can work at moderate scale (about 100 sources and hundreds of pages) without embedding-based RAG.
 - The Complete Guide to LLM Evaluation — Bala Priya C (Machine Learning Mastery) — https://machinelearningmastery.com/the-complete-guide-to-llm-evaluation — Guide to evaluating LLM applications: choosing scorers, designing LLM judges, scoring RAG and agents, and running offline and online evals. | Notes: Published November 13, 2026 on Machine Learning Mastery. Trailing slash removed from the URL. Covers code vs reference-based vs LLM-judge scorers; rubric design, QAG, G-Eval and pairwise judges with Cohen’s kappa calibration; component-level RAG and agent metrics; offline golden sets and online live-traffic evals. Close calls: Tools / MLOps & Evaluation (right subject, but that tab is for tools not articles); Learning / Agents & Context (agents are only one section; a related Decoding AI lesson already sits there). Observability / AI SRE does not fit. Not a repo: no stars or license.
 
 ### productivity
 
-- Brandon Lee — https://share.google/oo97pDATYI4Nu08im — Shared Content/Presentation
-- LeadGenMan Resources — https://resources.leadgenman.com/ — Lead Generation Tools/Resources
+- Brandon Lee — https://share.google/oo97pDATYI4Nu08im — Virtualization Howto article by Brandon Lee reviewing ten terminal tools for managing home lab servers, covering automation, containers, and command-line administration in 2025.
+- LeadGenMan Resources — https://resources.leadgenman.com/ — LeadGenMan resources site for a B2B lead generation and marketing training program offering course content, templates, and live coaching for sales and marketing practitioners.
 
 ## Skills
 
@@ -334,14 +334,14 @@
 
 ### frameworks & tools
 
-- LangChain — https://python.langchain.com/docs/tutorials/rag/ — Build a Retrieval Augmented Generation (RAG) App
+- LangChain — https://python.langchain.com/docs/tutorials/rag/ — LangChain documentation tutorial on retrieval-augmented generation with Deep Agents, indexing documentation, storing chunks in a vector store, and delegating analysis to subagents.
 - run-llama / liteparse — https://github.com/run-llama/liteparse — Standalone open-source document parser (Rust) for fast local spatial text parsing with bounding boxes, without proprietary LLM features or cloud dependencies. GitHub description: A fast, helpful, and open-source document parser. Outputs Markdown, JSON, and text; README says Markdown is for feeding LLMs and RAG pipelines. Bindings for Rust, Node.js/TypeScript, Python, and WASM; CLI is lit. | Notes: 12771 GitHub stars (stargazers_count). License Apache-2.0 (Apache License 2.0). Primary language Rust. Topics: document-ocr, document-processing, ocr, ocr-recognition, pdf, pdf-parser, text-extraction. Homepage https://developers.llamaindex.ai/liteparse/.
 - Tencent / WeKnora — https://github.com/Tencent/WeKnora — Self-hosted LLM knowledge platform turning documents into hybrid-search RAG with citations, a tool-using agent, and an auto-maintained wiki. | Notes: ~33.2k★, MIT per README badge (GitHub API: NOASSERTION), Go; v0.8.2; multi-tenant, MCP tools, sandboxed skills
 - NeuML / txtai — https://github.com/neuml/txtai — Python framework combining semantic search, an embeddings database, RAG, agents and language-model pipelines for building AI applications. | Notes: 13,108 stars (~13.1k); Apache-2.0; Python 3.11+. Install: pip install txtai. Embeddings database combines sparse/dense vector indexes, graph networks and relational storage; SQL search, multimodal indexing, LLM pipelines and workflows, agents based on smolagents, Web/MCP APIs. Runs locally or with container orchestration. Not a fork or archived; last push Nov 2026. Close calls: RAG / Vector Databases (database is core, but framework adds RAG and orchestration); Tools / Data & Knowledge. Related to LangChain and WeKnora already in Frameworks & Tools; liteparse handles document parsing rather than the full retrieval framework. Not installed or run.
 
 ### guides
 
-- ngxson / Hugging Face — https://huggingface.co/blog/ngxson/make-your-own-rag — learn about RAG
+- ngxson / Hugging Face — https://huggingface.co/blog/ngxson/make-your-own-rag — Hugging Face blog post by Xuan-Son Nguyen that explains retrieval-augmented generation and builds a simple RAG system from scratch, covering indexing, retrieval, and generation.
 - Product Compass (Paweł Huryn) — https://rag.productcompass.pm/ — Comprehensive visual guide and handbook for RAG architectures and retrieval strategies
 
 ### vector databases

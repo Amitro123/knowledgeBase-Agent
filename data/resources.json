@@ -3,7 +3,7 @@
     "id": 1,
     "url": "https://www.dailydoseofds.com/a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases/",
     "title": "Deep Dive on Vector Databases",
-    "summary": "Vector Databases Explained",
+    "summary": "Daily Dose of Data Science article explaining vector databases, how they store embeddings for similarity search, their use with LLMs, and a hands-on demo.",
     "category": "other",
     "tags": [
       "learning",
@@ -25,10 +25,12 @@
       "article"
     ],
     "auto_tags": [
+      "article",
+      "daily",
       "database",
       "deep",
-      "rag retrieval",
-      "retrieval",
+      "embedding",
+      "science",
       "vector",
       "vector databases"
     ]
@@ -37,7 +39,7 @@
     "id": 2,
     "url": "https://github.com/microsoft/rag-time",
     "title": "Microsoft RAG-Time",
-    "summary": "RAG Framework and Examples",
+    "summary": "Microsoft's RAG Time is a five-week learning series with step-by-step guides, live coding samples, and videos for learning to build retrieval-augmented generation applications.",
     "category": "other",
     "tags": [
       "learning",
@@ -59,17 +61,21 @@
       "repo"
     ],
     "auto_tags": [
-      "framework",
+      "application",
+      "augmented",
+      "guides",
       "microsoft",
       "rag retrieval",
-      "retrieval"
+      "retrieval",
+      "retrieval augmented",
+      "week"
     ]
   },
   {
     "id": 3,
     "url": "https://www.leanware.co/insights/langgraph-rag-agentic",
     "title": "LangGraph RAG Agentic",
-    "summary": "Agentic RAG with LangGraph",
+    "summary": "Leanware tutorial on building an agentic retrieval-augmented generation system with LangGraph, covering graph orchestration, retrieval, generation, routing, and vector store choices.",
     "category": "other",
     "tags": [
       "learning",
@@ -92,15 +98,21 @@
     ],
     "auto_tags": [
       "agentic",
-      "rag retrieval",
-      "retrieval"
+      "augmented",
+      "automation",
+      "langgraph",
+      "orchestration",
+      "retrieval",
+      "retrieval augmented",
+      "store",
+      "vector store"
     ]
   },
   {
     "id": 4,
     "url": "https://drive.google.com/file/d/1JW6Q_wwvBjMz9xzOtTldFfPiF7BrdEeQ/view",
     "title": "Context Engineering: Sessions & Memory",
-    "summary": "Shared Document/Resource",
+    "summary": "Google whitepaper by Kimberly Milam and Antonio Gulli on context engineering, explaining sessions and memory for building stateful LLM agents with persistent, personalized context.",
     "category": "other",
     "tags": [
       "learning",
@@ -123,6 +135,9 @@
     ],
     "auto_tags": [
       "agents context",
+      "explaining",
+      "google",
+      "persistent",
       "sessions"
     ]
   },
@@ -130,7 +145,7 @@
     "id": 5,
     "url": "https://www.decodingai.com/p/tool-calling-from-scratch-to-production",
     "title": "Tool Calling from Scratch to Production",
-    "summary": "Tool Calling Implementation",
+    "summary": "Decoding AI guide to implementing, debugging, and scaling tool calling for AI agents, from a scratch Python implementation to deployment with the Gemini API.",
     "category": "other",
     "tags": [
       "learning",
@@ -152,6 +167,9 @@
     ],
     "auto_tags": [
       "agents context",
+      "decoding",
+      "gemini",
+      "implementing",
       "production",
       "scratch"
     ]
@@ -160,7 +178,7 @@
     "id": 6,
     "url": "https://microsoft.github.io/multi-agent-reference-architecture/docs/reference-architecture/Reference-Architecture.html",
     "title": "Microsoft Multi-Agent Reference Architecture",
-    "summary": "Agent Architecture Design",
+    "summary": "Microsoft reference architecture for modular, governed multi-agent systems, describing an orchestrator, intent classifier, agent registry, knowledge bases, and MCP tool integration.",
     "category": "other",
     "tags": [
       "learning",
@@ -178,13 +196,16 @@
     "date_source": "sheet",
     "notes": "",
     "kinds": [
-      "article"
+      "article",
+      "mcp-server"
     ],
     "auto_tags": [
       "agent architecture",
       "agents context",
       "architecture",
-      "design",
+      "governed",
+      "integration",
+      "mcp",
       "microsoft"
     ]
   },
@@ -192,7 +213,7 @@
     "id": 7,
     "url": "https://share.google/oo97pDATYI4Nu08im",
     "title": "Brandon Lee",
-    "summary": "Shared Content/Presentation",
+    "summary": "Virtualization Howto article by Brandon Lee reviewing ten terminal tools for managing home lab servers, covering automation, containers, and command-line administration in 2025.",
     "category": "other",
     "tags": [
       "learning",
@@ -211,17 +232,23 @@
     "date_source": "sheet",
     "notes": "",
     "kinds": [
-      "article"
+      "article",
+      "cli"
     ],
     "auto_tags": [
-      "content"
+      "article",
+      "automation",
+      "command",
+      "covering",
+      "servers",
+      "terminal"
     ]
   },
   {
     "id": 8,
     "url": "https://resources.leadgenman.com/",
     "title": "LeadGenMan Resources",
-    "summary": "Lead Generation Tools/Resources",
+    "summary": "LeadGenMan resources site for a B2B lead generation and marketing training program offering course content, templates, and live coaching for sales and marketing practitioners.",
     "category": "other",
     "tags": [
       "learning",
@@ -243,14 +270,18 @@
       "course"
     ],
     "auto_tags": [
-      "lead"
+      "content",
+      "lead",
+      "offering",
+      "template",
+      "training"
     ]
   },
   {
     "id": 9,
     "url": "https://apix-drive.com/en/help/how-to-connect-firecrawl-as-search",
     "title": "Connect FireCrawl as Search",
-    "summary": "FireCrawl Integration/Help",
+    "summary": "ApiX-Drive help guide on connecting Firecrawl as a data search step in no-code integrations, demonstrated with Google Sheets as source and destination.",
     "category": "other",
     "tags": [
       "learning",
@@ -274,6 +305,7 @@
     ],
     "auto_tags": [
       "connect",
+      "google",
       "integration",
       "rag retrieval",
       "retrieval",
@@ -307,6 +339,7 @@
     "auto_tags": [
       "architecture",
       "chatgpt",
+      "large",
       "llms",
       "llms training",
       "rag",
@@ -340,17 +373,21 @@
       "course"
     ],
     "auto_tags": [
-      "agents context",
+      "audio",
+      "covering",
+      "deploying",
+      "hands",
       "integration",
       "retrieval",
-      "scratch"
+      "scratch",
+      "week"
     ]
   },
   {
     "id": 12,
     "url": "https://huggingface.co/docs/trl/unsloth_integration",
     "title": "Unsloth Integration",
-    "summary": "how to train Unsloth models",
+    "summary": "Hugging Face TRL documentation page on integrating Unsloth, an open-source framework for faster, lower-memory fine-tuning and reinforcement learning of LLMs with SFTTrainer.",
     "category": "other",
     "tags": [
       "learning",
@@ -368,20 +405,25 @@
     "date_source": "sheet",
     "notes": "",
     "kinds": [
-      "article"
+      "article",
+      "library"
     ],
     "auto_tags": [
+      "documentation",
+      "face",
+      "faster",
+      "hugging",
+      "hugging face",
       "integration",
       "llms",
-      "llms training",
-      "training"
+      "llms training"
     ]
   },
   {
     "id": 13,
     "url": "https://redis.io/blog/build-faster-ai-memory-with-cognee-and-redis/",
     "title": "Build faster AI memory with Cognee and Redis",
-    "summary": "Build faster AI memory with Cognee and Redis",
+    "summary": "Redis blog post on using Cognee, an open-source memory engine with vector and graph storage, with Redis as a fast memory backend for AI agents.",
     "category": "other",
     "tags": [
       "learning",
@@ -404,14 +446,20 @@
       "article"
     ],
     "auto_tags": [
-      "agents context"
+      "agents context",
+      "backend",
+      "blog",
+      "faster",
+      "graph",
+      "rag",
+      "vector"
     ]
   },
   {
     "id": 14,
     "url": "https://theneuralmaze.substack.com/p/building-reliable-llm-batch-processing",
     "title": "Building Reliable LLM Batch Processing",
-    "summary": "Building Reliable LLM Batch Processing Systems",
+    "summary": "The Neural Maze guest article describing a fan-out architecture for reliable LLM batch processing, handling failures in long-running document processing and enrichment jobs.",
     "category": "other",
     "tags": [
       "learning",
@@ -433,6 +481,9 @@
       "article"
     ],
     "auto_tags": [
+      "architecture",
+      "article",
+      "failures",
       "llms",
       "llms training",
       "processing",
@@ -594,12 +645,13 @@
       "repo"
     ],
     "auto_tags": [
+      "agents agent",
       "agents context",
       "badge",
       "detected",
       "google",
+      "hands",
       "openai",
-      "uses",
       "workflow"
     ]
   },
@@ -633,13 +685,13 @@
     ],
     "auto_tags": [
       "benchmarks",
-      "coding agent",
       "custom",
-      "eval",
-      "harness",
+      "decoding",
+      "failures",
       "hidden",
-      "plus",
-      "production"
+      "production",
+      "regression",
+      "test"
     ]
   },
   {
@@ -668,8 +720,8 @@
       "article"
     ],
     "auto_tags": [
-      "business",
       "graph",
+      "inference",
       "ontologies",
       "rag retrieval",
       "retrieval",
@@ -705,11 +757,11 @@
       "course"
     ],
     "auto_tags": [
+      "daily",
       "database",
       "explaining",
-      "partial",
       "rag retrieval",
-      "retrieval",
+      "science",
       "vector",
       "vector databases",
       "workflow"
@@ -743,13 +795,13 @@
       "article"
     ],
     "auto_tags": [
-      "applications",
+      "application",
+      "article",
       "designing",
       "evaluating",
+      "llm applications",
       "llms",
       "llms training",
-      "machine",
-      "machine learning",
       "training"
     ]
   },
@@ -782,8 +834,8 @@
     "auto_tags": [
       "embedding",
       "extract",
+      "extraction",
       "graph",
-      "knowledge",
       "knowledge graph",
       "rag retrieval",
       "retrieval",
@@ -817,12 +869,12 @@
       "article"
     ],
     "auto_tags": [
-      "agents context",
-      "business",
+      "business context",
       "catalog",
       "compatible",
       "enterprise",
       "governed",
+      "introducing",
       "layer",
       "ontology"
     ]
@@ -889,9 +941,10 @@
       "article"
     ],
     "auto_tags": [
-      "applications",
+      "application",
       "architecture",
       "decision",
+      "llm applications",
       "stack",
       "tech"
     ]
@@ -924,14 +977,15 @@
     "auto_tags": [
       "agents context",
       "cross",
-      "gives"
+      "gives",
+      "introducing"
     ]
   },
   {
     "id": 28,
     "url": "https://huggingface.co/blog/ngxson/make-your-own-rag",
     "title": "ngxson / Hugging Face",
-    "summary": "learn about RAG",
+    "summary": "Hugging Face blog post by Xuan-Son Nguyen that explains retrieval-augmented generation and builds a simple RAG system from scratch, covering indexing, retrieval, and generation.",
     "category": "other",
     "tags": [
       "rag",
@@ -952,10 +1006,14 @@
       "article"
     ],
     "auto_tags": [
+      "augmented",
+      "blog",
+      "builds",
       "face",
       "hugging",
       "hugging face",
-      "learn"
+      "indexing",
+      "retrieval"
     ]
   },
   {
@@ -1013,7 +1071,7 @@
       "product"
     ],
     "auto_tags": [
-      "applications",
+      "application",
       "database",
       "search",
       "semantic",
@@ -1025,7 +1083,7 @@
     "id": 31,
     "url": "https://python.langchain.com/docs/tutorials/rag/",
     "title": "LangChain",
-    "summary": "Build a Retrieval Augmented Generation (RAG) App",
+    "summary": "LangChain documentation tutorial on retrieval-augmented generation with Deep Agents, indexing documentation, storing chunks in a vector store, and delegating analysis to subagents.",
     "category": "other",
     "tags": [
       "rag",
@@ -1046,9 +1104,14 @@
       "article"
     ],
     "auto_tags": [
-      "framework",
+      "augmented",
+      "deep",
+      "documentation",
+      "indexing",
       "langchain",
-      "retrieval"
+      "retrieval augmented",
+      "subagents",
+      "vector store"
     ]
   },
   {
@@ -1123,7 +1186,6 @@
       "badge",
       "documents",
       "framework",
-      "knowledge",
       "noassertion",
       "search",
       "wiki"
@@ -1156,21 +1218,21 @@
       "repo"
     ],
     "auto_tags": [
-      "applications",
+      "application",
+      "combining",
       "database",
       "embedding",
       "framework",
       "orchestration",
       "search",
-      "semantic",
-      "vector"
+      "semantic"
     ]
   },
   {
     "id": 35,
     "url": "https://github.com/upstash/context7",
     "title": "context7",
-    "summary": "In-memory key/value store",
+    "summary": "Context7 pulls up-to-date, version-specific library documentation and code examples from the source and supplies them to coding agents, reducing outdated or hallucinated APIs.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1190,12 +1252,16 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
+      "library",
       "mcp-server",
       "repo"
     ],
     "auto_tags": [
+      "apis",
+      "coding agent",
+      "documentation",
       "memory context",
-      "store"
+      "specific"
     ]
   },
   {
@@ -1263,7 +1329,7 @@
     "id": 38,
     "url": "https://github.com/dmlc/xgboost",
     "title": "xgboost",
-    "summary": "Optimized distributed gradient boosting library.",
+    "summary": "XGBoost is an optimized distributed gradient boosting library implementing parallel tree boosting for classification and regression, running on single machines or distributed clusters.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1285,15 +1351,21 @@
       "repo"
     ],
     "auto_tags": [
+      "boosting",
       "classic",
-      "optimized"
+      "gradient",
+      "gradient boosting",
+      "implementing",
+      "optimized",
+      "regression",
+      "tree"
     ]
   },
   {
     "id": 39,
     "url": "https://github.com/catboost/catboost",
     "title": "catboost",
-    "summary": "CatBoost models in production",
+    "summary": "CatBoost is a gradient boosting library for decision trees supporting ranking, classification, and regression, with categorical feature handling and CPU or GPU training.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1315,8 +1387,14 @@
       "repo"
     ],
     "auto_tags": [
+      "boosting",
       "classic",
-      "production"
+      "decision",
+      "gradient",
+      "gradient boosting",
+      "regression",
+      "supporting",
+      "training"
     ]
   },
   {
@@ -1345,8 +1423,11 @@
       "repo"
     ],
     "auto_tags": [
+      "boosting",
       "classic",
       "framework",
+      "gradient",
+      "gradient boosting",
       "learning",
       "tree",
       "uses"
@@ -1356,7 +1437,7 @@
     "id": 41,
     "url": "https://github.com/confident-ai/deepeval",
     "title": "deepeval",
-    "summary": "The LLM Evaluation Framework.",
+    "summary": "DeepEval is an open-source evaluation framework for unit testing LLM applications, scoring agents, chatbots, and RAG pipelines with metrics such as G-Eval, relevancy, and hallucination.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1379,16 +1460,21 @@
       "repo"
     ],
     "auto_tags": [
+      "application",
+      "eval",
       "framework",
       "infrastructure",
-      "llm infrastructure"
+      "llm applications",
+      "llm infrastructure",
+      "metrics",
+      "rag"
     ]
   },
   {
     "id": 42,
     "url": "https://github.com/Iwlj4s/FastAPIPreset",
     "title": "FastAPIPreset",
-    "summary": "A preset for quickly starting a FastAPI project.",
+    "summary": "FastAPIPreset is a FastAPI project template using async Python, JWT authentication, Alembic database migrations, and layered architecture, supporting SQLite and PostgreSQL.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1409,8 +1495,13 @@
       "repo"
     ],
     "auto_tags": [
+      "architecture",
+      "database",
       "dev utilities",
-      "quickly",
+      "postgresql",
+      "sqlite",
+      "supporting",
+      "template",
       "utilities"
     ]
   },
@@ -1442,14 +1533,15 @@
     ],
     "auto_tags": [
       "index",
-      "vector"
+      "vector",
+      "world"
     ]
   },
   {
     "id": 44,
     "url": "https://github.com/BrainBlend-AI/atomic-agents",
     "title": "atomic-agents",
-    "summary": "Lightweight framework for building LLM agents.",
+    "summary": "Atomic Agents is a lightweight, modular Python framework for building agentic pipelines from composable agents, tools, and context providers using Instructor and Pydantic.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1472,6 +1564,8 @@
     ],
     "auto_tags": [
       "agent frameworks",
+      "agentic",
+      "agents context",
       "framework",
       "lightweight"
     ]
@@ -1513,7 +1607,7 @@
     "id": 46,
     "url": "https://github.com/github/spec-kit",
     "title": "spec-kit",
-    "summary": "A spec kit for Github.",
+    "summary": "Spec Kit is an open-source toolkit that gives AI coding agents structured processes and reusable templates for spec-driven development, bug fixing, and idea assessment.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1537,15 +1631,20 @@
     ],
     "auto_tags": [
       "agent frameworks",
+      "coding agent",
+      "development",
       "framework",
-      "spec"
+      "gives",
+      "reusable",
+      "spec",
+      "template"
     ]
   },
   {
     "id": 47,
     "url": "https://github.com/langchain-ai/deepagents.git",
     "title": "deepagents",
-    "summary": "Deep agents and machine learning.",
+    "summary": "Deep Agents is an open-source, model-agnostic agent harness built on LangGraph, providing sub-agents, a filesystem, and context management for long-horizon, multi-step tasks.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1569,18 +1668,19 @@
     ],
     "auto_tags": [
       "agent frameworks",
+      "agent harness",
+      "agents agent",
       "deep",
       "framework",
-      "learning",
-      "machine",
-      "machine learning"
+      "langgraph",
+      "providing"
     ]
   },
   {
     "id": 48,
     "url": "https://github.com/qualifire-dev/rogue.git",
     "title": "rogue",
-    "summary": "A quality agent tool.",
+    "summary": "Rogue is an AI agent evaluation and red teaming platform that tests agents against business policies and simulates adversarial attacks to find security vulnerabilities.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1604,8 +1704,10 @@
     ],
     "auto_tags": [
       "agent frameworks",
+      "attacks",
+      "business",
       "framework",
-      "quality"
+      "test"
     ]
   },
   {
@@ -1643,7 +1745,7 @@
     "id": 50,
     "url": "https://github.com/vllm-project/vllm",
     "title": "vllm",
-    "summary": "An open-source LLM serving engine.",
+    "summary": "vLLM is an open-source library for high-throughput, memory-efficient LLM inference and serving, using PagedAttention and continuous batching to serve models efficiently.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1665,6 +1767,7 @@
       "repo"
     ],
     "auto_tags": [
+      "inference",
       "infrastructure",
       "llm infrastructure"
     ]
@@ -1673,7 +1776,7 @@
     "id": 51,
     "url": "https://github.com/xpander-ai/xpander.ai",
     "title": "xpander.ai",
-    "summary": "A tool for expanding AI capabilities.",
+    "summary": "xpander.ai is a runtime and control plane for building, running, and deploying AI agents from any framework, with tools, CI/CD, logs, and self-hosted deployment.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1695,14 +1798,18 @@
     ],
     "auto_tags": [
       "agent frameworks",
-      "framework"
+      "control",
+      "deploying",
+      "framework",
+      "logs",
+      "runtime"
     ]
   },
   {
     "id": 52,
     "url": "https://github.com/pipeshub-ai/pipeshub-ai",
     "title": "pipeshub-ai",
-    "summary": "AI/ML platform tools.",
+    "summary": "PipesHub is an open-source context layer and enterprise search platform providing permission-aware search and cited answers across workplace apps for people and agents via MCP.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1726,15 +1833,21 @@
       "repo"
     ],
     "auto_tags": [
-      "infrastructure",
-      "llm infrastructure"
+      "across",
+      "cited",
+      "enterprise",
+      "layer",
+      "llm infrastructure",
+      "permission",
+      "providing",
+      "search"
     ]
   },
   {
     "id": 53,
     "url": "https://github.com/davidkimai/Context-Engineering",
     "title": "Context-Engineering",
-    "summary": "Resources for Context Engineering.",
+    "summary": "Context Engineering is a handbook and curated collection of papers and resources on designing, orchestrating, and optimizing the information placed in an LLM's context window.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1756,6 +1869,7 @@
       "repo"
     ],
     "auto_tags": [
+      "designing",
       "memory context"
     ]
   },
@@ -1878,7 +1992,6 @@
     "auto_tags": [
       "agent frameworks",
       "framework",
-      "quickly",
       "template"
     ]
   },
@@ -1918,7 +2031,7 @@
     "id": 59,
     "url": "https://github.com/chiphuyen/aie-book",
     "title": "aie-book",
-    "summary": "Book: Designing and building AI-powered systems.",
+    "summary": "Repository with supporting materials for Chip Huyen's book AI Engineering, including chapter summaries, study notes, case studies, prompt examples, and resources for AI engineers.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1940,15 +2053,16 @@
       "repo"
     ],
     "auto_tags": [
-      "designing",
-      "learning"
+      "book",
+      "learning",
+      "supporting"
     ]
   },
   {
     "id": 60,
     "url": "https://github.com/LMCache/LMCache",
     "title": "LMCache",
-    "summary": "A multi-stage caching solution for LLM inference.",
+    "summary": "LMCache is a KV cache management layer for LLM inference that stores and reuses key-value caches to make serving large language models faster and cheaper.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -1970,7 +2084,11 @@
       "repo"
     ],
     "auto_tags": [
+      "faster",
+      "inference",
       "infrastructure",
+      "large",
+      "layer",
       "llm infrastructure"
     ]
   },
@@ -1978,7 +2096,7 @@
     "id": 61,
     "url": "https://github.com/patchy631/ai-engineering-hub",
     "title": "ai-engineering-hub",
-    "summary": "Resources and examples for AI engineering.",
+    "summary": "AI Engineering Hub is a collection of tutorials and production-ready projects on LLMs, retrieval-augmented generation, and real-world AI agent applications for hands-on learning.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2001,7 +2119,14 @@
       "repo"
     ],
     "auto_tags": [
-      "learning"
+      "application",
+      "augmented",
+      "hands",
+      "learning",
+      "production",
+      "retrieval augmented",
+      "tutorial",
+      "world"
     ]
   },
   {
@@ -2091,6 +2216,7 @@
       "repo"
     ],
     "auto_tags": [
+      "deploying",
       "infrastructure",
       "llm infrastructure",
       "production"
@@ -2100,7 +2226,7 @@
     "id": 65,
     "url": "https://github.com/kayba-ai/agentic-context-engine?tab=readme-ov-file#-the-seahorse-emoji-challenge",
     "title": "agentic-context-engine",
-    "summary": "An agentic context engine framework.",
+    "summary": "Agentic Context Engine is an open-source engine adding a persistent learning loop to AI agents, so they learn from failures and successes across sessions.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2122,16 +2248,21 @@
       "repo"
     ],
     "auto_tags": [
-      "agent frameworks",
+      "across",
+      "adding",
       "agentic",
-      "framework"
+      "failures",
+      "learn",
+      "loop",
+      "persistent",
+      "sessions"
     ]
   },
   {
     "id": 66,
     "url": "https://github.com/gyoridavid/ai_agents_az.git",
     "title": "ai_agents_az",
-    "summary": "AI agents and machine learning resources.",
+    "summary": "Repository containing the n8n workflow templates created for episodes of the AI Agents A-Z series, covering agents for digests, research, lead generation, and content creation.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2153,17 +2284,20 @@
     ],
     "auto_tags": [
       "agent frameworks",
+      "content",
+      "covering",
       "framework",
-      "learning",
-      "machine",
-      "machine learning"
+      "lead",
+      "research",
+      "template",
+      "workflow"
     ]
   },
   {
     "id": 67,
     "url": "https://github.com/patchy631/ai-engineering-hub/tree/main/web-browsing-agent",
     "title": "web-browsing-agent",
-    "summary": "Resources for a web-browsing agent.",
+    "summary": "Example project of a local multi-agent web browsing workflow built with CrewAI and Stagehand, where planner, browser automation, and synthesis agents complete natural-language tasks.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2186,14 +2320,19 @@
     ],
     "auto_tags": [
       "agent frameworks",
-      "framework"
+      "automation",
+      "browser",
+      "browser automation",
+      "crewai",
+      "framework",
+      "workflow"
     ]
   },
   {
     "id": 68,
     "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
     "title": "500-AI-Agents-Projects",
-    "summary": "Collection of AI agent projects.",
+    "summary": "Curated collection of 500+ AI agent projects, use cases, and open-source implementations across frameworks like LangGraph and CrewAI and many industries.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2214,15 +2353,18 @@
       "repo"
     ],
     "auto_tags": [
+      "across",
       "agent frameworks",
-      "framework"
+      "crewai",
+      "framework",
+      "langgraph"
     ]
   },
   {
     "id": 69,
     "url": "https://github.com/rasbt/llms-from-scratch",
     "title": "llms-from-scratch",
-    "summary": "Implementing LLMs from scratch.",
+    "summary": "Code repository for Sebastian Raschka's book Build a Large Language Model (From Scratch), implementing, pretraining, and finetuning a GPT-like LLM in PyTorch.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2245,6 +2387,9 @@
       "repo"
     ],
     "auto_tags": [
+      "book",
+      "implementing",
+      "large",
       "learning",
       "llms",
       "scratch"
@@ -2287,7 +2432,7 @@
     "id": 71,
     "url": "https://github.com/coleam00/habit-tracker/tree/workshop",
     "title": "https://github.com/coleam00/habit-tracker/tree/workshop",
-    "summary": "",
+    "summary": "Template repository for a Claude Code workshop, providing slash commands, reference documents, and a CLAUDE.md scaffold for building a full-stack application.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2310,7 +2455,12 @@
       "repo"
     ],
     "auto_tags": [
+      "application",
       "dev utilities",
+      "documents",
+      "providing",
+      "stack",
+      "template",
       "tree",
       "utilities"
     ]
@@ -2319,7 +2469,7 @@
     "id": 72,
     "url": "https://github.com/topoteretes/cognee",
     "title": "https://github.com/topoteretes/cognee",
-    "summary": "",
+    "summary": "Cognee is an open-source memory platform that turns documents, code, and conversations into a self-hosted knowledge graph, giving AI agents persistent memory across sessions.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2342,14 +2492,21 @@
       "repo"
     ],
     "auto_tags": [
-      "memory context"
+      "across",
+      "documents",
+      "graph",
+      "knowledge graph",
+      "memory context",
+      "persistent",
+      "sessions",
+      "turns"
     ]
   },
   {
     "id": 73,
     "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course",
     "title": "https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course",
-    "summary": "",
+    "summary": "Free crash course by Aishwarya Reganti and Kiriti Badam introducing agentic AI, its differences from generative AI, core agent capabilities, and real-world applications.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2372,16 +2529,21 @@
       "repo"
     ],
     "auto_tags": [
+      "agentic",
+      "application",
       "awesome",
-      "learning",
-      "tree"
+      "core",
+      "free",
+      "introducing",
+      "tree",
+      "world"
     ]
   },
   {
     "id": 74,
     "url": "https://github.com/jd/tenacity",
     "title": "https://github.com/jd/tenacity",
-    "summary": "Retrying library for Python",
+    "summary": "Tenacity is a general-purpose Python library for adding retry behavior to functions and operations, with configurable stop conditions, wait strategies, and retry conditions.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2403,7 +2565,10 @@
       "repo"
     ],
     "auto_tags": [
+      "adding",
+      "behavior",
       "dev utilities",
+      "operations",
       "utilities"
     ]
   },
@@ -2411,7 +2576,7 @@
     "id": 75,
     "url": "https://github.com/vudovn/antigravity-kit",
     "title": "antigravity skills",
-    "summary": "",
+    "summary": "AG Kit is an agent engineering kit for Google Antigravity that installs rules, skills, specialist agents, workflows, persistent memory, MCP configuration, and a safety hook.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2437,7 +2602,10 @@
     ],
     "auto_tags": [
       "agent frameworks",
-      "framework"
+      "framework",
+      "google",
+      "persistent",
+      "workflow"
     ]
   },
   {
@@ -2507,8 +2675,8 @@
       "dev utilities",
       "injection",
       "layer",
+      "native",
       "skill claude",
-      "useful",
       "utilities",
       "writing"
     ]
@@ -2517,7 +2685,7 @@
     "id": 78,
     "url": "https://github.com/OpenDCAI/DataFlow",
     "title": "https://github.com/OpenDCAI/DataFlow",
-    "summary": "",
+    "summary": "DataFlow is an open-source data preparation framework with LLM-based operators and visual low-code pipelines for generating, cleaning, and preparing LLM training datasets.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2538,7 +2706,12 @@
     "kinds": [
       "repo"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "datasets",
+      "framework",
+      "training",
+      "visual"
+    ]
   },
   {
     "id": 79,
@@ -2583,7 +2756,7 @@
     "id": 80,
     "url": "https://github.com/cocoindex-io/cocoindex",
     "title": "cocoindex / cocoindex-io",
-    "summary": "Incremental engine for long horizon agents.",
+    "summary": "CocoIndex is an incremental data processing engine that turns codebases, documents, messages, and media into continuously updated context for AI agents and LLM applications.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2607,6 +2780,11 @@
       "repo"
     ],
     "auto_tags": [
+      "application",
+      "documents",
+      "llm applications",
+      "processing",
+      "turns",
       "רלוונטי"
     ]
   },
@@ -2614,7 +2792,7 @@
     "id": 81,
     "url": "https://github.com/googleworkspace/cli",
     "title": "https://github.com/googleworkspace/cli",
-    "summary": "",
+    "summary": "gws is a community command-line interface for Google Workspace APIs such as Drive, Gmail, and Calendar, returning structured JSON output and including agent skills.",
     "category": "other",
     "tags": [
       "repos-in-github",
@@ -2633,11 +2811,18 @@
     "notes": "",
     "kinds": [
       "cli",
-      "repo"
+      "repo",
+      "skill"
     ],
     "auto_tags": [
+      "agent skill",
+      "apis",
+      "command",
+      "community",
       "dev utilities",
-      "utilities"
+      "google",
+      "json",
+      "workspace"
     ]
   },
   {
@@ -2705,13 +2890,13 @@
     ],
     "auto_tags": [
       "business",
+      "business context",
       "governed",
       "graph",
       "knowledge graph",
       "ontologies",
       "ontology",
-      "retrieve",
-      "teams"
+      "retrieve"
     ]
   },
   {
@@ -2856,13 +3041,13 @@
     ],
     "auto_tags": [
       "anything",
+      "audio",
       "documents",
       "gogoymh",
-      "graph",
       "grounded",
-      "lean",
-      "meta",
-      "ontology"
+      "images",
+      "ontology",
+      "video"
     ]
   },
   {
@@ -3193,6 +3378,9 @@
       "article"
     ],
     "auto_tags": [
+      "blog",
+      "covering",
+      "daily",
       "published",
       "reads",
       "sent",
@@ -3225,9 +3413,12 @@
     ],
     "auto_tags": [
       "google",
+      "integration",
       "mcp servers",
+      "official",
       "protocol",
-      "servers"
+      "servers",
+      "workspace"
     ]
   },
   {
@@ -3271,7 +3462,6 @@
       "core",
       "framework",
       "graph",
-      "knowledge",
       "knowledge graph",
       "mcp servers",
       "servers"
@@ -3426,7 +3616,9 @@
       "gemini",
       "locally",
       "mcp servers",
-      "servers"
+      "native",
+      "servers",
+      "websites"
     ]
   },
   {
@@ -3534,9 +3726,9 @@
       }
     ],
     "auto_tags": [
+      "database",
       "deterministic",
       "gogoymh",
-      "knowledge",
       "ontology",
       "ontology mcp",
       "operations",
@@ -3548,7 +3740,7 @@
     "id": 107,
     "url": "https://reflex.dev/",
     "title": "Reflex",
-    "summary": "Build web apps in pure Python.",
+    "summary": "Reflex is an open-source framework and platform for building and deploying web applications in pure Python, including an AI builder, integrations, and app management.",
     "category": "other",
     "tags": [
       "tools",
@@ -3566,9 +3758,15 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
+      "library",
       "product"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "application",
+      "deploying",
+      "framework",
+      "integration"
+    ]
   },
   {
     "id": 109,
@@ -3609,7 +3807,7 @@
     "id": 110,
     "url": "https://www.assemblyai.com/",
     "title": "assemblyai",
-    "summary": "The best way to build Voice AI apps",
+    "summary": "AssemblyAI provides speech AI models and APIs for transcribing pre-recorded and realtime audio, understanding speech, and adding text-to-speech and voice features to products.",
     "category": "other",
     "tags": [
       "tools",
@@ -3629,7 +3827,12 @@
     "kinds": [
       "product"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "adding",
+      "apis",
+      "audio",
+      "product"
+    ]
   },
   {
     "id": 111,
@@ -3694,7 +3897,7 @@
     "id": 113,
     "url": "https://blog.apify.com/how-to-build-an-ai-agent/?utm_source=reddit&utm_content=ai_agents",
     "title": "Apify (AI Agent Blog)",
-    "summary": "Guide on how to build an AI agent.",
+    "summary": "Apify blog guide building a Python AI agent with CrewAI and an Apify Actor that summarizes Instagram posts, then deploying it on Apify for monetization.",
     "category": "other",
     "tags": [
       "tools",
@@ -3715,13 +3918,17 @@
     "kinds": [
       "article"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "blog",
+      "crewai",
+      "deploying"
+    ]
   },
   {
     "id": 114,
     "url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29&utm_source=fnf&utm_medium=newsletter&utm_term=daily-dose-data-science&utm_content=embedding-leaderboard-rteb%28beta%29",
     "title": "MTEB Leaderboard",
-    "summary": "Massive Text Embedding Benchmark leaderboard.",
+    "summary": "MTEB leaderboard is a Hugging Face Space comparing text embedding models across benchmark tasks, including retrieval benchmarks such as RTEB, to help choose embedding models.",
     "category": "other",
     "tags": [
       "tools",
@@ -3742,9 +3949,14 @@
       "dataset"
     ],
     "auto_tags": [
+      "across",
+      "benchmarks",
       "embedding",
-      "mlops",
-      "mlops evaluation"
+      "face",
+      "hugging",
+      "hugging face",
+      "mlops evaluation",
+      "retrieval"
     ]
   },
   {
@@ -3775,16 +3987,16 @@
     ],
     "auto_tags": [
       "extract",
-      "knowledge",
       "rag",
-      "relevant"
+      "relevant",
+      "websites"
     ]
   },
   {
     "id": 117,
     "url": "https://mstone.ai/",
     "title": "Mstone AI",
-    "summary": "LLM operations and observability platform.",
+    "summary": "Milestone AI connects AI spend, engineering output, code quality, and governance in one platform to show where AI tools and agents create engineering value.",
     "category": "other",
     "tags": [
       "tools",
@@ -3806,10 +4018,10 @@
       "product"
     ],
     "auto_tags": [
+      "governance",
       "mlops",
       "mlops evaluation",
-      "observability",
-      "operations"
+      "quality"
     ]
   },
   {
@@ -3876,7 +4088,7 @@
     "id": 120,
     "url": "https://llmlayer.ai/",
     "title": "LLMLayer",
-    "summary": "Build and deploy LLMs with ease.",
+    "summary": "LLMLayer is a web data API for AI agents offering search, scraping, crawling, site mapping, structured extraction, and cited answers through one key.",
     "category": "other",
     "tags": [
       "tools",
@@ -3899,42 +4111,19 @@
       "product"
     ],
     "auto_tags": [
-      "llms",
+      "cited",
+      "extraction",
       "mlops",
-      "mlops evaluation"
+      "mlops evaluation",
+      "offering",
+      "search"
     ]
   },
   {
     "id": 121,
     "url": "https://blink.new/",
     "title": "Blink (New)",
-    "summary": "https://www.youtube.com/watch?v=Dov9mREvnYk",
-    "category": "other",
-    "tags": [
-      "tools",
-      "agents"
-    ],
-    "placements": [
-      {
-        "branch": "tools",
-        "topic": "AI Apps & Agents"
-      }
-    ],
-    "source_file": "",
-    "created": "",
-    "added_at": "2026-06-13",
-    "date_source": "first_seen",
-    "notes": "",
-    "kinds": [
-      "product"
-    ],
-    "auto_tags": []
-  },
-  {
-    "id": 122,
-    "url": "https://reevo.ai/",
-    "title": "Reevo AI",
-    "summary": "Automated AI agent for specific tasks.",
+    "summary": "Blink is an AI builder that turns text descriptions into websites and full-stack web or mobile apps with database, logins, and hosting included.",
     "category": "other",
     "tags": [
       "tools",
@@ -3955,14 +4144,50 @@
       "product"
     ],
     "auto_tags": [
-      "specific"
+      "database",
+      "stack",
+      "turns",
+      "websites"
+    ]
+  },
+  {
+    "id": 122,
+    "url": "https://reevo.ai/",
+    "title": "Reevo AI",
+    "summary": "Reevo is an AI-native sales platform combining prospecting, outreach, deal management, forecasting, coaching, and CRM, using business context to support sales teams' workflows.",
+    "category": "other",
+    "tags": [
+      "tools",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "tools",
+        "topic": "AI Apps & Agents"
+      }
+    ],
+    "source_file": "",
+    "created": "",
+    "added_at": "2026-06-13",
+    "date_source": "first_seen",
+    "notes": "",
+    "kinds": [
+      "product"
+    ],
+    "auto_tags": [
+      "business",
+      "business context",
+      "combining",
+      "native",
+      "teams",
+      "workflow"
     ]
   },
   {
     "id": 123,
     "url": "https://kapso.ai",
     "title": "Kapso",
-    "summary": "",
+    "summary": "Kapso is a developer platform for adding official WhatsApp messaging to products, offering phone numbers, a WhatsApp API, webhooks, a TypeScript SDK, and MCP tools.",
     "category": "other",
     "tags": [
       "tools",
@@ -3980,15 +4205,22 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
+      "library",
       "product"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "adding",
+      "mcp",
+      "offering",
+      "official",
+      "product"
+    ]
   },
   {
     "id": 124,
     "url": "https://mlflow.org/docs/latest/genai/tracing/",
     "title": "https://mlflow.org/docs/latest/genai/tracing/",
-    "summary": "",
+    "summary": "MLflow Tracing is an OpenTelemetry-compatible observability tool for LLM applications and agents that records inputs, outputs, and metadata of each intermediate step.",
     "category": "other",
     "tags": [
       "tools",
@@ -4010,15 +4242,20 @@
       "article"
     ],
     "auto_tags": [
+      "application",
+      "compatible",
+      "llm applications",
       "mlops",
-      "mlops evaluation"
+      "mlops evaluation",
+      "outputs",
+      "records"
     ]
   },
   {
     "id": 125,
     "url": "https://github.com/omegis/Hostinger-PHP-Guide",
     "title": "https://github.com/omegis/Hostinger-PHP-Guide",
-    "summary": "",
+    "summary": "Documentation and guidance that lets Claude Code write, configure, and deploy PHP websites with databases on Hostinger shared hosting from plain-language instructions.",
     "category": "other",
     "tags": [
       "tools",
@@ -4039,13 +4276,21 @@
     "kinds": [
       "repo"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "database",
+      "documentation",
+      "guidance",
+      "instructions",
+      "lets",
+      "plain",
+      "websites"
+    ]
   },
   {
     "id": 126,
     "url": "https://www.genspark.ai/",
     "title": "https://www.genspark.ai/",
-    "summary": "",
+    "summary": "Genspark is an AI workspace with agents that create slides, documents, images, video, code, and designs, bringing several content-generation tools into one place.",
     "category": "other",
     "tags": [
       "tools",
@@ -4065,7 +4310,13 @@
     "kinds": [
       "product"
     ],
-    "auto_tags": []
+    "auto_tags": [
+      "content",
+      "documents",
+      "images",
+      "video",
+      "workspace"
+    ]
   },
   {
     "id": 127,
@@ -4175,8 +4426,8 @@
       "claude marketplace",
       "loop",
       "marketplace",
+      "needs",
       "optional",
-      "quickly",
       "usage"
     ]
   },
@@ -4240,10 +4491,10 @@
       "goal",
       "graph",
       "graphrag",
-      "knowledge",
       "knowledge graph",
       "llms",
-      "protocol"
+      "protocol",
+      "query"
     ]
   },
   {
@@ -4284,10 +4535,10 @@
       "edges",
       "gemini",
       "graphify",
-      "knowledge",
       "parsing",
       "query",
-      "store"
+      "store",
+      "vector store"
     ]
   },
   {
@@ -4318,7 +4569,6 @@
     "auto_tags": [
       "decision",
       "graph",
-      "knowledge",
       "knowledge graph",
       "ontology",
       "turns",
@@ -4351,7 +4601,6 @@
       "cli"
     ],
     "auto_tags": [
-      "knowledge",
       "teams"
     ]
   },
@@ -4387,8 +4636,8 @@
       "custom",
       "free",
       "others",
-      "personal",
-      "product"
+      "product",
+      "week"
     ]
   },
   {
@@ -4497,8 +4746,8 @@
       "anything",
       "builds",
       "coding agent",
+      "graph",
       "interactive",
-      "knowledge",
       "knowledge graph",
       "understand",
       "wiki"
@@ -4540,10 +4789,10 @@
     ],
     "auto_tags": [
       "builds",
+      "cited",
       "coding agent",
       "graph",
       "graphify",
-      "knowledge",
       "past",
       "plus",
       "sessions"
@@ -4576,8 +4825,8 @@
     ],
     "auto_tags": [
       "graph",
+      "graphrag",
       "json",
-      "knowledge",
       "knowledge graph",
       "ontologies",
       "ontology",
@@ -4611,10 +4860,10 @@
       "repo"
     ],
     "auto_tags": [
-      "articles",
+      "article",
+      "datasets",
       "edges",
       "json",
-      "knowledge",
       "knowledge-graph",
       "learn",
       "learning",
@@ -4683,10 +4932,10 @@
     ],
     "auto_tags": [
       "coding agent",
+      "failures",
       "goal",
       "guides",
       "harness",
-      "hermes",
       "learning",
       "next",
       "past"
@@ -4717,11 +4966,11 @@
       "repo"
     ],
     "auto_tags": [
-      "control",
+      "backend",
       "grok",
+      "guidance",
       "private",
       "react",
-      "runtime",
       "showing",
       "teams",
       "usage"
@@ -5032,9 +5281,9 @@
       "coding agent",
       "layer",
       "lists",
-      "machine",
       "package",
       "pinned",
+      "standalone",
       "typed",
       "workflow"
     ]
@@ -5133,6 +5382,7 @@
     ],
     "auto_tags": [
       "agent skill",
+      "book",
       "coding agent",
       "copilot",
       "copilot cli",
@@ -5171,9 +5421,9 @@
       "automation",
       "copilot",
       "copilot cli",
-      "electron",
       "microsoft",
       "records",
+      "reusable",
       "steps",
       "workflow"
     ]
@@ -5280,10 +5530,10 @@
       "coding agent",
       "deep",
       "design",
-      "draft",
       "google",
       "hidden",
       "spec",
+      "subagents",
       "workflow"
     ]
   },
@@ -5395,13 +5645,13 @@
     ],
     "auto_tags": [
       "agent skill",
-      "compatibility",
+      "datasets",
       "detection",
       "evaluating",
-      "framework",
       "nvidia",
       "quality",
-      "skill quality"
+      "skill quality",
+      "template"
     ]
   },
   {
@@ -5466,13 +5716,13 @@
       "skill"
     ],
     "auto_tags": [
+      "adding",
       "agent skill",
       "architecture",
       "cost",
-      "explaining",
       "hidden",
-      "parent",
-      "permissions",
+      "logs",
+      "official",
       "workflow"
     ]
   },
@@ -5507,7 +5757,7 @@
       "browser",
       "coding agent",
       "compatibility",
-      "covers",
+      "guidance",
       "plus",
       "scan",
       "view"
@@ -5606,8 +5856,10 @@
       "repo"
     ],
     "auto_tags": [
-      "applications",
+      "application",
+      "community",
       "framework",
+      "governance",
       "topics"
     ]
   },
@@ -5737,9 +5989,9 @@
       "repo"
     ],
     "auto_tags": [
+      "application",
       "audit",
-      "badge",
-      "control",
+      "governance",
       "microsoft",
       "partial",
       "security iam",
@@ -5772,12 +6024,13 @@
     ],
     "auto_tags": [
       "agentic",
+      "attacks",
+      "behavior",
       "content",
       "covers",
       "detection",
       "framework",
-      "security iam",
-      "template"
+      "security iam"
     ]
   },
   {
@@ -5836,14 +6089,14 @@
       "article"
     ],
     "auto_tags": [
+      "article",
+      "combining",
       "content",
       "external",
       "injection",
       "instructions",
       "private",
-      "reliable",
-      "security iam",
-      "takeaways"
+      "security iam"
     ]
   },
   {
@@ -5936,6 +6189,7 @@
       "repo"
     ],
     "auto_tags": [
+      "images",
       "package",
       "prompts",
       "sessions",
@@ -5970,11 +6224,11 @@
     ],
     "auto_tags": [
       "audit",
+      "checks",
       "claude marketplace",
       "cost",
       "existing",
       "marketplace",
-      "sessions",
       "shows",
       "tokens"
     ]
@@ -6007,12 +6261,12 @@
     "auto_tags": [
       "because",
       "chat",
-      "chosen",
       "draws",
       "maps",
       "network",
       "reads",
-      "steps"
+      "steps",
+      "subagents"
     ]
   },
   {
@@ -6156,9 +6410,9 @@
       "browser",
       "core",
       "decision",
-      "development",
       "lets",
       "search",
+      "terminal",
       "workflow"
     ]
   },
@@ -6252,11 +6506,11 @@
       "enterprise",
       "graph",
       "graphrag",
-      "knowledge",
       "knowledge graph",
       "ontology",
+      "postgresql",
       "rag",
-      "topics"
+      "world"
     ]
   },
   {
@@ -6325,7 +6579,6 @@
       "agent memory",
       "embedding",
       "graph",
-      "knowledge",
       "knowledge graph",
       "mcp",
       "optional",
@@ -6432,12 +6685,12 @@
       "article"
     ],
     "auto_tags": [
+      "access",
       "class",
       "company",
       "draws",
       "gives",
       "optimized",
-      "outputs",
       "software",
       "typesafe"
     ]
@@ -6546,6 +6799,7 @@
     "auto_tags": [
       "brew",
       "docker",
+      "logs",
       "metrics",
       "package"
     ]
@@ -6614,9 +6868,9 @@
       "coding agent",
       "include",
       "interactive",
-      "node",
-      "permissions",
       "runtime",
+      "template",
+      "terminal",
       "works"
     ]
   },
@@ -6746,8 +7000,8 @@
       "repo"
     ],
     "auto_tags": [
-      "agent frameworks",
       "agent harness",
+      "agents agent",
       "bash",
       "coding agent",
       "docker",
@@ -6783,9 +7037,9 @@
       "agent harness",
       "awesome",
       "benchmarks",
+      "catalog",
       "guides",
       "lists",
-      "tutorial",
       "verified",
       "yaml"
     ]
@@ -6820,7 +7074,7 @@
       "lets",
       "plain",
       "postgres",
-      "sent",
+      "postgresql",
       "typesafe",
       "vector"
     ]
@@ -6857,6 +7111,7 @@
       "grounded",
       "noassertion",
       "node",
+      "permission",
       "postgres",
       "stack"
     ]
