@@ -2,7 +2,9 @@ name: Sync Google Sheets → resources.json + graph.json
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 minutes
+    # Asks for every 30 minutes; GitHub throttles scheduled runs, so in practice
+    # they come a few hours apart (median ~7h in Dec 2026).
+    - cron: "*/30 * * * *"
   workflow_dispatch:         # manual trigger from Actions tab
     inputs:
       publish_even_if_eval_fails:
@@ -37,6 +39,7 @@ env:
   # Files the sync writes and the publish job commits.
   SYNC_FILES: >-
     data/resources.json data/graph.json data/first_seen.json data/resource_ids.json
+    data/quality_report.json
     llms.txt llms-full.txt skills/knowledgebase-capture/references/vocabulary.md
 
 jobs:
@@ -90,6 +93,7 @@ jobs:
             data/graph.json
             data/first_seen.json
             data/resource_ids.json
+            data/quality_report.json
             llms.txt
             llms-full.txt
             skills/knowledgebase-capture/references/vocabulary.md
@@ -160,6 +164,7 @@ jobs:
             data/graph.json
             data/first_seen.json
             data/resource_ids.json
+            data/quality_report.json
             data/concept_embeddings.json
             llms.txt
             llms-full.txt

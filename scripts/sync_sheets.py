@@ -35,7 +35,8 @@ from urllib.parse import urldefrag, urlsplit, urlunsplit
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
-from build_auto_tags import KIND_LABELS, apply_auto_tags, apply_kinds, canonical_tag
+from build_auto_tags import (KIND_LABELS, apply_auto_tags, apply_kinds, canonical_tag,
+                             write_quality_report)
 from build_graph import RELATION_TYPES, STATUS_VALUES, write_graph
 from build_llms_txt import write_llms_txt
 from build_capture_vocab import write_capture_vocab
@@ -454,6 +455,10 @@ def main() -> None:
 
     write_capture_vocab()
     print("Wrote skills/knowledgebase-capture/references/vocabulary.md")
+
+    report = write_quality_report(resources)
+    print(f"Wrote quality_report.json: {len(report['no_summary'])} without a summary, "
+          f"{len(report['short_summary_under_50_chars'])} with a short one")
 
 
 if __name__ == "__main__":

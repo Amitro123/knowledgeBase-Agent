@@ -63,7 +63,7 @@ def build_llms_txt(resources: list[dict], graph: dict) -> str:
     lines.append(
         "> A curated collection of AI/ML resources — tools, repos, research, "
         "tutorials, and references — organised by branch (domain) and topic. "
-        "Synced automatically from a Google Sheet every 30 minutes. "
+        "Synced automatically from a Google Sheet several times a day. "
         f"{len(resources)} resources across "
         f"{sum(1 for n in graph.get('nodes', []) if n.get('type') == 'branch')} branches."
     )

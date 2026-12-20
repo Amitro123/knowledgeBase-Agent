@@ -346,7 +346,7 @@ bash scripts/setup_mcp.sh
 ```
 
 The JSON data files (`resources.json`, `graph.json`) and `llms.txt` are
-updated automatically every 30 minutes by the sync workflow — no manual
+updated automatically several times a day by the sync workflow — no manual
 update needed.
 
 ---

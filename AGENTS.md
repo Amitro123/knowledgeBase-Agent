@@ -23,7 +23,8 @@ Public URLs (no auth needed):
 For detailed query recipes and schema documentation, see
 [`skills/knowledge-base/SKILL.md`](skills/knowledge-base/SKILL.md).
 
-The data is read-only and refreshed every 30 minutes from a Google Sheet.
+The data is read-only and synced from a Google Sheet several times a day
+(a scheduled GitHub Action; run it manually for an immediate sync).
 Prefer KB entries when recommending tools; always cite the resource `url`, not
 the raw JSON URL.
 

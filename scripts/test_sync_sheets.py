@@ -366,3 +366,23 @@ def test_tabs_without_the_new_columns_still_sync():
     res = build_resources(merge_entries(rows_to_entries(
         "Tools", [hdr6, ["", "https://x.io", "X", "", "Evals", ""]])), {}, today="2026-01-03", ids={})
     assert "status" not in res[0] and "relations" not in res[0]
+
+
+def test_every_file_the_sync_writes_is_published():
+    """A file sync_sheets.main() writes but SYNC_FILES omits goes stale on main
+    (quality_report.json did: it still listed deleted ids)."""
+    import re
+    root = Path(__file__).resolve().parent.parent
+    workflow = (root / ".github" / "workflows" / "sync-sheets.yml").read_text(encoding="utf-8")
+    published = set(re.search(r"SYNC_FILES: >-\n((?:    .+\n)+)", workflow).group(1).split())
+    for f in ("data/resources.json", "data/graph.json", "data/quality_report.json",
+              "llms.txt", "llms-full.txt"):
+        assert f in published, f"{f} is written by the sync but not in SYNC_FILES"
+    # The jobs hand files over as artifacts with their own path lists.
+    uploads = re.findall(r"upload-artifact@.*\n(?:.*\n)*?          path: \|\n((?:            .+\n)+)", workflow)
+    assert len(uploads) == 2
+    for paths in uploads:
+        missing = published - set(paths.split())
+        assert not missing, f"{missing} in SYNC_FILES but not handed to the next job"
+    src = (root / "scripts" / "sync_sheets.py").read_text(encoding="utf-8")
+    assert "write_quality_report(resources)" in src
