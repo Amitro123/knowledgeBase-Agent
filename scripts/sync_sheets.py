@@ -254,6 +254,11 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
         cat_raw = cell("Category")
         category = normalise_category(cat_raw) if cat_raw else "other"
         tags = [tag]
+        # The tab and Category names map to topic tags through the aliases
+        # (e.g. "RAG & Knowledge" -> rag, "Code & Supply Chain" -> security).
+        tab_tag = canonical_tag(tab_name)
+        if tab_tag != tab_name.strip().lower() and tab_tag not in tags:
+            tags.append(tab_tag)
         if cat_raw and cat_raw.lower() not in ("", "other", tag):
             cat_tag = canonical_tag(cat_raw)
             if cat_tag not in tags:
