@@ -129,7 +129,7 @@ missed something the KB has. Refresh problems show up as
 |---------|---------------------|---------|
 | `KB_DATA_URL` | raw GitHub `main/data` | Where to refresh data from; unset = no refresh |
 | `KB_REFRESH_SECONDS` | `900` | Refresh interval (min 60) |
-| `KB_QUERY_LOG` | `1` | `1` = JSON query log on stderr |
+| `KB_QUERY_LOG` | `1` | `1` = JSON query log on stderr; `file` = append to a local JSONL file (see the README's Quality loop) |
 | `KB_COMMIT` | – | Shown as `git_commit` in `kb_info` and `/healthz` |
 | `KB_EMBED_CACHE` | `/app/.kb-fastembed` | Where the baked-in model lives |
 | `KB_RETRIEVAL` | – | `graph` = graph-only search (model unused) |

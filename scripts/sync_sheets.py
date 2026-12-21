@@ -254,6 +254,11 @@ def rows_to_entries(tab_name: str, rows: list[list[str]]) -> list[dict]:
         cat_raw = cell("Category")
         category = normalise_category(cat_raw) if cat_raw else "other"
         tags = [tag]
+        # The tab and Category names map to topic tags through the aliases
+        # (e.g. "RAG & Knowledge" -> rag, "Code & Supply Chain" -> security).
+        tab_tag = canonical_tag(tab_name)
+        if tab_tag != tab_name.strip().lower() and tab_tag not in tags:
+            tags.append(tab_tag)
         if cat_raw and cat_raw.lower() not in ("", "other", tag):
             cat_tag = canonical_tag(cat_raw)
             if cat_tag not in tags:
@@ -337,7 +342,8 @@ def load_resource_ids() -> dict[str, int]:
 
 def build_resources(merged: list[dict], first_seen: dict[str, str] | None = None,
                     today: str | None = None,
-                    ids: dict[str, int] | None = None) -> list[dict]:
+                    ids: dict[str, int] | None = None,
+                    warnings: list[str] | None = None) -> list[dict]:
     """Shape into the final JSON schema.
 
     `first_seen` maps normalised URL -> YYYY-MM-DD and is updated in place:
@@ -345,6 +351,9 @@ def build_resources(merged: list[dict], first_seen: dict[str, str] | None = None
 
     `ids` maps normalised URL -> id and is updated in place: known URLs keep
     their id, new URLs get the next unused id (never one a removed URL had).
+
+    `warnings`, if given, receives the row problems found while parsing
+    (relations, status); the quality report lists them.
     """
     today = today or datetime.date.today().isoformat()
     first_seen = {} if first_seen is None else first_seen
@@ -377,7 +386,9 @@ def build_resources(merged: list[dict], first_seen: dict[str, str] | None = None
             resources[-1]["use_when"] = e["use_when"]
         if e.get("status", "active") != "active":
             resources[-1]["status"] = e["status"]
-    resolve_relations(resources, merged, ids)
+    found = resolve_relations(resources, merged, ids)
+    if warnings is not None:
+        warnings.extend(found)
     return resources
 
 
@@ -439,7 +450,8 @@ def main() -> None:
     if FIRST_SEEN_FILE.exists():
         first_seen = json.loads(FIRST_SEEN_FILE.read_text(encoding="utf-8"))
     ids = load_resource_ids()
-    resources = build_resources(merged, first_seen, ids=ids)
+    sheet_warnings: list[str] = []
+    resources = build_resources(merged, first_seen, ids=ids, warnings=sheet_warnings)
 
     RESOURCES_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(RESOURCES_FILE, "w", encoding="utf-8") as f:
@@ -473,8 +485,9 @@ def main() -> None:
     write_capture_vocab()
     print("Wrote skills/knowledgebase-capture/references/vocabulary.md")
 
-    report = write_quality_report(resources)
-    print(f"Wrote quality_report.json: {len(report['no_summary'])} without a summary, "
+    report = write_quality_report(resources, sheet_warnings=sheet_warnings)
+    print(f"Wrote quality_report.json: {len(report['validation'])} validation problems, "
+          f"{len(report['no_summary'])} without a summary, "
           f"{len(report['short_summary_under_50_chars'])} with a short one")
 
 

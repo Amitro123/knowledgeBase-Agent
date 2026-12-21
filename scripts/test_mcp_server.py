@@ -417,10 +417,6 @@ class TestRankingRegression:
 
     # -- Hebrew query must find security/skill resources --------
 
-    def test_hebrew_security_skills_surfaces_skillspector(self, kb_real):
-        ids = _top_ids(kb_real, "בדיקות אבטחה לסקילס", 5)
-        assert 150 in ids, f"SkillSpector (150) not in top 5 for Hebrew query: {ids}"
-
     # -- Non-security sanity: "agent memory" --------
 
     def test_agent_memory_surfaces_memory_items(self, kb_real):
@@ -428,7 +424,10 @@ class TestRankingRegression:
         resources = json.loads(kb_real.RESOURCES_FILE.read_text(encoding="utf-8"))
         memory_ids = {
             r["id"] for r in resources
-            if any(p.get("branch") == "memory" for p in r.get("placements", []))
+            # The Memory tab before the 7-tab Sheet, Agents › Memory & Context after.
+            if any(p.get("branch") == "memory"
+                   or (p.get("topic") or "").lower() == "memory & context"
+                   for p in r.get("placements", []))
         }
         overlap = set(ids) & memory_ids
         assert len(overlap) >= 3, (

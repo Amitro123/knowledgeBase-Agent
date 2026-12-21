@@ -528,7 +528,58 @@ def apply_kinds(resources: list[dict]) -> list[dict]:
 QUALITY_REPORT_FILE = REPO_ROOT / "data" / "quality_report.json"
 
 
-def build_quality_report(resources: list[dict]) -> dict:
+MAX_TABS_PER_LINK = 2
+
+
+def validate_resources(resources: list[dict], tab_definitions: dict | None = None,
+                       sheet_warnings: list[str] | None = None) -> list[dict]:
+    """Deterministic checks every row must pass, one problem per line.
+
+    No model and no network: the rules the capture skill states, checked
+    against what the sync produced.  Each problem is
+    {"id", "url", "check", "message"}; problems the sync saw while parsing a
+    row (unknown relation type or status, a Relation to a link not in the
+    sheet) come in as sheet_warnings and are listed with check "sheet"."""
+    if tab_definitions is None:
+        from build_graph import load_tab_definitions
+        tab_definitions = load_tab_definitions()
+    problems: list[dict] = []
+
+    def add(r, check, message):
+        problems.append({"id": r.get("id"), "url": r.get("url", ""),
+                         "check": check, "message": message})
+
+    for r in resources:
+        tabs = []
+        for pl in r.get("placements", []):
+            tab = pl.get("branch", "")
+            if tab not in tabs:
+                tabs.append(tab)
+            if not tab_definitions:
+                continue
+            d = tab_definitions.get(tab)
+            category = (pl.get("topic") or "").strip()
+            if d is None:
+                add(r, "tab", f"tab '{tab}' is not in data/tabs.json")
+            elif category.lower() not in d["categories"]:
+                add(r, "category", f"Category '{category}' is not in the list of "
+                    f"tab '{d['name']}'")
+        if len(tabs) > MAX_TABS_PER_LINK:
+            add(r, "tabs", f"on {len(tabs)} tabs ({', '.join(tabs)}); "
+                f"at most {MAX_TABS_PER_LINK}")
+        if not (r.get("summary") or "").strip():
+            add(r, "summary", "Function/Summary is empty")
+        if not r.get("use_when"):
+            add(r, "use_when", "Use when is empty")
+        if not r.get("kinds"):
+            add(r, "kind", "no kind (repo, skill, article...) in Tags or from the URL")
+    for w in sheet_warnings or []:
+        problems.append({"id": None, "url": "", "check": "sheet", "message": w})
+    return problems
+
+
+def build_quality_report(resources: list[dict],
+                         sheet_warnings: list[str] | None = None) -> dict:
     """Analyse data quality and return a report dict for curator review.
 
     The report is written to data/quality_report.json by main() and by
@@ -593,6 +644,8 @@ def build_quality_report(resources: list[dict]) -> dict:
 
     return {
         "total_resources": len(resources),
+        # Must be empty: what validate_kb.py fails the sync run on
+        "validation": validate_resources(resources, defs, sheet_warnings),
         # Rows whose tab or Category is not in data/tabs.json (the closed list)
         "off_list_placements": off_list,
         "no_summary": no_summary,
@@ -605,8 +658,9 @@ def build_quality_report(resources: list[dict]) -> dict:
 
 
 def write_quality_report(resources: list[dict],
-                         path: Path = QUALITY_REPORT_FILE) -> dict:
-    report = build_quality_report(resources)
+                         path: Path = QUALITY_REPORT_FILE,
+                         sheet_warnings: list[str] | None = None) -> dict:
+    report = build_quality_report(resources, sheet_warnings)
     path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

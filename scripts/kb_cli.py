@@ -12,6 +12,8 @@
     kb-mcp download-model       download the embedding model
     kb-mcp self-test            run the server's self-test
     kb-mcp info                 data dir, resource count, refresh status (JSON)
+    kb-mcp review-log           the week's weak searches from the query log
+                                (KB_QUERY_LOG=file); see the README's weekly review
 
 Run without installing:
     uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp init
@@ -89,6 +91,86 @@ def cmd_self_test(_args=None) -> int:
 
 def cmd_info(_args=None) -> int:
     print(json.dumps(_server().health_payload(), indent=2))
+    return 0
+
+
+WEAK_OUTCOMES = ("no_match", "stop_words", "unknown_kind")
+
+
+def review_query_log(lines, days: float | None = 7, now=None) -> dict:
+    """Group the query_kb lines of a JSONL query log.
+
+    Weak = no result (no_match, stop words, unknown kind) or a low-confidence
+    top result.  Each distinct query is reported once, with how often it was
+    asked, so repeats rank first."""
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc)
+    since = now - timedelta(days=days) if days else None
+    total = 0
+    weak: dict[tuple, dict] = {}
+    for raw in lines:
+        try:
+            e = json.loads(raw)
+        except (json.JSONDecodeError, TypeError):
+            continue
+        if not isinstance(e, dict) or e.get("event") != "query_kb":
+            continue
+        if since and e.get("ts"):
+            try:
+                ts = datetime.strptime(e["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            except ValueError:
+                ts = None
+            if ts and ts < since:
+                continue
+        total += 1
+        outcome = e.get("outcome")
+        if outcome in WEAK_OUTCOMES:
+            why = outcome
+        elif outcome == "ok" and e.get("top_confidence") == "low":
+            why = "low_confidence"
+        else:
+            continue
+        q = (e.get("query") or "").strip()
+        key = (q.lower(), e.get("kind") or "", why)
+        item = weak.setdefault(key, {"query": q, "kind": e.get("kind"), "why": why,
+                                     "count": 0, "top_ids": e.get("ids") or []})
+        item["count"] += 1
+    items = sorted(weak.values(), key=lambda x: (-x["count"], x["why"], x["query"].lower()))
+    return {"searches": total, "weak": items}
+
+
+def format_review(review: dict, path: Path, days: float | None) -> str:
+    span = f"the last {days:g} days" if days else "the whole log"
+    out = [f"Query log: {path}",
+           f"{review['searches']} searches in {span}, {len(review['weak'])} weak.", ""]
+    if not review["weak"]:
+        out.append("Nothing to review.")
+        return "\n".join(out)
+    out += ["| asked | why | query | kind | top ids |", "|---|---|---|---|---|"]
+    for w in review["weak"]:
+        ids = ", ".join(str(i) for i in w["top_ids"]) or "-"
+        query = w["query"].replace("|", "\\|")
+        out.append(f"| {w['count']} | {w['why']} | {query} | {w['kind'] or '-'} | {ids} |")
+    out += ["", "For each one: does the KB hold an answer? Yes, but it ranked low "
+            "or not at all: add the query to a tuning suite in scripts/eval_queries.yaml "
+            "(never paraphrase_heldout) and improve the row's Use when. No: a gap to fill, "
+            "or a correct abstention."]
+    return "\n".join(out)
+
+
+def cmd_review_log(args) -> int:
+    path = Path(args.file).expanduser() if args.file else _server().query_log_path()
+    if not path.exists():
+        print(f"No query log at {path}. Set KB_QUERY_LOG=file in the server's "
+              "environment (see the README) and search for a while.")
+        return 1
+    days = None if args.days <= 0 else args.days
+    with open(path, encoding="utf-8") as f:
+        review = review_query_log(f, days=days)
+    if args.json:
+        print(json.dumps(review, ensure_ascii=False, indent=2))
+    else:
+        print(format_review(review, path, days))
     return 0
 
 
@@ -181,6 +263,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("download-model", help="download the embedding model (cascade search)")
     sub.add_parser("self-test", help="run the self-test")
     sub.add_parser("info", help="data dir, resource count, refresh status")
+    p_review = sub.add_parser("review-log", help="weak searches from the query log")
+    p_review.add_argument("--days", type=float, default=7, help="look back this many days (0 = all)")
+    p_review.add_argument("--file", default=None, help="log file (default: the server's)")
+    p_review.add_argument("--json", action="store_true")
 
     args = parser.parse_args(argv)
     if args.command in (None, "serve"):
@@ -197,6 +283,7 @@ def main(argv: list[str] | None = None) -> int:
         "download-model": cmd_download_model,
         "self-test": cmd_self_test,
         "info": cmd_info,
+        "review-log": cmd_review_log,
     }[args.command](args)
 
 

@@ -28,6 +28,9 @@ health check /healthz).  Hosted settings (see docs/deploy-cloud-run.md):
     KB_DATA_URL         base URL to refresh data/*.json from (off if unset)
     KB_REFRESH_SECONDS  refresh interval, default 900
     KB_QUERY_LOG=1      one JSON line per query_kb call on stderr
+    KB_QUERY_LOG=file   the same lines appended to a local JSONL file
+                        (KB_QUERY_LOG_FILE, default ~/.cache/kb-mcp/query_log.jsonl);
+                        `kb-mcp review-log` lists the weak ones
 """
 
 from __future__ import annotations
@@ -1650,13 +1653,36 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def query_log_path() -> Path:
+    """Where KB_QUERY_LOG=file appends: KB_QUERY_LOG_FILE, else next to the
+    user data cache (never inside the repo, so it is never committed)."""
+    if os.environ.get("KB_QUERY_LOG_FILE"):
+        return Path(os.environ["KB_QUERY_LOG_FILE"]).expanduser()
+    return _user_cache_dir().parent / "query_log.jsonl"
+
+
 def _log_event(event: str, severity: str = "INFO", **fields) -> None:
-    """One JSON line on stderr (stdout is the stdio protocol channel).
-    Cloud Logging parses it as a structured entry.  Off unless KB_QUERY_LOG=1."""
-    if os.environ.get("KB_QUERY_LOG") != "1":
+    """One JSON line per event.  Off unless KB_QUERY_LOG is set.
+
+    KB_QUERY_LOG=1: stderr (stdout is the stdio protocol channel); Cloud
+    Logging parses it as a structured entry.  KB_QUERY_LOG=file: appended to
+    query_log_path(), for a local server whose stderr nobody reads.  A log
+    that can't be written never fails the query."""
+    mode = os.environ.get("KB_QUERY_LOG", "")
+    if mode not in ("1", "file"):
         return
-    entry = {"severity": severity, "event": event, **fields}
-    print(json.dumps(entry, ensure_ascii=False), file=sys.stderr, flush=True)
+    entry = {"ts": _utc_now(), "severity": severity, "event": event, **fields}
+    line = json.dumps(entry, ensure_ascii=False)
+    if mode == "1":
+        print(line, file=sys.stderr, flush=True)
+        return
+    try:
+        path = query_log_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
 
 
 mcp = MCPServer(
@@ -1717,6 +1743,7 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         results=meta.get("results", 0),
         top_confidence=meta.get("top_confidence"),
         top_id=meta.get("top_id"),
+        ids=meta.get("ids", []),
         ms=round((time.perf_counter() - started) * 1000),
     )
     return text
@@ -1847,6 +1874,7 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
 
     top_score, top, top_fields, top_concepts = results[0]
     meta.update(outcome="ok", results=len(results), top_id=top.get("id"),
+                ids=[r.get("id") for _, r, _, _ in results[:5]],
                 top_confidence=_confidence(top_score, top))
     lines.append(f"\n---\n### Top match (id={top.get('id')}, score={top_score})\n")
     top_related = _find_related_items(top.get("id"), graph, all_resources, 3)
