@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T15:32:42+00:00",
+  "generated_at": "2026-12-21T15:39:15+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -3740,7 +3740,7 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 70
+      "count": 76
     },
     {
       "id": "tag:coding-agent",
@@ -3785,16 +3785,16 @@
       "count": 27
     },
     {
-      "id": "tag:knowledge-graph",
-      "type": "tag",
-      "label": "knowledge-graph",
-      "source": "curated",
-      "count": 23
-    },
-    {
       "id": "tag:skills",
       "type": "tag",
       "label": "skills",
+      "source": "curated",
+      "count": 26
+    },
+    {
+      "id": "tag:knowledge-graph",
+      "type": "tag",
+      "label": "knowledge-graph",
       "source": "curated",
       "count": 23
     },
@@ -3803,7 +3803,7 @@
       "type": "tag",
       "label": "memory",
       "source": "curated",
-      "count": 21
+      "count": 22
     },
     {
       "id": "tag:apps-&-tools",
@@ -3818,6 +3818,13 @@
       "label": "framework",
       "source": "auto",
       "count": 19
+    },
+    {
+      "id": "tag:mcp",
+      "type": "tag",
+      "label": "mcp",
+      "source": "curated",
+      "count": 18
     },
     {
       "id": "tag:workflow",
@@ -3837,13 +3844,6 @@
       "id": "tag:frameworks",
       "type": "tag",
       "label": "frameworks",
-      "source": "curated",
-      "count": 17
-    },
-    {
-      "id": "tag:mcp",
-      "type": "tag",
-      "label": "mcp",
       "source": "curated",
       "count": 17
     },
@@ -7473,12 +7473,22 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:16",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:17",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:18",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:19",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -7519,6 +7529,11 @@
     },
     {
       "source": "resource:45",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:46",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -7608,12 +7623,27 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:75",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:76",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:79",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:80",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:82",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -9403,6 +9433,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:99",
+      "target": "tag:mcp",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:100",
       "target": "tag:mcp",
       "type": "HAS_TAG"
@@ -9529,6 +9564,11 @@
     },
     {
       "source": "resource:183",
+      "target": "tag:memory",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:184",
       "target": "tag:memory",
       "type": "HAS_TAG"
     },
@@ -10353,6 +10393,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:132",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:147",
       "target": "tag:skills",
       "type": "HAS_TAG"
@@ -10368,7 +10413,17 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:150",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:151",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:152",
       "target": "tag:skills",
       "type": "HAS_TAG"
     },

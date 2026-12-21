@@ -1118,7 +1118,8 @@
     "tags": [
       "agents",
       "memory",
-      "knowledge-graph"
+      "knowledge-graph",
+      "mcp"
     ],
     "placements": [
       {
@@ -1735,7 +1736,8 @@
     "tags": [
       "coding-agents",
       "coding-agent",
-      "harness"
+      "harness",
+      "agents"
     ],
     "placements": [
       {
@@ -1817,7 +1819,8 @@
       "coding-agents",
       "coding-agent",
       "skills",
-      "memory"
+      "memory",
+      "agents"
     ],
     "placements": [
       {
@@ -1933,7 +1936,8 @@
     "tags": [
       "coding-agents",
       "coding-agent",
-      "harness"
+      "harness",
+      "agents"
     ],
     "placements": [
       {
@@ -2094,7 +2098,8 @@
     "tags": [
       "coding-agents",
       "coding-agent",
-      "harness"
+      "harness",
+      "skills"
     ],
     "placements": [
       {
@@ -2179,7 +2184,8 @@
       "coding-agents",
       "coding-agent",
       "harness",
-      "llm-infrastructure"
+      "llm-infrastructure",
+      "agents"
     ],
     "placements": [
       {
@@ -2220,7 +2226,8 @@
     "tags": [
       "coding-agents",
       "coding-agent",
-      "harness"
+      "harness",
+      "agents"
     ],
     "placements": [
       {
@@ -2263,7 +2270,8 @@
       "coding-agents",
       "coding-agent",
       "code understanding",
-      "knowledge-graph"
+      "knowledge-graph",
+      "skills"
     ],
     "placements": [
       {
@@ -2431,7 +2439,8 @@
       "coding-agents",
       "coding-agent",
       "harness",
-      "agents"
+      "agents",
+      "memory"
     ],
     "placements": [
       {
@@ -6760,7 +6769,8 @@
     "tags": [
       "models-&-infra",
       "evaluation",
-      "coding-agent"
+      "coding-agent",
+      "agents"
     ],
     "placements": [
       {
@@ -7047,7 +7057,8 @@
     "summary": "NVIDIA's Apache-2.0 Python CLI that scans Claude Code, Codex, and MCP agent skills for vulnerabilities, prompt injection, data exfiltration, and supply-chain risk before you install them.",
     "category": "other",
     "tags": [
-      "security"
+      "security",
+      "skills"
     ],
     "placements": [
       {
