@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T18:42:16+00:00",
+  "generated_at": "2026-12-21T06:56:10+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -64,6 +64,7 @@
       "type": "branch",
       "label": "Security",
       "slug": "security",
+      "about": "Security of AI agents, code and the AI supply chain.",
       "count": 12,
       "topic_count": 3
     },
@@ -80,6 +81,7 @@
       "type": "branch",
       "label": "MCP",
       "slug": "mcp",
+      "about": "Model Context Protocol servers, clients and setup.",
       "count": 9,
       "topic_count": 3
     },
