@@ -214,6 +214,10 @@ If the user insists, add it only after they confirm that it may be public.
    `Amitro123/knowledgeBase-Agent` (workflow_dispatch on `main`). Wait only
    for the **publish** job to finish (not the full link-check run). If you
    can't trigger it, say it will appear after the next scheduled sync.
+   Then look at the **validate** job of the same run. If it is red, its
+   summary lists each problem (id, check, link): fix your rows in the Sheet
+   and tell the user what you fixed. If a red row isn't one you wrote, tell
+   the user rather than changing it.
 2. **Verify only if asked**, or before the next capture: `git pull` and run
    `check_link.py` on the same link. Its `duplicate` should list the tab and
    Category you wrote. With the graph MCP connected, `get_branch("<tab>")`

@@ -385,7 +385,7 @@ def test_every_file_the_sync_writes_is_published():
         missing = published - set(paths.split())
         assert not missing, f"{missing} in SYNC_FILES but not handed to the next job"
     src = (root / "scripts" / "sync_sheets.py").read_text(encoding="utf-8")
-    assert "write_quality_report(resources)" in src
+    assert "write_quality_report(resources" in src
 
 
 # ── Use when column ────────────────────────────────────────────────────────

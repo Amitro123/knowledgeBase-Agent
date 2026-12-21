@@ -1,0 +1,40 @@
+name: Weekly search review reminder
+
+# Opens one issue a week reminding to review the local query log
+# (kb-mcp review-log) and the data validation.  The log stays on the machine
+# that runs the server; this only reminds.  Skipped while last week's issue is
+# still open.
+on:
+  schedule:
+    - cron: "17 6 * * 0"   # Sunday 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the weekly review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          title_prefix="Weekly search review"
+          open=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq "[.[] | select(.pull_request == null) | select(.title | startswith(\"$title_prefix\"))] | length")
+          if [ "$open" -gt 0 ]; then
+            echo "Last week's review is still open; not opening another."
+            exit 0
+          fi
+          body=$(cat <<'EOF'
+          Weekly 15-minute review. Steps: [README → Weekly search review](${{ github.server_url }}/${{ github.repository }}/blob/main/README.md#weekly-search-review).
+
+          - [ ] On the machine that runs the server: `kb-mcp review-log` (needs `KB_QUERY_LOG=file`).
+          - [ ] For each weak query: the KB has the answer but ranked it low → add the query to a tuning suite in `scripts/eval_queries.yaml` (never `paraphrase_heldout`) and sharpen the row's *Use when*. The KB has no answer → note it as a gap, or leave it (a correct abstention).
+          - [ ] Latest sync run: the **validate** job is green (or its rows are fixed in the Sheet).
+          - [ ] Close this issue.
+          EOF
+          )
+          gh api "repos/$REPO/issues" -f title="$title_prefix $(date -u +%Y-%m-%d)" -f body="$body" --jq .html_url

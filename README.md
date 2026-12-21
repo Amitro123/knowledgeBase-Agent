@@ -64,8 +64,9 @@ index.html (Pages)        MCP server (uvx kb-mcp, a repo clone, or Cloud Run)
 ```
 
 1. **Add rows to the Google Sheet**, usually through the capture skill: each tab becomes a branch, the Category column its topic, and the optional Tags / Relations / Status columns come from a closed vocabulary.
-2. **The GitHub Action** runs on a schedule, on manual trigger and right after the sync code changes on `main`. The schedule asks for every 30 minutes, but GitHub throttles scheduled runs: in practice they come a few hours apart (median ~7h, gaps up to ~20h). For an immediate sync after a Sheet edit, run the workflow manually. It writes the data files, including `data/quality_report.json` (missing or short summaries, for the curator), and commits them. Runs are serialised (`concurrency`), and a push rejected by a concurrent commit is retried on the new `main`.
+2. **The GitHub Action** runs on a schedule, on manual trigger and right after the sync code changes on `main`. The schedule asks for every 30 minutes, but GitHub throttles scheduled runs: in practice they come a few hours apart (median ~7h, gaps up to ~20h). For an immediate sync after a Sheet edit, run the workflow manually. It writes the data files, including `data/quality_report.json` (validation problems, missing or short summaries, for the curator), and commits them. Runs are serialised (`concurrency`), and a push rejected by a concurrent commit is retried on the new `main`.
 3. **The eval job** then runs the search-quality evals (`scripts/eval_queries.yaml`) and the MCP tests against the new data, so a data change that breaks search shows up red in Actions.
+   Next to it, **the validate job** checks every row deterministically. It turns the run red but does not hold the data back; see [Quality loop](#quality-loop).
 4. **GitHub Pages** renders the data with no build step, and MCP servers pick it up on their next refresh.
 
 Resource ids are stable: `data/resource_ids.json` maps each normalised URL to its id. New links get the next id, and the id of a removed link is never reused, so `resource:N` citations stay valid.
@@ -83,6 +84,65 @@ Resource ids are stable: `data/resource_ids.json` maps each normalised URL to it
 
 Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or branch → resource for rows without a Category), `HAS_TAG`, `HAS_KIND`, and the resource → resource relations from the Relations column: `ALTERNATIVE_TO`, `BUILT_ON`, `INTEGRATES_WITH`, `SUPERSEDED_BY`. A resource node also carries `status` when it isn't active. Topics are scoped to their branch on purpose: generic values like "tool" appear on many tabs, and merging them would tie every branch to every other. Whether a resource is a GitHub project comes from its URL, not from the "Repos in github" tab, so the GitHub filter and `list_github_repos` cover repos filed on any tab. Rebuild offline with `python scripts/build_graph.py`.
 
+## Quality loop
+
+Data quality is checked in two places. **On the way in**, deterministic checks run on every sync. **On the way out**, a weekly review of what agents actually searched for. Neither calls a model, and neither adds latency to capture or search.
+
+### 1. Validation on every sync
+
+`scripts/validate_kb.py` runs as the **validate** job of the sync workflow. Its rules are the capture skill's, so a row that breaks one is a capture mistake:
+
+| check | the row fails when |
+|---|---|
+| `tab` | its tab is not in `data/tabs.json` |
+| `category` | its Category is not in that tab's list |
+| `tabs` | the link is on 3 or more tabs |
+| `summary` | Function/Summary is empty |
+| `use_when` | Use when is empty |
+| `kind` | no kind (repo, skill, article…) in Tags or from the URL |
+| `sheet` | the Relations or Status cell doesn't parse, or a Relation points at a link that isn't in the Sheet |
+
+- **Where the problems show:** the run's summary lists each problem with its id and link, and `data/quality_report.json` keeps them under `validation`.
+- **What a failure does:** the run turns red, so GitHub notifies you, but the data is still published. One bad row never holds back the rest; fix it in the Sheet and the next sync re-checks.
+- **Run it locally:** `python scripts/validate_kb.py`.
+
+### 2. Query log (local, opt-in)
+
+With `KB_QUERY_LOG=file`, the server appends one JSON line per `query_kb` call to `~/.cache/kb-mcp/query_log.jsonl` (or `KB_QUERY_LOG_FILE`). A line holds the time, the query, the kind filter, the outcome, the top 5 ids, the top confidence and the latency.
+
+- It is a plain file on the machine that runs the server. There is no service and nothing to monitor, and it is never committed.
+- It takes a few KB a week.
+- A failed write never fails a search.
+
+Enable it in the client config's environment. For Claude Desktop with the server in WSL, add it to the `env` part of the command:
+
+```
+wsl.exe -e bash -c "exec env KB_QUERY_LOG=file SSL_CERT_FILE=... ~/.local/bin/uvx ... kb-mcp"
+```
+
+For Claude Code: `claude mcp add knowledgebase -e KB_QUERY_LOG=file -- uvx ... kb-mcp`.
+
+(`KB_QUERY_LOG=1` writes the same lines to stderr instead; that is what the hosted Cloud Run server uses.)
+
+### Weekly search review
+
+Every Sunday, the **Weekly search review reminder** workflow opens a GitHub issue with this checklist. It doesn't open another while last week's issue is still open.
+
+1. **On the machine that runs the server:**
+
+   ```sh
+   uvx --from git+https://github.com/Amitro123/knowledgeBase-Agent kb-mcp review-log
+   ```
+
+   It lists the week's weak searches: no result, or a `low`-confidence top result. Each distinct query appears once, with how often it was asked.
+2. **For each one, decide:**
+   - **The KB has the answer but ranked it low or missed it.** Add the query, with the right ids, to a *tuning* suite in `scripts/eval_queries.yaml` (`positive` or `paraphrase`, never `paraphrase_heldout`, which stays unseen). Sharpen that row's *Use when* in the Sheet.
+   - **The KB has no answer.** It's a gap to fill, or a correct abstention: leave it.
+3. **Check the latest sync run:** the validate job should be green.
+4. **Close the issue.**
+
+A coding agent can do steps 1–2: give it the `review-log` output and this section.
+
 ## Sheet Structure
 
 | Column           | JSON Field           | Description               |
@@ -91,7 +151,7 @@ Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or br
 | Link             | `url`                | Link to the resource      |
 | Name/Author      | `title`              | Resource name or author   |
 | Function/Summary | `summary`            | Short description         |
-| Category         | `category` + topic   | One of the tab's Categories in `data/tabs.json`; becomes the resource's topic in the graph (`category` keeps the old tool/tutorial/… mapping). Rows outside the list are reported in `quality_report.json` (`off_list_placements`) |
+| Category         | `category` + topic   | One of the tab's Categories in `data/tabs.json`; becomes the resource's topic in the graph (`category` keeps the old tool/tutorial/… mapping). Rows outside the list fail the [validate job](#quality-loop) |
 | Review/Notes     | `notes`              | Detailed notes            |
 | Tags *(optional)* | `tags` + `kinds`    | 1–3 kinds and 1–4 topic tags from the canonical vocabulary (`data/tag_aliases.json`); aliases are mapped to their canonical tag |
 | Relations *(optional)* | `relations`    | `alternative_to`, `built_on`, `integrates_with`, `superseded_by`, followed by target links (or ids) that are rows in the sheet, e.g. `superseded_by: https://github.com/org/new-lib`. Unknown targets are reported as warnings in the sync log |
@@ -178,11 +238,13 @@ New server code: `uvx --refresh --from ...`.
 | `kb-mcp init [--client claude\|cursor] [--launch tool] [--offline] [--with-embeddings]` | refresh, (download the model,) self-test, configure a client |
 | `kb-mcp download-model` | download the embedding model (needs the `embeddings` extra) |
 | `kb-mcp refresh` / `self-test` / `info` | fetch data now / verify / show data dir, search mode and refresh status |
+| `kb-mcp review-log [--days 7] [--json]` | the weak searches from the local query log ([weekly review](#weekly-search-review)) |
 
 Settings: `KB_OFFLINE=1`, `KB_DATA_DIR`, `KB_DATA_URL`, `KB_REFRESH_SECONDS`,
 `KB_RETRIEVAL=graph` (graph-only), `KB_EMBED_CACHE` (model dir),
 `KB_DENSE_ALONE_MIN_COS` (default 0.52: the cosine a result needs when graph
-and BM25 find nothing for the query).
+and BM25 find nothing for the query), `KB_QUERY_LOG` (`file` = local query
+log, `1` = stderr), `KB_QUERY_LOG_FILE`.
 Details: [`docs/agent-setup.md`](docs/agent-setup.md).
 
 ### Hosted — Cloud Run
