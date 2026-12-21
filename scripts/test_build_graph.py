@@ -210,3 +210,33 @@ def test_write_graph_keeps_timestamp_when_content_is_unchanged(tmp_path):
     path.write_text(_json.dumps(old))
     third = write_graph(resources, path)
     assert third["generated_at"] != "2000-01-01T00:00:00+00:00"  # content changed
+
+
+def test_tab_definitions_add_about_to_branches_and_topics():
+    from build_graph import build_graph
+    defs = {"security": {"name": "Security", "about": "Security of AI agents.",
+                         "categories": {"code & supply chain": "Scanning code."}}}
+    res = [{"id": 1, "title": "x", "url": "https://x.io", "tags": [],
+            "placements": [{"branch": "security", "topic": "Code & Supply Chain"},
+                           {"branch": "trends", "topic": "news"}]}]
+    g = build_graph(res, {"Security": "Security", "Trends": "Trends"}, tab_definitions=defs)
+    nodes = {n["id"]: n for n in g["nodes"]}
+    assert nodes["branch:security"]["about"] == "Security of AI agents."
+    assert nodes["topic:security/code-&-supply-chain"]["about"] == "Scanning code."
+    assert "about" not in nodes["branch:trends"]
+
+
+def test_tabs_json_is_a_valid_closed_list():
+    import json
+    from build_graph import TABS_FILE, slugify
+    tabs = json.loads(TABS_FILE.read_text(encoding="utf-8"))["tabs"]
+    assert len({slugify(t["name"]) for t in tabs}) == len(tabs)
+    for t in tabs:
+        assert t["about"] and t["categories"]
+        tab_words = {w.lower() for w in t["name"].replace("&", " ").split()}
+        for c in t["categories"]:
+            assert c["about"], c["name"]
+            # A Category repeating its tab's word makes every query with that
+            # word match the whole Category ("Agent Security" outranked a
+            # resource matching both words of "skill security").
+            assert not tab_words & {w.lower() for w in c["name"].replace("&", " ").split()}, c["name"]

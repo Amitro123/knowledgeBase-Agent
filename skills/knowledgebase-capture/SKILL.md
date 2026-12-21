@@ -119,32 +119,27 @@ Bad (repeats the summary, marketing):
 
 ## Choosing tab and Category
 
-Use the check's `topics_by_tab` for the existing Category values; it is
-current as of the last sync. The table below says what each tab is for.
+Tabs and Categories are a **closed list**, defined in `data/tabs.json` and
+shown with a one-line definition each in
+[`references/vocabulary.md`](references/vocabulary.md) ("Tabs and their
+Categories"). The tab and the Category say what the link is **about**; the
+Tags column says what it **is** (`repo`, `skill`, `article`…). An article
+about RAG goes to `RAG & Knowledge`, with `article` in Tags; a security skill
+goes to `Security`, with `skill` in Tags.
 
-1. **Tab:** put the link on the **single tab that best describes what it is
-   about**. Add a second tab only if it clearly belongs to both. Never use 3 or
-   more tabs.
-2. **`Repos in github`** is for GitHub projects that fit **no** subject tab. If
-   a subject tab fits (Skills, MCP, Memory, RAG, Security…), put it there and
-   do **not** also copy it to `Repos in github`. The site detects GitHub repos
-   from the URL on its own.
-3. **Category:** reuse one of that tab's existing Category values whenever one
-   fits, with the spelling `topics_by_tab` shows. Case doesn't matter (the
-   graph lower-cases topics), but other variants become separate topics.
-   Create a new Category only if none fits *and* the tab will likely get 2 or
-   more links on it. Big tabs keep 3–7 broad topics; small and new tabs may
-   start more specific.
-4. A link on two tabs gets **each tab's own Category** and the same Date,
+1. **Tab:** the single tab whose definition fits what the link is about. Add
+   a second tab only if it clearly belongs to both. Never use 3 or more tabs.
+2. **Category:** one of that tab's Categories, spelled exactly as listed.
+   Never invent a Category or a tab in the sheet.
+3. A link on two tabs gets **each tab's own Category** and the same Date,
    Name/Author, Summary and Notes in both rows.
+4. **Nothing fits:** use the closest tab and Category and say so in the
+   reply. A new tab or Category is added to `data/tabs.json` first (a PR),
+   then used in the sheet.
+5. **Never** add rows to a tab listed under "Tabs being retired".
 
-Read [`references/vocabulary.md`](references/vocabulary.md) for every tab's
-purpose, its existing Categories, and the kind and topic tags for the Tags
-column. The file is regenerated on every sync, so it's never more than one
-sync behind. `topics_by_tab` from the pre-flight check is the same data.
-
-If nothing fits, use the closest tab and say so in the reply. Don't create a new
-tab unless the user asks.
+`topics_by_tab` from the pre-flight check shows how many rows each
+Category already has.
 
 ## Link rules
 
@@ -252,9 +247,8 @@ e.g. after removing tracking parameters or resolving a short link.
 ## Don'ts
 
 - Don't add a row without Name/Author, Date, Category or Use when.
-- Don't use `tool`, `other`, an empty value or the tab name as Category.
-- Don't put one link on 3 or more tabs, or copy it into `Repos in github` when
-  a subject tab fits.
+- Don't use a tab or Category that isn't in the closed list.
+- Don't put one link on 3 or more tabs.
 - Don't save tracking parameters or short links.
 - Don't delete a row because the tool died or was replaced: set Status (and
   `superseded_by`) instead.

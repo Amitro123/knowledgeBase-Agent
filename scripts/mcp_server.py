@@ -271,6 +271,16 @@ def _stem_en(word: str) -> str:
     if len(word) <= 3:
         return word
 
+    # British -ise spellings → -ize (optimise/optimisation → optimize/optimization)
+    for brit, us in (("isation", "ization"), ("ising", "izing"), ("ised", "ized"),
+                     ("ises", "izes"), ("iser", "izer"), ("ise", "ize")):
+        if word.endswith(brit) and len(word) - len(brit) >= 4:
+            word = word[:-len(brit)] + us
+            break
+    # -ization → -iz (optimization → optimiz, same as optimize/optimizes)
+    if word.endswith("ization") and len(word) > 9:
+        return word[:-5]
+
     # -ies → -y  (vulnerabilities → vulnerability → vulnerabilit)
     if word.endswith("ies") and len(word) > 4:
         word = word[:-3] + "y"
@@ -2296,7 +2306,8 @@ def query_by_tags(tags: list[str], kind: str = "", mode: str = "all",
     structured_output=False,
     description=(
         "List the knowledge base's branches (one per Google Sheet tab) with "
-        "resource and topic counts and their largest topics. Start here to "
+        "a one-line description of what each covers, resource and topic counts "
+        "and their largest topics. Start here to "
         "see how the knowledge base is organised."
     )
 )
@@ -2314,6 +2325,8 @@ def list_branches() -> str:
             f"- **{b['label']}** (`{b['slug']}`) — {b.get('count', 0)} resources, "
             f"{len(topics)} topics{f' — top: {top}' if top else ''}"
         )
+        if b.get("about"):
+            lines.append(f"  {b['about']}")
     return "\n".join(lines)
 
 
@@ -2322,7 +2335,7 @@ def list_branches() -> str:
     description=(
         "Show one branch: every topic in it with its resources, plus resources "
         "filed directly under the branch. Accepts the branch slug or tab title "
-        "(e.g. 'repos-in-github' or 'Repos in github')."
+        "(e.g. 'coding-agents' or 'Coding Agents')."
     )
 )
 def get_branch(branch: str) -> str:
@@ -2337,9 +2350,13 @@ def get_branch(branch: str) -> str:
         return f"Branch not found: '{branch}'. Branches: {names}"
 
     lines = [f"## {b['label']} (`{b['id']}`) — {b.get('count', 0)} resources\n"]
+    if b.get("about"):
+        lines.append(b["about"] + "\n")
     topics = sorted(g.children(b["id"], "HAS_TOPIC"), key=lambda t: (-t.get("count", 0), t["label"]))
     for t in topics:
         lines.append(f"### {t['label']} (`{t['id']}`)")
+        if t.get("about"):
+            lines.append(t["about"])
         lines.extend(_node_line(r) for r in g.children(t["id"], "HAS_RESOURCE"))
         lines.append("")
     direct = g.children(b["id"], "HAS_RESOURCE")
@@ -2355,8 +2372,7 @@ def get_branch(branch: str) -> str:
     structured_output=False,
     description=(
         "Find a topic by name across all branches (substring match). The same "
-        "topic name can exist in several branches, e.g. 'agent framework' "
-        "under both Tools and Repos in github."
+        "topic name can exist in several branches."
     )
 )
 def find_topic(name: str) -> str:

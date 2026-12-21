@@ -15,7 +15,7 @@ description: >
 Amit's AI Knowledge Base is a curated collection of AI/ML resources synced
 from a Google Sheet several times a day.  It is organised as a graph:
 
-- **Branch** — a domain / sheet tab (e.g. "Tools", "MCP", "Security").
+- **Branch** — a subject / sheet tab (e.g. "Agents", "MCP", "Security"). `list_branches` shows what each one covers.
 - **Topic** — a category within a branch (e.g. Tools › Agent Framework).
 - **Resource** — one URL with title, summary, and notes.
 
@@ -68,10 +68,11 @@ Key fields:
 - `use_when` — list of task phrases in a searcher's wording ("retry a flaky API call"); absent when the row has none.
 - `tags` — includes the branch slug and sometimes the category.
 
-Branches are sheet-tab slugs (lowercase, hyphens): `repos-in-github`,
-`tools`, `learning`, `skills`, `memory`, `mcp`, `claude`, `rag`,
-`harness`, `automation-flow`, `security`, `jev`, `ai-solutions-linkedin`,
-`observability`, `trends`, `finops`, `infrastructure`.
+Branches are sheet-tab slugs (lowercase, hyphens), a closed list defined
+with a one-line description each in `data/tabs.json`: `agents`,
+`coding-agents`, `mcp`, `rag-&-knowledge`, `models-&-infra`, `security`,
+`apps-&-tools`.  A branch says what a resource is *about*; `kinds` says what
+it *is* (repo, skill, article…).
 
 ## Schema: `graph.json`
 
@@ -203,7 +204,7 @@ curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/dat
   | jq --arg b "BRANCH_SLUG" '.nodes[] | select(.type=="topic" and (.branch | ascii_downcase) == ("branch:" + ($b | ascii_downcase))) | {label, count}'
 ```
 
-Replace `BRANCH_SLUG` with the slug (e.g. `tools`, `mcp`, `repos-in-github`).
+Replace `BRANCH_SLUG` with the slug (e.g. `agents`, `mcp`, `security`).
 
 ### List resources in a topic
 

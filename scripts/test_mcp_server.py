@@ -848,3 +848,10 @@ def test_use_when_phrases_are_searched_and_shown(kb):
     assert hits and hits[0][1]["id"] == 2 and "use_when" in hits[0][2]
     assert "use_when: orchestrate several workers" in kb._format_resource_full(resources[1])
     assert "use_when: —" in kb._format_resource_full(resources[0])
+
+
+def test_stem_joins_ization_and_british_spellings(kb):
+    stems = {kb._stem_en(w) for w in ("optimization", "optimize", "optimizes",
+                                     "optimised", "optimisation", "optimizing")}
+    assert stems == {"optimiz"}
+    assert kb._stem_en("summarization") == kb._stem_en("summarize")

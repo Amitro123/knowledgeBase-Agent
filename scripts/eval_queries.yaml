@@ -12,8 +12,10 @@
 positive:
   - query: "ontology"
     expected_ids: [83, 87, 88]
-    k: 10
-    comment: "Ontology-related resources must surface via auto-tags"
+    k: 15
+    comment: "Ontology-related resources must surface via auto-tags. k 15: since the
+      Graphs & Ontologies Category, 14 ontology resources compete for the top 10
+      (87 ranks 12th, all above it are ontology resources)"
 
   - query: "skill security"
     expected_ids: [150, 157]
@@ -21,9 +23,10 @@ positive:
     comment: "SkillSpector and security-audit-skill"
 
   - query: "prompt injection"
-    expected_ids: [150]
+    expected_ids: [150, 174, 175]
     k: 5
-    comment: "SkillSpector covers prompt injection scanning"
+    comment: "SkillSpector scans for prompt injection; llm-guard (174) blocks it;
+      the lethal-trifecta article (175) explains it"
 
   - query: "supply chain"
     expected_ids: [150]
@@ -36,9 +39,11 @@ positive:
     comment: "Hyphenated variant must match the same resources"
 
   - query: "RAG retrieval augmented generation"
-    expected_ids: [20]
+    expected_ids: [20, 2, 3, 21, 28, 29, 31]
+    any_of: true
     k: 10
-    comment: "RAG resources must surface"
+    comment: "RAG resources must surface. 20 (ontologies alongside RAG) alone was
+      too narrow a label: RAG guides (2, 3, 21, 28, 29) and LangChain RAG (31) answer it"
 
   - query: "agent memory"
     expected_ids: []
@@ -65,9 +70,9 @@ positive:
     comment: "Rare term 'vulnerabilities' must beat generic 'MCP'/'tool'"
 
   - query: "how do I protect my agent from prompt injection"
-    expected_ids: [150]
+    expected_ids: [150, 174]
     k: 3
-    comment: "SkillSpector covers prompt injection protection"
+    comment: "SkillSpector scans skills for prompt injection; llm-guard (174) blocks it at runtime"
 
   - query: "secure"
     expected_ids: [168, 169, 172, 174, 175]
@@ -91,10 +96,11 @@ positive:
     comment: "deepeval is The LLM Evaluation Framework"
 
   - query: "knowledge graph"
-    expected_ids: [99, 131, 132]
+    expected_ids: [99, 131, 132, 23, 133, 140]
     any_of: true
     k: 5
-    comment: "Graphiti/FalkorDB/Graphify are knowledge-graph tools"
+    comment: "Graphiti/FalkorDB/Graphify are knowledge-graph tools; 23 (KG from
+      meeting notes), 133 (edgextract) and 140 (kgdiff) build or review KGs"
 
   - query: "agent long-term memory"
     expected_ids: [186, 182, 99]
@@ -103,14 +109,15 @@ positive:
     comment: "Memory-branch resources for agent persistent memory"
 
   - query: "browser automation"
-    expected_ids: [91]
+    expected_ids: [91, 96, 67]
     k: 5
-    comment: "Airtop is filed under browser automation"
+    comment: "Airtop (browser automation template), moli (headless browser for
+      agents), web-browsing-agent"
 
   - query: "OpenTelemetry observability"
-    expected_ids: [195]
+    expected_ids: [195, 124]
     k: 5
-    comment: "otel-desktop-viewer is an OpenTelemetry tool"
+    comment: "otel-desktop-viewer and MLflow Tracing (OpenTelemetry-compatible)"
 
   - query: "skill optimization"
     expected_ids: [149]
@@ -118,9 +125,9 @@ positive:
     comment: "Microsoft SkillOpt is about skill optimization"
 
   - query: "LLM gateway"
-    expected_ids: [196]
+    expected_ids: [196, 70]
     k: 5
-    comment: "respan-gateway is an LLM gateway"
+    comment: "respan-gateway and bifrost are LLM gateways"
 
   - query: "guardrails"
     expected_ids: [174]
@@ -155,9 +162,11 @@ entity_positive:
     comment: "substrate runs untrusted agents in gVisor/microVM sandboxes"
 
   - query: "how do I protect my agent from prompt injection"
-    expected_ids: [150]
+    expected_ids: [150, 174]
+    any_of: true
     k: 1
-    comment: "SkillSpector scans for prompt injection"
+    comment: "SkillSpector scans for prompt injection; llm-guard (174) blocks it at
+      runtime (its Use when: 'block prompt injection')"
 
   - query: "evaluate LLM outputs"
     expected_ids: [22]

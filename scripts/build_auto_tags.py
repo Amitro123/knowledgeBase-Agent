@@ -579,8 +579,22 @@ def build_quality_report(resources: list[dict]) -> dict:
         ) and not r.get("auto_tags")
     )
 
+    from build_graph import load_tab_definitions
+    defs = load_tab_definitions()
+    off_list = []
+    if defs:
+        for r in resources:
+            for pl in r.get("placements", []):
+                d = defs.get(pl.get("branch", ""))
+                topic = (pl.get("topic") or "").strip().lower()
+                if d is None or topic not in d["categories"]:
+                    off_list.append({"id": r["id"], "tab": pl.get("branch", ""),
+                                     "category": pl.get("topic") or ""})
+
     return {
         "total_resources": len(resources),
+        # Rows whose tab or Category is not in data/tabs.json (the closed list)
+        "off_list_placements": off_list,
         "no_summary": no_summary,
         "short_summary_under_50_chars": short_summary,
         "single_use_tags": single_use_tags,

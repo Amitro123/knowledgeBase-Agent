@@ -1,0 +1,131 @@
+{
+  "_comment": "The closed list of Sheet tabs and their Categories. The tab and Category say what a resource is about; the Tags column says what it is (repo, skill, article...). Edit here to add a tab or a Category; the capture vocabulary, the graph and list_branches read it. A Category name doesn't repeat its tab's word (the tab already says it), or every query with that word matches the whole Category.",
+  "tabs": [
+    {
+      "name": "Agents",
+      "about": "Building AI agents: frameworks, multi-agent systems, tool calling, agent memory and automations.",
+      "categories": [
+        {
+          "name": "Frameworks",
+          "about": "Libraries, templates and courses for building agents and multi-agent systems."
+        },
+        {
+          "name": "Memory & Context",
+          "about": "Agent memory, persistent context and context engineering."
+        },
+        {
+          "name": "Automation & Workflows",
+          "about": "Scheduled, triggered or browser-driven automations and workflow engines."
+        }
+      ]
+    },
+    {
+      "name": "Coding Agents",
+      "about": "Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding.",
+      "categories": [
+        {
+          "name": "Harness & Tools",
+          "about": "Harnesses, plugins, CLIs and templates that run or extend coding agents."
+        },
+        {
+          "name": "Skills",
+          "about": "Agent skills: skill libraries and writing, evaluating or optimising skills."
+        },
+        {
+          "name": "Code Understanding",
+          "about": "Code graphs, codebase maps and code search that help an agent understand a repo."
+        }
+      ]
+    },
+    {
+      "name": "MCP",
+      "about": "Model Context Protocol servers, clients and setup.",
+      "categories": [
+        {
+          "name": "Servers",
+          "about": "MCP servers that give agents a capability."
+        },
+        {
+          "name": "Clients & Setup",
+          "about": "MCP clients, app frameworks and configuration guides."
+        }
+      ]
+    },
+    {
+      "name": "RAG & Knowledge",
+      "about": "Retrieval, vector databases, document ingestion, knowledge graphs and ontologies.",
+      "categories": [
+        {
+          "name": "Retrieval & Vector DBs",
+          "about": "RAG frameworks and guides, embeddings, vector databases, enterprise search."
+        },
+        {
+          "name": "Data Ingestion",
+          "about": "Parsing documents and web pages into data an LLM can use."
+        },
+        {
+          "name": "Graphs & Ontologies",
+          "about": "Knowledge graphs, graph databases, ontologies and taxonomies."
+        }
+      ]
+    },
+    {
+      "name": "Models & Infra",
+      "about": "How LLMs work and how to train, serve, evaluate, observe and pay for them.",
+      "categories": [
+        {
+          "name": "How LLMs Work",
+          "about": "Explanations, books and announcements about how models are built and behave."
+        },
+        {
+          "name": "Training & Fine-tuning",
+          "about": "Training, fine-tuning and RL for models."
+        },
+        {
+          "name": "Classic ML",
+          "about": "Non-LLM machine learning: gradient boosting and tabular models."
+        },
+        {
+          "name": "Serving & Cost",
+          "about": "Inference, gateways, caching, batch processing, token and cloud cost, model choice."
+        },
+        {
+          "name": "Evaluation & Observability",
+          "about": "Evals, benchmarks, leaderboards, tracing, monitoring and AI SRE."
+        }
+      ]
+    },
+    {
+      "name": "Security",
+      "about": "Security of AI agents, code and the AI supply chain.",
+      "categories": [
+        {
+          "name": "Guardrails & Access",
+          "about": "Guardrails, sandboxes, access control, governance and attack detection for agents."
+        },
+        {
+          "name": "Code & Supply Chain",
+          "about": "Scanning code, skills and dependencies for vulnerabilities."
+        },
+        {
+          "name": "Standards & Guides",
+          "about": "Security standards, threat models and explainers."
+        }
+      ]
+    },
+    {
+      "name": "Apps & Tools",
+      "about": "Finished AI products for end users and developer tools that aren't AI-specific.",
+      "categories": [
+        {
+          "name": "AI Products",
+          "about": "AI products and builders an end user works with directly."
+        },
+        {
+          "name": "Dev Utilities",
+          "about": "General developer libraries, frameworks and utilities."
+        }
+      ]
+    }
+  ]
+}
