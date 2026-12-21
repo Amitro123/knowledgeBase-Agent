@@ -854,3 +854,19 @@ def test_stem_joins_ization_and_british_spellings(kb):
                                      "optimised", "optimisation", "optimizing")}
     assert stems == {"optimiz"}
     assert kb._stem_en("summarization") == kb._stem_en("summarize")
+
+
+def test_common_word_alone_does_not_match_a_two_word_label():
+    """'agent' is in most resources: on its own it must not pull in the
+    'Coding Agents' tab, while 'memory' alone still matches 'Memory & Context'."""
+    import mcp_server as m
+    resources = m._load_resources()
+    graph = m._load_graph()
+    assert m._is_common_word("agent", resources)
+
+    def labels(q):
+        return {c["node"].get("label", "").lower() for _, _, c in m._resolve_concepts(q, graph, resources)}
+
+    assert "coding agents" not in labels("how do I protect my agent from prompt injection")
+    assert "coding-agents" not in labels("how do I protect my agent from prompt injection")
+    assert "memory & context" in labels("agent memory")
