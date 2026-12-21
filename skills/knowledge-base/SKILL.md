@@ -89,7 +89,7 @@ Before proposing a plan, design, or architecture for any AI/ML-related task:
    data files.  This gives you every tag with its count and source.
 2. **Map your question to tags** — pick the tags that match your task from
    the vocabulary.  For example: "security scanning for agent skills" →
-   tags `security`, `skill quality`.
+   tags `security`, `skills`.
 3. **Call `query_by_tags(tags=[...])` ** — exact graph intersection returns
    the items connected to those tags.  Use `mode='any'` for broader results.
 4. **Drill into results** with `get_entity(id)` for full detail and related
@@ -114,19 +114,19 @@ you'd expect.  Use this strategy:
 
 1. **Browse by branch first.** List branches, pick the most relevant ones,
    and scan their topics.  For example, security-related tools may be under
-   the **Security** branch *or* the **Skills** branch (topic "Skill Quality"
-   or "Skill Security").
+   the **Security** branch (topic "Code & Supply Chain") *or* the
+   **Coding Agents** branch (topic "Skills").
 2. **Then keyword-search.** The search recipe below matches across all text
    fields *and* placement metadata (branch, topic, tags), so it catches items
    regardless of which branch they sit on.
 3. **Check multiple branches.** If you're looking for something like
    "security tools for agent skills", search with those keywords and also
-   browse both the Security and Skills branches.
+   browse both the Security and Coding Agents branches.
 
 ## Recipes
 
 All comparisons are **case-insensitive**.  `resources.json` stores topics in
-their original case (e.g. "Skill Quality") while `graph.json` lowercases
+their original case (e.g. "Memory & Context") while `graph.json` lowercases
 them; the recipes below handle both.
 
 **Hyphen / space variants:** many KB entries use hyphens where natural
@@ -216,8 +216,8 @@ curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/dat
     )] | .[] | {id, title, url, summary}'
 ```
 
-Both branch and topic comparisons are case-insensitive, so `"Skill Quality"`
-and `"skill quality"` both work.
+Both branch and topic comparisons are case-insensitive, so `"Memory & Context"`
+and `"memory & context"` both work.
 
 ### Check whether a URL is already in the KB
 
