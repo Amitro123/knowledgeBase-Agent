@@ -30,7 +30,7 @@ or [`resources.json`](https://raw.githubusercontent.com/Amitro123/knowledgeBase-
 
 The site draws the knowledge base as a graph of **branches**, **topics** and **resources**:
 
-- **Branch** (green hub) — one per sheet tab, e.g. "Repos in github", "Tools", "RAG".
+- **Branch** (green hub) — one per sheet tab, e.g. "Agents", "MCP", "Security". Tabs and their Categories are a closed list with a one-line definition each, in [`data/tabs.json`](data/tabs.json).
 - **Topic** (blue) — the row's Category text, inside its branch, e.g. Tools › agent framework.
 - **Resource** (orange) — one link.
 
@@ -91,7 +91,7 @@ Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or br
 | Link             | `url`                | Link to the resource      |
 | Name/Author      | `title`              | Resource name or author   |
 | Function/Summary | `summary`            | Short description         |
-| Category         | `category` + topic   | Free text; becomes the resource's topic in the graph (`category` keeps the old tool/tutorial/… mapping) |
+| Category         | `category` + topic   | One of the tab's Categories in `data/tabs.json`; becomes the resource's topic in the graph (`category` keeps the old tool/tutorial/… mapping). Rows outside the list are reported in `quality_report.json` (`off_list_placements`) |
 | Review/Notes     | `notes`              | Detailed notes            |
 | Tags *(optional)* | `tags` + `kinds`    | 1–3 kinds and 1–4 topic tags from the canonical vocabulary (`data/tag_aliases.json`); aliases are mapped to their canonical tag |
 | Relations *(optional)* | `relations`    | `alternative_to`, `built_on`, `integrates_with`, `superseded_by`, followed by target links (or ids) that are rows in the sheet, e.g. `superseded_by: https://github.com/org/new-lib`. Unknown targets are reported as warnings in the sync log |

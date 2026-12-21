@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from build_capture_vocab import (  # noqa: E402
-    GRAPH_FILE, RESOURCES_FILE, TAG_ALIASES_FILE, build_prompt,
+    GRAPH_FILE, RESOURCES_FILE, TAG_ALIASES_FILE, TABS_FILE, build_prompt,
 )
 from build_auto_tags import KIND_LABELS  # noqa: E402
 from sync_sheets import parse_sheet_tags  # noqa: E402
@@ -21,10 +21,11 @@ def _real_prompt() -> str:
 
 def test_prompt_lists_every_tab_canonical_tag_and_kind():
     text = _real_prompt()
-    graph = json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
-    for n in graph["nodes"]:
-        if n["type"] == "branch":
-            assert f"| {n['label']} |" in text, n["label"]
+    tabs = json.loads(TABS_FILE.read_text(encoding="utf-8"))["tabs"]
+    for t in tabs:
+        assert f"### {t['name']} (" in text, t["name"]
+        for c in t["categories"]:
+            assert f"| {c['name']} | {c['about']} |" in text, c["name"]
     canonical = json.loads(TAG_ALIASES_FILE.read_text(encoding="utf-8"))["canonical"]
     for tag in canonical:
         assert f"| `{tag}` |" in text, tag
@@ -39,17 +40,29 @@ def test_example_tags_round_trip_through_sync_parser():
     assert topics == ["security"]
 
 
-def test_tiny_graph():
+def test_tiny_graph(tmp_path, monkeypatch):
+    import build_capture_vocab
+    tabs = tmp_path / "tabs.json"
+    tabs.write_text(json.dumps({"tabs": [
+        {"name": "Security", "about": "Security of AI agents.",
+         "categories": [{"name": "Code & Supply Chain", "about": "Scanning code."},
+                        {"name": "Standards & Guides", "about": "Standards."}]}]}))
+    monkeypatch.setattr(build_capture_vocab, "TABS_FILE", tabs)
     resources = [{"id": 1, "tags": ["security"], "auto_tags": [],
-                  "placements": [{"branch": "security", "topic": "Skill Security"}]}]
+                  "placements": [{"branch": "security", "topic": "code & supply chain"}]},
+                 {"id": 2, "tags": ["security"], "auto_tags": [],
+                  "placements": [{"branch": "trends", "topic": "news"}]}]
     graph = {"generated_at": "x", "nodes": [
         {"type": "branch", "slug": "security", "label": "Security"},
-        {"type": "branch", "slug": "observability", "label": "Observability"}]}
+        {"type": "branch", "slug": "trends", "label": "Trends"}]}
     aliases = {"canonical": {"security": ["security", "skill security"]}}
     text = build_prompt(resources, graph, aliases)
-    assert "Skill Security (1)" in text
-    assert "(empty: create the first Category)" in text
-    assert "| `security` | 1 | skill security |" in text
+    assert "### Security (1)" in text and "Security of AI agents." in text
+    assert "| Code & Supply Chain | Scanning code. | 1 |" in text
+    assert "| Standards & Guides | Standards. | 0 |" in text
+    # A tab outside the closed list that still has rows is listed as retired.
+    assert "Tabs being retired" in text and "| Trends | 1 |" in text
+    assert "| `security` | 2 | skill security |" in text
 
 
 def test_data_ingestion_signal_tags_ingestion_tools():

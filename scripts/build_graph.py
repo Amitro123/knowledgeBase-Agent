@@ -43,6 +43,25 @@ from urllib.parse import urlsplit
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESOURCES_FILE = REPO_ROOT / "data" / "resources.json"
 GRAPH_FILE = REPO_ROOT / "data" / "graph.json"
+TABS_FILE = REPO_ROOT / "data" / "tabs.json"
+
+
+def load_tab_definitions(path: Path = TABS_FILE) -> dict:
+    """{branch slug: {"about": str, "categories": {category lower: about}}}
+    from data/tabs.json, the closed list of tabs; {} if the file is missing."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {
+        slugify(t["name"]): {
+            "name": t["name"],
+            "about": t.get("about", ""),
+            "categories": {c["name"].strip().lower(): c.get("about", "")
+                           for c in t.get("categories", [])},
+        }
+        for t in data.get("tabs", [])
+    }
 
 SCHEMA_VERSION = 1
 
@@ -174,8 +193,12 @@ def _dedupe(placements: list[dict]) -> list[dict]:
 
 def build_graph(resources: list[dict],
                 branch_labels: dict[str, str] | None = None,
-                generated_at: str | None = None) -> dict:
-    """Build the graph dict.  `branch_labels` maps branch slug -> tab title."""
+                generated_at: str | None = None,
+                tab_definitions: dict | None = None) -> dict:
+    """Build the graph dict.  `branch_labels` maps branch slug -> tab title;
+    `tab_definitions` (load_tab_definitions()) adds an "about" line to the
+    branches and topics it defines."""
+    defs = load_tab_definitions() if tab_definitions is None else tab_definitions
     branch_labels = {slugify(k): v for k, v in (branch_labels or {}).items()}
     known = set(branch_labels) or None
 
@@ -190,6 +213,8 @@ def build_graph(resources: list[dict],
                 "label": branch_labels.get(slug) or humanise(slug),
                 "slug": slug,
             }
+            if defs.get(slug, {}).get("about"):
+                nodes[bid]["about"] = defs[slug]["about"]
         return bid
 
     # Every tab is a branch, including ones with no rows yet
@@ -235,6 +260,9 @@ def build_graph(resources: list[dict],
                         "label": p["topic"],
                         "branch": bid,
                     }
+                    about = defs.get(p["branch"], {}).get("categories", {}).get(p["topic"])
+                    if about:
+                        nodes[tid]["about"] = about
                 add_edge(bid, tid, "HAS_TOPIC")
                 add_edge(tid, rid, "HAS_RESOURCE")
             else:
