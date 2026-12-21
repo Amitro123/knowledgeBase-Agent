@@ -211,7 +211,7 @@ class TestSkillRecipesJq:
         assert 150 in ids, f"SkillSpector (150) not in multi-keyword results: {ids}"
 
     def test_topic_filter_case_insensitive(self):
-        """'skill quality' (lowercase) on branch 'skills' must return >0."""
+        """'memory & context' (lowercase) on branch 'AGENTS' must return >0."""
         jq_filter = textwrap.dedent("""\
             [.[] | select(
               .placements[] | ((.branch | ascii_downcase) == ($b | ascii_downcase)) and
@@ -219,13 +219,13 @@ class TestSkillRecipesJq:
             )] | length
         """)
         result = subprocess.run(
-            ["jq", "--arg", "b", "skills", "--arg", "t", "skill quality", jq_filter],
+            ["jq", "--arg", "b", "AGENTS", "--arg", "t", "memory & context", jq_filter],
             input=RESOURCES_FILE.read_bytes(),
             capture_output=True, timeout=10,
         )
         assert result.returncode == 0, f"jq failed: {result.stderr.decode()}"
         count = int(result.stdout.decode().strip())
-        assert count > 0, f"Topic 'skill quality' returned 0 resources"
+        assert count > 0, f"Topic 'memory & context' returned 0 resources"
 
     def test_branch_listing(self):
         """Branch listing must return valid JSON objects with slug/count."""
@@ -238,7 +238,7 @@ class TestSkillRecipesJq:
         branches = json.loads(result.stdout)
         assert len(branches) > 0, "No branches found"
         slugs = {b["slug"] for b in branches}
-        assert "tools" in slugs
+        assert "coding-agents" in slugs
         assert "security" in slugs
         for b in branches:
             assert isinstance(b["count"], int)
@@ -288,12 +288,12 @@ class TestSkillRecipesPython:
         hits = [
             r for r in resources
             if any(
-                p.get("branch", "").lower() == "skills"
-                and (p.get("topic") or "").lower() == "skill quality"
+                p.get("branch", "").lower() == "agents"
+                and (p.get("topic") or "").lower() == "memory & context"
                 for p in r.get("placements", [])
             )
         ]
-        assert len(hits) > 0, "Topic 'skill quality' (lowercase) returned no results"
+        assert len(hits) > 0, "Topic 'memory & context' (lowercase) returned no results"
 
 
 # ═══════════════════════════════════════════════════════════════════════════
