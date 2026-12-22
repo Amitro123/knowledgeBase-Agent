@@ -759,8 +759,71 @@ def _resource_words(r: dict) -> tuple[set[str], set[str]]:
     return words, stems
 
 
-def _term_covered_by(term: str, words: set[str], stems: set[str]) -> bool:
-    """True if the query term, or one of its synonyms, appears in the resource."""
+_resource_text_cache: dict[int, tuple[dict, str]] = {}
+
+
+def _resource_text(r: dict) -> str:
+    """The resource's searchable text, lowercased, hyphens as spaces (for phrases)."""
+    cached = _resource_text_cache.get(id(r))
+    if cached is not None and cached[0] is r:
+        return cached[1]
+    text = " ".join([
+        r.get("title", "") or "", r.get("summary", "") or "", _use_when_text(r),
+        r.get("notes", "") or "", " ".join(r.get("tags", []) or []),
+        " ".join(r.get("auto_tags", []) or []),
+    ]).lower().replace("-", " ")
+    _resource_text_cache[id(r)] = (r, text)
+    return text
+
+
+_phrase_re_cache: dict[str, "re.Pattern"] = {}
+
+
+def _phrase_re(phrase: str) -> "re.Pattern":
+    """Both words by their stems, in order: "red teaming" matches "red team"."""
+    if phrase not in _phrase_re_cache:
+        first, second = (_stem_en(w) for w in phrase.split(" ", 1))
+        _phrase_re_cache[phrase] = re.compile(
+            rf"\b{re.escape(first)}\w*\s+{re.escape(second)}\w*", re.I)
+    return _phrase_re_cache[phrase]
+
+
+def _resource_has_phrase(r: dict, phrase: str) -> bool:
+    return bool(_phrase_re(phrase).search(_resource_text(r)))
+
+
+PHRASE_MIN_SHARE = 0.5
+
+
+def _query_phrases(question: str, resources: list[dict],
+                   df: dict[str, int]) -> list[tuple[str, str]]:
+    """Adjacent query word pairs that the KB uses as one phrase ("red team",
+    "prompt injection").  A pair counts when the phrase is where the rarer
+    word mostly appears (>= half its resources) while the commoner word
+    mostly appears elsewhere (< half): then "team" alone (sales teams, agent
+    teams) is a different idea.  Pairs like "ai agents", whose words are
+    common on their own and together, stay separate words."""
+    tokens = [w for w in _tokenize(question.replace("-", " "))]
+    pairs = []
+    for a, b in zip(tokens, tokens[1:]):
+        if a in _STOP or b in _STOP or a == b or a not in df or b not in df:
+            continue
+        phrase_df = sum(1 for r in resources if _resource_has_phrase(r, f"{a} {b}"))
+        if not phrase_df:
+            continue
+        dfs = sorted((df[a], df[b]))
+        if phrase_df >= PHRASE_MIN_SHARE * dfs[0] and phrase_df < PHRASE_MIN_SHARE * dfs[1]:
+            pairs.append((a, b))
+    return pairs
+
+
+def _term_covered_by(term: str, words: set[str], stems: set[str],
+                     r: dict | None = None) -> bool:
+    """True if the query term, or one of its synonyms, appears in the resource.
+    A two-word phrase term ("red team") needs the resource r and must appear
+    as a phrase."""
+    if " " in term:
+        return r is not None and _resource_has_phrase(r, term)
     for kw in _expand_keywords({term}):
         if _field_match_quality(kw, words, stems) >= 1.0:
             return True
@@ -782,9 +845,15 @@ def _compute_term_weights(question: str, resources: list[dict]) -> dict[str, flo
     terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
     n = len(resources) or 1
     weights: dict[str, float] = {}
+    df: dict[str, int] = {}
     for t in terms:
-        df = sum(1 for r in resources if _term_covered_by(t, *_resource_words(r)))
-        weights[t] = math.log((n + 1) / (df + 0.5))
+        df[t] = sum(1 for r in resources if _term_covered_by(t, *_resource_words(r)))
+        weights[t] = math.log((n + 1) / (df[t] + 0.5))
+    # A phrase replaces its two words, with their combined weight: a resource
+    # with only "team" no longer covers half of "red team".
+    for a, b in _query_phrases(question, resources, df):
+        if a in weights and b in weights:
+            weights[f"{a} {b}"] = weights.pop(a) + weights.pop(b)
     return weights
 
 
@@ -818,7 +887,7 @@ def _partial_topic_weights(question: str,
         return None
     weights = _query_term_weights(question, resources)
     for t in weights:
-        if not any(_term_covered_by(t, *_resource_words(r)) for r in resources):
+        if not any(_term_covered_by(t, *_resource_words(r), r) for r in resources):
             return weights
     return None
 
@@ -829,7 +898,7 @@ def _weighted_coverage(r: dict, weights: dict[str, float]) -> float:
     if total <= 0:
         return 1.0
     words, stems = _resource_words(r)
-    covered = sum(w for t, w in weights.items() if _term_covered_by(t, words, stems))
+    covered = sum(w for t, w in weights.items() if _term_covered_by(t, words, stems, r))
     return covered / total
 
 

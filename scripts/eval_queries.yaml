@@ -156,6 +156,12 @@ negative:
 # sandbox, injection) must beat generic words (MCP, tool, agent, code).
 
 entity_positive:
+  - query: "red teaming tools for AI agents"
+    expected_ids: [48, 210]
+    k: 2
+    comment: "rogue and garak are the red-teaming resources; 'team' alone (sales
+      teams, agent teams) must not compete: 'red team' is one phrase"
+
   - query: "is there a tool to scan MCP servers for vulnerabilities"
     expected_ids: [150]
     k: 2
@@ -215,6 +221,12 @@ kind_checks:
 #       (requires: bash scripts/setup_mcp.sh --with-embeddings)
 
 cascade_positive:
+  - query: "red teaming tools for AI agents"
+    expected_ids: [48, 210]
+    k: 2
+    comment: "rogue and garak are the red-teaming resources; 'team' alone (sales
+      teams, agent teams) must not compete: 'red team' is one phrase"
+
   - query: "scan MCP servers for vulnerabilities"
     expected_ids: [150]
     k: 2
