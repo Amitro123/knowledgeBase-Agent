@@ -17,6 +17,11 @@ positive:
       Graphs & Ontologies Category, 14 ontology resources compete for the top 10
       (87 ranks 12th, all above it are ontology resources)"
 
+  - query: "jailbreak"
+    expected_ids: [210]
+    k: 1
+    comment: "garak probes models for jailbreaks (was a negative case before garak was added)"
+
   - query: "skill security"
     expected_ids: [150, 157]
     k: 10
