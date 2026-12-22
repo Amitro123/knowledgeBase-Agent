@@ -31,16 +31,16 @@ or [`resources.json`](https://raw.githubusercontent.com/Amitro123/knowledgeBase-
 The site draws the knowledge base as a graph of **branches**, **topics** and **resources**:
 
 - **Branch** (green hub) — one per sheet tab, e.g. "Agents", "MCP", "Security". Tabs and their Categories are a closed list with a one-line definition each, in [`data/tabs.json`](data/tabs.json).
-- **Topic** (blue) — the row's Category text, inside its branch, e.g. Tools › agent framework.
+- **Topic** (blue) — the row's Category, inside its branch, e.g. Agents › Memory & Context.
 - **Resource** (orange) — one link.
 
 Each branch is its own cluster: topics ring the hub and their resources fan out around them. The overview shows branches and topics; click a branch to open its resources. A resource that sits on several tabs appears in each of those branches. Search, a **GitHub repos only** filter, per-branch visibility and "Expand all" are in the left sidebar; the right panel lists the selected node's contents and its id (the same id the MCP tools use).
 
 ![Graph overview: one cluster per sheet tab](docs/graph.png)
 
-Opening a branch (here **Tools**) fans out its topics and their links; the right panel lists the branch's contents:
+Opening a branch (here **Coding Agents**) fans out its topics and their links; the right panel lists the branch's contents:
 
-![Tools branch opened: topics around the hub, links around each topic](docs/graph-branch.png)
+![Coding Agents branch opened: topics around the hub, links around each topic](docs/graph-branch.png)
 
 ## End-to-End Flow
 
@@ -82,7 +82,7 @@ Resource ids are stable: `data/resource_ids.json` maps each normalised URL to it
 | Tag | `tag:<slug>` | curated tags (tab, Category, Tags column) and auto-derived concept tags |
 | Kind | `kind:<kind>` | what a resource is: `repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `product`, `paper`, `course`, `dataset` |
 
-Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or branch → resource for rows without a Category), `HAS_TAG`, `HAS_KIND`, and the resource → resource relations from the Relations column: `ALTERNATIVE_TO`, `BUILT_ON`, `INTEGRATES_WITH`, `SUPERSEDED_BY`. A resource node also carries `status` when it isn't active. Topics are scoped to their branch on purpose: generic values like "tool" appear on many tabs, and merging them would tie every branch to every other. Whether a resource is a GitHub project comes from its URL, not from the "Repos in github" tab, so the GitHub filter and `list_github_repos` cover repos filed on any tab. Rebuild offline with `python scripts/build_graph.py`.
+Edges: `HAS_TOPIC` (branch → topic), `HAS_RESOURCE` (topic → resource, or branch → resource for rows without a Category), `HAS_TAG`, `HAS_KIND`, and the resource → resource relations from the Relations column: `ALTERNATIVE_TO`, `BUILT_ON`, `INTEGRATES_WITH`, `SUPERSEDED_BY`. A resource node also carries `status` when it isn't active. Topics are scoped to their branch on purpose: generic values like "tool" appear on many tabs, and merging them would tie every branch to every other. Whether a resource is a GitHub project comes from its URL, not from its tab, so the GitHub filter and `list_github_repos` cover repos filed on any tab. Rebuild offline with `python scripts/build_graph.py`.
 
 ## Quality loop
 
@@ -158,19 +158,36 @@ A coding agent can do steps 1–2: give it the `review-log` output and this sect
 | Status *(optional)* | `status`          | Empty = active, `deprecated` or `archived`. Rows are marked instead of deleted, so agents stop recommending a dead tool but still see what replaced it |
 | Use when *(optional)* | `use_when`       | 3–5 task phrases in a searcher's wording, separated by `; ` (e.g. `retry a flaky API call; back off after errors`). Searched like the summary and shown on resource cards and in llms-full.txt; it closes the gap between how a resource describes itself and how agents ask for it |
 
-The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on every resource in that tab. Tabs without the optional columns keep syncing. The vocabulary the capture agent uses is regenerated on every sync in [`skills/knowledgebase-capture/references/vocabulary.md`](skills/knowledgebase-capture/references/vocabulary.md).
+### Tabs and Categories
+
+The Sheet has 7 tabs, and each tab has a closed list of Categories. The source of truth is [`data/tabs.json`](data/tabs.json); the table below copies it. A tab and its Category say what a resource is *about*; the Tags column says what it *is* (repo, skill, article…). A link sits on at most 2 tabs, and the [validate job](#quality-loop) flags anything off the list. A new tab or Category goes into `tabs.json` through a PR first.
+
+| Tab | What goes there | Categories |
+|---|---|---|
+| **Agents** | Building AI agents: frameworks, multi-agent systems, tool calling, agent memory and automations. | Frameworks · Memory & Context · Automation & Workflows |
+| **Coding Agents** | Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding. | Harness & Tools · Skills · Code Understanding |
+| **MCP** | Model Context Protocol servers, clients and setup. | Servers · Clients & Setup |
+| **RAG & Knowledge** | Retrieval, vector databases, document ingestion, knowledge graphs and ontologies. | Retrieval & Vector DBs · Data Ingestion · Graphs & Ontologies |
+| **Models & Infra** | How LLMs work and how to train, serve, evaluate, observe and pay for them. | How LLMs Work · Training & Fine-tuning · Classic ML · Serving & Cost · Evaluation & Observability |
+| **Security** | Security of AI agents, code and the AI supply chain. | Guardrails & Access · Code & Supply Chain · Standards & Guides |
+| **Apps & Tools** | Finished AI products for end users and developer tools that aren't AI-specific. | AI Products · Dev Utilities |
+
+The tab name becomes the branch, and a tag, on every resource in that tab. The tab and Category names also map to canonical topic tags through `data/tag_aliases.json`, e.g. RAG & Knowledge → `rag`. Tabs without the optional columns keep syncing. The vocabulary the capture agent uses is regenerated on every sync in [`skills/knowledgebase-capture/references/vocabulary.md`](skills/knowledgebase-capture/references/vocabulary.md).
 
 ## Project Layout
 
 ```
 ├── .github/workflows/
-│   ├── sync-sheets.yml            ← Sheet → JSON, then the eval job
-│   └── tests.yml                  ← pytest, lock check, uvx package self-test
+│   ├── sync-sheets.yml            ← Sheet → JSON, then the eval and validate jobs
+│   ├── tests.yml                  ← pytest, lock check, uvx package self-test
+│   └── weekly-review.yml          ← Sunday issue: weekly search review
 ├── data/
 │   ├── resources.json             ← Auto-managed data file
 │   ├── graph.json                 ← Auto-managed graph (branches, topics, tags, kinds, relations)
 │   ├── resource_ids.json          ← Auto-managed: stable URL → id map
 │   ├── first_seen.json            ← Auto-managed: first sync date per URL
+│   ├── quality_report.json        ← Auto-managed: validation problems and data-quality lists
+│   ├── tabs.json                  ← The closed list of tabs and Categories, with descriptions
 │   ├── tag_aliases.json           ← Canonical tag vocabulary: aliases, topic signals
 │   ├── synonyms.json              ← Query synonyms for search
 │   └── resource_embeddings.json   ← Auto-managed: one embedding per resource (cascade search)
@@ -180,8 +197,9 @@ The tab name (e.g. "RAG", "MCP", "Security") becomes the branch, and a tag, on e
 │   ├── build_auto_tags.py         ← Concept tags and kinds
 │   ├── build_llms_txt.py          ← llms.txt / llms-full.txt
 │   ├── build_capture_vocab.py     ← Capture skill vocabulary
+│   ├── validate_kb.py             ← Deterministic row checks (the validate job)
 │   ├── mcp_server.py              ← Read-only MCP server
-│   ├── kb_cli.py                  ← `kb-mcp` command: serve, init, refresh, self-test, info
+│   ├── kb_cli.py                  ← `kb-mcp` command: serve, init, refresh, self-test, info, review-log
 │   ├── eval_queries.yaml          ← Search-quality evals (run after every sync)
 │   ├── build_resource_embeddings.py ← Per-resource embeddings (run by the sync)
 │   ├── dense_retrieval.py         ← In-memory cosine search + rank fusion
