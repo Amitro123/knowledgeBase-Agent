@@ -935,7 +935,10 @@
 
     function trunc(s, max) { return s && s.length > max ? s.slice(0, max - 1) + '…' : (s || ''); }
 
-    const branchLabel = n => `<b>${esc(n.label)}</b> · ${n.count}${expanded.has(n.id) ? ' ▾' : ''}`;
+    // vis draws html-mode labels on the canvas: it understands <b>/<i> but no
+    // entities, so drop angle brackets instead of escaping (& stays &).
+    const canvasText = s => String(s ?? '').replace(/[<>]/g, '');
+    const branchLabel = n => `<b>${canvasText(n.label)}</b> · ${n.count}${expanded.has(n.id) ? ' ▾' : ''}`;
 
     function baseNode(v) {
       const n = nodeById.get(v.did);

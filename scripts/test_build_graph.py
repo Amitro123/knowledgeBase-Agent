@@ -240,3 +240,15 @@ def test_tabs_json_is_a_valid_closed_list():
             # word match the whole Category ("Agent Security" outranked a
             # resource matching both words of "skill security").
             assert not tab_words & {w.lower() for w in c["name"].replace("&", " ").split()}, c["name"]
+
+
+def test_readme_tab_table_matches_tabs_json():
+    """README's tab table is a copy of data/tabs.json: keep them in step."""
+    import json
+    import re
+    root = Path(__file__).resolve().parent.parent
+    tabs = json.loads((root / "data" / "tabs.json").read_text(encoding="utf-8"))["tabs"]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| \*\*(.+?)\*\* \| (.+?) \| (.+?) \|$", readme, re.M)
+    assert [(n, a, c.split(" · ")) for n, a, c in rows] == [
+        (t["name"], t["about"], [c["name"] for c in t["categories"]]) for t in tabs]

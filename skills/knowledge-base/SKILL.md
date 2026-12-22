@@ -16,7 +16,7 @@ Amit's AI Knowledge Base is a curated collection of AI/ML resources synced
 from a Google Sheet several times a day.  It is organised as a graph:
 
 - **Branch** — a subject / sheet tab (e.g. "Agents", "MCP", "Security"). `list_branches` shows what each one covers.
-- **Topic** — a category within a branch (e.g. Tools › Agent Framework).
+- **Topic** — a category within a branch (e.g. Agents › Memory & Context).
 - **Resource** — one URL with title, summary, and notes.
 
 ## Data locations
