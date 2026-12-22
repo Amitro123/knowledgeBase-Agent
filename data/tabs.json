@@ -101,7 +101,7 @@
       "categories": [
         {
           "name": "Guardrails & Access",
-          "about": "Guardrails, sandboxes, access control, governance and attack detection for agents."
+          "about": "Guardrails, sandboxes, access control, governance, attack detection, and red-teaming that probes models and agents for jailbreaks and leaks."
         },
         {
           "name": "Code & Supply Chain",

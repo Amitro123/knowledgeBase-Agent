@@ -739,6 +739,21 @@ def _compute_term_weights(question: str, resources: list[dict]) -> dict[str, flo
     return weights
 
 
+COMMON_WORD_SHARE = 0.5
+_common_word_cache: dict = {}
+
+
+def _is_common_word(word: str, resources: list[dict]) -> bool:
+    """True if over half the resources contain the word (or a synonym)."""
+    key = (word, id(resources), len(resources))
+    if key not in _common_word_cache:
+        if len(_common_word_cache) > 5000:
+            _common_word_cache.clear()
+        df = sum(1 for r in resources if _term_covered_by(word, *_resource_words(r)))
+        _common_word_cache[key] = df > COMMON_WORD_SHARE * max(len(resources), 1)
+    return _common_word_cache[key]
+
+
 def _partial_topic_weights(question: str,
                            resources: list[dict]) -> dict[str, float] | None:
     """Term weights when part of a multi-word query is outside the KB, else None.
@@ -1136,6 +1151,17 @@ def _resolve_concepts(
                 if lt in expanded or _stem_en(lt) in expanded
             )
             coverage = matched_label_tokens / len(label_tokens)
+            # Half a label is enough only when the half that matched says
+            # something: "agent" (in most resources) alone must not pull in
+            # the "Coding Agents" tab, while "memory" alone may pull in
+            # "Memory & Context".
+            if coverage < 1.0:
+                matched_label_tokens = sum(
+                    1 for lt in label_tokens
+                    if (lt in expanded or _stem_en(lt) in expanded)
+                    and not _is_common_word(lt, resources)
+                )
+                coverage = matched_label_tokens / len(label_tokens)
             if coverage < 0.5:
                 continue
 
