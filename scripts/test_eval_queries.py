@@ -37,8 +37,12 @@ def kb():
 
 
 @pytest.fixture(scope="module")
-def eval_config():
-    return yaml.safe_load(EVAL_FILE.read_text(encoding="utf-8"))
+def eval_config(kb):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from benchmark_retrieval import expand_tag_cases
+    config = yaml.safe_load(EVAL_FILE.read_text(encoding="utf-8"))
+    return expand_tag_cases(config, kb._load_resources())
 
 
 def _top_ids(mod, query, n=10):

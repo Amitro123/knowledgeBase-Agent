@@ -919,3 +919,31 @@ class TestSuggestResource:
         sync = pytest.importorskip("sync_sheets")
         for u in ("HTTPS://GitHub.com/Org/Repo/", "https://x.org/a?b=1#frag", "x.org/path", ""):
             assert m._norm_url(u) == sync.normalise_url(u)
+
+
+class TestCommitOfAnInstall:
+    def test_commit_comes_from_direct_url_when_there_is_no_repo(self, monkeypatch, tmp_path):
+        import importlib.metadata as md
+        import mcp_server as m
+
+        class Dist:
+            def read_text(self, name):
+                assert name == "direct_url.json"
+                return json.dumps({"url": "https://github.com/o/r",
+                                   "vcs_info": {"vcs": "git", "commit_id": "abcdef1234567890"}})
+
+        monkeypatch.setattr(md, "distribution", lambda name: Dist())
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+        assert m._git_version() == "abcdef1"
+
+    def test_unknown_without_repo_metadata_or_env(self, monkeypatch, tmp_path):
+        import importlib.metadata as md
+        import mcp_server as m
+
+        def missing(name):
+            raise md.PackageNotFoundError(name)
+
+        monkeypatch.setattr(md, "distribution", missing)
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+        monkeypatch.delenv("KB_COMMIT", raising=False)
+        assert m._git_version() == "unknown"

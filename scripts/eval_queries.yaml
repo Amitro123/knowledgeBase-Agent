@@ -6,6 +6,8 @@
 # To add a case:
 #   positive:  Add query, expected_ids (at least one), and k (top-k to check).
 #   negative:  Add query and set expected_ids to [].
+#   any resource with a tag: expected_tag: <tag> instead of expected_ids
+#              (any_of over every resource carrying that tag in the data).
 #
 # Run:  python -m pytest scripts/test_eval_queries.py -v
 
@@ -80,10 +82,10 @@ positive:
     comment: "SkillSpector scans skills for prompt injection; llm-guard (174) blocks it at runtime"
 
   - query: "secure"
-    expected_ids: [168, 169, 172, 174, 175]
-    any_of: true
+    expected_tag: security
     k: 5
-    comment: "Stemming: secure -> security; any security-tagged resource in top 5"
+    comment: "Stemming: secure -> security; any security-tagged resource in top 5
+      (expected_tag: the ids come from the data, so new security rows count)"
 
   - query: "sandbox for running untrusted agent code"
     expected_ids: [171]

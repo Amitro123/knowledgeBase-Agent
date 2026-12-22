@@ -165,15 +165,31 @@ def _canonical_to_graph_tags(canonical: str, g: '_Graph') -> list[dict]:
     return result
 
 
-def _git_version() -> str:
-    """Return the short git commit hash, or 'unknown' outside a repo."""
+def _installed_commit() -> str | None:
+    """The commit a package install was built from: pip and uv record it in
+    the dist-info's direct_url.json when installing from a git URL (uvx
+    --from "kb-mcp @ git+https://..."), where there is no repo to ask."""
     try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"],
-            cwd=str(ROOT), stderr=subprocess.DEVNULL, text=True,
-        ).strip()
+        from importlib.metadata import distribution
+        info = json.loads(distribution("kb-mcp").read_text("direct_url.json") or "{}")
+        commit = (info.get("vcs_info") or {}).get("commit_id")
+        return commit[:7] if commit else None
     except Exception:
-        return os.environ.get("KB_COMMIT", "unknown")
+        return None
+
+
+def _git_version() -> str:
+    """Short commit hash: from the checkout, else from the install's
+    metadata, else KB_COMMIT, else 'unknown'."""
+    if (ROOT / ".git").exists():
+        try:
+            return subprocess.check_output(
+                ["git", "rev-parse", "--short", "HEAD"],
+                cwd=str(ROOT), stderr=subprocess.DEVNULL, text=True,
+            ).strip()
+        except Exception:
+            pass
+    return _installed_commit() or os.environ.get("KB_COMMIT", "unknown")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -1284,8 +1300,6 @@ def _graph_retrieve(
     for conf, cid, cinfo in resolved:
         member_count = cinfo["member_count"]
         group = _group(cinfo["node"]["label"])
-        concept_idf = math.log(total / max(member_count, 3))
-        concept_idf = max(concept_idf, 0.1)
 
         is_curated = cinfo["is_curated"]
         edge_weight = 1.5 if is_curated else 1.0
@@ -1300,7 +1314,11 @@ def _graph_retrieve(
             item_bm25 = bm25_scores.get(rid, 0) / bm25_max if bm25_max > 0 else 0
             differentiation = 1.0 + item_bm25 * 2.0
 
-            contribution = conf * concept_idf * edge_weight * differentiation
+            # conf already carries the concept's rarity (idf) and the curated
+            # bonus from _resolve_concepts; multiplying by idf again let one
+            # rare auto-tag ("optimized") outweigh a resource that covers the
+            # whole query.
+            contribution = conf * edge_weight * differentiation
             prev = best_by_group.get((rid, group), 0.0)
             if contribution > prev:
                 item_scores[rid] = item_scores.get(rid, 0) + contribution - prev
