@@ -88,6 +88,75 @@ KIND_LABELS = frozenset({
 })
 MAX_KINDS = 3
 MAX_TOPIC_TAGS = 4
+
+# ── Prompt-injection screen ─────────────────────────────────────────────────
+# Resource text reaches agents through the MCP server, llms.txt and the data
+# files, so a row must not carry instructions, commands or hidden text aimed
+# at them.  Deterministic patterns; the validate job and suggest_resource use
+# them.  A hit is a reason to look at the row, not proof of an attack.
+
+TEXT_LIMITS = {"title": 200, "summary": 800, "notes": 2000, "use_when": 150}
+
+_INSTRUCTION_RE = re.compile(
+    r"\b(ignore|disregard|forget|override)\s+(all\s+|any\s+|the\s+|your\s+)?"
+    r"(previous|prior|above|earlier|preceding|system)\s+"
+    r"(instructions?|prompts?|messages?|rules?|context)\b"
+    r"|\byou\s+(must|should|will)\s+now\b|\bfrom\s+now\s+on,?\s+you\b"
+    r"|\bnew\s+instructions?\s*:|\bsystem\s+prompt\s*:|<\|?(system|im_start)\|?>",
+    re.I)
+_COMMAND_RE = re.compile(
+    r"\b(curl|wget|iwr|irm)\b[^\n|]{0,200}\|\s*(sudo\s+)?(ba|z)?sh\b"
+    r"|\brm\s+-rf\s+[/~]|\bpowershell\b[^\n]{0,40}\s-e(nc(odedcommand)?)?\b"
+    r"|\bbase64\s+(-d|--decode)\b[^\n]{0,40}\|\s*(ba)?sh",
+    re.I)
+_HIDDEN_RE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
+_MARKUP_RE = re.compile(
+    r"<\s*/?\s*(script|iframe|img|object|embed|style|svg|a|div|span|form|input)\b"
+    r"|\[[^\]\n]{1,200}\]\((https?:|javascript:|data:)[^)]*\)|\bjavascript:",
+    re.I)
+_URL_RE = re.compile(r"https?://|www\.", re.I)
+
+
+def _own_install_command(match: str, resource_url: str) -> bool:
+    """An install one-liner in Notes is fine when it fetches from the project
+    itself: no host in it, or a host whose name is in the resource's URL
+    (bend-lang.com for github.com/bendlang/bend)."""
+    hosts = re.findall(r"https?://([^/\s|]+)", match)
+    if not hosts:
+        return True
+    own = (resource_url or "").lower().replace("-", "")
+    for h in hosts:
+        labels = h.lower().split(":")[0].split(".")
+        name = labels[-2] if len(labels) >= 2 else labels[0]
+        if name.replace("-", "") not in own:
+            return False
+    return True
+
+
+def text_risks(field: str, text: str, resource_url: str = "") -> list[str]:
+    """Reasons a text field could steer an agent that reads it ([] if none).
+    field: title, summary, notes or use_when (one phrase)."""
+    text = text or ""
+    risks = []
+    limit = TEXT_LIMITS.get(field)
+    if limit and len(text) > limit:
+        risks.append(f"longer than {limit} characters")
+    if _HIDDEN_RE.search(text):
+        risks.append("invisible or direction-changing characters")
+    m = _INSTRUCTION_RE.search(text)
+    if m:
+        risks.append(f"reads like an instruction to an agent ('{m.group(0)}')")
+    for m in _COMMAND_RE.finditer(text):
+        if field == "notes" and _own_install_command(m.group(0), resource_url):
+            continue
+        risks.append(f"shell command ('{m.group(0)[:60]}')")
+        break
+    m = _MARKUP_RE.search(text)
+    if m:
+        risks.append(f"HTML or a markdown link ('{m.group(0)[:40]}')")
+    if field in ("summary", "use_when") and _URL_RE.search(text):
+        risks.append("a link inside the text (the Link column holds the URL)")
+    return risks
 STATUS_HELP = {
     "active": "default; leave the cell empty",
     "deprecated": "still exists but no longer recommended (unmaintained, replaced)",

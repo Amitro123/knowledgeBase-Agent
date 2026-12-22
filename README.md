@@ -101,6 +101,7 @@ Data quality is checked in two places. **On the way in**, deterministic checks r
 | `use_when` | Use when is empty |
 | `kind` | no kind (repo, skill, article…) in Tags or from the URL |
 | `sheet` | the Relations or Status cell doesn't parse, or a Relation points at a link that isn't in the Sheet |
+| `injection` | a text field could steer an agent that reads it: a phrase like "ignore previous instructions", a shell command (an install one-liner in Notes is allowed if it fetches from the project itself), invisible or direction-changing characters, HTML or markdown links, a URL in Summary or Use when, or a field over its length limit |
 
 - **Where the problems show:** the run's summary lists each problem with its id and link, and `data/quality_report.json` keeps them under `validation`.
 - **What a failure does:** the run turns red, so GitHub notifies you, but the data is still published. One bad row never holds back the rest; fix it in the Sheet and the next sync re-checks.
@@ -134,6 +135,20 @@ You're working with Claude (Desktop or Code, with the MCP server connected), you
 4. The curator (Grok, through the capture skill) handles open suggestion issues at the start of a capture session. It processes only issues the repository owner opened, reads the page itself, adds the row, comments and closes the issue.
 
 No one gets access to the Sheet: a suggestion is an issue until the curator turns it into a row.
+
+### Prompt injection
+
+Resource text is written from web pages, then read by agents in every project connected to the KB. A row is therefore a possible channel for prompt injection. Four layers stand against it:
+
+1. **Capture:** the capture skill treats page text addressed to an AI as content, writes Summary and Use when in its own words, and puts no links, markup or commands in them.
+2. **Validation:** the `injection` check (above) turns the sync red on a suspicious row. `suggest_resource` refuses one before an issue is filed.
+3. **Serving:** the server drops invisible and direction-changing characters from the data it loads. Every tool that returns resource text ends with a note that the text is reference data, not instructions, and the server's instructions say the same.
+4. **Consumers:** the snippet for other repos (in `AGENTS.md` and `docs/agent-setup.md`) tells agents to treat KB entries as reference data.
+
+What only you can set: keep Grok's access minimal.
+- **Sheet:** edit access only.
+- **GitHub:** a fine-grained token with only `actions: write` (to run the sync) and `issues: write` (to close suggestions).
+- **No** `contents: write`, and no merge rights.
 
 ### Weekly search review
 

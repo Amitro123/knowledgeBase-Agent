@@ -571,6 +571,13 @@ def validate_resources(resources: list[dict], tab_definitions: dict | None = Non
             add(r, "use_when", "Use when is empty")
         if not r.get("kinds"):
             add(r, "kind", "no kind (repo, skill, article...) in Tags or from the URL")
+        from build_graph import text_risks
+        fields = [("title", r.get("title", "")), ("summary", r.get("summary", "")),
+                  ("notes", r.get("notes", ""))]
+        fields += [("use_when", u) for u in r.get("use_when", [])]
+        for field, text in fields:
+            for risk in text_risks(field, text, r.get("url", "")):
+                add(r, "injection", f"{field}: {risk}")
     for w in sheet_warnings or []:
         problems.append({"id": None, "url": "", "check": "sheet", "message": w})
     return problems
