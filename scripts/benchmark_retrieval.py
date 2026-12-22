@@ -58,10 +58,29 @@ MODES = ("bm25", "graph", "dense", "bm25+dense", "graph+bm25+dense", "cascade")
 TUNING_SUITES = ("golden", "paraphrase")
 
 
+def expand_tag_cases(config: dict, resources: list[dict]) -> dict:
+    """A case with `expected_tag: X` means "any resource tagged X": it gets
+    expected_ids = every such resource in the data, and any_of.  The label
+    then follows the data instead of going stale with each new resource."""
+    for cases in config.values():
+        if not isinstance(cases, list):
+            continue
+        for case in cases:
+            if isinstance(case, dict) and case.get("expected_tag"):
+                tag = case["expected_tag"].lower()
+                case["expected_ids"] = sorted(
+                    r["id"] for r in resources if tag in [t.lower() for t in r.get("tags", [])])
+                case["any_of"] = True
+    return config
+
+
 def load_cases(path: Path = HERE / "eval_queries.yaml",
-               suite: str = "golden") -> tuple[list[dict], list[str]]:
+               suite: str = "golden",
+               resources: list[dict] | None = None) -> tuple[list[dict], list[str]]:
     relevance_sets, abstain_sets = SUITES[suite]
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if resources is not None:
+        config = expand_tag_cases(config, resources)
     relevance, seen = [], set()
     for name in relevance_sets:
         for case in config.get(name, []) or []:
@@ -150,7 +169,7 @@ def run_mode(m, mode: str, relevance: list[dict], negatives: list[str],
 def benchmark(modes=MODES, suite: str = "golden",
               min_cos: float | None = None) -> list[dict]:
     import mcp_server as m
-    relevance, negatives = load_cases(suite=suite)
+    relevance, negatives = load_cases(suite=suite, resources=m._load_resources())
     rows = [{"suite": suite, **run_mode(m, mode, relevance, negatives, min_cos)}
             for mode in modes]
     m._skip_embeddings = False

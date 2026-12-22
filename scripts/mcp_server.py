@@ -1284,8 +1284,6 @@ def _graph_retrieve(
     for conf, cid, cinfo in resolved:
         member_count = cinfo["member_count"]
         group = _group(cinfo["node"]["label"])
-        concept_idf = math.log(total / max(member_count, 3))
-        concept_idf = max(concept_idf, 0.1)
 
         is_curated = cinfo["is_curated"]
         edge_weight = 1.5 if is_curated else 1.0
@@ -1300,7 +1298,11 @@ def _graph_retrieve(
             item_bm25 = bm25_scores.get(rid, 0) / bm25_max if bm25_max > 0 else 0
             differentiation = 1.0 + item_bm25 * 2.0
 
-            contribution = conf * concept_idf * edge_weight * differentiation
+            # conf already carries the concept's rarity (idf) and the curated
+            # bonus from _resolve_concepts; multiplying by idf again let one
+            # rare auto-tag ("optimized") outweigh a resource that covers the
+            # whole query.
+            contribution = conf * edge_weight * differentiation
             prev = best_by_group.get((rid, group), 0.0)
             if contribution > prev:
                 item_scores[rid] = item_scores.get(rid, 0) + contribution - prev
