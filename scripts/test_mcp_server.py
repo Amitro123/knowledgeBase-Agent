@@ -947,3 +947,27 @@ class TestCommitOfAnInstall:
         monkeypatch.setattr(m, "ROOT", tmp_path)
         monkeypatch.delenv("KB_COMMIT", raising=False)
         assert m._git_version() == "unknown"
+
+
+class TestQueryPhrases:
+    def test_red_team_is_one_phrase_ai_agents_is_not(self):
+        import mcp_server as kb
+        resources = kb._load_resources()
+        w = kb._query_term_weights("red team AI agents", resources)
+        assert "red team" in w and "red" not in w and "team" not in w
+        assert "ai agents" not in w and {"ai", "agents"} <= set(w)
+
+    def test_phrase_matches_by_stem(self):
+        import mcp_server as kb
+        r = {"id": 1, "title": "x", "summary": "A tool for red-teaming LLM apps."}
+        assert kb._resource_has_phrase(r, "red team")
+        assert not kb._resource_has_phrase({"id": 2, "title": "x", "summary": "the red sales team"}, "red team")
+
+    def test_team_alone_is_low_confidence(self):
+        import mcp_server as kb
+        out = kb.query_kb(query="red team")
+        rows = [ln for ln in out.splitlines() if ln.startswith("- **id=")]
+        assert rows[0].startswith("- **id=48") or rows[0].startswith("- **id=210")
+        for ln in rows:
+            if "matched via: teams" in ln and "semantic" not in ln:
+                assert "confidence: low" in ln, ln
