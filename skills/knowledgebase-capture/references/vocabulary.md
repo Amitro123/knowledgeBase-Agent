@@ -75,7 +75,7 @@ Security of AI agents, code and the AI supply chain.
 
 | Category | What goes there | Rows |
 |---|---|---|
-| Guardrails & Access | Guardrails, sandboxes, access control, governance and attack detection for agents. | 8 |
+| Guardrails & Access | Guardrails, sandboxes, access control, governance, attack detection, and red-teaming that probes models and agents for jailbreaks and leaks. | 8 |
 | Code & Supply Chain | Scanning code, skills and dependencies for vulnerabilities. | 3 |
 | Standards & Guides | Security standards, threat models and explainers. | 2 |
 
