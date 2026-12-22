@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T09:15:26+00:00",
+  "generated_at": "2026-12-22T11:20:17+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -2633,10 +2633,10 @@
     {
       "id": "resource:37",
       "type": "resource",
-      "label": "tools",
+      "label": "strands-agents / tools",
       "url": "https://github.com/strands-agents/tools",
       "github_repo": "strands-agents/tools",
-      "summary": "A model-driven approach to building AI agents in just a few lines of code.",
+      "summary": "Package of callable tools that Strands Agents can use for file edits, shell and Python execution, HTTP requests, web search, memory storage and browser control.",
       "notes": "",
       "added_at": "2026-06-13",
       "date_source": "first_seen",
@@ -2645,7 +2645,8 @@
       ],
       "topics": [
         "frameworks"
-      ]
+      ],
+      "status": "archived"
     },
     {
       "id": "resource:38",
@@ -3829,7 +3830,7 @@
       "type": "tag",
       "label": "rag",
       "source": "curated",
-      "count": 48
+      "count": 49
     },
     {
       "id": "tag:rag-&-knowledge",
@@ -4042,6 +4043,13 @@
       "count": 11
     },
     {
+      "id": "tag:search",
+      "type": "tag",
+      "label": "search",
+      "source": "auto",
+      "count": 11
+    },
+    {
       "id": "tag:serving-cost",
       "type": "tag",
       "label": "serving cost",
@@ -4081,13 +4089,6 @@
       "type": "tag",
       "label": "llm-fundamentals",
       "source": "curated",
-      "count": 10
-    },
-    {
-      "id": "tag:search",
-      "type": "tag",
-      "label": "search",
-      "source": "auto",
       "count": 10
     },
     {
@@ -4175,6 +4176,13 @@
       "count": 8
     },
     {
+      "id": "tag:browser",
+      "type": "tag",
+      "label": "browser",
+      "source": "auto",
+      "count": 8
+    },
+    {
       "id": "tag:code-understanding",
       "type": "tag",
       "label": "code understanding",
@@ -4224,9 +4232,9 @@
       "count": 8
     },
     {
-      "id": "tag:browser",
+      "id": "tag:package",
       "type": "tag",
-      "label": "browser",
+      "label": "package",
       "source": "auto",
       "count": 7
     },
@@ -4290,13 +4298,6 @@
       "id": "tag:nvidia",
       "type": "tag",
       "label": "nvidia",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:package",
-      "type": "tag",
-      "label": "package",
       "source": "auto",
       "count": 6
     },
@@ -4367,6 +4368,13 @@
       "id": "tag:deploying",
       "type": "tag",
       "label": "deploying",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:edit",
+      "type": "tag",
+      "label": "edit",
       "source": "auto",
       "count": 5
     },
@@ -5253,13 +5261,6 @@
       "count": 3
     },
     {
-      "id": "tag:parts",
-      "type": "tag",
-      "label": "parts",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:pass",
       "type": "tag",
       "label": "pass",
@@ -5680,6 +5681,13 @@
       "count": 2
     },
     {
+      "id": "tag:control",
+      "type": "tag",
+      "label": "control",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:copilot-cli",
       "type": "tag",
       "label": "copilot cli",
@@ -5760,13 +5768,6 @@
       "id": "tag:edges",
       "type": "tag",
       "label": "edges",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:edit",
-      "type": "tag",
-      "label": "edit",
       "source": "auto",
       "count": 2
     },
@@ -6023,6 +6024,13 @@
       "count": 2
     },
     {
+      "id": "tag:parts",
+      "type": "tag",
+      "label": "parts",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:path",
       "type": "tag",
       "label": "path",
@@ -6149,6 +6157,13 @@
       "count": 2
     },
     {
+      "id": "tag:shell",
+      "type": "tag",
+      "label": "shell",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:software",
       "type": "tag",
       "label": "software",
@@ -6180,6 +6195,20 @@
       "id": "tag:stateful",
       "type": "tag",
       "label": "stateful",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:storage",
+      "type": "tag",
+      "label": "storage",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:substrate",
+      "type": "tag",
+      "label": "substrate",
       "source": "auto",
       "count": 2
     },
@@ -6264,13 +6293,6 @@
       "id": "tag:bench",
       "type": "tag",
       "label": "bench",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:control",
-      "type": "tag",
-      "label": "control",
       "source": "auto",
       "count": 1
     },
@@ -6380,13 +6402,6 @@
       "count": 1
     },
     {
-      "id": "tag:shell",
-      "type": "tag",
-      "label": "shell",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:snapshots",
       "type": "tag",
       "label": "snapshots",
@@ -6404,13 +6419,6 @@
       "id": "tag:style",
       "type": "tag",
       "label": "style",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:substrate",
-      "type": "tag",
-      "label": "substrate",
       "source": "auto",
       "count": 1
     },
@@ -11702,6 +11710,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:37",
+      "target": "tag:browser",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:67",
       "target": "tag:browser",
       "type": "HAS_TAG"
@@ -12164,6 +12177,11 @@
     {
       "source": "resource:175",
       "target": "tag:content",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:37",
+      "target": "tag:control",
       "type": "HAS_TAG"
     },
     {
@@ -12757,6 +12775,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:23",
+      "target": "tag:edit",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:37",
+      "target": "tag:edit",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:149",
+      "target": "tag:edit",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:190",
       "target": "tag:edit",
       "type": "HAS_TAG"
@@ -12942,12 +12975,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:172",
+      "source": "resource:37",
       "target": "tag:execution",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:209",
+      "source": "resource:172",
       "target": "tag:execution",
       "type": "HAS_TAG"
     },
@@ -15037,6 +15070,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:37",
+      "target": "tag:package",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:85",
       "target": "tag:package",
       "type": "HAS_TAG"
@@ -15114,11 +15152,6 @@
     {
       "source": "resource:132",
       "target": "tag:parsing",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:23",
-      "target": "tag:parts",
       "type": "HAS_TAG"
     },
     {
@@ -15504,6 +15537,11 @@
     {
       "source": "resource:132",
       "target": "tag:query",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:37",
+      "target": "tag:rag",
       "type": "HAS_TAG"
     },
     {
@@ -15932,6 +15970,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:37",
+      "target": "tag:search",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:52",
       "target": "tag:search",
       "type": "HAS_TAG"
@@ -16149,6 +16192,11 @@
     {
       "source": "resource:178",
       "target": "tag:sessions",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:37",
+      "target": "tag:shell",
       "type": "HAS_TAG"
     },
     {
@@ -16487,6 +16535,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:13",
+      "target": "tag:storage",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:37",
+      "target": "tag:storage",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:132",
       "target": "tag:store",
       "type": "HAS_TAG"
@@ -16513,6 +16571,11 @@
     },
     {
       "source": "resource:171",
+      "target": "tag:substrate",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:209",
       "target": "tag:substrate",
       "type": "HAS_TAG"
     },

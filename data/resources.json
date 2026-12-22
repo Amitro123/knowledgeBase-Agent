@@ -2,8 +2,8 @@
   {
     "id": 37,
     "url": "https://github.com/strands-agents/tools",
-    "title": "tools",
-    "summary": "A model-driven approach to building AI agents in just a few lines of code.",
+    "title": "strands-agents / tools",
+    "summary": "Package of callable tools that Strands Agents can use for file edits, shell and Python execution, HTTP requests, web search, memory storage and browser control.",
     "category": "other",
     "tags": [
       "agents",
@@ -29,7 +29,18 @@
       "migrate off a deprecated tools package",
       "check what replaced a retired agent add-on"
     ],
-    "auto_tags": []
+    "status": "archived",
+    "auto_tags": [
+      "browser",
+      "control",
+      "edit",
+      "execution",
+      "package",
+      "rag",
+      "search",
+      "shell",
+      "storage"
+    ]
   },
   {
     "id": 44,
@@ -1068,6 +1079,7 @@
       "graph",
       "memory context",
       "rag",
+      "storage",
       "vector"
     ]
   },
@@ -2391,6 +2403,7 @@
     ],
     "auto_tags": [
       "chat",
+      "edit",
       "microsoft",
       "research",
       "skill",
@@ -5573,13 +5586,13 @@
       "build a graph from markdown files"
     ],
     "auto_tags": [
+      "edit",
       "extraction",
       "graph",
       "graphs ontologies",
       "knowledge",
       "knowledge graph",
       "ontologies",
-      "parts",
       "tutorial"
     ]
   },
@@ -7117,12 +7130,12 @@
     "auto_tags": [
       "agent frameworks",
       "environment",
-      "execution",
       "reinforcement",
       "reinforcement learning",
       "remote",
       "sandboxed",
-      "stateful"
+      "stateful",
+      "substrate"
     ]
   },
   {
