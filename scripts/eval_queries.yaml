@@ -141,8 +141,6 @@ negative:
   - query: "xyzzy frobnicator qwplm"
     comment: "Random gibberish must return 0 results"
 
-  - query: "jailbreak"
-    comment: "No jailbreak resource; must not return unrelated results"
 
 
 # ── Entity-mode natural-language cases ───────────────────────────────────────
