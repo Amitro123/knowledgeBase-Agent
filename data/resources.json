@@ -1208,7 +1208,8 @@
       "free",
       "graph",
       "history",
-      "memory context"
+      "memory context",
+      "sync"
     ]
   },
   {
@@ -1577,8 +1578,8 @@
       "draft",
       "edit",
       "electron",
+      "human",
       "lets",
-      "loop",
       "memory context",
       "shows"
     ]
@@ -1614,13 +1615,13 @@
       "build typed agents with state"
     ],
     "auto_tags": [
+      "arxiv",
       "class",
       "framework",
       "noassertion",
       "nvidia",
       "paper",
       "prompts",
-      "shows",
       "state"
     ]
   },
@@ -1655,14 +1656,14 @@
       "search repository history"
     ],
     "auto_tags": [
-      "checks",
       "coding agent",
       "history",
       "memory context",
       "past",
       "postgres",
       "symbol",
-      "useful"
+      "useful",
+      "verify"
     ]
   },
   {
@@ -2020,7 +2021,6 @@
       "injection",
       "layer",
       "native",
-      "skill",
       "skill claude",
       "useful",
       "writing"
@@ -2062,8 +2062,7 @@
       "agent skill",
       "coding agent",
       "pack",
-      "shell",
-      "skill"
+      "shell"
     ]
   },
   {
@@ -2147,7 +2146,7 @@
       "machine",
       "package",
       "pinned",
-      "skill",
+      "standalone",
       "typed",
       "workflow"
     ]
@@ -2315,13 +2314,13 @@
       "give a coding agent a map of the repo"
     ],
     "auto_tags": [
+      "configs",
       "deterministic",
       "edges",
       "graphify",
       "parsing",
       "path",
-      "query",
-      "store",
+      "schemas",
       "vector store"
     ]
   },
@@ -2406,7 +2405,6 @@
       "edit",
       "microsoft",
       "research",
-      "skill",
       "validation",
       "רישיון"
     ]
@@ -2447,7 +2445,6 @@
       "package",
       "prompts",
       "sessions",
-      "skill",
       "tree",
       "workflow"
     ]
@@ -2529,11 +2526,11 @@
       "search a codebase by meaning"
     ],
     "auto_tags": [
+      "bench",
       "claude codex",
       "coding agent",
       "plus",
       "relevant",
-      "skill",
       "skill claude",
       "understanding",
       "vercel"
@@ -2693,10 +2690,10 @@
     "auto_tags": [
       "agent skill",
       "audit",
+      "configs",
       "instructions",
       "parent",
       "prompts",
-      "skill",
       "specific",
       "whole"
     ]
@@ -2736,10 +2733,10 @@
     "auto_tags": [
       "agent skill",
       "book",
+      "coding agent",
       "copilot",
       "copilot cli",
       "similar",
-      "skill",
       "skill claude",
       "turns"
     ]
@@ -2898,8 +2895,8 @@
       "claude codex",
       "coding agent",
       "copilot",
-      "custom",
       "free",
+      "human",
       "others",
       "week"
     ]
@@ -2983,10 +2980,10 @@
       "automation",
       "copilot",
       "copilot cli",
+      "electron",
       "microsoft",
       "records",
       "reusable",
-      "skill",
       "steps"
     ]
   },
@@ -3119,10 +3116,10 @@
       "coding agent",
       "detected",
       "deterministic",
+      "grok",
       "mode",
       "quality",
-      "score",
-      "skill"
+      "score"
     ]
   },
   {
@@ -3424,7 +3421,7 @@
       "pack",
       "parent",
       "pass",
-      "skill"
+      "sent"
     ]
   },
   {
@@ -3596,7 +3593,6 @@
       "claude codex",
       "node",
       "pinned",
-      "skill",
       "skill claude"
     ]
   },
@@ -3637,10 +3633,10 @@
       "browser",
       "coding agent",
       "compatibility",
+      "covers",
       "guidance",
       "plus",
-      "scan",
-      "view"
+      "scan"
     ]
   },
   {
@@ -3718,7 +3714,7 @@
       "curl",
       "macos",
       "scan",
-      "skill",
+      "scratch",
       "snapshots",
       "written"
     ]
@@ -3756,11 +3752,11 @@
     ],
     "auto_tags": [
       "agent skill",
-      "claude codex",
+      "codebases",
+      "diagrams",
       "html",
       "interactive",
       "others",
-      "skill",
       "skill claude",
       "turns"
     ]
@@ -3799,10 +3795,10 @@
     "auto_tags": [
       "agent skill",
       "anything",
+      "lists",
       "parts",
       "path",
       "scripts",
-      "skill",
       "solves",
       "video"
     ]
@@ -3840,14 +3836,108 @@
       "keep parallel branches organized with git worktrees"
     ],
     "auto_tags": [
-      "anthropic",
       "bring",
       "coding agent",
+      "diagrams",
       "macos",
       "provider",
       "reviewing",
       "usage",
       "workspace"
+    ]
+  },
+  {
+    "id": 212,
+    "url": "https://github.com/microsoft/Agensh",
+    "title": "microsoft / Agensh",
+    "summary": "Microsoft harness that lets many coding agents claim sub-tasks, share findings, verify results and merge progress without a central orchestrator.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "harness",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Harness & Tools"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-22",
+    "added_at": "2026-12-22",
+    "date_source": "sheet",
+    "notes": "~1.8k stars, MIT, Python. Last commit Dec 2026 (Agensh 1.5 release). Decentralized multi-agent harness scaling to 1,024 agents; shared workspace via Gitea, messaging via Mattermost, shared context adapted from DeLM. Single-agent backends: Copilot, Codex, Claude Code, Pi. Evaluated on ProgramBench and DeepSWE-Hard; repo includes harness, launch scripts and reproduction guide. Paper: arXiv 2609.26781. Not installed or run.",
+    "kinds": [
+      "repo"
+    ],
+    "use_when": [
+      "split a large coding task across a team of agents",
+      "run hundreds of agents in parallel without a central planner",
+      "compare multi-agent teams against one agent on cost and time",
+      "rebuild a program from its observed behavior"
+    ],
+    "relations": [
+      {
+        "type": "integrates_with",
+        "id": 197
+      }
+    ],
+    "auto_tags": [
+      "arxiv",
+      "coding agent",
+      "findings",
+      "hard",
+      "launch",
+      "lets",
+      "microsoft",
+      "verify"
+    ]
+  },
+  {
+    "id": 213,
+    "url": "https://github.com/Agents365-ai/drawio-skill",
+    "title": "Agents365-ai / drawio-skill",
+    "summary": "Agent skill that turns prompts, code, infrastructure configs and API schemas into editable draw.io diagrams, then checks and updates them over time.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-22",
+    "added_at": "2026-12-22",
+    "date_source": "sheet",
+    "notes": "~11.4k stars, MITNC-1.0 (source-available: MIT except for Anthropic), Python. Last commit Dec 2026 (v3.6.1). Skill lives in skills/drawio-skill; works with Claude Code, Cursor, Copilot, Codex and other Agent Skills hosts; needs the draw.io desktop CLI (v30+ recommended). Imports Python/JS/Go/Rust codebases, Terraform, Kubernetes, docker-compose, SQL DDL, OpenAPI, AsyncAPI, Protobuf, GraphQL and CI pipelines; converts Mermaid and whiteboard photos. Incremental sync, multi-view projection, drift diffs, CI architecture tests, HTML/PPTX/Mermaid export. diagramctl CLI plus optional MCP server. Not installed or run.",
+    "kinds": [
+      "mcp-server",
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "generate an architecture diagram from a text description",
+      "turn Terraform or Kubernetes configs into a diagram",
+      "convert a whiteboard photo into an editable diagram",
+      "keep a diagram in sync after the system changes",
+      "check architecture rules in CI"
+    ],
+    "auto_tags": [
+      "agent skill",
+      "checks",
+      "configs",
+      "diagrams",
+      "infrastructure",
+      "prompts",
+      "schemas",
+      "turns"
     ]
   },
   {
@@ -4005,7 +4095,7 @@
       "coding agent",
       "connect",
       "gives",
-      "retrieval",
+      "launch",
       "semantic",
       "symbol"
     ]
@@ -4762,12 +4852,13 @@
     ],
     "auto_tags": [
       "application",
+      "codebases",
       "documents",
+      "incremental",
       "ingestion",
       "llm applications",
       "processing",
-      "turns",
-      "רלוונטי"
+      "turns"
     ]
   },
   {
@@ -5298,9 +5389,9 @@
       "understand RDF, OWL and SHACL for retrieval"
     ],
     "auto_tags": [
-      "business",
       "graph",
       "graphs ontologies",
+      "hard",
       "inference",
       "ontologies",
       "similar",
@@ -5383,6 +5474,7 @@
     "auto_tags": [
       "alpha",
       "ingestion",
+      "kubernetes",
       "teams"
     ]
   },
@@ -5507,7 +5599,7 @@
       "json",
       "learn",
       "learning",
-      "skill",
+      "ontologies",
       "standards",
       "topics"
     ]
@@ -6316,10 +6408,10 @@
       "fine tuning",
       "interactive",
       "meta",
+      "node",
       "template",
       "training",
-      "training fine",
-      "tuning"
+      "training fine"
     ]
   },
   {
@@ -6872,9 +6964,9 @@
       "custom",
       "decoding",
       "failures",
+      "hidden",
       "production",
       "regression",
-      "sandboxed",
       "test"
     ]
   },
@@ -7042,9 +7134,9 @@
       "architecture",
       "cost",
       "hidden",
+      "logs",
       "serving",
-      "serving cost",
-      "skill"
+      "serving cost"
     ]
   },
   {
@@ -7130,10 +7222,10 @@
     "auto_tags": [
       "agent frameworks",
       "environment",
+      "execution",
       "reinforcement",
       "reinforcement learning",
       "remote",
-      "sandboxed",
       "stateful",
       "substrate"
     ]
@@ -7252,7 +7344,8 @@
       "governance",
       "guides",
       "standards",
-      "topics"
+      "topics",
+      "verify"
     ]
   },
   {
@@ -7292,7 +7385,7 @@
       "enterprise",
       "guardrails",
       "guardrails access",
-      "paper",
+      "sync",
       "uber"
     ]
   },
@@ -7372,8 +7465,8 @@
       "coding agent",
       "findings",
       "isolated",
-      "skill",
-      "supply"
+      "supply",
+      "supply chain"
     ]
   },
   {
@@ -7408,10 +7501,10 @@
     "auto_tags": [
       "access",
       "actor",
-      "containers",
       "guardrails",
       "guardrails access",
       "infrastructure",
+      "kubernetes",
       "runtime",
       "substrate"
     ]
@@ -7691,12 +7784,12 @@
     "auto_tags": [
       "access",
       "application",
+      "arxiv",
       "command",
       "guardrails",
       "guardrails access",
       "injection",
-      "nvidia",
-      "paper"
+      "nvidia"
     ]
   },
   {
@@ -8075,6 +8168,7 @@
     ],
     "auto_tags": [
       "database",
+      "mobile",
       "product",
       "stack",
       "turns",
@@ -8393,6 +8487,7 @@
       "dev utilities",
       "framework",
       "goal",
+      "mobile",
       "package",
       "steps",
       "utilities"
@@ -8471,14 +8566,60 @@
       "snap GPS tracks to roads"
     ],
     "auto_tags": [
-      "core",
       "dev utilities",
       "embedding",
       "existing",
       "instructions",
+      "launch",
       "separate",
       "standalone",
       "utilities"
+    ]
+  },
+  {
+    "id": 214,
+    "url": "https://github.com/opengeos/RustGIS",
+    "title": "opengeos / RustGIS",
+    "summary": "Desktop, browser and mobile GIS written in Rust for viewing, editing and analyzing geospatial data, with scriptable commands, a Python package and an MCP server.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "developer-tools"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "Dev Utilities"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-22",
+    "added_at": "2026-12-22",
+    "date_source": "sheet",
+    "notes": "~3.4k stars, Apache-2.0, Rust. Last commit Dec 2026. Native app for Windows, macOS and Linux, WebAssembly web app, Android/iOS field apps; local-first. Ribbon UI, many vector/raster formats, web map services, cartography, editing, geoprocessing, 1,000+ GeoLibre/Whitebox tools, sandboxed WASM plugins. Every ribbon action is a command (rustgis-cli); pip install rustgis. AI Assistant chats with a chosen model (Anthropic, OpenAI, Gemini, Ollama, etc.); rustgis-cli mcp exposes it as an MCP server for coding agents. README says it is primarily built with Claude Opus 5.5 under human review. Placed in Dev Utilities because no GIS category exists. Not installed or run.",
+    "kinds": [
+      "cli",
+      "library",
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "view shapefiles and satellite imagery on a map",
+      "calculate buffers and spatial joins",
+      "style layers and print page layouts",
+      "script repetitive map tasks from the command line",
+      "let a coding assistant query layers"
+    ],
+    "auto_tags": [
+      "browser",
+      "dev utilities",
+      "human",
+      "mcp",
+      "mobile",
+      "ollama",
+      "package",
+      "utilities",
+      "written"
     ]
   }
 ]
