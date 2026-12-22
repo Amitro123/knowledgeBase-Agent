@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T06:30:37+00:00",
+  "generated_at": "2026-12-22T09:15:26+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -70,7 +70,7 @@
       "label": "Security",
       "slug": "security",
       "about": "Security of AI agents, code and the AI supply chain.",
-      "count": 14,
+      "count": 15,
       "topic_count": 3
     },
     {
@@ -219,6 +219,14 @@
       "count": 4
     },
     {
+      "id": "topic:security/code-&-supply-chain",
+      "type": "topic",
+      "label": "code & supply chain",
+      "branch": "branch:security",
+      "about": "Scanning code, skills and dependencies for vulnerabilities.",
+      "count": 4
+    },
+    {
       "id": "topic:mcp/clients-&-setup",
       "type": "topic",
       "label": "clients & setup",
@@ -232,14 +240,6 @@
       "label": "classic ml",
       "branch": "branch:models-&-infra",
       "about": "Non-LLM machine learning: gradient boosting and tabular models.",
-      "count": 3
-    },
-    {
-      "id": "topic:security/code-&-supply-chain",
-      "type": "topic",
-      "label": "code & supply chain",
-      "branch": "branch:security",
-      "about": "Scanning code, skills and dependencies for vulnerabilities.",
       "count": 3
     },
     {
@@ -2342,6 +2342,23 @@
       ]
     },
     {
+      "id": "resource:211",
+      "type": "resource",
+      "label": "Kritt-ai / open-kritt",
+      "url": "https://github.com/Kritt-ai/open-kritt",
+      "github_repo": "Kritt-ai/open-kritt",
+      "summary": "Open-source self-hosted platform that runs focused AI agents in parallel to find, validate, de-duplicate and rank vulnerabilities in code repositories.",
+      "notes": "~2.9k stars, AGPL-3.0, JavaScript. Last commit Oct 2026. Self-hosted via Docker Compose (Git, Docker, Node.js 20+); repo-local ./kritt setup / start, web UI on localhost:5173, plus headless CLI. Chains focused prompts into reusable workflows and scans remote or local repos and dependencies with Codex, Claude Code or Grok Build. Post-scripts validate findings, build PoCs and reports; custom severity rankers and automatic de-duplication; ZIP export of findings. Bring your own model access (Codex login, OpenAI, Anthropic, DeepSeek, OpenRouter, xAI). No app authentication; agents run as root in disposable containers with internet access, so use a dedicated Docker host. By the Kritt team (bug-bounty researcher Blockian). Not installed or run.",
+      "added_at": "2026-12-22",
+      "date_source": "sheet",
+      "branches": [
+        "security"
+      ],
+      "topics": [
+        "code & supply chain"
+      ]
+    },
+    {
       "id": "resource:22",
       "type": "resource",
       "label": "The Complete Guide to LLM Evaluation — Bala Priya C (Machine Learning Mastery)",
@@ -3791,7 +3808,7 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 78
+      "count": 79
     },
     {
       "id": "tag:coding-agent",
@@ -3864,10 +3881,31 @@
       "count": 19
     },
     {
+      "id": "tag:framework",
+      "type": "tag",
+      "label": "framework",
+      "source": "auto",
+      "count": 19
+    },
+    {
       "id": "tag:mcp",
       "type": "tag",
       "label": "mcp",
       "source": "curated",
+      "count": 18
+    },
+    {
+      "id": "tag:security",
+      "type": "tag",
+      "label": "security",
+      "source": "curated",
+      "count": 18
+    },
+    {
+      "id": "tag:skill",
+      "type": "tag",
+      "label": "skill",
+      "source": "auto",
       "count": 18
     },
     {
@@ -3885,23 +3923,9 @@
       "count": 17
     },
     {
-      "id": "tag:framework",
-      "type": "tag",
-      "label": "framework",
-      "source": "auto",
-      "count": 17
-    },
-    {
       "id": "tag:frameworks",
       "type": "tag",
       "label": "frameworks",
-      "source": "curated",
-      "count": 17
-    },
-    {
-      "id": "tag:security",
-      "type": "tag",
-      "label": "security",
       "source": "curated",
       "count": 17
     },
@@ -3955,13 +3979,6 @@
       "count": 14
     },
     {
-      "id": "tag:claude-codex",
-      "type": "tag",
-      "label": "claude codex",
-      "source": "auto",
-      "count": 13
-    },
-    {
       "id": "tag:developer-tools",
       "type": "tag",
       "label": "developer-tools",
@@ -3988,6 +4005,13 @@
       "label": "vector",
       "source": "auto",
       "count": 13
+    },
+    {
+      "id": "tag:claude-codex",
+      "type": "tag",
+      "label": "claude codex",
+      "source": "auto",
+      "count": 12
     },
     {
       "id": "tag:knowledge",
@@ -4039,13 +4063,6 @@
       "count": 10
     },
     {
-      "id": "tag:architecture",
-      "type": "tag",
-      "label": "architecture",
-      "source": "auto",
-      "count": 10
-    },
-    {
       "id": "tag:cost",
       "type": "tag",
       "label": "cost",
@@ -4067,13 +4084,6 @@
       "count": 10
     },
     {
-      "id": "tag:retrieval-vector",
-      "type": "tag",
-      "label": "retrieval vector",
-      "source": "auto",
-      "count": 10
-    },
-    {
       "id": "tag:search",
       "type": "tag",
       "label": "search",
@@ -4088,9 +4098,9 @@
       "count": 9
     },
     {
-      "id": "tag:dev-utilities",
+      "id": "tag:architecture",
       "type": "tag",
-      "label": "dev utilities",
+      "label": "architecture",
       "source": "auto",
       "count": 9
     },
@@ -4130,16 +4140,16 @@
       "count": 9
     },
     {
-      "id": "tag:ontologies",
+      "id": "tag:ontology",
       "type": "tag",
-      "label": "ontologies",
+      "label": "ontology",
       "source": "auto",
       "count": 9
     },
     {
-      "id": "tag:ontology",
+      "id": "tag:retrieval-vector",
       "type": "tag",
-      "label": "ontology",
+      "label": "retrieval vector",
       "source": "auto",
       "count": 9
     },
@@ -4172,6 +4182,13 @@
       "count": 8
     },
     {
+      "id": "tag:dev-utilities",
+      "type": "tag",
+      "label": "dev utilities",
+      "source": "auto",
+      "count": 8
+    },
+    {
       "id": "tag:embedding",
       "type": "tag",
       "label": "embedding",
@@ -4182,6 +4199,13 @@
       "id": "tag:graphs-ontologies",
       "type": "tag",
       "label": "graphs ontologies",
+      "source": "auto",
+      "count": 8
+    },
+    {
+      "id": "tag:ontologies",
+      "type": "tag",
+      "label": "ontologies",
       "source": "auto",
       "count": 8
     },
@@ -4410,34 +4434,6 @@
       "count": 5
     },
     {
-      "id": "tag:node",
-      "type": "tag",
-      "label": "node",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:prompts",
-      "type": "tag",
-      "label": "prompts",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:scan",
-      "type": "tag",
-      "label": "scan",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:scratch",
-      "type": "tag",
-      "label": "scratch",
-      "source": "auto",
-      "count": 5
-    },
-    {
       "id": "tag:semantic",
       "type": "tag",
       "label": "semantic",
@@ -4532,6 +4528,13 @@
       "id": "tag:builds",
       "type": "tag",
       "label": "builds",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:chain",
+      "type": "tag",
+      "label": "chain",
       "source": "auto",
       "count": 4
     },
@@ -4697,6 +4700,13 @@
       "count": 4
     },
     {
+      "id": "tag:node",
+      "type": "tag",
+      "label": "node",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:operations",
       "type": "tag",
       "label": "operations",
@@ -4711,9 +4721,30 @@
       "count": 4
     },
     {
+      "id": "tag:prompts",
+      "type": "tag",
+      "label": "prompts",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:research",
       "type": "tag",
       "label": "research",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:scan",
+      "type": "tag",
+      "label": "scan",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:scratch",
+      "type": "tag",
+      "label": "scratch",
       "source": "auto",
       "count": 4
     },
@@ -4728,6 +4759,20 @@
       "id": "tag:sqlite",
       "type": "tag",
       "label": "sqlite",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:state",
+      "type": "tag",
+      "label": "state",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:supply",
+      "type": "tag",
+      "label": "supply",
       "source": "auto",
       "count": 4
     },
@@ -4777,13 +4822,6 @@
       "id": "tag:websites",
       "type": "tag",
       "label": "websites",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:works",
-      "type": "tag",
-      "label": "works",
       "source": "auto",
       "count": 4
     },
@@ -4872,37 +4910,9 @@
       "count": 3
     },
     {
-      "id": "tag:catalog",
-      "type": "tag",
-      "label": "catalog",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:chain",
-      "type": "tag",
-      "label": "chain",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:cited",
       "type": "tag",
       "label": "cited",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:class",
-      "type": "tag",
-      "label": "class",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:classic",
-      "type": "tag",
-      "label": "classic",
       "source": "auto",
       "count": 3
     },
@@ -5005,13 +5015,6 @@
       "count": 3
     },
     {
-      "id": "tag:electron",
-      "type": "tag",
-      "label": "electron",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:extract",
       "type": "tag",
       "label": "extract",
@@ -5022,6 +5025,13 @@
       "id": "tag:faster",
       "type": "tag",
       "label": "faster",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:findings",
+      "type": "tag",
+      "label": "findings",
       "source": "auto",
       "count": 3
     },
@@ -5075,13 +5085,6 @@
       "count": 3
     },
     {
-      "id": "tag:grok",
-      "type": "tag",
-      "label": "grok",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:grounded",
       "type": "tag",
       "label": "grounded",
@@ -5106,13 +5109,6 @@
       "id": "tag:harnesses",
       "type": "tag",
       "label": "harnesses",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:hermes",
-      "type": "tag",
-      "label": "hermes",
       "source": "auto",
       "count": 3
     },
@@ -5194,27 +5190,6 @@
       "count": 3
     },
     {
-      "id": "tag:lists",
-      "type": "tag",
-      "label": "lists",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:logs",
-      "type": "tag",
-      "label": "logs",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:maps",
-      "type": "tag",
-      "label": "maps",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:metrics",
       "type": "tag",
       "label": "metrics",
@@ -5267,6 +5242,13 @@
       "id": "tag:paper",
       "type": "tag",
       "label": "paper",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:parallel",
+      "type": "tag",
+      "label": "parallel",
       "source": "auto",
       "count": 3
     },
@@ -5425,13 +5407,6 @@
       "count": 3
     },
     {
-      "id": "tag:state",
-      "type": "tag",
-      "label": "state",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:steps",
       "type": "tag",
       "label": "steps",
@@ -5442,13 +5417,6 @@
       "id": "tag:subagents",
       "type": "tag",
       "label": "subagents",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:supply",
-      "type": "tag",
-      "label": "supply",
       "source": "auto",
       "count": 3
     },
@@ -5509,6 +5477,13 @@
       "count": 3
     },
     {
+      "id": "tag:vulnerabilities",
+      "type": "tag",
+      "label": "vulnerabilities",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:week",
       "type": "tag",
       "label": "week",
@@ -5519,6 +5494,13 @@
       "id": "tag:wiki",
       "type": "tag",
       "label": "wiki",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:works",
+      "type": "tag",
+      "label": "works",
       "source": "auto",
       "count": 3
     },
@@ -5621,13 +5603,6 @@
       "count": 2
     },
     {
-      "id": "tag:bench",
-      "type": "tag",
-      "label": "bench",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:binary",
       "type": "tag",
       "label": "binary",
@@ -5642,9 +5617,44 @@
       "count": 2
     },
     {
+      "id": "tag:bring",
+      "type": "tag",
+      "label": "bring",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:catalog",
+      "type": "tag",
+      "label": "catalog",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:class",
+      "type": "tag",
+      "label": "class",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:classic",
+      "type": "tag",
+      "label": "classic",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:claude-marketplace",
       "type": "tag",
       "label": "claude marketplace",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:codex-claude",
+      "type": "tag",
+      "label": "codex claude",
       "source": "auto",
       "count": 2
     },
@@ -5659,6 +5669,13 @@
       "id": "tag:compatibility",
       "type": "tag",
       "label": "compatibility",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:containers",
+      "type": "tag",
+      "label": "containers",
       "source": "auto",
       "count": 2
     },
@@ -5694,6 +5711,13 @@
       "id": "tag:decoding",
       "type": "tag",
       "label": "decoding",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:deepseek",
+      "type": "tag",
+      "label": "deepseek",
       "source": "auto",
       "count": 2
     },
@@ -5743,6 +5767,13 @@
       "id": "tag:edit",
       "type": "tag",
       "label": "edit",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:electron",
+      "type": "tag",
+      "label": "electron",
       "source": "auto",
       "count": 2
     },
@@ -5810,6 +5841,13 @@
       "count": 2
     },
     {
+      "id": "tag:grok",
+      "type": "tag",
+      "label": "grok",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:grpc",
       "type": "tag",
       "label": "grpc",
@@ -5820,6 +5858,20 @@
       "id": "tag:health",
       "type": "tag",
       "label": "health",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:hermes",
+      "type": "tag",
+      "label": "hermes",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:host",
+      "type": "tag",
+      "label": "host",
       "source": "auto",
       "count": 2
     },
@@ -5866,6 +5918,13 @@
       "count": 2
     },
     {
+      "id": "tag:lists",
+      "type": "tag",
+      "label": "lists",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:locally",
       "type": "tag",
       "label": "locally",
@@ -5873,9 +5932,23 @@
       "count": 2
     },
     {
+      "id": "tag:logs",
+      "type": "tag",
+      "label": "logs",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:machine",
       "type": "tag",
       "label": "machine",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:maps",
+      "type": "tag",
+      "label": "maps",
       "source": "auto",
       "count": 2
     },
@@ -5999,6 +6072,13 @@
       "count": 2
     },
     {
+      "id": "tag:rank",
+      "type": "tag",
+      "label": "rank",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:react",
       "type": "tag",
       "label": "react",
@@ -6016,6 +6096,13 @@
       "id": "tag:reliable",
       "type": "tag",
       "label": "reliable",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:remote",
+      "type": "tag",
+      "label": "remote",
       "source": "auto",
       "count": 2
     },
@@ -6062,20 +6149,6 @@
       "count": 2
     },
     {
-      "id": "tag:scripts",
-      "type": "tag",
-      "label": "scripts",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:sent",
-      "type": "tag",
-      "label": "sent",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:software",
       "type": "tag",
       "label": "software",
@@ -6111,13 +6184,6 @@
       "count": 2
     },
     {
-      "id": "tag:substrate",
-      "type": "tag",
-      "label": "substrate",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:symbol",
       "type": "tag",
       "label": "symbol",
@@ -6135,6 +6201,13 @@
       "id": "tag:topics",
       "type": "tag",
       "label": "topics",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:tuning",
+      "type": "tag",
+      "label": "tuning",
       "source": "auto",
       "count": 2
     },
@@ -6188,16 +6261,16 @@
       "count": 1
     },
     {
-      "id": "tag:control",
+      "id": "tag:bench",
       "type": "tag",
-      "label": "control",
+      "label": "bench",
       "source": "auto",
       "count": 1
     },
     {
-      "id": "tag:covers",
+      "id": "tag:control",
       "type": "tag",
-      "label": "covers",
+      "label": "control",
       "source": "auto",
       "count": 1
     },
@@ -6286,6 +6359,20 @@
       "count": 1
     },
     {
+      "id": "tag:scripts",
+      "type": "tag",
+      "label": "scripts",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:sent",
+      "type": "tag",
+      "label": "sent",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:separate",
       "type": "tag",
       "label": "separate",
@@ -6321,6 +6408,13 @@
       "count": 1
     },
     {
+      "id": "tag:substrate",
+      "type": "tag",
+      "label": "substrate",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:takeaways",
       "type": "tag",
       "label": "takeaways",
@@ -6331,13 +6425,6 @@
       "id": "tag:training-fine",
       "type": "tag",
       "label": "training fine",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:tuning",
-      "type": "tag",
-      "label": "tuning",
       "source": "auto",
       "count": 1
     },
@@ -6387,7 +6474,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 150
+      "count": 151
     },
     {
       "id": "kind:article",
@@ -6405,7 +6492,7 @@
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 33
+      "count": 34
     },
     {
       "id": "kind:skill",
@@ -7480,6 +7567,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:security/code-&-supply-chain",
+      "target": "resource:211",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:apps-&-tools",
       "target": "topic:apps-&-tools/dev-utilities",
       "type": "HAS_TOPIC"
@@ -8026,6 +8118,11 @@
     },
     {
       "source": "resource:209",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:211",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -10595,6 +10692,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:211",
+      "target": "tag:security",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:102",
       "target": "tag:servers",
       "type": "HAS_TAG"
@@ -11295,11 +11397,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:166",
-      "target": "tag:architecture",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:167",
       "target": "tag:architecture",
       "type": "HAS_TAG"
@@ -11500,11 +11597,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:193",
-      "target": "tag:bench",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:201",
       "target": "tag:bench",
       "type": "HAS_TAG"
@@ -11597,6 +11689,16 @@
     {
       "source": "resource:195",
       "target": "tag:brew",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:54",
+      "target": "tag:bring",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:208",
+      "target": "tag:bring",
       "type": "HAS_TAG"
     },
     {
@@ -11705,11 +11807,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:208",
-      "target": "tag:catalog",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:150",
       "target": "tag:chain",
       "type": "HAS_TAG"
@@ -11721,6 +11818,11 @@
     },
     {
       "source": "resource:206",
+      "target": "tag:chain",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:211",
       "target": "tag:chain",
       "type": "HAS_TAG"
     },
@@ -11805,18 +11907,8 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:157",
-      "target": "tag:class",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:192",
       "target": "tag:class",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:38",
-      "target": "tag:classic",
       "type": "HAS_TAG"
     },
     {
@@ -11856,11 +11948,6 @@
     },
     {
       "source": "resource:146",
-      "target": "tag:claude-codex",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:150",
       "target": "tag:claude-codex",
       "type": "HAS_TAG"
     },
@@ -11937,6 +12024,16 @@
     {
       "source": "resource:194",
       "target": "tag:cloud",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:82",
+      "target": "tag:codex-claude",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:153",
+      "target": "tag:codex-claude",
       "type": "HAS_TAG"
     },
     {
@@ -12037,6 +12134,16 @@
     {
       "source": "resource:194",
       "target": "tag:connect",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:7",
+      "target": "tag:containers",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:171",
+      "target": "tag:containers",
       "type": "HAS_TAG"
     },
     {
@@ -12172,11 +12279,6 @@
     {
       "source": "resource:97",
       "target": "tag:covering",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:173",
-      "target": "tag:covers",
       "type": "HAS_TAG"
     },
     {
@@ -12365,6 +12467,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:143",
+      "target": "tag:deepseek",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:199",
+      "target": "tag:deepseek",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:32",
       "target": "tag:dependencies",
       "type": "HAS_TAG"
@@ -12470,11 +12582,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:7",
-      "target": "tag:dev-utilities",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:42",
       "target": "tag:dev-utilities",
       "type": "HAS_TAG"
@@ -12535,11 +12642,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:82",
-      "target": "tag:docker",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:95",
       "target": "tag:docker",
       "type": "HAS_TAG"
@@ -12551,6 +12653,11 @@
     },
     {
       "source": "resource:195",
+      "target": "tag:docker",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:211",
       "target": "tag:docker",
       "type": "HAS_TAG"
     },
@@ -12661,11 +12768,6 @@
     },
     {
       "source": "resource:103",
-      "target": "tag:electron",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:156",
       "target": "tag:electron",
       "type": "HAS_TAG"
     },
@@ -12965,6 +13067,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:157",
+      "target": "tag:findings",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:206",
+      "target": "tag:findings",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:211",
+      "target": "tag:findings",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:12",
       "target": "tag:fine",
       "type": "HAS_TAG"
@@ -13061,6 +13178,16 @@
     },
     {
       "source": "resource:168",
+      "target": "tag:framework",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:170",
+      "target": "tag:framework",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:173",
       "target": "tag:framework",
       "type": "HAS_TAG"
     },
@@ -13410,11 +13537,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:158",
-      "target": "tag:grok",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:87",
       "target": "tag:grounded",
       "type": "HAS_TAG"
@@ -13620,11 +13742,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:143",
-      "target": "tag:hermes",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:159",
       "target": "tag:hidden",
       "type": "HAS_TAG"
@@ -13652,6 +13769,16 @@
     {
       "source": "resource:201",
       "target": "tag:history",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:95",
+      "target": "tag:host",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:101",
+      "target": "tag:host",
       "type": "HAS_TAG"
     },
     {
@@ -14275,11 +14402,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:205",
-      "target": "tag:lists",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:22",
       "target": "tag:llm-applications",
       "type": "HAS_TAG"
@@ -14385,11 +14507,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:164",
-      "target": "tag:logs",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:195",
       "target": "tag:logs",
       "type": "HAS_TAG"
@@ -14446,11 +14563,6 @@
     },
     {
       "source": "resource:142",
-      "target": "tag:maps",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:171",
       "target": "tag:maps",
       "type": "HAS_TAG"
     },
@@ -14675,11 +14787,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
-      "target": "tag:node",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:163",
       "target": "tag:node",
       "type": "HAS_TAG"
@@ -14776,11 +14883,6 @@
     },
     {
       "source": "resource:140",
-      "target": "tag:ontologies",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:141",
       "target": "tag:ontologies",
       "type": "HAS_TAG"
     },
@@ -14977,6 +15079,21 @@
     {
       "source": "resource:210",
       "target": "tag:paper",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:38",
+      "target": "tag:parallel",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:130",
+      "target": "tag:parallel",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:211",
+      "target": "tag:parallel",
       "type": "HAS_TAG"
     },
     {
@@ -15295,11 +15412,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:16",
-      "target": "tag:prompts",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:89",
       "target": "tag:prompts",
       "type": "HAS_TAG"
@@ -15392,6 +15504,16 @@
     {
       "source": "resource:132",
       "target": "tag:query",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:203",
+      "target": "tag:rank",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:211",
+      "target": "tag:rank",
       "type": "HAS_TAG"
     },
     {
@@ -15497,6 +15619,16 @@
     {
       "source": "resource:16",
       "target": "tag:reliable",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:137",
+      "target": "tag:remote",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:209",
+      "target": "tag:remote",
       "type": "HAS_TAG"
     },
     {
@@ -15645,11 +15777,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:203",
-      "target": "tag:retrieval-vector",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:204",
       "target": "tag:retrieval-vector",
       "type": "HAS_TAG"
@@ -15735,11 +15862,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:206",
-      "target": "tag:scan",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:1",
       "target": "tag:science",
       "type": "HAS_TAG"
@@ -15782,16 +15904,6 @@
     {
       "source": "resource:111",
       "target": "tag:scratch",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:181",
-      "target": "tag:scratch",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:152",
-      "target": "tag:scripts",
       "type": "HAS_TAG"
     },
     {
@@ -15876,11 +15988,6 @@
     },
     {
       "source": "resource:97",
-      "target": "tag:sent",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:161",
       "target": "tag:sent",
       "type": "HAS_TAG"
     },
@@ -16101,6 +16208,96 @@
     },
     {
       "source": "resource:77",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:141",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:149",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:151",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:152",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:154",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:155",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:156",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:157",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:158",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:161",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:163",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:164",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:166",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:178",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:181",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:193",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
+      "target": "tag:skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:77",
       "target": "tag:skill-claude",
       "type": "HAS_TAG"
     },
@@ -16245,6 +16442,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:16",
+      "target": "tag:state",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:89",
       "target": "tag:state",
       "type": "HAS_TAG"
@@ -16315,11 +16517,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:209",
-      "target": "tag:substrate",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:150",
       "target": "tag:supply",
       "type": "HAS_TAG"
@@ -16335,17 +16532,22 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:211",
+      "target": "tag:supply",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:150",
       "target": "tag:supply-chain",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:157",
+      "source": "resource:206",
       "target": "tag:supply-chain",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:206",
+      "source": "resource:211",
       "target": "tag:supply-chain",
       "type": "HAS_TAG"
     },
@@ -16586,6 +16788,11 @@
     },
     {
       "source": "resource:12",
+      "target": "tag:tuning",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:109",
       "target": "tag:tuning",
       "type": "HAS_TAG"
     },
@@ -16990,6 +17197,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:48",
+      "target": "tag:vulnerabilities",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:150",
+      "target": "tag:vulnerabilities",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:211",
+      "target": "tag:vulnerabilities",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:103",
       "target": "tag:websites",
       "type": "HAS_TAG"
@@ -17137,11 +17359,6 @@
     {
       "source": "resource:194",
       "target": "tag:workflow",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:137",
-      "target": "tag:works",
       "type": "HAS_TAG"
     },
     {
@@ -17621,6 +17838,11 @@
     },
     {
       "source": "resource:210",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:211",
       "target": "kind:cli",
       "type": "HAS_KIND"
     },
@@ -18766,6 +18988,11 @@
     },
     {
       "source": "resource:210",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:211",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },

@@ -209,6 +209,7 @@
       "create a service agent from a coding assistant"
     ],
     "auto_tags": [
+      "bring",
       "framework",
       "similar"
     ]
@@ -1350,6 +1351,7 @@
       "automation workflows",
       "copilot",
       "docker",
+      "host",
       "infrastructure",
       "orchestration",
       "workflow",
@@ -2006,6 +2008,7 @@
       "injection",
       "layer",
       "native",
+      "skill",
       "skill claude",
       "useful",
       "writing"
@@ -2047,7 +2050,8 @@
       "agent skill",
       "coding agent",
       "pack",
-      "shell"
+      "shell",
+      "skill"
     ]
   },
   {
@@ -2131,7 +2135,7 @@
       "machine",
       "package",
       "pinned",
-      "scripts",
+      "skill",
       "typed",
       "workflow"
     ]
@@ -2211,8 +2215,8 @@
       "self-host agent infrastructure"
     ],
     "auto_tags": [
+      "codex claude",
       "compatible",
-      "docker",
       "harnesses",
       "hermes",
       "infrastructure",
@@ -2259,8 +2263,8 @@
       "environment",
       "instructions",
       "learn",
-      "prompts",
       "reliable",
+      "state",
       "writing"
     ]
   },
@@ -2389,6 +2393,7 @@
       "chat",
       "microsoft",
       "research",
+      "skill",
       "validation",
       "רישיון"
     ]
@@ -2429,6 +2434,7 @@
       "package",
       "prompts",
       "sessions",
+      "skill",
       "tree",
       "workflow"
     ]
@@ -2510,11 +2516,11 @@
       "search a codebase by meaning"
     ],
     "auto_tags": [
-      "bench",
       "claude codex",
       "coding agent",
       "plus",
       "relevant",
+      "skill",
       "skill claude",
       "understanding",
       "vercel"
@@ -2632,6 +2638,7 @@
       "analyze post performance"
     ],
     "auto_tags": [
+      "codex claude",
       "public",
       "research",
       "workflow",
@@ -2676,6 +2683,7 @@
       "instructions",
       "parent",
       "prompts",
+      "skill",
       "specific",
       "whole"
     ]
@@ -2715,10 +2723,10 @@
     "auto_tags": [
       "agent skill",
       "book",
-      "coding agent",
       "copilot",
       "copilot cli",
       "similar",
+      "skill",
       "skill claude",
       "turns"
     ]
@@ -2792,6 +2800,7 @@
       "extend a concept model as new findings appear"
     ],
     "auto_tags": [
+      "deepseek",
       "loop",
       "ontology",
       "test"
@@ -2920,9 +2929,9 @@
       "grok",
       "pass",
       "proxy",
+      "remote",
       "rest",
-      "test",
-      "works"
+      "test"
     ]
   },
   {
@@ -2961,10 +2970,10 @@
       "automation",
       "copilot",
       "copilot cli",
-      "electron",
       "microsoft",
       "records",
       "reusable",
+      "skill",
       "steps"
     ]
   },
@@ -3097,10 +3106,10 @@
       "coding agent",
       "detected",
       "deterministic",
-      "grok",
       "mode",
       "quality",
-      "score"
+      "score",
+      "skill"
     ]
   },
   {
@@ -3303,10 +3312,10 @@
     ],
     "auto_tags": [
       "coding agent",
+      "deepseek",
       "failures",
       "goal",
       "guides",
-      "hermes",
       "learning",
       "next",
       "past"
@@ -3402,7 +3411,7 @@
       "pack",
       "parent",
       "pass",
-      "sent"
+      "skill"
     ]
   },
   {
@@ -3574,6 +3583,7 @@
       "claude codex",
       "node",
       "pinned",
+      "skill",
       "skill claude"
     ]
   },
@@ -3695,7 +3705,7 @@
       "curl",
       "macos",
       "scan",
-      "scratch",
+      "skill",
       "snapshots",
       "written"
     ]
@@ -3733,11 +3743,11 @@
     ],
     "auto_tags": [
       "agent skill",
-      "architecture",
       "claude codex",
       "html",
       "interactive",
       "others",
+      "skill",
       "skill claude",
       "turns"
     ]
@@ -3776,10 +3786,10 @@
     "auto_tags": [
       "agent skill",
       "anything",
-      "lists",
       "parts",
       "path",
       "scripts",
+      "skill",
       "solves",
       "video"
     ]
@@ -3818,7 +3828,7 @@
     ],
     "auto_tags": [
       "anthropic",
-      "catalog",
+      "bring",
       "coding agent",
       "macos",
       "provider",
@@ -3939,6 +3949,7 @@
       "chatgpt",
       "clients",
       "framework",
+      "host",
       "node",
       "react",
       "stack"
@@ -5073,7 +5084,7 @@
       "lets",
       "plain",
       "postgresql",
-      "retrieval vector",
+      "rank",
       "typesafe",
       "vector"
     ]
@@ -5483,7 +5494,7 @@
       "json",
       "learn",
       "learning",
-      "ontologies",
+      "skill",
       "standards",
       "topics"
     ]
@@ -5823,11 +5834,11 @@
     ],
     "auto_tags": [
       "boosting",
-      "classic",
       "gradient",
       "gradient boosting",
       "implementing",
       "optimized",
+      "parallel",
       "regression",
       "tree"
     ]
@@ -5991,7 +6002,8 @@
       "business",
       "evaluation observability",
       "observability",
-      "test"
+      "test",
+      "vulnerabilities"
     ]
   },
   {
@@ -6291,10 +6303,10 @@
       "fine tuning",
       "interactive",
       "meta",
-      "node",
       "template",
       "training",
-      "training fine"
+      "training fine",
+      "tuning"
     ]
   },
   {
@@ -7017,9 +7029,9 @@
       "architecture",
       "cost",
       "hidden",
-      "logs",
       "serving",
-      "serving cost"
+      "serving cost",
+      "skill"
     ]
   },
   {
@@ -7108,9 +7120,9 @@
       "execution",
       "reinforcement",
       "reinforcement learning",
+      "remote",
       "sandboxed",
-      "stateful",
-      "substrate"
+      "stateful"
     ]
   },
   {
@@ -7184,12 +7196,12 @@
     "auto_tags": [
       "agent skill",
       "chain",
-      "claude codex",
       "injection",
       "nvidia",
       "scan",
       "supply",
-      "supply chain"
+      "supply chain",
+      "vulnerabilities"
     ]
   },
   {
@@ -7304,6 +7316,7 @@
     "auto_tags": [
       "access",
       "checks",
+      "framework",
       "guardrails",
       "guardrails access",
       "package"
@@ -7343,11 +7356,11 @@
       "agent skill",
       "audit",
       "chain",
-      "class",
       "coding agent",
+      "findings",
       "isolated",
-      "supply",
-      "supply chain"
+      "skill",
+      "supply"
     ]
   },
   {
@@ -7382,10 +7395,10 @@
     "auto_tags": [
       "access",
       "actor",
+      "containers",
       "guardrails",
       "guardrails access",
       "infrastructure",
-      "maps",
       "runtime",
       "substrate"
     ]
@@ -7464,8 +7477,8 @@
       "agentic",
       "attacks",
       "behavior",
-      "covers",
       "detection",
+      "framework",
       "guardrails",
       "guardrails access"
     ]
@@ -7581,8 +7594,8 @@
     "auto_tags": [
       "browser",
       "chain",
+      "findings",
       "reviews",
-      "scan",
       "shows",
       "supply",
       "supply chain",
@@ -7671,6 +7684,49 @@
       "injection",
       "nvidia",
       "paper"
+    ]
+  },
+  {
+    "id": 211,
+    "url": "https://github.com/Kritt-ai/open-kritt",
+    "title": "Kritt-ai / open-kritt",
+    "summary": "Open-source self-hosted platform that runs focused AI agents in parallel to find, validate, de-duplicate and rank vulnerabilities in code repositories.",
+    "category": "other",
+    "tags": [
+      "security",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "Code & Supply Chain"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-22",
+    "added_at": "2026-12-22",
+    "date_source": "sheet",
+    "notes": "~2.9k stars, AGPL-3.0, JavaScript. Last commit Oct 2026. Self-hosted via Docker Compose (Git, Docker, Node.js 20+); repo-local ./kritt setup / start, web UI on localhost:5173, plus headless CLI. Chains focused prompts into reusable workflows and scans remote or local repos and dependencies with Codex, Claude Code or Grok Build. Post-scripts validate findings, build PoCs and reports; custom severity rankers and automatic de-duplication; ZIP export of findings. Bring your own model access (Codex login, OpenAI, Anthropic, DeepSeek, OpenRouter, xAI). No app authentication; agents run as root in disposable containers with internet access, so use a dedicated Docker host. By the Kritt team (bug-bounty researcher Blockian). Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "scan a codebase for security bugs",
+      "hunt for exploitable flaws in dependencies",
+      "prioritize and merge duplicate bug reports",
+      "confirm whether a reported issue is real",
+      "run bug bounty research with AI"
+    ],
+    "auto_tags": [
+      "chain",
+      "docker",
+      "findings",
+      "parallel",
+      "rank",
+      "supply",
+      "supply chain",
+      "vulnerabilities"
     ]
   },
   {
@@ -8166,8 +8222,8 @@
       "article",
       "automation",
       "command",
+      "containers",
       "covering",
-      "dev utilities",
       "reviewing",
       "servers",
       "terminal"
@@ -8285,6 +8341,7 @@
     "auto_tags": [
       "curl",
       "dev utilities",
+      "parallel",
       "uses",
       "utilities"
     ]
