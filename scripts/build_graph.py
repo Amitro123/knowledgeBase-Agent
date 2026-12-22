@@ -79,6 +79,15 @@ RELATION_HELP = {
 RELATION_EDGE_TYPES = [t.upper() for t in RELATION_TYPES]
 # Sheet column Status; empty means active.  Rows are marked, not deleted.
 STATUS_VALUES = ("active", "deprecated", "archived")
+
+# Resource kinds: what a resource is (the Tags column states them, the URL
+# implies some).  At most MAX_KINDS per row.
+KIND_LABELS = frozenset({
+    "repo", "skill", "mcp-server", "cli", "library", "paper", "course",
+    "dataset", "article", "product",
+})
+MAX_KINDS = 3
+MAX_TOPIC_TAGS = 4
 STATUS_HELP = {
     "active": "default; leave the cell empty",
     "deprecated": "still exists but no longer recommended (unmaintained, replaced)",

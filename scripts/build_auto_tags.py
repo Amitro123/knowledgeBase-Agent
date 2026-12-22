@@ -502,11 +502,9 @@ def derive_kinds(resource: dict, default_article: bool = True) -> list[str]:
     return sorted(kinds)
 
 
-# Every label derive_kinds() can emit; the sheet's Tags column may state them too.
-KIND_LABELS = frozenset({
-    "repo", "skill", "mcp-server", "cli", "library", "paper", "course",
-    "dataset", "article", "product",
-})
+# Every label derive_kinds() can emit; the sheet's Tags column may state them
+# too.  Defined in build_graph (shipped with the server, which checks suggestions).
+from build_graph import KIND_LABELS  # noqa: E402
 
 
 def canonical_tag(tag: str) -> str:

@@ -124,6 +124,17 @@ For Claude Code: `claude mcp add knowledgebase -e KB_QUERY_LOG=file -- uvx ... k
 
 (`KB_QUERY_LOG=1` writes the same lines to stderr instead; that is what the hosted Cloud Run server uses.)
 
+### 3. Suggest a resource from Claude
+
+You're working with Claude (Desktop or Code, with the MCP server connected), you find something interesting, and you say "add this to the knowledge base". Claude calls `suggest_resource`. The server stays read-only: nothing is written to the Sheet or to GitHub by the tool.
+
+1. Claude checks the KB first (`query_kb`, `get_resource`), reads the page, and picks a tab and Category from `list_branches` / `get_branch`.
+2. `suggest_resource` checks the row against the same rules the validate job uses: the closed tab and Category list, 3–5 *Use when* phrases, 1–3 kinds, at most 4 topic tags, and Relations to resources that exist. A link already in the KB is reported with its id instead.
+3. If the row passes, the tool returns a link to a pre-filled GitHub issue, titled `[KB suggestion] <name>`, with the row as a table and as JSON. You open the link and submit the issue: that is the only step that sends anything, and it uses your own GitHub sign-in.
+4. The curator (Grok, through the capture skill) handles open suggestion issues at the start of a capture session. It processes only issues the repository owner opened, reads the page itself, adds the row, comments and closes the issue.
+
+No one gets access to the Sheet: a suggestion is an issue until the curator turns it into a row.
+
 ### Weekly search review
 
 Every Sunday, the **Weekly search review reminder** workflow opens a GitHub issue with this checklist. It doesn't open another while last week's issue is still open.
@@ -405,6 +416,7 @@ with the id of the resource that replaced them.
 - `get_node(node_id)` — any graph node (branch, topic, resource, tag, or kind) with its edges, relation edges included
 - `list_github_repos(branch)` — every GitHub project, optionally within one branch
 - `kb_info()` — server version, git commit, resource count, data timestamp, tag/kind stats
+- `suggest_resource(url, name, summary, tab, category, use_when, tags, notes?, relations?)` — check a candidate row and get a link to a pre-filled GitHub issue for the curator; writes nothing ([details](#3-suggest-a-resource-from-claude))
 
 ### Auto-derived concept tags and kinds
 

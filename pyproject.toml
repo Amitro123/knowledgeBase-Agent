@@ -37,9 +37,10 @@ bypass-selection = true
 "data/tag_aliases.json" = "kb_mcp/data/tag_aliases.json"
 "data/synonyms.json" = "kb_mcp/data/synonyms.json"
 "data/resource_embeddings.json" = "kb_mcp/data/resource_embeddings.json"
+"data/tabs.json" = "kb_mcp/data/tabs.json"
 
 [tool.hatch.build.targets.sdist]
 include = ["scripts/kb_cli.py", "scripts/mcp_server.py", "scripts/build_graph.py",
            "scripts/dense_retrieval.py",
            "data/resources.json", "data/graph.json", "data/tag_aliases.json",
-           "data/synonyms.json", "data/resource_embeddings.json", "docs/agent-setup.md", "LICENSE.txt", "pyproject.toml"]
+           "data/synonyms.json", "data/resource_embeddings.json", "data/tabs.json", "docs/agent-setup.md", "LICENSE.txt", "pyproject.toml"]

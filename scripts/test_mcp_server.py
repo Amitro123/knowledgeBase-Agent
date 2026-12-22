@@ -870,3 +870,52 @@ def test_common_word_alone_does_not_match_a_two_word_label():
     assert "coding agents" not in labels("how do I protect my agent from prompt injection")
     assert "coding-agents" not in labels("how do I protect my agent from prompt injection")
     assert "memory & context" in labels("agent memory")
+
+
+class TestSuggestResource:
+    GOOD = dict(url="https://example.org/new-tool", name="Example / new-tool",
+                summary="A command-line tool that scans model outputs for leaked secrets.",
+                tab="security", category="code & supply chain",
+                use_when="scan model output for secrets; catch leaked API keys; audit an LLM app",
+                tags="repo, cli, security")
+
+    def test_valid_row_gives_an_issue_link(self):
+        import mcp_server as m
+        from urllib.parse import unquote
+        out = m.suggest_resource(**self.GOOD, notes="AGPL", relations="alternative_to: 206")
+        assert out.startswith("Ready. Tab: **Security**")
+        link = out.split("\n")[-1]
+        assert link.startswith("https://github.com/Amitro123/knowledgeBase-Agent/issues/new?title=")
+        assert len(link) < 8000  # GitHub's practical URL limit
+        body = unquote(link)
+        assert "[KB suggestion] Example / new-tool" in body
+        assert '"Category": "Code & Supply Chain"' in body  # written as tabs.json has it
+        assert '"Relations": "alternative_to: 206"' in body and '"Review/Notes": "AGPL"' in body
+
+    def test_problems_are_listed_and_no_link(self):
+        import mcp_server as m
+        bad = dict(self.GOOD, url="example.org", tab="Tools", use_when="one", tags="security, x")
+        out = m.suggest_resource(**bad, relations="related: 1; built_on: 99999")
+        assert out.startswith("Not ready") and "github.com" not in out
+        for part in ("full http(s) link", "tab 'Tools' is not in the closed list",
+                     "3-5 task phrases", "1-3 kinds", "relation 'related: 1'",
+                     "'99999' is not in the knowledge base"):
+            assert part in out, part
+
+    def test_category_must_belong_to_the_tab(self):
+        import mcp_server as m
+        out = m.suggest_resource(**dict(self.GOOD, category="Skills"))
+        assert "Category 'Skills' is not in tab 'Security'" in out
+        assert "Guardrails & Access" in out
+
+    def test_existing_link_is_reported_not_suggested(self):
+        import mcp_server as m
+        r = m._load_resources()[0]
+        out = m.suggest_resource(**dict(self.GOOD, url=r["url"] + "/#top"))
+        assert out.startswith(f"Already in the knowledge base as id={r['id']}")
+
+    def test_url_normalisation_matches_the_sync(self):
+        import mcp_server as m
+        sync = pytest.importorskip("sync_sheets")
+        for u in ("HTTPS://GitHub.com/Org/Repo/", "https://x.org/a?b=1#frag", "x.org/path", ""):
+            assert m._norm_url(u) == sync.normalise_url(u)
