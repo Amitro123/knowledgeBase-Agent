@@ -665,6 +665,7 @@
       "learn to publish an agent"
     ],
     "auto_tags": [
+      "actor",
       "blog",
       "crewai",
       "deploying"
@@ -946,7 +947,8 @@
       "google",
       "memory context",
       "persistent",
-      "sessions"
+      "sessions",
+      "stateful"
     ]
   },
   {
@@ -1149,6 +1151,7 @@
     ],
     "auto_tags": [
       "core",
+      "environment",
       "framework",
       "graph",
       "knowledge",
@@ -1427,12 +1430,12 @@
     ],
     "auto_tags": [
       "agents agent",
+      "anthropic",
       "badge",
       "detected",
       "google",
       "hands",
       "openai",
-      "uses",
       "workflow"
     ]
   },
@@ -1511,11 +1514,11 @@
       "agent memory",
       "embedding",
       "graph",
+      "grpc",
       "knowledge",
       "knowledge graph",
       "mcp",
       "memory context",
-      "optional",
       "rag",
       "sqlite"
     ]
@@ -1601,10 +1604,10 @@
       "framework",
       "noassertion",
       "nvidia",
+      "paper",
       "prompts",
       "shows",
-      "state",
-      "typed"
+      "state"
     ]
   },
   {
@@ -1960,6 +1963,7 @@
     ],
     "auto_tags": [
       "agentic",
+      "environment",
       "llms",
       "research",
       "style",
@@ -2252,11 +2256,11 @@
     "auto_tags": [
       "coding agent",
       "designing",
+      "environment",
       "instructions",
       "learn",
       "prompts",
       "reliable",
-      "state",
       "writing"
     ]
   },
@@ -2506,12 +2510,12 @@
       "search a codebase by meaning"
     ],
     "auto_tags": [
+      "bench",
       "claude codex",
       "coding agent",
       "plus",
       "relevant",
       "skill claude",
-      "solves",
       "understanding",
       "vercel"
     ]
@@ -2875,7 +2879,7 @@
       "custom",
       "free",
       "others",
-      "product"
+      "week"
     ]
   },
   {
@@ -2914,9 +2918,9 @@
       "checks",
       "curl",
       "grok",
-      "linux",
       "pass",
       "proxy",
+      "rest",
       "test",
       "works"
     ]
@@ -2955,9 +2959,9 @@
     ],
     "auto_tags": [
       "automation",
-      "command",
       "copilot",
       "copilot cli",
+      "electron",
       "microsoft",
       "records",
       "reusable",
@@ -3216,10 +3220,10 @@
       "benchmark agents on software tasks"
     ],
     "auto_tags": [
-      "agents agent",
+      "agent frameworks",
       "bash",
+      "bench",
       "coding agent",
-      "docker",
       "history",
       "solves",
       "verified",
@@ -3477,9 +3481,9 @@
       "agent harness",
       "awesome",
       "benchmarks",
-      "catalog",
       "guides",
       "lists",
+      "tutorial",
       "verified",
       "yaml"
     ]
@@ -3687,12 +3691,12 @@
     ],
     "auto_tags": [
       "bash",
-      "checks",
       "claude codex",
       "curl",
       "macos",
       "scan",
       "scratch",
+      "snapshots",
       "written"
     ]
   },
@@ -3778,6 +3782,49 @@
       "scripts",
       "solves",
       "video"
+    ]
+  },
+  {
+    "id": 208,
+    "url": "https://github.com/n8n-io/werk",
+    "title": "n8n-io / werk",
+    "summary": "Open-source agent workspace with its own harness for running coding agents, handing recurring work to autonomous bots, and reviewing changes visually.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "harness",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Harness & Tools"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-21",
+    "added_at": "2026-12-21",
+    "date_source": "sheet",
+    "notes": "142 stars, Apache-2.0, TypeScript. Last commit Dec 2026. Research preview from n8n Labs; macOS on Apple Silicon only (macOS 12+). Bring your own model provider (Anthropic, OpenAI, Gemini, local or catalog models). Features: worktrees with threads, code review walkthroughs, interactive diagrams and prototypes, long-term memory, MCP servers, skills, task integrations and triggered bots. Collects usage data, which can be turned off. Not installed or run.",
+    "kinds": [
+      "repo"
+    ],
+    "use_when": [
+      "delegate recurring jobs to bots that run on a schedule",
+      "review code changes as a guided walkthrough",
+      "comment on a prototype so the agent updates it",
+      "keep parallel branches organized with git worktrees"
+    ],
+    "auto_tags": [
+      "anthropic",
+      "catalog",
+      "coding agent",
+      "macos",
+      "provider",
+      "reviewing",
+      "usage",
+      "workspace"
     ]
   },
   {
@@ -4859,6 +4906,7 @@
     ],
     "auto_tags": [
       "connect",
+      "drive",
       "google",
       "ingestion",
       "integration",
@@ -5309,6 +5357,7 @@
       "run analytics on open table formats"
     ],
     "auto_tags": [
+      "alpha",
       "ingestion",
       "teams"
     ]
@@ -5569,8 +5618,8 @@
       "anything",
       "audio",
       "gogoymh",
-      "graph",
       "grounded",
+      "grpc",
       "images",
       "ontology",
       "video"
@@ -6242,10 +6291,10 @@
       "fine tuning",
       "interactive",
       "meta",
+      "node",
       "template",
       "training",
-      "training fine",
-      "tuning"
+      "training fine"
     ]
   },
   {
@@ -6587,12 +6636,12 @@
     ],
     "auto_tags": [
       "documentation",
-      "face",
       "faster",
       "fine",
       "fine tuning",
-      "hugging",
       "integration",
+      "reinforcement",
+      "reinforcement learning",
       "tuning"
     ]
   },
@@ -6670,8 +6719,8 @@
     "auto_tags": [
       "across",
       "agent harness",
+      "claude codex",
       "face",
-      "fine",
       "harnesses",
       "hugging",
       "hugging face",
@@ -6711,9 +6760,9 @@
       "class",
       "company",
       "draws",
-      "gives",
       "optimized",
-      "outputs",
+      "reinforcement",
+      "reinforcement learning",
       "software",
       "typesafe"
     ]
@@ -6750,13 +6799,13 @@
       "build an AI on-call assistant"
     ],
     "auto_tags": [
+      "alpha",
       "cloud",
       "connect",
       "evaluation observability",
       "existing",
       "framework",
       "production",
-      "public",
       "workflow"
     ]
   },
@@ -6798,9 +6847,9 @@
       "custom",
       "decoding",
       "failures",
-      "hidden",
       "production",
       "regression",
+      "sandboxed",
       "test"
     ]
   },
@@ -6834,6 +6883,7 @@
       "add fallback and logging for model requests"
     ],
     "auto_tags": [
+      "anthropic",
       "apis",
       "binary",
       "cost",
@@ -6841,8 +6891,7 @@
       "gemini",
       "mcp",
       "openai",
-      "serving",
-      "serving cost"
+      "serving"
     ]
   },
   {
@@ -7014,6 +7063,57 @@
     ]
   },
   {
+    "id": 209,
+    "url": "https://github.com/gke-labs/env-rl",
+    "title": "gke-labs / env-rl",
+    "summary": "Provides remote, stateful sandboxed execution environments for reinforcement learning trainers, evaluation harnesses and agent frameworks, running on Agent Substrate.",
+    "category": "other",
+    "tags": [
+      "models-&-infra",
+      "llm-fundamentals",
+      "llm-infrastructure",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "models-&-infra",
+        "topic": "Training & Fine-tuning"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-22",
+    "added_at": "2026-12-22",
+    "date_source": "sheet",
+    "notes": "245 stars, Apache-2.0, Go. Last commit Dec 2026. Alpha API, likely to change until v1.0; not an officially supported Google product. Each environment is an isolated gVisor actor; callers drive fleets over gRPC, HTTP/MCP, or Python and Go SDKs, and can suspend environments to snapshots between steps. Includes an `ate-env` CLI, SWE-bench benchmarking tools, and integrations for NeMo Gym, uni-agent, OpenHands, E2B and Harbor. Not installed or run.",
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "run fleets of sandboxes for RL rollouts",
+      "pause and resume an environment between steps",
+      "execute commands inside an isolated container",
+      "plug sandboxes into an eval harness"
+    ],
+    "relations": [
+      {
+        "type": "built_on",
+        "id": 171
+      }
+    ],
+    "auto_tags": [
+      "agent frameworks",
+      "environment",
+      "execution",
+      "reinforcement",
+      "reinforcement learning",
+      "sandboxed",
+      "stateful",
+      "substrate"
+    ]
+  },
+  {
     "id": 167,
     "url": "https://github.com/gravitational/teleport/blob/master/rfd/0238-delegating-access-to-ai-workloads.md",
     "title": "Teleport (Gravitational) / RFD 0238",
@@ -7167,6 +7267,7 @@
       "enterprise",
       "guardrails",
       "guardrails access",
+      "paper",
       "uber"
     ]
   },
@@ -7203,7 +7304,6 @@
     "auto_tags": [
       "access",
       "checks",
-      "framework",
       "guardrails",
       "guardrails access",
       "package"
@@ -7244,8 +7344,8 @@
       "audit",
       "chain",
       "class",
-      "cloud",
       "coding agent",
+      "isolated",
       "supply",
       "supply chain"
     ]
@@ -7281,13 +7381,13 @@
     ],
     "auto_tags": [
       "access",
+      "actor",
       "guardrails",
       "guardrails access",
       "infrastructure",
       "maps",
       "runtime",
-      "tagged",
-      "uber"
+      "substrate"
     ]
   },
   {
@@ -7324,11 +7424,11 @@
       "access",
       "application",
       "audit",
+      "execution",
       "governance",
       "guardrails",
       "guardrails access",
-      "microsoft",
-      "partial"
+      "microsoft"
     ]
   },
   {
@@ -7364,8 +7464,8 @@
       "agentic",
       "attacks",
       "behavior",
+      "covers",
       "detection",
-      "framework",
       "guardrails",
       "guardrails access"
     ]
@@ -7481,8 +7581,8 @@
     "auto_tags": [
       "browser",
       "chain",
-      "provider",
       "reviews",
+      "scan",
       "shows",
       "supply",
       "supply chain",
@@ -7524,11 +7624,53 @@
       "access",
       "across",
       "application",
-      "approvals",
       "automation",
       "guardrails",
       "guardrails access",
+      "isolated",
       "nvidia"
+    ]
+  },
+  {
+    "id": 210,
+    "url": "https://github.com/NVIDIA/garak",
+    "title": "NVIDIA / garak",
+    "summary": "Command-line LLM vulnerability scanner that probes models and applications for prompt injection, jailbreaks, data leakage, hallucination and toxicity.",
+    "category": "other",
+    "tags": [
+      "security",
+      "evaluation"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "Guardrails & Access"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-22",
+    "added_at": "2026-12-22",
+    "date_source": "sheet",
+    "notes": "~11.8k stars (11,839), Apache-2.0, Python. Last commit Dec 2026. Install: python -m pip install -U garak; runs on Linux, macOS and Windows. 190+ probes covering hallucination, data leakage, prompt injection, misinformation, toxicity and jailbreaks; targets local models, model APIs, frameworks, and REST/WebSocket agent endpoints. Paper: arXiv:2406.11036. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "red-team a model for jailbreaks",
+      "test whether an app leaks sensitive data",
+      "probe a chatbot for toxic or false outputs",
+      "check the guardrails around a deployed model"
+    ],
+    "auto_tags": [
+      "access",
+      "application",
+      "command",
+      "guardrails",
+      "guardrails access",
+      "injection",
+      "nvidia",
+      "paper"
     ]
   },
   {
@@ -7645,7 +7787,7 @@
       "apis",
       "command",
       "community",
-      "dev utilities",
+      "drive",
       "google",
       "json",
       "workspace"
@@ -7829,6 +7971,7 @@
     "auto_tags": [
       "chat",
       "development",
+      "environment",
       "product"
     ]
   },
@@ -8025,9 +8168,9 @@
       "command",
       "covering",
       "dev utilities",
+      "reviewing",
       "servers",
-      "terminal",
-      "utilities"
+      "terminal"
     ]
   },
   {
@@ -8258,7 +8401,7 @@
       "snap GPS tracks to roads"
     ],
     "auto_tags": [
-      "apis",
+      "core",
       "dev utilities",
       "embedding",
       "existing",
