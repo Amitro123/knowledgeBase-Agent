@@ -165,15 +165,31 @@ def _canonical_to_graph_tags(canonical: str, g: '_Graph') -> list[dict]:
     return result
 
 
-def _git_version() -> str:
-    """Return the short git commit hash, or 'unknown' outside a repo."""
+def _installed_commit() -> str | None:
+    """The commit a package install was built from: pip and uv record it in
+    the dist-info's direct_url.json when installing from a git URL (uvx
+    --from "kb-mcp @ git+https://..."), where there is no repo to ask."""
     try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"],
-            cwd=str(ROOT), stderr=subprocess.DEVNULL, text=True,
-        ).strip()
+        from importlib.metadata import distribution
+        info = json.loads(distribution("kb-mcp").read_text("direct_url.json") or "{}")
+        commit = (info.get("vcs_info") or {}).get("commit_id")
+        return commit[:7] if commit else None
     except Exception:
-        return os.environ.get("KB_COMMIT", "unknown")
+        return None
+
+
+def _git_version() -> str:
+    """Short commit hash: from the checkout, else from the install's
+    metadata, else KB_COMMIT, else 'unknown'."""
+    if (ROOT / ".git").exists():
+        try:
+            return subprocess.check_output(
+                ["git", "rev-parse", "--short", "HEAD"],
+                cwd=str(ROOT), stderr=subprocess.DEVNULL, text=True,
+            ).strip()
+        except Exception:
+            pass
+    return _installed_commit() or os.environ.get("KB_COMMIT", "unknown")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
