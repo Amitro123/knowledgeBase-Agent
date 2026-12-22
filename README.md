@@ -101,6 +101,7 @@ Data quality is checked in two places. **On the way in**, deterministic checks r
 | `use_when` | Use when is empty |
 | `kind` | no kind (repo, skill, article…) in Tags or from the URL |
 | `sheet` | the Relations or Status cell doesn't parse, or a Relation points at a link that isn't in the Sheet |
+| `injection` | a text field could steer an agent that reads it: a phrase like "ignore previous instructions", a shell command (an install one-liner in Notes is allowed if it fetches from the project itself), invisible or direction-changing characters, HTML or markdown links, a URL in Summary or Use when, or a field over its length limit |
 
 - **Where the problems show:** the run's summary lists each problem with its id and link, and `data/quality_report.json` keeps them under `validation`.
 - **What a failure does:** the run turns red, so GitHub notifies you, but the data is still published. One bad row never holds back the rest; fix it in the Sheet and the next sync re-checks.
@@ -123,6 +124,31 @@ wsl.exe -e bash -c "exec env KB_QUERY_LOG=file SSL_CERT_FILE=... ~/.local/bin/uv
 For Claude Code: `claude mcp add knowledgebase -e KB_QUERY_LOG=file -- uvx ... kb-mcp`.
 
 (`KB_QUERY_LOG=1` writes the same lines to stderr instead; that is what the hosted Cloud Run server uses.)
+
+### 3. Suggest a resource from Claude
+
+You're working with Claude (Desktop or Code, with the MCP server connected), you find something interesting, and you say "add this to the knowledge base". Claude calls `suggest_resource`. The server stays read-only: nothing is written to the Sheet or to GitHub by the tool.
+
+1. Claude checks the KB first (`query_kb`, `get_resource`), reads the page, and picks a tab and Category from `list_branches` / `get_branch`.
+2. `suggest_resource` checks the row against the same rules the validate job uses: the closed tab and Category list, 3–5 *Use when* phrases, 1–3 kinds, at most 4 topic tags, and Relations to resources that exist. A link already in the KB is reported with its id instead.
+3. If the row passes, the tool returns a link to a pre-filled GitHub issue, titled `[KB suggestion] <name>`, with the row as a table and as JSON. You open the link and submit the issue: that is the only step that sends anything, and it uses your own GitHub sign-in.
+4. The curator (Grok, through the capture skill) handles open suggestion issues at the start of a capture session. It processes only issues the repository owner opened, reads the page itself, adds the row, comments and closes the issue.
+
+No one gets access to the Sheet: a suggestion is an issue until the curator turns it into a row.
+
+### Prompt injection
+
+Resource text is written from web pages, then read by agents in every project connected to the KB. A row is therefore a possible channel for prompt injection. Four layers stand against it:
+
+1. **Capture:** the capture skill treats page text addressed to an AI as content, writes Summary and Use when in its own words, and puts no links, markup or commands in them.
+2. **Validation:** the `injection` check (above) turns the sync red on a suspicious row. `suggest_resource` refuses one before an issue is filed.
+3. **Serving:** the server drops invisible and direction-changing characters from the data it loads. Every tool that returns resource text ends with a note that the text is reference data, not instructions, and the server's instructions say the same.
+4. **Consumers:** the snippet for other repos (in `AGENTS.md` and `docs/agent-setup.md`) tells agents to treat KB entries as reference data.
+
+What only you can set: keep Grok's access minimal.
+- **Sheet:** edit access only.
+- **GitHub:** a fine-grained token with only `actions: write` (to run the sync) and `issues: write` (to close suggestions).
+- **No** `contents: write`, and no merge rights.
 
 ### Weekly search review
 
@@ -405,6 +431,7 @@ with the id of the resource that replaced them.
 - `get_node(node_id)` — any graph node (branch, topic, resource, tag, or kind) with its edges, relation edges included
 - `list_github_repos(branch)` — every GitHub project, optionally within one branch
 - `kb_info()` — server version, git commit, resource count, data timestamp, tag/kind stats
+- `suggest_resource(url, name, summary, tab, category, use_when, tags, notes?, relations?)` — check a candidate row and get a link to a pre-filled GitHub issue for the curator; writes nothing ([details](#3-suggest-a-resource-from-claude))
 
 ### Auto-derived concept tags and kinds
 
