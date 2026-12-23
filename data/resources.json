@@ -1658,12 +1658,55 @@
     "auto_tags": [
       "coding agent",
       "history",
+      "index",
       "memory context",
       "past",
       "postgres",
       "symbol",
-      "useful",
       "verify"
+    ]
+  },
+  {
+    "id": 216,
+    "url": "https://github.com/superplanehq/superplane",
+    "title": "superplanehq / superplane",
+    "summary": "Open-source automation engine that runs coding agents through planned stages, checks and approval points, then brings the resulting pull request to human review.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "automation",
+      "coding-agent"
+    ],
+    "placements": [
+      {
+        "branch": "agents",
+        "topic": "Automation & Workflows"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-23",
+    "added_at": "2026-12-23",
+    "date_source": "sheet",
+    "notes": "~10.7k stars, Go. License: Apache-2.0 for the core engine; ee/ directory under the SuperPlane Enterprise Edition license (GitHub reports NOASSERTION). Last commit Dec 2026. Factory definition kept in YAML next to code; default GitHub workflow, customizable stages, checks and approval points. Connects coding agents, source control, CI and review tools; routes failed checks back to an agent. Shows automation runs, artifacts, PRs and costs. Hosted SuperPlane Cloud, or self-host with Docker Compose on one Linux VM (Enterprise on Kubernetes needs a license). Bring your own models. Listed on mcpservers.org. Not installed or run.",
+    "kinds": [
+      "repo"
+    ],
+    "use_when": [
+      "automate coding agents through review stages",
+      "send failed CI checks back to an agent",
+      "define an engineering workflow in YAML",
+      "track agent runs, pull requests and costs",
+      "self-host a workflow engine for software changes"
+    ],
+    "auto_tags": [
+      "automation workflows",
+      "checks",
+      "coding agent",
+      "enterprise",
+      "human",
+      "kept",
+      "routes",
+      "workflow"
     ]
   },
   {
@@ -1701,6 +1744,7 @@
       "cross",
       "gives",
       "introducing",
+      "repositories",
       "scan",
       "understanding"
     ]
@@ -1861,6 +1905,7 @@
       "block destructive commands from an agent"
     ],
     "auto_tags": [
+      "antigravity",
       "google",
       "persistent",
       "workflow"
@@ -2146,7 +2191,7 @@
       "machine",
       "package",
       "pinned",
-      "standalone",
+      "routes",
       "typed",
       "workflow"
     ]
@@ -2183,14 +2228,14 @@
       "find secrets and code owners in a repo"
     ],
     "auto_tags": [
-      "architecture",
-      "browser",
+      "blast",
+      "blast radius",
       "dependencies",
       "health",
       "interactive",
+      "radius",
       "score",
-      "showing",
-      "understanding"
+      "showing"
     ]
   },
   {
@@ -3154,10 +3199,10 @@
       "do spec-driven design with agents"
     ],
     "auto_tags": [
+      "antigravity",
       "coding agent",
       "deep",
       "design",
-      "draft",
       "google",
       "hidden",
       "spec",
@@ -3418,10 +3463,10 @@
       "because",
       "coding agent",
       "hidden",
+      "kept",
       "pack",
       "parent",
-      "pass",
-      "sent"
+      "pass"
     ]
   },
   {
@@ -3459,8 +3504,8 @@
       "chat",
       "different",
       "draws",
+      "languages",
       "maps",
-      "network",
       "reads",
       "steps",
       "subagents"
@@ -3988,6 +4033,51 @@
     ]
   },
   {
+    "id": 217,
+    "url": "https://github.com/cloudspannerecosystem/spannercg",
+    "title": "cloudspannerecosystem / spannercg",
+    "summary": "Shared code graph stored in Google Cloud Spanner that coding agents query for source, call paths and blast radius across a team's repositories.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "code understanding",
+      "knowledge-graph"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Code Understanding"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-23",
+    "added_at": "2026-12-23",
+    "date_source": "sheet",
+    "notes": "~3.0k stars, MIT, TypeScript. Last commit Dec 2026. Platform team indexes each repo once (census, index, sync) and publishes it to a shared Spanner instance; engineers connect with spannercg connect and agents read the graph without local indexing. Optional SCIP artifacts for compiler-exact references; 30+ languages. CLI (npm i -g @google-cloud/spannercg), agent plugins for Antigravity, Claude Code and Codex, MCP config for other agents, status dashboard. Local single-machine mode via Spanner Omni in Docker. Needs Node.js 22.16+. Derived from CodeGraph (colbymchenry/codegraph). Not installed or run.",
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "ask how a feature works across several repositories",
+      "find what breaks if a function changes",
+      "look up code in a repo you have not cloned",
+      "give a team one shared index instead of local indexing"
+    ],
+    "auto_tags": [
+      "blast",
+      "blast radius",
+      "cloud",
+      "google",
+      "graph",
+      "query",
+      "radius",
+      "repositories"
+    ]
+  },
+  {
     "id": 98,
     "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
     "title": "Google Workspace MCP Configuration",
@@ -4222,6 +4312,7 @@
     "auto_tags": [
       "access",
       "brew",
+      "compiler",
       "database",
       "docker",
       "governed",
@@ -5313,13 +5404,14 @@
       "roll back ontology edits"
     ],
     "auto_tags": [
-      "binary",
+      "blast",
+      "blast radius",
       "graph",
       "graphs ontologies",
       "ontologies",
       "ontology",
-      "package",
-      "production"
+      "production",
+      "radius"
     ]
   },
   {
@@ -6226,6 +6318,7 @@
     ],
     "auto_tags": [
       "book",
+      "engineers",
       "llms",
       "supporting"
     ]
@@ -6455,10 +6548,10 @@
       "fine tuning",
       "interactive",
       "meta",
-      "node",
       "template",
       "training",
-      "training fine"
+      "training fine",
+      "tuning"
     ]
   },
   {
@@ -7432,7 +7525,7 @@
       "enterprise",
       "guardrails",
       "guardrails access",
-      "sync",
+      "paper",
       "uber"
     ]
   },
@@ -7877,8 +7970,8 @@
       "findings",
       "parallel",
       "rank",
+      "repositories",
       "supply",
-      "supply chain",
       "vulnerabilities"
     ]
   },
@@ -8456,11 +8549,11 @@
       "decision",
       "dev utilities",
       "langchain",
+      "languages",
       "pass",
       "score",
       "typed",
-      "utilities",
-      "רישיון"
+      "utilities"
     ]
   },
   {
@@ -8493,6 +8586,7 @@
       "stop AI-written code from breaking invariants"
     ],
     "auto_tags": [
+      "compiler",
       "curl",
       "dev utilities",
       "mistakes",
@@ -8615,10 +8709,10 @@
     ],
     "auto_tags": [
       "dev utilities",
-      "embedding",
       "existing",
       "instructions",
       "launch",
+      "routes",
       "separate",
       "standalone",
       "utilities"
