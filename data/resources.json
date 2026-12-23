@@ -2936,7 +2936,7 @@
     "auto_tags": [
       "checks",
       "curl",
-      "grok",
+      "mistakes",
       "pass",
       "proxy",
       "remote",
@@ -3938,6 +3938,53 @@
       "prompts",
       "schemas",
       "turns"
+    ]
+  },
+  {
+    "id": 215,
+    "url": "https://github.com/Bndrwe/bob",
+    "title": "Bndrwe / bob",
+    "summary": "Command-line engine that lets AI agents build, light and render 3D models from short scripts, reporting checks so the agent can fix mistakes.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "harness",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Harness & Tools"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-23",
+    "added_at": "2026-12-23",
+    "date_source": "sheet",
+    "notes": "~3.3k stars, MIT, Python (GitHub language; source is written in Rattle, Anthropic's verified systems language). Last commit Dec 2026. One 1.16 MB static binary, no dependencies. Runs natively on 64-bit Linux; macOS and Windows via Docker or WSL. Shell CLI, MCP server, and a bundled Claude Code skill (skills/bob/SKILL.md). CPU path tracer; modeling, materials, animation and rigged characters. Exports GLB, OBJ, STL, 3MF; imports OBJ, STL. Language follows Sculta-Pipe; benchmarks compare against Sculta and Blender. Not installed or run.",
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "have an agent build a 3D model from a description",
+      "render a product shot with lighting",
+      "export a printable STL from a script",
+      "animate a character walk cycle",
+      "check whether a mesh is a closed solid"
+    ],
+    "auto_tags": [
+      "binary",
+      "checks",
+      "command",
+      "imports",
+      "lets",
+      "mistakes",
+      "path",
+      "scripts"
     ]
   },
   {
@@ -8448,6 +8495,7 @@
     "auto_tags": [
       "curl",
       "dev utilities",
+      "mistakes",
       "parallel",
       "uses",
       "utilities"

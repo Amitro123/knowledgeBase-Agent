@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T20:40:10+00:00",
+  "generated_at": "2026-12-23T15:02:20+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -25,7 +25,7 @@
       "label": "Coding Agents",
       "slug": "coding-agents",
       "about": "Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding.",
-      "count": 54,
+      "count": 55,
       "topic_count": 3
     },
     {
@@ -88,7 +88,7 @@
       "label": "harness & tools",
       "branch": "branch:coding-agents",
       "about": "Harnesses, plugins, CLIs and templates that run or extend coding agents.",
-      "count": 25
+      "count": 26
     },
     {
       "id": "topic:coding-agents/skills",
@@ -2410,6 +2410,23 @@
       ]
     },
     {
+      "id": "resource:215",
+      "type": "resource",
+      "label": "Bndrwe / bob",
+      "url": "https://github.com/Bndrwe/bob",
+      "github_repo": "Bndrwe/bob",
+      "summary": "Command-line engine that lets AI agents build, light and render 3D models from short scripts, reporting checks so the agent can fix mistakes.",
+      "notes": "~3.3k stars, MIT, Python (GitHub language; source is written in Rattle, Anthropic's verified systems language). Last commit Dec 2026. One 1.16 MB static binary, no dependencies. Runs natively on 64-bit Linux; macOS and Windows via Docker or WSL. Shell CLI, MCP server, and a bundled Claude Code skill (skills/bob/SKILL.md). CPU path tracer; modeling, materials, animation and rigged characters. Exports GLB, OBJ, STL, 3MF; imports OBJ, STL. Language follows Sculta-Pipe; benchmarks compare against Sculta and Blender. Not installed or run.",
+      "added_at": "2026-12-23",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "harness & tools"
+      ]
+    },
+    {
       "id": "resource:22",
       "type": "resource",
       "label": "The Complete Guide to LLM Evaluation — Bala Priya C (Machine Learning Mastery)",
@@ -3860,21 +3877,21 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 80
+      "count": 81
     },
     {
       "id": "tag:coding-agent",
       "type": "tag",
       "label": "coding-agent",
       "source": "curated",
-      "count": 69
+      "count": 70
     },
     {
       "id": "tag:coding-agents",
       "type": "tag",
       "label": "coding-agents",
       "source": "curated",
-      "count": 54
+      "count": 55
     },
     {
       "id": "tag:rag",
@@ -3902,7 +3919,7 @@
       "type": "tag",
       "label": "harness",
       "source": "curated",
-      "count": 29
+      "count": 30
     },
     {
       "id": "tag:skills",
@@ -4283,6 +4300,13 @@
       "count": 8
     },
     {
+      "id": "tag:lets",
+      "type": "tag",
+      "label": "lets",
+      "source": "auto",
+      "count": 7
+    },
+    {
       "id": "tag:microsoft",
       "type": "tag",
       "label": "microsoft",
@@ -4353,13 +4377,6 @@
       "count": 6
     },
     {
-      "id": "tag:lets",
-      "type": "tag",
-      "label": "lets",
-      "source": "auto",
-      "count": 6
-    },
-    {
       "id": "tag:nvidia",
       "type": "tag",
       "label": "nvidia",
@@ -4398,6 +4415,13 @@
       "id": "tag:apis",
       "type": "tag",
       "label": "apis",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:checks",
+      "type": "tag",
+      "label": "checks",
       "source": "auto",
       "count": 5
     },
@@ -4619,16 +4643,16 @@
       "count": 4
     },
     {
-      "id": "tag:checks",
+      "id": "tag:clients",
       "type": "tag",
-      "label": "checks",
+      "label": "clients",
       "source": "auto",
       "count": 4
     },
     {
-      "id": "tag:clients",
+      "id": "tag:command",
       "type": "tag",
-      "label": "clients",
+      "label": "command",
       "source": "auto",
       "count": 4
     },
@@ -4955,6 +4979,13 @@
       "count": 3
     },
     {
+      "id": "tag:binary",
+      "type": "tag",
+      "label": "binary",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:book",
       "type": "tag",
       "label": "book",
@@ -5007,13 +5038,6 @@
       "id": "tag:combining",
       "type": "tag",
       "label": "combining",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:command",
-      "type": "tag",
-      "label": "command",
       "source": "auto",
       "count": 3
     },
@@ -5172,13 +5196,6 @@
       "count": 3
     },
     {
-      "id": "tag:grok",
-      "type": "tag",
-      "label": "grok",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:grounded",
       "type": "tag",
       "label": "grounded",
@@ -5319,6 +5336,13 @@
       "count": 3
     },
     {
+      "id": "tag:mistakes",
+      "type": "tag",
+      "label": "mistakes",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:mobile",
       "type": "tag",
       "label": "mobile",
@@ -5385,6 +5409,13 @@
       "id": "tag:past",
       "type": "tag",
       "label": "past",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:path",
+      "type": "tag",
+      "label": "path",
       "source": "auto",
       "count": 3
     },
@@ -5732,13 +5763,6 @@
       "count": 2
     },
     {
-      "id": "tag:binary",
-      "type": "tag",
-      "label": "binary",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:brew",
       "type": "tag",
       "label": "brew",
@@ -5949,6 +5973,13 @@
       "count": 2
     },
     {
+      "id": "tag:grok",
+      "type": "tag",
+      "label": "grok",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:grpc",
       "type": "tag",
       "label": "grpc",
@@ -6131,13 +6162,6 @@
       "count": 2
     },
     {
-      "id": "tag:path",
-      "type": "tag",
-      "label": "path",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:permission",
       "type": "tag",
       "label": "permission",
@@ -6246,6 +6270,13 @@
       "id": "tag:science",
       "type": "tag",
       "label": "science",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:scripts",
+      "type": "tag",
+      "label": "scripts",
       "source": "auto",
       "count": 2
     },
@@ -6439,6 +6470,13 @@
       "count": 1
     },
     {
+      "id": "tag:imports",
+      "type": "tag",
+      "label": "imports",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:incremental",
       "type": "tag",
       "label": "incremental",
@@ -6523,13 +6561,6 @@
       "count": 1
     },
     {
-      "id": "tag:scripts",
-      "type": "tag",
-      "label": "scripts",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:separate",
       "type": "tag",
       "label": "separate",
@@ -6610,7 +6641,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 154
+      "count": 155
     },
     {
       "id": "kind:article",
@@ -6619,22 +6650,22 @@
       "count": 38
     },
     {
+      "id": "kind:cli",
+      "type": "kind",
+      "label": "cli",
+      "count": 36
+    },
+    {
       "id": "kind:library",
       "type": "kind",
       "label": "library",
       "count": 36
     },
     {
-      "id": "kind:cli",
-      "type": "kind",
-      "label": "cli",
-      "count": 35
-    },
-    {
       "id": "kind:skill",
       "type": "kind",
       "label": "skill",
-      "count": 28
+      "count": 29
     },
     {
       "id": "kind:product",
@@ -6646,7 +6677,7 @@
       "id": "kind:mcp-server",
       "type": "kind",
       "label": "mcp-server",
-      "count": 14
+      "count": 15
     },
     {
       "id": "kind:course",
@@ -7170,6 +7201,11 @@
     {
       "source": "topic:coding-agents/skills",
       "target": "resource:213",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/harness-&-tools",
+      "target": "resource:215",
       "type": "HAS_RESOURCE"
     },
     {
@@ -8288,6 +8324,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:215",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:8",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
@@ -8948,6 +8989,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:215",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:16",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
@@ -9214,6 +9260,11 @@
     },
     {
       "source": "resource:213",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
     },
@@ -9694,6 +9745,11 @@
     },
     {
       "source": "resource:212",
+      "target": "tag:harness",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
       "target": "tag:harness",
       "type": "HAS_TAG"
     },
@@ -11858,6 +11914,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:215",
+      "target": "tag:binary",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:13",
       "target": "tag:blog",
       "type": "HAS_TAG"
@@ -12118,6 +12179,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:215",
+      "target": "tag:checks",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:52",
       "target": "tag:cited",
       "type": "HAS_TAG"
@@ -12304,6 +12370,11 @@
     },
     {
       "source": "resource:210",
+      "target": "tag:command",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
       "target": "tag:command",
       "type": "HAS_TAG"
     },
@@ -13823,11 +13894,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:137",
-      "target": "tag:grok",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:144",
       "target": "tag:grok",
       "type": "HAS_TAG"
@@ -14185,6 +14251,11 @@
     {
       "source": "resource:69",
       "target": "tag:implementing",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
+      "target": "tag:imports",
       "type": "HAS_TAG"
     },
     {
@@ -14738,6 +14809,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:215",
+      "target": "tag:lets",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:44",
       "target": "tag:lightweight",
       "type": "HAS_TAG"
@@ -15080,6 +15156,21 @@
     {
       "source": "resource:212",
       "target": "tag:microsoft",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:130",
+      "target": "tag:mistakes",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:137",
+      "target": "tag:mistakes",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
+      "target": "tag:mistakes",
       "type": "HAS_TAG"
     },
     {
@@ -15574,6 +15665,11 @@
     },
     {
       "source": "resource:205",
+      "target": "tag:path",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
       "target": "tag:path",
       "type": "HAS_TAG"
     },
@@ -16319,6 +16415,11 @@
     },
     {
       "source": "resource:205",
+      "target": "tag:scripts",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
       "target": "tag:scripts",
       "type": "HAS_TAG"
     },
@@ -18228,6 +18329,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:215",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:2",
       "target": "kind:course",
       "type": "HAS_KIND"
@@ -18544,6 +18650,11 @@
     },
     {
       "source": "resource:214",
+      "target": "kind:mcp-server",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:215",
       "target": "kind:mcp-server",
       "type": "HAS_KIND"
     },
@@ -19408,6 +19519,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:215",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:75",
       "target": "kind:skill",
       "type": "HAS_KIND"
@@ -19544,6 +19660,11 @@
     },
     {
       "source": "resource:213",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:215",
       "target": "kind:skill",
       "type": "HAS_KIND"
     }
