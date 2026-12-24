@@ -967,7 +967,9 @@ class TestQueryPhrases:
         import mcp_server as kb
         out = kb.query_kb(query="red team")
         rows = [ln for ln in out.splitlines() if ln.startswith("- **id=")]
-        assert rows[0].startswith("- **id=48") or rows[0].startswith("- **id=210")
+        resources = {r["id"]: r for r in kb._load_resources()}
+        top = int(rows[0].split("id=")[1].split("*")[0])
+        assert kb._resource_has_phrase(resources[top], "red team"), rows[0]
         for ln in rows:
             if "matched via: teams" in ln and "semantic" not in ln:
                 assert "confidence: low" in ln, ln

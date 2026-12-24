@@ -1401,11 +1401,20 @@ def _graph_retrieve(
             item_scores[rid] += (bm25_scores[rid] / bm25_max) * 10.0
 
     concept_max = max(item_scores.values()) if item_scores else 0
+    full_weights = _query_term_weights(question, resources) if len(query_terms) > 1 else None
     for rid, bm25_score in bm25_scores.items():
         norm_bm25 = bm25_score / bm25_max
-        if rid not in item_scores and norm_bm25 >= 0.3:
-            item_scores[rid] = max(norm_bm25 * concept_max * 0.8, norm_bm25 * 10.0)
-            item_concepts.setdefault(rid, [])
+        # A resource covering most of the query (by rarity-weighted terms, the
+        # "high" confidence line) stays in even when one keyword-dense
+        # resource pushes its relative BM25 score under the cut.
+        if rid in item_scores:
+            continue
+        if norm_bm25 < 0.3 and not (
+                full_weights is not None and rid in res_by_id
+                and _weighted_coverage(res_by_id[rid], full_weights) >= 0.6):
+            continue
+        item_scores[rid] = max(norm_bm25 * concept_max * 0.8, norm_bm25 * 10.0)
+        item_concepts.setdefault(rid, [])
 
     # Rarity-weighted coverage: a resource matching only generic terms
     # ("agent", "MCP", "tool") must not outrank one matching the intent term.
@@ -1417,7 +1426,9 @@ def _graph_retrieve(
             if r is None:
                 continue
             cov = _weighted_coverage(r, weights)
-            if partial is not None and cov < 0.5:
+            if (partial is not None and cov < 0.5) or cov == 0:
+                # cov 0: it matched a concept but none of the query's terms
+                # ("teams" for "red team").
                 del item_scores[rid]
                 continue
             item_scores[rid] *= cov ** 2 * 2.5

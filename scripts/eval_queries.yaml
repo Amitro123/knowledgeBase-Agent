@@ -8,14 +8,16 @@
 #   negative:  Add query and set expected_ids to [].
 #   any resource with a tag: expected_tag: <tag> instead of expected_ids
 #              (any_of over every resource carrying that tag in the data).
+#   every resource with a phrase: expected_phrase: "a b" (all of them in the
+#              top k; k grows to their number).
 #
 # Run:  python -m pytest scripts/test_eval_queries.py -v
 
 positive:
   - query: "ontology"
-    expected_ids: [83, 87, 88]
+    expected_ids: [24, 83, 85, 87, 88, 106, 136]
     k: 15
-    comment: "Ontology-related resources must surface via auto-tags. k 15: since the
+    comment: "Every resource with 'ontology' in its title. k 15: since the
       Graphs & Ontologies Category, 14 ontology resources compete for the top 10
       (87 ranks 12th, all above it are ontology resources)"
 
@@ -157,10 +159,11 @@ negative:
 
 entity_positive:
   - query: "red teaming tools for AI agents"
-    expected_ids: [48, 210]
-    k: 2
-    comment: "rogue and garak are the red-teaming resources; 'team' alone (sales
-      teams, agent teams) must not compete: 'red team' is one phrase"
+    expected_phrase: "red team"
+    k: 1
+    comment: "every resource that says 'red team(ing)' (rogue, garak, Claude-Red...)
+      ranks first, k = their number; 'team' alone (sales teams, agent teams)
+      must not compete: 'red team' is one phrase"
 
   - query: "is there a tool to scan MCP servers for vulnerabilities"
     expected_ids: [150]
@@ -222,10 +225,11 @@ kind_checks:
 
 cascade_positive:
   - query: "red teaming tools for AI agents"
-    expected_ids: [48, 210]
-    k: 2
-    comment: "rogue and garak are the red-teaming resources; 'team' alone (sales
-      teams, agent teams) must not compete: 'red team' is one phrase"
+    expected_phrase: "red team"
+    k: 1
+    comment: "every resource that says 'red team(ing)' (rogue, garak, Claude-Red...)
+      ranks first, k = their number; 'team' alone (sales teams, agent teams)
+      must not compete: 'red team' is one phrase"
 
   - query: "scan MCP servers for vulnerabilities"
     expected_ids: [150]
