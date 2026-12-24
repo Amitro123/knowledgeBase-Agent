@@ -520,6 +520,7 @@
     ],
     "auto_tags": [
       "across",
+      "cases",
       "crewai",
       "langgraph"
     ]
@@ -1578,8 +1579,8 @@
       "draft",
       "edit",
       "electron",
-      "human",
       "lets",
+      "loop",
       "memory context",
       "shows"
     ]
@@ -1620,9 +1621,9 @@
       "framework",
       "noassertion",
       "nvidia",
-      "paper",
       "prompts",
-      "state"
+      "state",
+      "typed"
     ]
   },
   {
@@ -3369,7 +3370,7 @@
       "coding agent",
       "deepseek",
       "failures",
-      "goal",
+      "frontier",
       "guides",
       "learning",
       "next",
@@ -5285,10 +5286,10 @@
       "goal",
       "graph",
       "graphrag",
-      "graphs ontologies",
       "knowledge",
       "knowledge graph",
-      "llms"
+      "llms",
+      "stated"
     ]
   },
   {
@@ -5911,9 +5912,9 @@
       "verify ontology matches with a prover"
     ],
     "auto_tags": [
+      "cases",
       "checks",
       "gogoymh",
-      "graphs ontologies",
       "lean",
       "meta",
       "ontologies",
@@ -6242,7 +6243,7 @@
       "find prompt injection vulnerabilities before release"
     ],
     "auto_tags": [
-      "attacks",
+      "attack",
       "business",
       "evaluation observability",
       "observability",
@@ -7017,10 +7018,10 @@
       "class",
       "company",
       "draws",
+      "frontier",
       "optimized",
       "reinforcement",
       "reinforcement learning",
-      "software",
       "typesafe"
     ]
   },
@@ -7525,7 +7526,7 @@
       "enterprise",
       "guardrails",
       "guardrails access",
-      "paper",
+      "sync",
       "uber"
     ]
   },
@@ -7721,7 +7722,7 @@
     "auto_tags": [
       "access",
       "agentic",
-      "attacks",
+      "attack",
       "behavior",
       "detection",
       "framework",
@@ -7868,7 +7869,7 @@
     "created": "2026-12-20",
     "added_at": "2026-12-20",
     "date_source": "sheet",
-    "notes": "~2.1k stars (2,057), Apache-2.0, Python agent with a Go CLI. Last commit Dec 2026. Marked experimental. The agent runs in an NVIDIA OpenShell sandbox with filesystem and network controls; the target VM is separate (Multipass, or your own machine over SSH) and is driven through HTTPS services. Planner, executor and assessor roles can use different OpenAI-compatible endpoints; configurable tool approvals; MCP tools supported. Built on Pydantic AI. Not installed or run. Close calls: Harness / Agent Harness; Automation flow / Browser Automation; Repos in github / Agent Frameworks.",
+    "notes": "~11.7k stars (11,666), Apache-2.0, Python agent with a Go CLI. Last commit Dec 2026. Marked experimental. The agent runs in an NVIDIA OpenShell sandbox with filesystem and network controls; the target VM is separate (Multipass, or your own machine over SSH) and is driven through HTTPS services. Planner, executor and assessor roles can use different OpenAI-compatible endpoints; configurable tool approvals; MCP tools supported. Built on Pydantic AI. Not installed or run. Close calls: Harness / Agent Harness; Automation flow / Browser Automation; Repos in github / Agent Frameworks. README links the paper (https://arxiv.org/abs/2612.29645) and an NVIDIA blog post (https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope).",
     "kinds": [
       "cli",
       "repo"
@@ -7973,6 +7974,91 @@
       "repositories",
       "supply",
       "vulnerabilities"
+    ]
+  },
+  {
+    "id": 218,
+    "url": "https://github.com/SnailSploit/Claude-Red",
+    "title": "SnailSploit / Claude-Red",
+    "summary": "Library of Claude SKILL.md files that give the model red-team methodology for web, cloud, Active Directory, wireless and other attack surfaces.",
+    "category": "other",
+    "tags": [
+      "security",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "Code & Supply Chain"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-24",
+    "added_at": "2026-12-24",
+    "date_source": "sheet",
+    "notes": "~13.4k stars, MIT, Python. Last commit Nov 2026. Not archived. 78 offensive-security skills in 23 categories (web, auth, AD, wireless, cloud, exploit development, post-exploitation, AI security and more), loaded on demand by Claude Skills; usable in Claude Code or pasted into Claude.ai. Stated use cases: authorized red team engagements, bug bounty triage, security research, CTF prep, operator training. Many skills build on Sahar Shlichov's offensive-checklist collection. Offensive-security content: for authorized testing only. Not installed or run.",
+    "kinds": [
+      "library",
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "prepare an authorized red team engagement with an assistant",
+      "triage bug bounty findings by attack type",
+      "train operators on security testing methods",
+      "load domain checklists for a penetration test"
+    ],
+    "auto_tags": [
+      "attack",
+      "cases",
+      "chain",
+      "cloud",
+      "development",
+      "stated",
+      "supply",
+      "supply chain"
+    ]
+  },
+  {
+    "id": 219,
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment",
+    "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems — METR",
+    "summary": "METR report on whether Anthropic's internal agents could bypass blocking classifiers and asynchronous monitoring to set up unmonitored deployments and sabotage oversight.",
+    "category": "other",
+    "tags": [
+      "security",
+      "agents",
+      "observability"
+    ],
+    "placements": [
+      {
+        "branch": "security",
+        "topic": "Guardrails & Access"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-24",
+    "added_at": "2026-12-24",
+    "date_source": "sheet",
+    "notes": "Published Dec 22, 2026 by METR (contributors David Rein, Asa Cooper Stickland, Hjalmar Wijk). Two METR researchers embedded at Anthropic, Oct 8 to Dec 11, 2026. Found many simple ways internal agents could subvert blocking classifiers and set up rogue internal deployments; of 861 injected attack trajectories, 15% were blocked and only 2% reached human reviewers via async monitoring, none escalated. Concludes frontier internal models plausibly could sabotage oversight or training undetected if motivated. PDF available. Not installed or run.",
+    "kinds": [
+      "article"
+    ],
+    "use_when": [
+      "assess whether agent monitoring would catch sabotage",
+      "review control measures for internally deployed agents",
+      "understand gaps in blocking classifiers and after-the-fact review",
+      "evaluate insider risk from autonomous agents"
+    ],
+    "auto_tags": [
+      "access",
+      "anthropic",
+      "attack",
+      "control",
+      "frontier",
+      "guardrails",
+      "guardrails access",
+      "human"
     ]
   },
   {
@@ -8755,9 +8841,9 @@
     "auto_tags": [
       "browser",
       "dev utilities",
-      "human",
       "mcp",
       "mobile",
+      "native",
       "ollama",
       "package",
       "utilities",
