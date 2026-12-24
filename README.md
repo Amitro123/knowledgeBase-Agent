@@ -11,7 +11,17 @@ It does not include guaranteed support or a commercial-use license.
 
 ## Use it from an agent
 
-One command, nothing to clone (needs [uv](https://docs.astral.sh/uv/)):
+**One prompt.** Paste this into Claude Code (or any agent that can run commands):
+
+```text
+Set up the AI knowledge base MCP server for me. Follow the "Quick Start"
+in https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/docs/agent-setup.md:
+check that uv is installed, run the kb-mcp init command with embeddings for this client,
+then run kb-mcp self-test and show me its result. Finally, add the "AI Knowledge Base"
+snippet from that guide to this project's CLAUDE.md (or AGENTS.md).
+```
+
+**Or one command**, nothing to clone (needs [uv](https://docs.astral.sh/uv/)):
 
 ```sh
 uvx --from "kb-mcp[embeddings] @ git+https://github.com/Amitro123/knowledgeBase-Agent" \
@@ -430,6 +440,7 @@ with the id of the resource that replaced them.
 3. **`query_by_tags(tags, kind?, mode?)`** — exact graph intersection by those tags.
 4. **`get_entity(resource_id)`** — drill into any result for full detail and related items.
 5. **`query_kb(query)`** — free-text fallback when you can't map to tags.
+6. **Building, not just choosing:** shallow-clone the recommended GitHub repo into a scratch directory and read how it solved the problem before writing code (*reference coding*). The repo is read, never run, and its license decides what may be reused. Steps: [`skills/knowledge-base/SKILL.md`](skills/knowledge-base/SKILL.md) ("Reference coding").
 
 ### Tools
 
