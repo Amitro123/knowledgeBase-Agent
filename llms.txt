@@ -11,10 +11,10 @@
 
 ## Branches and Topics
 
-### Coding Agents (56 resources)
+### Coding Agents (57 resources)
 - harness & tools (26)
 - skills (21)
-- code understanding (9)
+- code understanding (10)
 
 ### Agents (43 resources)
 - frameworks (17)

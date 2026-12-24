@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T19:27:24+00:00",
+  "generated_at": "2026-12-24T19:33:10+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -25,7 +25,7 @@
       "label": "Coding Agents",
       "slug": "coding-agents",
       "about": "Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding.",
-      "count": 56,
+      "count": 57,
       "topic_count": 3
     },
     {
@@ -147,6 +147,14 @@
       "count": 11
     },
     {
+      "id": "topic:coding-agents/code-understanding",
+      "type": "topic",
+      "label": "code understanding",
+      "branch": "branch:coding-agents",
+      "about": "Code graphs, codebase maps and code search that help an agent understand a repo.",
+      "count": 10
+    },
+    {
       "id": "topic:models-&-infra/evaluation-&-observability",
       "type": "topic",
       "label": "evaluation & observability",
@@ -184,14 +192,6 @@
       "label": "ai products",
       "branch": "branch:apps-&-tools",
       "about": "AI products and builders an end user works with directly.",
-      "count": 9
-    },
-    {
-      "id": "topic:coding-agents/code-understanding",
-      "type": "topic",
-      "label": "code understanding",
-      "branch": "branch:coding-agents",
-      "about": "Code graphs, codebase maps and code search that help an agent understand a repo.",
       "count": 9
     },
     {
@@ -2535,13 +2535,15 @@
       "url": "https://github.com/xerj-org/xerj",
       "github_repo": "xerj-org/xerj",
       "summary": "Local Rust search engine and MCP server that indexes code, docs, logs and PDFs for full-text, vector and hybrid search, RAG and agent memory.",
-      "notes": "~28k stars, Apache-2.0 (engine source; the XERJ-Query model crates in release binaries since rc.101 are proprietary and not in this repo), Rust. Last commit Dec 2026 (default branch). v1.0.0-rc.107. One binary, no JVM; Elasticsearch-compatible REST API. BM25, kNN and hybrid search; tree-sitter code indexing with go-to-definition; /_memory for agent memory. xerj autoindex indexes a folder; xerj mcp serves MCP over stdio; xerj init wires it into Claude Code/Cursor. Release binaries add the Query-1.5 facts model behind /_facts. --insecure disables TLS and auth, meant for one user on a dev machine. Not installed or run.",
+      "notes": "~28k stars, Apache-2.0 covers the engine source only; the XERJ-Query model is proprietary and ships only in the release binaries (since rc.101), not in the repo, Rust. Last commit Dec 2026 (default branch). v1.0.0-rc.107. One binary, no JVM; Elasticsearch-compatible REST API. BM25, kNN and hybrid search; tree-sitter code indexing with go-to-definition; /_memory for agent memory. xerj autoindex indexes a folder; xerj mcp serves MCP over stdio; xerj init wires it into Claude Code/Cursor. Release binaries add the Query-1.5 facts model behind /_facts. --insecure disables TLS and auth, meant for one user on a dev machine. README performance figures are measured by the authors only (self-reported, not independently verified): \"2.7x fewer output tokens than grep\" at the same 16/16 solve rate, and \"1 of 160\" wrong answers for Query-1 on their own 160-question test. Not installed or run.",
       "added_at": "2026-12-24",
       "date_source": "sheet",
       "branches": [
+        "coding-agents",
         "rag-&-knowledge"
       ],
       "topics": [
+        "code understanding",
         "retrieval & vector dbs"
       ]
     },
@@ -3993,7 +3995,7 @@
       "type": "tag",
       "label": "coding-agents",
       "source": "curated",
-      "count": 56
+      "count": 57
     },
     {
       "id": "tag:rag",
@@ -4234,6 +4236,13 @@
       "count": 11
     },
     {
+      "id": "tag:code-understanding",
+      "type": "tag",
+      "label": "code understanding",
+      "source": "curated",
+      "count": 10
+    },
+    {
       "id": "tag:cost",
       "type": "tag",
       "label": "cost",
@@ -4294,13 +4303,6 @@
       "type": "tag",
       "label": "automation workflows",
       "source": "auto",
-      "count": 9
-    },
-    {
-      "id": "tag:code-understanding",
-      "type": "tag",
-      "label": "code understanding",
-      "source": "curated",
       "count": 9
     },
     {
@@ -4542,6 +4544,13 @@
       "count": 5
     },
     {
+      "id": "tag:benchmarks",
+      "type": "tag",
+      "label": "benchmarks",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:chain",
       "type": "tag",
       "label": "chain",
@@ -4713,13 +4722,6 @@
       "id": "tag:augmented",
       "type": "tag",
       "label": "augmented",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:benchmarks",
-      "type": "tag",
-      "label": "benchmarks",
       "source": "auto",
       "count": 4
     },
@@ -5172,6 +5174,13 @@
       "count": 3
     },
     {
+      "id": "tag:catalog",
+      "type": "tag",
+      "label": "catalog",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:cited",
       "type": "tag",
       "label": "cited",
@@ -5252,6 +5261,13 @@
       "id": "tag:designing",
       "type": "tag",
       "label": "designing",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:detected",
+      "type": "tag",
+      "label": "detected",
       "source": "auto",
       "count": 3
     },
@@ -5795,13 +5811,6 @@
       "count": 3
     },
     {
-      "id": "tag:verified",
-      "type": "tag",
-      "label": "verified",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:verify",
       "type": "tag",
       "label": "verify",
@@ -5956,13 +5965,6 @@
       "count": 2
     },
     {
-      "id": "tag:catalog",
-      "type": "tag",
-      "label": "catalog",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:class",
       "type": "tag",
       "label": "class",
@@ -6057,13 +6059,6 @@
       "id": "tag:design",
       "type": "tag",
       "label": "design",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:detected",
-      "type": "tag",
-      "label": "detected",
       "source": "auto",
       "count": 2
     },
@@ -6621,13 +6616,6 @@
       "count": 1
     },
     {
-      "id": "tag:covers",
-      "type": "tag",
-      "label": "covers",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:custom",
       "type": "tag",
       "label": "custom",
@@ -6855,6 +6843,13 @@
       "id": "tag:vercel",
       "type": "tag",
       "label": "vercel",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:verified",
+      "type": "tag",
+      "label": "verified",
       "source": "auto",
       "count": 1
     },
@@ -7461,6 +7456,21 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:coding-agents/code-understanding",
+      "target": "resource:221",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "branch:rag-&-knowledge",
+      "target": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
+      "type": "HAS_TOPIC"
+    },
+    {
+      "source": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
+      "target": "resource:221",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:mcp",
       "target": "topic:mcp/clients-&-setup",
       "type": "HAS_TOPIC"
@@ -7509,11 +7519,6 @@
       "source": "topic:mcp/servers",
       "target": "resource:106",
       "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "branch:rag-&-knowledge",
-      "target": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
-      "type": "HAS_TOPIC"
     },
     {
       "source": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
@@ -7713,11 +7718,6 @@
     {
       "source": "topic:rag-&-knowledge/graphs-&-ontologies",
       "target": "resource:24",
-      "type": "HAS_RESOURCE"
-    },
-    {
-      "source": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
-      "target": "resource:221",
       "type": "HAS_RESOURCE"
     },
     {
@@ -8946,6 +8946,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:221",
+      "target": "tag:code-understanding",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:15",
       "target": "tag:coding-agent",
       "type": "HAS_TAG"
@@ -9582,6 +9587,11 @@
     },
     {
       "source": "resource:217",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:221",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
     },
@@ -12326,6 +12336,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:215",
+      "target": "tag:benchmarks",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:96",
       "target": "tag:binaries",
       "type": "HAS_TAG"
@@ -12562,6 +12577,11 @@
     },
     {
       "source": "resource:136",
+      "target": "tag:catalog",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:202",
       "target": "tag:catalog",
       "type": "HAS_TAG"
     },
@@ -13101,11 +13121,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:165",
-      "target": "tag:covers",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:67",
       "target": "tag:crewai",
       "type": "HAS_TAG"
@@ -13357,6 +13372,11 @@
     },
     {
       "source": "resource:158",
+      "target": "tag:detected",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:165",
       "target": "tag:detected",
       "type": "HAS_TAG"
     },
@@ -18277,16 +18297,6 @@
     },
     {
       "source": "resource:201",
-      "target": "tag:verified",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:202",
-      "target": "tag:verified",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:215",
       "target": "tag:verified",
       "type": "HAS_TAG"
     },
