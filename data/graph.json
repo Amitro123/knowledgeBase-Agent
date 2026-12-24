@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T17:38:44+00:00",
+  "generated_at": "2026-12-24T19:27:24+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -43,7 +43,7 @@
       "label": "RAG & Knowledge",
       "slug": "rag-&-knowledge",
       "about": "Retrieval, vector databases, document ingestion, knowledge graphs and ontologies.",
-      "count": 38,
+      "count": 39,
       "topic_count": 3
     },
     {
@@ -120,7 +120,7 @@
       "label": "retrieval & vector dbs",
       "branch": "branch:rag-&-knowledge",
       "about": "RAG frameworks and guides, embeddings, vector databases, enterprise search.",
-      "count": 16
+      "count": 17
     },
     {
       "id": "topic:models-&-infra/serving-&-cost",
@@ -2529,6 +2529,23 @@
       ]
     },
     {
+      "id": "resource:221",
+      "type": "resource",
+      "label": "xerj-org / xerj",
+      "url": "https://github.com/xerj-org/xerj",
+      "github_repo": "xerj-org/xerj",
+      "summary": "Local Rust search engine and MCP server that indexes code, docs, logs and PDFs for full-text, vector and hybrid search, RAG and agent memory.",
+      "notes": "~28k stars, Apache-2.0 (engine source; the XERJ-Query model crates in release binaries since rc.101 are proprietary and not in this repo), Rust. Last commit Dec 2026 (default branch). v1.0.0-rc.107. One binary, no JVM; Elasticsearch-compatible REST API. BM25, kNN and hybrid search; tree-sitter code indexing with go-to-definition; /_memory for agent memory. xerj autoindex indexes a folder; xerj mcp serves MCP over stdio; xerj init wires it into Claude Code/Cursor. Release binaries add the Query-1.5 facts model behind /_facts. --insecure disables TLS and auth, meant for one user on a dev machine. Not installed or run.",
+      "added_at": "2026-12-24",
+      "date_source": "sheet",
+      "branches": [
+        "rag-&-knowledge"
+      ],
+      "topics": [
+        "retrieval & vector dbs"
+      ]
+    },
+    {
       "id": "resource:23",
       "type": "resource",
       "label": "Build a Knowledge Graph from Meeting Notes with Neo4j — Linghua Jin (CocoIndex)",
@@ -3969,7 +3986,7 @@
       "type": "tag",
       "label": "coding-agent",
       "source": "curated",
-      "count": 72
+      "count": 73
     },
     {
       "id": "tag:coding-agents",
@@ -3983,14 +4000,14 @@
       "type": "tag",
       "label": "rag",
       "source": "curated",
-      "count": 49
+      "count": 50
     },
     {
       "id": "tag:rag-&-knowledge",
       "type": "tag",
       "label": "rag-&-knowledge",
       "source": "curated",
-      "count": 38
+      "count": 39
     },
     {
       "id": "tag:models-&-infra",
@@ -4025,7 +4042,7 @@
       "type": "tag",
       "label": "memory",
       "source": "curated",
-      "count": 22
+      "count": 23
     },
     {
       "id": "tag:security",
@@ -4042,17 +4059,17 @@
       "count": 20
     },
     {
-      "id": "tag:framework",
-      "type": "tag",
-      "label": "framework",
-      "source": "auto",
-      "count": 19
-    },
-    {
       "id": "tag:mcp",
       "type": "tag",
       "label": "mcp",
       "source": "curated",
+      "count": 20
+    },
+    {
+      "id": "tag:framework",
+      "type": "tag",
+      "label": "framework",
+      "source": "auto",
       "count": 19
     },
     {
@@ -4126,6 +4143,13 @@
       "count": 14
     },
     {
+      "id": "tag:vector",
+      "type": "tag",
+      "label": "vector",
+      "source": "auto",
+      "count": 14
+    },
+    {
       "id": "tag:llms",
       "type": "tag",
       "label": "llms",
@@ -4147,13 +4171,6 @@
       "count": 13
     },
     {
-      "id": "tag:vector",
-      "type": "tag",
-      "label": "vector",
-      "source": "auto",
-      "count": 13
-    },
-    {
       "id": "tag:knowledge",
       "type": "tag",
       "label": "knowledge",
@@ -4165,6 +4182,13 @@
       "type": "tag",
       "label": "observability",
       "source": "curated",
+      "count": 12
+    },
+    {
+      "id": "tag:search",
+      "type": "tag",
+      "label": "search",
+      "source": "auto",
       "count": 12
     },
     {
@@ -4192,13 +4216,6 @@
       "id": "tag:product",
       "type": "tag",
       "label": "product",
-      "source": "auto",
-      "count": 11
-    },
-    {
-      "id": "tag:search",
-      "type": "tag",
-      "label": "search",
       "source": "auto",
       "count": 11
     },
@@ -4567,6 +4584,13 @@
       "count": 5
     },
     {
+      "id": "tag:index",
+      "type": "tag",
+      "label": "index",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:injection",
       "type": "tag",
       "label": "injection",
@@ -4656,6 +4680,13 @@
       "label": "vector-db",
       "source": "curated",
       "count": 5
+    },
+    {
+      "id": "tag:agent-memory",
+      "type": "tag",
+      "label": "agent memory",
+      "source": "auto",
+      "count": 4
     },
     {
       "id": "tag:article",
@@ -4889,13 +4920,6 @@
       "count": 4
     },
     {
-      "id": "tag:index",
-      "type": "tag",
-      "label": "index",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:inference",
       "type": "tag",
       "label": "inference",
@@ -4920,13 +4944,6 @@
       "id": "tag:loop",
       "type": "tag",
       "label": "loop",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:macos",
-      "type": "tag",
-      "label": "macos",
       "source": "auto",
       "count": 4
     },
@@ -5057,13 +5074,6 @@
       "count": 3
     },
     {
-      "id": "tag:agent-memory",
-      "type": "tag",
-      "label": "agent memory",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:anthropic",
       "type": "tag",
       "label": "anthropic",
@@ -5109,6 +5119,13 @@
       "id": "tag:behind",
       "type": "tag",
       "label": "behind",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:binaries",
+      "type": "tag",
+      "label": "binaries",
       "source": "auto",
       "count": 3
     },
@@ -5456,6 +5473,13 @@
       "count": 3
     },
     {
+      "id": "tag:macos",
+      "type": "tag",
+      "label": "macos",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:metrics",
       "type": "tag",
       "label": "metrics",
@@ -5585,6 +5609,13 @@
       "id": "tag:quality",
       "type": "tag",
       "label": "quality",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:query",
+      "type": "tag",
+      "label": "query",
       "source": "auto",
       "count": 3
     },
@@ -5764,6 +5795,13 @@
       "count": 3
     },
     {
+      "id": "tag:verified",
+      "type": "tag",
+      "label": "verified",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:verify",
       "type": "tag",
       "label": "verify",
@@ -5900,13 +5938,6 @@
       "id": "tag:bench",
       "type": "tag",
       "label": "bench",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:binary",
-      "type": "tag",
-      "label": "binary",
       "source": "auto",
       "count": 2
     },
@@ -6170,13 +6201,6 @@
       "count": 2
     },
     {
-      "id": "tag:indexing",
-      "type": "tag",
-      "label": "indexing",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:isolated",
       "type": "tag",
       "label": "isolated",
@@ -6366,13 +6390,6 @@
       "count": 2
     },
     {
-      "id": "tag:query",
-      "type": "tag",
-      "label": "query",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:rank",
       "type": "tag",
       "label": "rank",
@@ -6453,6 +6470,13 @@
       "id": "tag:scripts",
       "type": "tag",
       "label": "scripts",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:search-rag",
+      "type": "tag",
+      "label": "search rag",
       "source": "auto",
       "count": 2
     },
@@ -6569,13 +6593,6 @@
       "count": 2
     },
     {
-      "id": "tag:verified",
-      "type": "tag",
-      "label": "verified",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:רלוונטי",
       "type": "tag",
       "label": "רלוונטי",
@@ -6586,6 +6603,13 @@
       "id": "tag:because",
       "type": "tag",
       "label": "because",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:binary",
+      "type": "tag",
+      "label": "binary",
       "source": "auto",
       "count": 1
     },
@@ -6646,6 +6670,13 @@
       "count": 1
     },
     {
+      "id": "tag:folder",
+      "type": "tag",
+      "label": "folder",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:harness-agent",
       "type": "tag",
       "label": "harness agent",
@@ -6674,9 +6705,9 @@
       "count": 1
     },
     {
-      "id": "tag:installed",
+      "id": "tag:indexing",
       "type": "tag",
-      "label": "installed",
+      "label": "indexing",
       "source": "auto",
       "count": 1
     },
@@ -6765,6 +6796,13 @@
       "count": 1
     },
     {
+      "id": "tag:stdio",
+      "type": "tag",
+      "label": "stdio",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:style",
       "type": "tag",
       "label": "style",
@@ -6845,7 +6883,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 158
+      "count": 159
     },
     {
       "id": "kind:article",
@@ -6857,7 +6895,7 @@
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 37
+      "count": 38
     },
     {
       "id": "kind:library",
@@ -6881,7 +6919,7 @@
       "id": "kind:mcp-server",
       "type": "kind",
       "label": "mcp-server",
-      "count": 16
+      "count": 17
     },
     {
       "id": "kind:course",
@@ -7675,6 +7713,11 @@
     {
       "source": "topic:rag-&-knowledge/graphs-&-ontologies",
       "target": "resource:24",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
+      "target": "resource:221",
       "type": "HAS_RESOURCE"
     },
     {
@@ -9258,6 +9301,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:221",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:16",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
@@ -10363,6 +10411,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:221",
+      "target": "tag:mcp",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:4",
       "target": "tag:memory",
       "type": "HAS_TAG"
@@ -10469,6 +10522,11 @@
     },
     {
       "source": "resource:191",
+      "target": "tag:memory",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:221",
       "target": "tag:memory",
       "type": "HAS_TAG"
     },
@@ -10953,6 +11011,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:221",
+      "target": "tag:rag",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:1",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
@@ -11139,6 +11202,11 @@
     },
     {
       "source": "resource:204",
+      "target": "tag:rag-&-knowledge",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:221",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
     },
@@ -11629,6 +11697,11 @@
     },
     {
       "source": "resource:189",
+      "target": "tag:agent-memory",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:221",
       "target": "tag:agent-memory",
       "type": "HAS_TAG"
     },
@@ -12253,12 +12326,22 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:196",
-      "target": "tag:binary",
+      "source": "resource:96",
+      "target": "tag:binaries",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:215",
+      "source": "resource:103",
+      "target": "tag:binaries",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:221",
+      "target": "tag:binaries",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:196",
       "target": "tag:binary",
       "type": "HAS_TAG"
     },
@@ -13888,6 +13971,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:164",
+      "target": "tag:folder",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:34",
       "target": "tag:framework",
       "type": "HAS_TAG"
@@ -14743,12 +14831,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:28",
-      "target": "tag:indexing",
+      "source": "resource:221",
+      "target": "tag:index",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:31",
+      "source": "resource:28",
       "target": "tag:indexing",
       "type": "HAS_TAG"
     },
@@ -14870,11 +14958,6 @@
     {
       "source": "resource:210",
       "target": "tag:injection",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:174",
-      "target": "tag:installed",
       "type": "HAS_TAG"
     },
     {
@@ -15448,12 +15531,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:164",
+      "source": "resource:195",
       "target": "tag:logs",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:195",
+      "source": "resource:221",
       "target": "tag:logs",
       "type": "HAS_TAG"
     },
@@ -15485,11 +15568,6 @@
     {
       "source": "resource:152",
       "target": "tag:machine",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:96",
-      "target": "tag:macos",
       "type": "HAS_TAG"
     },
     {
@@ -16503,6 +16581,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:221",
+      "target": "tag:query",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:85",
       "target": "tag:radius",
       "type": "HAS_TAG"
@@ -17023,6 +17106,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:221",
+      "target": "tag:search",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:33",
+      "target": "tag:search-rag",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:221",
+      "target": "tag:search-rag",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:30",
       "target": "tag:semantic",
       "type": "HAS_TAG"
@@ -17455,6 +17553,11 @@
     {
       "source": "resource:209",
       "target": "tag:stateful",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:100",
+      "target": "tag:stdio",
       "type": "HAS_TAG"
     },
     {
@@ -18063,7 +18166,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:33",
+      "source": "resource:31",
       "target": "tag:vector",
       "type": "HAS_TAG"
     },
@@ -18094,6 +18197,11 @@
     },
     {
       "source": "resource:204",
+      "target": "tag:vector",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:221",
       "target": "tag:vector",
       "type": "HAS_TAG"
     },
@@ -18174,6 +18282,11 @@
     },
     {
       "source": "resource:202",
+      "target": "tag:verified",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
       "target": "tag:verified",
       "type": "HAS_TAG"
     },
@@ -18898,6 +19011,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:221",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:2",
       "target": "kind:course",
       "type": "HAS_KIND"
@@ -19229,6 +19347,11 @@
     },
     {
       "source": "resource:217",
+      "target": "kind:mcp-server",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:221",
       "target": "kind:mcp-server",
       "type": "HAS_KIND"
     },
@@ -20109,6 +20232,11 @@
     },
     {
       "source": "resource:218",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:221",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },

@@ -1405,11 +1405,11 @@
     ],
     "auto_tags": [
       "automation workflows",
+      "binaries",
       "browser",
       "extract",
       "lightweight",
       "linux",
-      "macos",
       "search",
       "workflow"
     ]
@@ -4025,14 +4025,14 @@
       "check whether a mesh is a closed solid"
     ],
     "auto_tags": [
-      "binary",
       "checks",
       "command",
       "imports",
       "lets",
       "mistakes",
       "path",
-      "scripts"
+      "scripts",
+      "verified"
     ]
   },
   {
@@ -4155,7 +4155,8 @@
       "mode",
       "persistent",
       "proxy",
-      "sessions"
+      "sessions",
+      "stdio"
     ]
   },
   {
@@ -4273,6 +4274,7 @@
       "understand how a closed-source app works"
     ],
     "auto_tags": [
+      "binaries",
       "coding agent",
       "electron",
       "gemini",
@@ -4563,11 +4565,11 @@
     "auto_tags": [
       "deep",
       "documentation",
-      "indexing",
       "langchain",
       "retrieval",
       "subagents",
       "tutorial",
+      "vector",
       "vector store"
     ]
   },
@@ -5495,7 +5497,7 @@
       "retrieval",
       "retrieval vector",
       "search",
-      "vector",
+      "search rag",
       "vector dbs",
       "wiki"
     ]
@@ -5965,6 +5967,52 @@
       "introducing",
       "layer",
       "ontology"
+    ]
+  },
+  {
+    "id": 221,
+    "url": "https://github.com/xerj-org/xerj",
+    "title": "xerj-org / xerj",
+    "summary": "Local Rust search engine and MCP server that indexes code, docs, logs and PDFs for full-text, vector and hybrid search, RAG and agent memory.",
+    "category": "other",
+    "tags": [
+      "rag-&-knowledge",
+      "rag",
+      "memory",
+      "coding-agent"
+    ],
+    "placements": [
+      {
+        "branch": "rag-&-knowledge",
+        "topic": "Retrieval & Vector DBs"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-24",
+    "added_at": "2026-12-24",
+    "date_source": "sheet",
+    "notes": "~28k stars, Apache-2.0 (engine source; the XERJ-Query model crates in release binaries since rc.101 are proprietary and not in this repo), Rust. Last commit Dec 2026 (default branch). v1.0.0-rc.107. One binary, no JVM; Elasticsearch-compatible REST API. BM25, kNN and hybrid search; tree-sitter code indexing with go-to-definition; /_memory for agent memory. xerj autoindex indexes a folder; xerj mcp serves MCP over stdio; xerj init wires it into Claude Code/Cursor. Release binaries add the Query-1.5 facts model behind /_facts. --insecure disables TLS and auth, meant for one user on a dev machine. Not installed or run.",
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "let a coding agent search a codebase instead of grepping",
+      "index a folder for hybrid search",
+      "store and recall agent memory",
+      "replace an Elasticsearch API with one binary"
+    ],
+    "auto_tags": [
+      "agent memory",
+      "binaries",
+      "index",
+      "logs",
+      "mcp",
+      "query",
+      "search",
+      "search rag",
+      "vector"
     ]
   },
   {
@@ -7277,8 +7325,8 @@
       "agent skill",
       "architecture",
       "cost",
+      "folder",
       "hidden",
-      "logs",
       "serving",
       "serving cost"
     ]
@@ -7768,7 +7816,6 @@
       "guardrails access",
       "include",
       "injection",
-      "installed",
       "prompts"
     ]
   },
