@@ -388,6 +388,7 @@ class TestNormalization:
 
 
 
+@pytest.mark.benchmark
 def test_benchmark_runs_and_graph_is_not_worse_than_bm25():
     """Smoke test for scripts/benchmark_retrieval.py, and the reason the graph
     machinery exists: on the golden queries it must not rank worse than

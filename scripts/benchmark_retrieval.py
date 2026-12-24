@@ -63,9 +63,10 @@ def expand_tag_cases(config: dict, resources: list[dict]) -> dict:
 
     - `expected_tag: X`: any resource tagged X (expected_ids = all of them,
       any_of).
-    - `expected_phrase: "a b"`: every resource whose text has the phrase (by
-      stems, as search matches it) must be in the top k; k is raised to
-      their number if it is smaller.
+    - `expected_phrase: "a b"`: every resource whose text has the phrase (one
+      or more words, by stems, as search matches it) must be in the top k;
+      k is raised to their number if it is smaller.  With `any_of: true`,
+      one of them in the top k is enough (k stays).
     """
     from mcp_server import _resource_has_phrase
     for cases in config.values():
@@ -82,7 +83,8 @@ def expand_tag_cases(config: dict, resources: list[dict]) -> dict:
             elif case.get("expected_phrase"):
                 case["expected_ids"] = sorted(
                     r["id"] for r in resources if _resource_has_phrase(r, case["expected_phrase"]))
-                case["k"] = max(case.get("k", 10), len(case["expected_ids"]))
+                if not case.get("any_of"):
+                    case["k"] = max(case.get("k", 10), len(case["expected_ids"]))
     return config
 
 

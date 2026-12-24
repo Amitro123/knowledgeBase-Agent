@@ -379,9 +379,11 @@ def test_every_file_the_sync_writes_is_published():
               "llms.txt", "llms-full.txt"):
         assert f in published, f"{f} is written by the sync but not in SYNC_FILES"
     # The jobs hand files over as artifacts with their own path lists.
-    uploads = re.findall(r"upload-artifact@.*\n(?:.*\n)*?          path: \|\n((?:            .+\n)+)", workflow)
-    assert len(uploads) == 2
-    for paths in uploads:
+    uploads = dict(re.findall(
+        r"upload-artifact@.*\n(?:.*\n)*?          name: (\S+)\n(?:.*\n)*?          path: \|\n((?:            .+\n)+)",
+        workflow))
+    assert {"synced", "to-publish"} <= set(uploads), set(uploads)
+    for paths in (uploads["synced"], uploads["to-publish"]):
         missing = published - set(paths.split())
         assert not missing, f"{missing} in SYNC_FILES but not handed to the next job"
     src = (root / "scripts" / "sync_sheets.py").read_text(encoding="utf-8")

@@ -65,7 +65,11 @@ index.html (Pages)        MCP server (uvx kb-mcp, a repo clone, or Cloud Run)
 
 1. **Add rows to the Google Sheet**, usually through the capture skill: each tab becomes a branch, the Category column its topic, and the optional Tags / Relations / Status columns come from a closed vocabulary.
 2. **The GitHub Action** runs on a schedule, on manual trigger and right after the sync code changes on `main`. The schedule asks for every 30 minutes, but GitHub throttles scheduled runs: in practice they come a few hours apart (median ~7h, gaps up to ~20h). For an immediate sync after a Sheet edit, run the workflow manually. It writes the data files, including `data/quality_report.json` (validation problems, missing or short summaries, for the curator), and commits them. Runs are serialised (`concurrency`), and a push rejected by a concurrent commit is retried on the new `main`.
-3. **The eval job** then runs the search-quality evals (`scripts/eval_queries.yaml`) and the MCP tests against the new data, so a data change that breaks search shows up red in Actions.
+3. **The eval job** then runs the search-quality evals (`scripts/eval_queries.yaml`) and the MCP tests against the new data, in two tiers:
+   - **Eval cases gate publishing.** An expected resource that drops out of the results is a search problem users would see, so the data waits.
+   - **The comparative benchmark warns.** It checks that graph search ranks at least as well as BM25 on the golden queries (MRR). It is a code metric, and it gates every pull request in the `tests` workflow. On a data sync it only warns and the data is published.
+
+   Either outcome opens or updates a **`Sync eval:` issue** the same day, with the failing cases and the rows added or changed in that sync. The first sync where both tiers pass closes it. See [Eval labels that follow the data](#eval-labels-that-follow-the-data).
    Next to it, **the validate job** checks every row deterministically. It turns the run red but does not hold the data back; see [Quality loop](#quality-loop).
 4. **GitHub Pages** renders the data with no build step, and MCP servers pick it up on their next refresh.
 
@@ -106,6 +110,18 @@ Data quality is checked in two places. **On the way in**, deterministic checks r
 - **Where the problems show:** the run's summary lists each problem with its id and link, and `data/quality_report.json` keeps them under `validation`.
 - **What a failure does:** the run turns red, so GitHub notifies you, but the data is still published. One bad row never holds back the rest; fix it in the Sheet and the next sync re-checks.
 - **Run it locally:** `python scripts/validate_kb.py`.
+
+### Eval labels that follow the data
+
+A label is the set of ids an eval case expects. A fixed list goes stale as rows are added: a new security resource that ranks first for "secure" is a correct result, yet a list written before it reads it as a miss. Where a case's intent is a class rather than a specific resource, `scripts/eval_queries.yaml` states the class, and the ids come from the data on each run:
+
+| form | means |
+|---|---|
+| `expected_tag: security` | any resource with the tag, in the top k |
+| `expected_phrase: "red team"` | every resource whose text has the phrase (by stems: "red teaming" counts) in the top k, with k raised to their number |
+| `expected_phrase: "jailbreak"` + `any_of: true` | one of those resources in the top k |
+
+Fixed ids stay where a case names a specific resource ("sandbox for running untrusted agent code" → substrate). A broad phrase that many resources mention in passing makes a poor "every resource" label: use `any_of` there, or fixed ids.
 
 ### 2. Query log (local, opt-in)
 

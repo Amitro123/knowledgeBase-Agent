@@ -780,11 +780,10 @@ _phrase_re_cache: dict[str, "re.Pattern"] = {}
 
 
 def _phrase_re(phrase: str) -> "re.Pattern":
-    """Both words by their stems, in order: "red teaming" matches "red team"."""
+    """The words by their stems, in order: "red teaming" matches "red team"."""
     if phrase not in _phrase_re_cache:
-        first, second = (_stem_en(w) for w in phrase.split(" ", 1))
-        _phrase_re_cache[phrase] = re.compile(
-            rf"\b{re.escape(first)}\w*\s+{re.escape(second)}\w*", re.I)
+        stems = [re.escape(_stem_en(w)) + r"\w*" for w in phrase.lower().split()]
+        _phrase_re_cache[phrase] = re.compile(r"\b" + r"\s+".join(stems), re.I)
     return _phrase_re_cache[phrase]
 
 
