@@ -163,6 +163,12 @@ negative:
 # sandbox, injection) must beat generic words (MCP, tool, agent, code).
 
 entity_positive:
+  - query: "OpenRouter"
+    expected_phrase: "openrouter"
+    k: 1
+    comment: "Every resource that mentions OpenRouter ranks on top; 'open' alone
+      (open-source, open-ontologies) is not a prefix match for it"
+
   - query: "red teaming tools for AI agents"
     expected_phrase: "red team"
     k: 1
@@ -229,6 +235,12 @@ kind_checks:
 #       (requires: bash scripts/setup_mcp.sh --with-embeddings)
 
 cascade_positive:
+  - query: "OpenRouter"
+    expected_phrase: "openrouter"
+    k: 1
+    comment: "Every resource that mentions OpenRouter ranks on top; 'open' alone
+      (open-source, open-ontologies) is not a prefix match for it"
+
   - query: "red teaming tools for AI agents"
     expected_phrase: "red team"
     k: 1
