@@ -59,18 +59,30 @@ TUNING_SUITES = ("golden", "paraphrase")
 
 
 def expand_tag_cases(config: dict, resources: list[dict]) -> dict:
-    """A case with `expected_tag: X` means "any resource tagged X": it gets
-    expected_ids = every such resource in the data, and any_of.  The label
-    then follows the data instead of going stale with each new resource."""
+    """Labels that follow the data instead of going stale with each new row.
+
+    - `expected_tag: X`: any resource tagged X (expected_ids = all of them,
+      any_of).
+    - `expected_phrase: "a b"`: every resource whose text has the phrase (by
+      stems, as search matches it) must be in the top k; k is raised to
+      their number if it is smaller.
+    """
+    from mcp_server import _resource_has_phrase
     for cases in config.values():
         if not isinstance(cases, list):
             continue
         for case in cases:
-            if isinstance(case, dict) and case.get("expected_tag"):
+            if not isinstance(case, dict):
+                continue
+            if case.get("expected_tag"):
                 tag = case["expected_tag"].lower()
                 case["expected_ids"] = sorted(
                     r["id"] for r in resources if tag in [t.lower() for t in r.get("tags", [])])
                 case["any_of"] = True
+            elif case.get("expected_phrase"):
+                case["expected_ids"] = sorted(
+                    r["id"] for r in resources if _resource_has_phrase(r, case["expected_phrase"]))
+                case["k"] = max(case.get("k", 10), len(case["expected_ids"]))
     return config
 
 
