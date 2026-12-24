@@ -1,6 +1,6 @@
 # Amit's AI Knowledge Base — Full Resource Listing
 
-> 217 resources. Each entry: title — url — summary | Notes: notes.
+> 218 resources. Each entry: title — url — summary | Notes: notes.
 
 ## Coding Agents
 
@@ -279,6 +279,7 @@
 
 - OWASP / AISVS — https://github.com/OWASP/AISVS — OWASP Artificial Intelligence Security Verification Standard (AISVS): a community-driven catalogue of testable security requirements for AI-enabled systems, modeled on the OWASP ASVS. GitHub description: a structured checklist for developers, architects, and security professionals to verify the security of AI-driven applications. Latest stable version is AISVS 1.0 (PDF and Markdown under 1.0/). | Use when: check security requirements for AI applications; audit an AI system against a standard; find testable controls for LLM apps | Notes: 478 GitHub stars. License CC-BY-SA-4.0. GitHub primary language: none reported (language null). Topics: aisecurity. README: not a governance framework, not a risk-management framework, and not a tool recommendation list.
 - The lethal trifecta for AI agents: private data, untrusted content, and external communication — Simon Willison (Simon Willison's Weblog) — https://simonwillison.net/2025/Jun/16/the-lethal-trifecta — Simon Willison's article on the lethal trifecta: agents combining private data, untrusted content and external communication are vulnerable to prompt injection and data exfiltration. | Use when: understand prompt injection risks in agents; assess data exfiltration risk; decide if an agent setup is safe | Notes: Published 2025-06-16. Takeaways: LLMs cannot reliably tell operator instructions from instructions inside untrusted content; mixing MCP tools from different sources makes the trifecta easy to hit; guardrail products claiming to catch ~95% of attacks are not reliable protection.
+- Behind the prompts: What agentic attackers’ own conversations reveal — Microsoft Security Research, Microsoft Threat Intelligence (Microsoft Security Blog) — https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal — Microsoft threat research analyzing recovered conversations between attackers and their AI agents, covering coordination, misalignment, low inference costs and exposed stolen data. | Use when: understand how attackers delegate work to teams of AI agents; estimate the cost of AI-powered attacks; learn what exposed attacker servers reveal; plan defenses against agentic offensive frameworks | Notes: Published 2026-12-23. Based on hundreds of exposed attacker-controlled servers hosting Agentic Offensive Frameworks (CyberStrikeAI, ARTEX, DeepSeek Harness). One coordinator agent assigned tasks to 14 worker agents. One CyberStrikeAI install made 17,000+ model calls and used nearly 1.6 billion tokens over five days against 25 financial-institution hostnames for about $30 in inference, with ~95% of input tokens cached. One ARTEX task summary reported ~19.25 million records exported from six production tables in nine minutes. Not installed or run.
 
 ## MCP
 
