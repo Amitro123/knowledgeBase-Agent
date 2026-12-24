@@ -254,7 +254,7 @@ class TestReadOnly:
 class TestEdgeCases:
     def test_empty_kb(self, kb):
         kb.RESOURCES_FILE.write_text("[]", encoding="utf-8")
-        result = kb.query_kb(query="anything")
+        result = kb.query_kb(query="retrieval")
         assert "No relevant resources" in result or "No resources found" in result
 
     def test_empty_kb_tags(self, kb):
@@ -264,7 +264,7 @@ class TestEdgeCases:
 
     def test_missing_file(self, kb):
         kb.RESOURCES_FILE.unlink()
-        result = kb.query_kb(query="anything")
+        result = kb.query_kb(query="retrieval")
         assert "No relevant resources" in result or "No resources found" in result
 
 

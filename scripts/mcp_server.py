@@ -271,6 +271,8 @@ _STOP = {
     "does", "do", "i", "for", "to", "that", "this", "it", "be",
     "with", "not", "from", "on", "are", "can", "but", "by", "at",
     "my", "me", "there",
+    # Filler nouns: rare in the KB, so they would weigh a lot and match nothing.
+    "thing", "things", "stuff", "something", "anything",
     "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
     "איפה", "איזה", "איזו", "איך", "כיצד",
     "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",

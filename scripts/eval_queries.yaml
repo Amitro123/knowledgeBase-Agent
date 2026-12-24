@@ -163,6 +163,12 @@ negative:
 # sandbox, injection) must beat generic words (MCP, tool, agent, code).
 
 entity_positive:
+  - query: "how do I keep my agent from forgetting things between sessions"
+    expected_tag: memory
+    k: 1
+    comment: "'forgetting' is a memory synonym (data/synonyms.json) and 'things' is
+      filler; was an abstention, as if the query were off-topic"
+
   - query: "OpenRouter"
     expected_phrase: "openrouter"
     k: 1
@@ -235,6 +241,12 @@ kind_checks:
 #       (requires: bash scripts/setup_mcp.sh --with-embeddings)
 
 cascade_positive:
+  - query: "how do I keep my agent from forgetting things between sessions"
+    expected_tag: memory
+    k: 1
+    comment: "'forgetting' is a memory synonym (data/synonyms.json) and 'things' is
+      filler; was an abstention, as if the query were off-topic"
+
   - query: "OpenRouter"
     expected_phrase: "openrouter"
     k: 1
