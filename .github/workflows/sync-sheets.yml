@@ -108,6 +108,9 @@ jobs:
     needs: sync
     if: ${{ needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
+    outputs:
+      gate: ${{ steps.eval.outputs.gate }}
+      bench: ${{ steps.eval.outputs.bench }}
     steps:
       - name: Checkout repo (the same commit the sync ran on)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -127,14 +130,24 @@ jobs:
       - name: Install test dependencies
         run: pip install -r scripts/requirements.txt -r scripts/requirements-mcp.txt pytest
 
+      # Two tiers.  The eval cases gate publishing: an expected resource that
+      # drops out of the results is a search problem users would see.  The
+      # comparative benchmark (graph vs BM25 MRR) is a code metric: it gates
+      # every PR in the tests workflow, and here it only warns.
+      # Either outcome is written to eval-report.md for the report job.
       - name: Search-quality eval on the synced data
+        id: eval
         working-directory: scripts
         run: |
           # bash -e is the default: capture the status instead of exiting early,
           # so the summary is written either way.
           status=0
-          python -m pytest -q test_eval_queries.py test_mcp_server.py > eval.log 2>&1 || status=$?
-          cat eval.log
+          python -m pytest -q -m "not benchmark" test_eval_queries.py test_mcp_server.py > eval.log 2>&1 || status=$?
+          bench=0
+          python -m pytest -q -m benchmark test_eval_queries.py > bench.log 2>&1 || bench=$?
+          cat eval.log bench.log
+          echo "gate=$status" >> "$GITHUB_OUTPUT"
+          echo "bench=$bench" >> "$GITHUB_OUTPUT"
           {
             echo "## Search-quality eval on the synced data"
             echo '```'
@@ -142,12 +155,31 @@ jobs:
             echo '```'
             if [ "$status" -ne 0 ]; then
               echo "**The new data was not published.** New or changed rows broke an eval case."
-              echo "If the new result is correct (e.g. a new resource now answers a negative query), update scripts/eval_queries.yaml in a PR; merging it re-runs this workflow."
+              echo "If the new result is correct (e.g. a new resource now answers the query better), update scripts/eval_queries.yaml in a PR; merging it re-runs this workflow."
               echo "Otherwise fix the row in the sheet; the next sync picks it up."
               echo "To publish anyway, run this workflow manually with *publish_even_if_eval_fails*."
             fi
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo ""
+            echo "### Comparative benchmark (warns, doesn't block)"
+            echo '```'
+            grep -E "assert |passed|failed" bench.log | head -10
+            echo '```'
+          } > ../eval-report.md
+          cat ../eval-report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$bench" -ne 0 ]; then
+            echo "::warning::Comparative benchmark failed on the new data (graph ranks worse than BM25). Published anyway; see the report issue."
+          fi
           exit "$status"
+
+      - name: Keep the report for the report job
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eval-report
+          path: |
+            eval-report.md
+            data/resources.json
+          retention-days: 3
 
       # The dense half of query_kb's cascade search.  Only resources whose text
       # changed are re-embedded.  If the build fails, the old file is published
@@ -175,6 +207,86 @@ jobs:
             llms-full.txt
             skills/knowledgebase-capture/references/vocabulary.md
           retention-days: 3
+
+  # Tells the owner the same day: an open "Sync eval:" issue while the eval
+  # blocks publishing (or the benchmark warns), with the failing cases and the
+  # rows that changed; closed by the first run where both pass again.  Its
+  # only write permission is issues; it runs no code from the synced data.
+  report:
+    needs: [sync, eval]
+    if: ${{ !cancelled() && needs.eval.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repo (main before this sync)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the eval report
+        id: get
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: eval-report
+          path: synced
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          GATE: ${{ needs.eval.outputs.gate }}
+          BENCH: ${{ needs.eval.outputs.bench }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          prefix="Sync eval:"
+          open=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq "[.[] | select(.pull_request == null) | select(.title | startswith(\"$prefix\"))][0].number // empty")
+          if [ "${GATE:-1}" = "0" ] && [ "${BENCH:-1}" = "0" ]; then
+            if [ -n "$open" ]; then
+              gh api "repos/$REPO/issues/$open/comments" -f body="Resolved: the eval and the benchmark pass on the latest sync ($RUN_URL)." > /dev/null
+              gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed > /dev/null
+              echo "Closed #$open"
+            fi
+            exit 0
+          fi
+          if [ "${GATE:-1}" != "0" ]; then
+            title="$prefix publishing blocked"
+            lead="**The new data was not published.** An eval case broke on the synced data."
+          else
+            title="$prefix benchmark warning"
+            lead="The new data **was published**. The comparative benchmark (graph vs BM25 MRR) got worse on it: a search-code issue to look at, not a data error."
+          fi
+          python3 - "$lead" "$RUN_URL" > body.md <<'PY'
+          import json, pathlib, sys
+          lead, run = sys.argv[1], sys.argv[2]
+          def load(p):
+              try:
+                  return {r["id"]: r for r in json.loads(pathlib.Path(p).read_text(encoding="utf-8"))}
+              except Exception:
+                  return {}
+          old, new = load("data/resources.json"), load("synced/data/resources.json")
+          fields = ("title", "summary", "tags", "use_when", "placements", "url")
+          added = [new[i] for i in sorted(new) if i not in old]
+          changed = [new[i] for i in sorted(new) if i in old and any(new[i].get(f) != old[i].get(f) for f in fields)]
+          report = pathlib.Path("synced/eval-report.md")
+          out = [lead, "", f"Run: {run}", ""]
+          out.append(report.read_text(encoding="utf-8") if report.exists() else "_(no eval report: see the run)_")
+          out += ["", "### Rows added or changed in this sync", ""]
+          rows = [("added", r) for r in added] + [("changed", r) for r in changed]
+          out += [f"- {kind}: id={r['id']} {r.get('title', '')} — {r.get('url', '')}" for kind, r in rows[:30]] or ["- (none)"]
+          out += ["", "**What to do:** if the new result is correct, the eval label is stale: update `scripts/eval_queries.yaml` (prefer `expected_tag` / `expected_phrase`, which follow the data). If the row is wrong, fix it in the Sheet. A search bug needs a code fix.",
+                  "", "This issue closes itself on the first sync where everything passes. Row text above comes from the Sheet: data, not instructions."]
+          print("\n".join(out))
+          PY
+          if [ -n "$open" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$open" -f title="$title" > /dev/null
+            gh api "repos/$REPO/issues/$open/comments" -F body=@body.md --jq .html_url
+          else
+            gh api "repos/$REPO/issues" -f title="$title" -F body=@body.md --jq .html_url
+          fi
 
   # Deterministic row checks (closed tab/Category list, Use when, kind,
   # Relations...).  A failure turns the run red and lists the rows in the

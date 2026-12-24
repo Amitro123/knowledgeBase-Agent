@@ -22,9 +22,11 @@ positive:
       (87 ranks 12th, all above it are ontology resources)"
 
   - query: "jailbreak"
-    expected_ids: [210]
+    expected_phrase: "jailbreak"
+    any_of: true
     k: 1
-    comment: "garak probes models for jailbreaks (was a negative case before garak was added)"
+    comment: "A resource that mentions jailbreaks ranks first (garak today; was a
+      negative case before garak was added)"
 
   - query: "skill security"
     expected_ids: [150, 157]
@@ -95,9 +97,9 @@ positive:
     comment: "agent-substrate/substrate is the sandbox runtime"
 
   - query: "vector database for semantic search"
-    expected_ids: [30]
+    expected_tag: vector-db
     k: 5
-    comment: "Pinecone is the managed vector database"
+    comment: "Any vector database (tag vector-db: Pinecone, Chroma...) in the top 5"
 
   - query: "LLM evaluation framework"
     expected_ids: [41]
@@ -124,9 +126,10 @@ positive:
       agents), web-browsing-agent"
 
   - query: "OpenTelemetry observability"
-    expected_ids: [195, 124]
+    expected_phrase: "opentelemetry"
     k: 5
-    comment: "otel-desktop-viewer and MLflow Tracing (OpenTelemetry-compatible)"
+    comment: "Every resource that mentions OpenTelemetry (otel-desktop-viewer, MLflow
+      Tracing today) in the top 5, or the top n if there are more"
 
   - query: "skill optimization"
     expected_ids: [149]
@@ -139,9 +142,11 @@ positive:
     comment: "respan-gateway and bifrost are LLM gateways"
 
   - query: "guardrails"
-    expected_ids: [174]
+    expected_phrase: "guardrails"
+    any_of: true
     k: 3
-    comment: "protectai / llm-guard (added 2026-12-19); was a negative case until then"
+    comment: "A guardrails resource in the top 3 (llm-guard and the Guardrails &
+      Access Category); was a negative case until llm-guard was added"
 
 negative:
   - query: "weather forecast"
