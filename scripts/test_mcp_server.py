@@ -254,7 +254,7 @@ class TestReadOnly:
 class TestEdgeCases:
     def test_empty_kb(self, kb):
         kb.RESOURCES_FILE.write_text("[]", encoding="utf-8")
-        result = kb.query_kb(query="anything")
+        result = kb.query_kb(query="retrieval")
         assert "No relevant resources" in result or "No resources found" in result
 
     def test_empty_kb_tags(self, kb):
@@ -264,7 +264,7 @@ class TestEdgeCases:
 
     def test_missing_file(self, kb):
         kb.RESOURCES_FILE.unlink()
-        result = kb.query_kb(query="anything")
+        result = kb.query_kb(query="retrieval")
         assert "No relevant resources" in result or "No resources found" in result
 
 
@@ -972,4 +972,22 @@ class TestQueryPhrases:
         assert kb._resource_has_phrase(resources[top], "red team"), rows[0]
         for ln in rows:
             if "matched via: teams" in ln and "semantic" not in ln:
+                assert "confidence: low" in ln, ln
+
+
+class TestShortPrefixIsNotAMatch:
+    def test_open_does_not_match_openrouter(self):
+        import mcp_server as kb
+        words = {"open", "source"}
+        assert kb._field_match_quality("openrouter", words, {kb._stem_en(w) for w in words}) == 0
+        assert kb._field_match_quality("openrout", words, {kb._stem_en(w) for w in words}) == 0
+
+    def test_cosine_only_neighbours_are_low_when_others_match_the_query(self):
+        import mcp_server as kb
+        out = kb.query_kb(query="OpenRouter")
+        resources = {r["id"]: r for r in kb._load_resources()}
+        weights = kb._query_term_weights("OpenRouter", list(resources.values()))
+        for ln in (x for x in out.splitlines() if x.startswith("- **id=")):
+            rid = int(ln.split("id=")[1].split("*")[0])
+            if kb._weighted_coverage(resources[rid], weights) == 0:
                 assert "confidence: low" in ln, ln

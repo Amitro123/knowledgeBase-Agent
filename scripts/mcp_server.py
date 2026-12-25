@@ -271,6 +271,8 @@ _STOP = {
     "does", "do", "i", "for", "to", "that", "this", "it", "be",
     "with", "not", "from", "on", "are", "can", "but", "by", "at",
     "my", "me", "there",
+    # Filler nouns: rare in the KB, so they would weigh a lot and match nothing.
+    "thing", "things", "stuff", "something", "anything",
     "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
     "איפה", "איזה", "איזו", "איך", "כיצד",
     "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",
@@ -559,7 +561,11 @@ def _field_match_quality(keyword: str, field_words: set[str],
 
     if len(keyword) >= 5:
         for hw in field_words:
-            if hw.startswith(keyword) or (keyword.startswith(hw) and len(hw) >= _MIN_REVERSE_LEN):
+            # Reverse prefix only when the field word is most of the keyword
+            # (two thirds): "open" is not "openrouter" (nor its stem
+            # "openrout").  Inflections are matched by stem above.
+            if hw.startswith(keyword) or (keyword.startswith(hw) and len(hw) >= _MIN_REVERSE_LEN
+                                          and 3 * len(hw) >= 2 * len(keyword)):
                 return 0.5
 
     # Hebrew bidirectional match (prefix-attachment)
@@ -1982,6 +1988,9 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             key=lambda t: -t[0])
     top_score = results[0][0]
     term_weights = _query_term_weights(question, all_resources)
+    # When some result has every query term, one with none of them is only a
+    # cosine neighbour (a similar-sounding name: "OpenHuman" for "OpenRouter").
+    any_full = any(_weighted_coverage(m, term_weights) >= 0.999 for _, m, _, _ in results)
 
     def _confidence(score: float, r: dict) -> str:
         # Relative to the top result AND absolute: how much of the query's
@@ -1992,6 +2001,8 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             # RRF scores carry rank, not relevance: judge the lexical side by
             # coverage alone and the semantic side by cosine; the better wins.
             lexical = "high" if cov >= 0.6 else "medium" if cov >= 0.4 else "low"
+            if cov == 0 and any_full:
+                return "low"
             sem = _semantic_confidence(semantic.get(r.get("id")))
             order = ("low", "medium", "high")
             return max(lexical, sem or "low", key=order.index)

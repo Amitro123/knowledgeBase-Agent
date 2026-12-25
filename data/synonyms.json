@@ -7,7 +7,8 @@
     "observability": ["monitoring", "tracing", "telemetry", "otel", "opentelemetry"],
     "automation": ["automate", "automated", "workflow"],
     "gateway": ["proxy", "router"],
-    "knowledge graph": ["knowledge-graph", "ontology"]
+    "knowledge graph": ["knowledge-graph", "ontology"],
+    "memory": ["remember", "forget"]
   },
   "hebrew": {
     "אבטחה": ["security", "secure"],
