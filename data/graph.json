@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T19:33:10+00:00",
+  "generated_at": "2026-12-25T06:36:41+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -25,7 +25,7 @@
       "label": "Coding Agents",
       "slug": "coding-agents",
       "about": "Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding.",
-      "count": 57,
+      "count": 58,
       "topic_count": 3
     },
     {
@@ -96,7 +96,7 @@
       "label": "skills",
       "branch": "branch:coding-agents",
       "about": "Agent skills: skill libraries and writing, evaluating or optimising skills.",
-      "count": 21
+      "count": 22
     },
     {
       "id": "topic:agents/frameworks",
@@ -2548,6 +2548,23 @@
       ]
     },
     {
+      "id": "resource:222",
+      "type": "resource",
+      "label": "githubnext / pdd-kit",
+      "url": "https://github.com/githubnext/pdd-kit",
+      "github_repo": "githubnext/pdd-kit",
+      "summary": "Skills and tools that help a coding agent write specifications, prove code meets them with formal verifiers, and keep those checks in CI.",
+      "notes": "~990 stars, MIT, TypeScript. Last commit Dec 2026. Research prototype from Microsoft Research and GitHub Next; may change significantly between releases. Helps clarify intent, write and test specs, run proofs, and add proof checks to build and CI; report labels results Proven, Tested, Trusted or Not applicable. Proof tools: Lean, Verus (Rust), LemmaScript (TypeScript), Pulse (C, C#), Gobra (Go); TLA+ for protocols. Integrates with Claude Code, Codex, Copilot CLI, Pi, Gemini CLI, OpenCode, Amp, Droid, Atomic and Kiro CLI. pdd-kit CLI, with pdd-kit mcp for some agents. Needs Node.js. Not installed or run.",
+      "added_at": "2026-12-25",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
       "id": "resource:23",
       "type": "resource",
       "label": "Build a Knowledge Graph from Meeting Notes with Neo4j — Linghua Jin (CocoIndex)",
@@ -3988,14 +4005,14 @@
       "type": "tag",
       "label": "coding-agent",
       "source": "curated",
-      "count": 73
+      "count": 74
     },
     {
       "id": "tag:coding-agents",
       "type": "tag",
       "label": "coding-agents",
       "source": "curated",
-      "count": 57
+      "count": 58
     },
     {
       "id": "tag:rag",
@@ -4030,7 +4047,7 @@
       "type": "tag",
       "label": "skills",
       "source": "curated",
-      "count": 28
+      "count": 29
     },
     {
       "id": "tag:knowledge-graph",
@@ -4390,6 +4407,13 @@
       "count": 8
     },
     {
+      "id": "tag:checks",
+      "type": "tag",
+      "label": "checks",
+      "source": "auto",
+      "count": 7
+    },
+    {
       "id": "tag:embedding",
       "type": "tag",
       "label": "embedding",
@@ -4430,13 +4454,6 @@
       "label": "vector dbs",
       "source": "auto",
       "count": 7
-    },
-    {
-      "id": "tag:checks",
-      "type": "tag",
-      "label": "checks",
-      "source": "auto",
-      "count": 6
     },
     {
       "id": "tag:copilot",
@@ -4512,6 +4529,13 @@
       "id": "tag:prompts",
       "type": "tag",
       "label": "prompts",
+      "source": "auto",
+      "count": 6
+    },
+    {
+      "id": "tag:research",
+      "type": "tag",
+      "label": "research",
       "source": "auto",
       "count": 6
     },
@@ -4624,13 +4648,6 @@
       "id": "tag:llm-applications",
       "type": "tag",
       "label": "llm applications",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:research",
-      "type": "tag",
-      "label": "research",
       "source": "auto",
       "count": 5
     },
@@ -4985,6 +5002,13 @@
       "count": 4
     },
     {
+      "id": "tag:spec",
+      "type": "tag",
+      "label": "spec",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:sqlite",
       "type": "tag",
       "label": "sqlite",
@@ -5293,13 +5317,6 @@
       "count": 3
     },
     {
-      "id": "tag:electron",
-      "type": "tag",
-      "label": "electron",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:execution",
       "type": "tag",
       "label": "execution",
@@ -5331,6 +5348,13 @@
       "id": "tag:frontier",
       "type": "tag",
       "label": "frontier",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:gemini-cli",
+      "type": "tag",
+      "label": "gemini cli",
       "source": "auto",
       "count": 3
     },
@@ -5429,6 +5453,13 @@
       "id": "tag:intelligence",
       "type": "tag",
       "label": "intelligence",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:intent",
+      "type": "tag",
+      "label": "intent",
       "source": "auto",
       "count": 3
     },
@@ -5562,13 +5593,6 @@
       "id": "tag:past",
       "type": "tag",
       "label": "past",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:path",
-      "type": "tag",
-      "label": "path",
       "source": "auto",
       "count": 3
     },
@@ -6077,6 +6101,13 @@
       "count": 2
     },
     {
+      "id": "tag:electron",
+      "type": "tag",
+      "label": "electron",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:eval",
       "type": "tag",
       "label": "eval",
@@ -6350,6 +6381,13 @@
       "count": 2
     },
     {
+      "id": "tag:path",
+      "type": "tag",
+      "label": "path",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:permission",
       "type": "tag",
       "label": "permission",
@@ -6374,6 +6412,13 @@
       "id": "tag:private",
       "type": "tag",
       "label": "private",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:proofs",
+      "type": "tag",
+      "label": "proofs",
       "source": "auto",
       "count": 2
     },
@@ -6486,13 +6531,6 @@
       "id": "tag:solves",
       "type": "tag",
       "label": "solves",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:spec",
-      "type": "tag",
-      "label": "spec",
       "source": "auto",
       "count": 2
     },
@@ -6812,6 +6850,13 @@
       "count": 1
     },
     {
+      "id": "tag:tested",
+      "type": "tag",
+      "label": "tested",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:topics",
       "type": "tag",
       "label": "topics",
@@ -6878,7 +6923,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 159
+      "count": 160
     },
     {
       "id": "kind:article",
@@ -6890,7 +6935,7 @@
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 38
+      "count": 39
     },
     {
       "id": "kind:library",
@@ -6902,7 +6947,7 @@
       "id": "kind:skill",
       "type": "kind",
       "label": "skill",
-      "count": 30
+      "count": 31
     },
     {
       "id": "kind:product",
@@ -7468,6 +7513,11 @@
     {
       "source": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
       "target": "resource:221",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:222",
       "type": "HAS_RESOURCE"
     },
     {
@@ -9311,6 +9361,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:222",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:16",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
@@ -9592,6 +9647,11 @@
     },
     {
       "source": "resource:221",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:222",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
     },
@@ -11491,6 +11551,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:222",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:1",
       "target": "tag:vector-db",
       "type": "HAS_TAG"
@@ -12681,6 +12746,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:222",
+      "target": "tag:checks",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:52",
       "target": "tag:cited",
       "type": "HAS_TAG"
@@ -13641,11 +13711,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:156",
-      "target": "tag:electron",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:190",
       "target": "tag:electron",
       "type": "HAS_TAG"
@@ -14148,6 +14213,21 @@
     {
       "source": "resource:196",
       "target": "tag:gemini",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:103",
+      "target": "tag:gemini-cli",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:132",
+      "target": "tag:gemini-cli",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:222",
+      "target": "tag:gemini-cli",
       "type": "HAS_TAG"
     },
     {
@@ -15043,6 +15123,21 @@
     {
       "source": "resource:220",
       "target": "tag:intelligence",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:6",
+      "target": "tag:intent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:156",
+      "target": "tag:intent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:222",
+      "target": "tag:intent",
       "type": "HAS_TAG"
     },
     {
@@ -16241,11 +16336,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:132",
-      "target": "tag:path",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:205",
       "target": "tag:path",
       "type": "HAS_TAG"
@@ -16526,6 +16616,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:130",
+      "target": "tag:proofs",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:222",
+      "target": "tag:proofs",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:98",
       "target": "tag:protocol",
       "type": "HAS_TAG"
@@ -16782,6 +16882,11 @@
     },
     {
       "source": "resource:220",
+      "target": "tag:research",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:222",
       "target": "tag:research",
       "type": "HAS_TAG"
     },
@@ -17436,7 +17541,17 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:151",
+      "target": "tag:spec",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:159",
+      "target": "tag:spec",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:222",
       "target": "tag:spec",
       "type": "HAS_TAG"
     },
@@ -17853,6 +17968,11 @@
     {
       "source": "resource:199",
       "target": "tag:test",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:222",
+      "target": "tag:tested",
       "type": "HAS_TAG"
     },
     {
@@ -19022,6 +19142,11 @@
     },
     {
       "source": "resource:221",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:222",
       "target": "kind:cli",
       "type": "HAS_KIND"
     },
@@ -20251,6 +20376,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:222",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:75",
       "target": "kind:skill",
       "type": "HAS_KIND"
@@ -20397,6 +20527,11 @@
     },
     {
       "source": "resource:218",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:222",
       "target": "kind:skill",
       "type": "HAS_KIND"
     }

@@ -1038,6 +1038,7 @@
       "architecture",
       "governed",
       "integration",
+      "intent",
       "knowledge",
       "mcp",
       "microsoft"
@@ -2109,7 +2110,8 @@
       "agent skill",
       "coding agent",
       "pack",
-      "shell"
+      "shell",
+      "spec"
     ]
   },
   {
@@ -2364,9 +2366,9 @@
       "configs",
       "deterministic",
       "edges",
+      "gemini cli",
       "graphify",
       "parsing",
-      "path",
       "schemas",
       "vector store"
     ]
@@ -3027,7 +3029,7 @@
       "automation",
       "copilot",
       "copilot cli",
-      "electron",
+      "intent",
       "microsoft",
       "records",
       "reusable",
@@ -4133,6 +4135,50 @@
     ]
   },
   {
+    "id": 222,
+    "url": "https://github.com/githubnext/pdd-kit",
+    "title": "githubnext / pdd-kit",
+    "summary": "Skills and tools that help a coding agent write specifications, prove code meets them with formal verifiers, and keep those checks in CI.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-25",
+    "added_at": "2026-12-25",
+    "date_source": "sheet",
+    "notes": "~990 stars, MIT, TypeScript. Last commit Dec 2026. Research prototype from Microsoft Research and GitHub Next; may change significantly between releases. Helps clarify intent, write and test specs, run proofs, and add proof checks to build and CI; report labels results Proven, Tested, Trusted or Not applicable. Proof tools: Lean, Verus (Rust), LemmaScript (TypeScript), Pulse (C, C#), Gobra (Go); TLA+ for protocols. Integrates with Claude Code, Codex, Copilot CLI, Pi, Gemini CLI, OpenCode, Amp, Droid, Atomic and Kiro CLI. pdd-kit CLI, with pdd-kit mcp for some agents. Needs Node.js. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "prove that code follows a rule for every input",
+      "write and test a formal specification with an agent",
+      "add proof checks to CI",
+      "verify Rust, TypeScript, C or Go with a coding agent"
+    ],
+    "auto_tags": [
+      "checks",
+      "coding agent",
+      "gemini cli",
+      "intent",
+      "proofs",
+      "research",
+      "spec",
+      "tested"
+    ]
+  },
+  {
     "id": 98,
     "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
     "title": "Google Workspace MCP Configuration",
@@ -4330,6 +4376,7 @@
       "coding agent",
       "electron",
       "gemini",
+      "gemini cli",
       "locally",
       "native",
       "websites"
@@ -8775,6 +8822,7 @@
       "dev utilities",
       "mistakes",
       "parallel",
+      "proofs",
       "uses",
       "utilities"
     ]
