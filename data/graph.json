@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T06:36:41+00:00",
+  "generated_at": "2026-12-25T15:27:00+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -43,7 +43,7 @@
       "label": "RAG & Knowledge",
       "slug": "rag-&-knowledge",
       "about": "Retrieval, vector databases, document ingestion, knowledge graphs and ontologies.",
-      "count": 39,
+      "count": 40,
       "topic_count": 3
     },
     {
@@ -52,7 +52,7 @@
       "label": "Models & Infra",
       "slug": "models-&-infra",
       "about": "How LLMs work and how to train, serve, evaluate, observe and pay for them.",
-      "count": 35,
+      "count": 36,
       "topic_count": 5
     },
     {
@@ -123,19 +123,19 @@
       "count": 17
     },
     {
-      "id": "topic:models-&-infra/serving-&-cost",
-      "type": "topic",
-      "label": "serving & cost",
-      "branch": "branch:models-&-infra",
-      "about": "Inference, gateways, caching, batch processing, token and cloud cost, model choice.",
-      "count": 12
-    },
-    {
       "id": "topic:rag-&-knowledge/graphs-&-ontologies",
       "type": "topic",
       "label": "graphs & ontologies",
       "branch": "branch:rag-&-knowledge",
       "about": "Knowledge graphs, graph databases, ontologies and taxonomies.",
+      "count": 13
+    },
+    {
+      "id": "topic:models-&-infra/serving-&-cost",
+      "type": "topic",
+      "label": "serving & cost",
+      "branch": "branch:models-&-infra",
+      "about": "Inference, gateways, caching, batch processing, token and cloud cost, model choice.",
       "count": 12
     },
     {
@@ -147,19 +147,19 @@
       "count": 11
     },
     {
-      "id": "topic:coding-agents/code-understanding",
-      "type": "topic",
-      "label": "code understanding",
-      "branch": "branch:coding-agents",
-      "about": "Code graphs, codebase maps and code search that help an agent understand a repo.",
-      "count": 10
-    },
-    {
       "id": "topic:models-&-infra/evaluation-&-observability",
       "type": "topic",
       "label": "evaluation & observability",
       "branch": "branch:models-&-infra",
       "about": "Evals, benchmarks, leaderboards, tracing, monitoring and AI SRE.",
+      "count": 11
+    },
+    {
+      "id": "topic:coding-agents/code-understanding",
+      "type": "topic",
+      "label": "code understanding",
+      "branch": "branch:coding-agents",
+      "about": "Code graphs, codebase maps and code search that help an agent understand a repo.",
       "count": 10
     },
     {
@@ -2565,6 +2565,25 @@
       ]
     },
     {
+      "id": "resource:223",
+      "type": "resource",
+      "label": "FareedKhan-dev / ontology-driven-observability",
+      "url": "https://github.com/FareedKhan-dev/ontology-driven-observability",
+      "github_repo": "FareedKhan-dev/ontology-driven-observability",
+      "summary": "Course-style notebook that rebuilds Netflix's ontology-based incident diagnosis on 1.9 billion rows of public operations data and tests twelve of its claims.",
+      "notes": "29 stars, no license chosen (all rights reserved), Jupyter Notebook (Python 3.12). Last commit Nov 2026. Independent rebuild of Netflix's Oct 2026 ontology-driven observability design; not affiliated with Netflix. Uses RDF/OWL/SHACL/SPARQL, Oxigraph and DuckDB; public data from Wikimedia, OpenRCA, RCAEval and Wikipedia pageviews. Of 12 pre-registered claims: 5 supported, 4 inconclusive, 2 not supported, 1 not testable. On 24 labelled test incidents, graph facts in a single prompt named the right trigger 42% of the time vs 33% for specialist agents at 17x the cost. Executed notebook readable without running. Not installed or run.",
+      "added_at": "2026-12-25",
+      "date_source": "sheet",
+      "branches": [
+        "models-&-infra",
+        "rag-&-knowledge"
+      ],
+      "topics": [
+        "evaluation & observability",
+        "graphs & ontologies"
+      ]
+    },
+    {
       "id": "resource:23",
       "type": "resource",
       "label": "Build a Knowledge Graph from Meeting Notes with Neo4j — Linghua Jin (CocoIndex)",
@@ -3998,7 +4017,7 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 84
+      "count": 85
     },
     {
       "id": "tag:coding-agent",
@@ -4019,21 +4038,21 @@
       "type": "tag",
       "label": "rag",
       "source": "curated",
-      "count": 50
+      "count": 51
     },
     {
       "id": "tag:rag-&-knowledge",
       "type": "tag",
       "label": "rag-&-knowledge",
       "source": "curated",
-      "count": 39
+      "count": 40
     },
     {
       "id": "tag:models-&-infra",
       "type": "tag",
       "label": "models-&-infra",
       "source": "curated",
-      "count": 35
+      "count": 36
     },
     {
       "id": "tag:harness",
@@ -4054,7 +4073,7 @@
       "type": "tag",
       "label": "knowledge-graph",
       "source": "curated",
-      "count": 24
+      "count": 25
     },
     {
       "id": "tag:memory",
@@ -4113,6 +4132,13 @@
       "count": 17
     },
     {
+      "id": "tag:evaluation",
+      "type": "tag",
+      "label": "evaluation",
+      "source": "curated",
+      "count": 17
+    },
+    {
       "id": "tag:frameworks",
       "type": "tag",
       "label": "frameworks",
@@ -4124,13 +4150,6 @@
       "type": "tag",
       "label": "application",
       "source": "auto",
-      "count": 16
-    },
-    {
-      "id": "tag:evaluation",
-      "type": "tag",
-      "label": "evaluation",
-      "source": "curated",
       "count": 16
     },
     {
@@ -4183,6 +4202,13 @@
       "count": 13
     },
     {
+      "id": "tag:observability",
+      "type": "tag",
+      "label": "observability",
+      "source": "curated",
+      "count": 13
+    },
+    {
       "id": "tag:retrieval",
       "type": "tag",
       "label": "retrieval",
@@ -4194,13 +4220,6 @@
       "type": "tag",
       "label": "knowledge",
       "source": "auto",
-      "count": 12
-    },
-    {
-      "id": "tag:observability",
-      "type": "tag",
-      "label": "observability",
-      "source": "curated",
       "count": 12
     },
     {
@@ -4274,6 +4293,13 @@
       "count": 10
     },
     {
+      "id": "tag:evaluation-observability",
+      "type": "tag",
+      "label": "evaluation observability",
+      "source": "auto",
+      "count": 10
+    },
+    {
       "id": "tag:google",
       "type": "tag",
       "label": "google",
@@ -4299,6 +4325,20 @@
       "type": "tag",
       "label": "llm-fundamentals",
       "source": "curated",
+      "count": 10
+    },
+    {
+      "id": "tag:ontologies",
+      "type": "tag",
+      "label": "ontologies",
+      "source": "auto",
+      "count": 10
+    },
+    {
+      "id": "tag:ontology",
+      "type": "tag",
+      "label": "ontology",
+      "source": "auto",
       "count": 10
     },
     {
@@ -4330,30 +4370,9 @@
       "count": 9
     },
     {
-      "id": "tag:evaluation-observability",
-      "type": "tag",
-      "label": "evaluation observability",
-      "source": "auto",
-      "count": 9
-    },
-    {
       "id": "tag:ingestion",
       "type": "tag",
       "label": "ingestion",
-      "source": "auto",
-      "count": 9
-    },
-    {
-      "id": "tag:ontologies",
-      "type": "tag",
-      "label": "ontologies",
-      "source": "auto",
-      "count": 9
-    },
-    {
-      "id": "tag:ontology",
-      "type": "tag",
-      "label": "ontology",
       "source": "auto",
       "count": 9
     },
@@ -4400,13 +4419,6 @@
       "count": 8
     },
     {
-      "id": "tag:persistent",
-      "type": "tag",
-      "label": "persistent",
-      "source": "auto",
-      "count": 8
-    },
-    {
       "id": "tag:checks",
       "type": "tag",
       "label": "checks",
@@ -4421,6 +4433,13 @@
       "count": 7
     },
     {
+      "id": "tag:graphs-ontologies",
+      "type": "tag",
+      "label": "graphs ontologies",
+      "source": "auto",
+      "count": 7
+    },
+    {
       "id": "tag:lets",
       "type": "tag",
       "label": "lets",
@@ -4431,6 +4450,13 @@
       "id": "tag:package",
       "type": "tag",
       "label": "package",
+      "source": "auto",
+      "count": 7
+    },
+    {
+      "id": "tag:persistent",
+      "type": "tag",
+      "label": "persistent",
       "source": "auto",
       "count": 7
     },
@@ -4473,13 +4499,6 @@
       "id": "tag:enterprise",
       "type": "tag",
       "label": "enterprise",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:graphs-ontologies",
-      "type": "tag",
-      "label": "graphs ontologies",
       "source": "auto",
       "count": 6
     },
@@ -4652,6 +4671,13 @@
       "count": 5
     },
     {
+      "id": "tag:operations",
+      "type": "tag",
+      "label": "operations",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:scratch",
       "type": "tag",
       "label": "scratch",
@@ -4683,6 +4709,13 @@
       "id": "tag:supply",
       "type": "tag",
       "label": "supply",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:test",
+      "type": "tag",
+      "label": "test",
       "source": "auto",
       "count": 5
     },
@@ -4981,13 +5014,6 @@
       "count": 4
     },
     {
-      "id": "tag:operations",
-      "type": "tag",
-      "label": "operations",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:orchestration",
       "type": "tag",
       "label": "orchestration",
@@ -5040,13 +5066,6 @@
       "id": "tag:terminal",
       "type": "tag",
       "label": "terminal",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:test",
-      "type": "tag",
-      "label": "test",
       "source": "auto",
       "count": 4
     },
@@ -5688,13 +5707,6 @@
       "count": 3
     },
     {
-      "id": "tag:reinforcement",
-      "type": "tag",
-      "label": "reinforcement",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:repositories",
       "type": "tag",
       "label": "repositories",
@@ -5740,13 +5752,6 @@
       "id": "tag:shows",
       "type": "tag",
       "label": "shows",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:similar",
-      "type": "tag",
-      "label": "similar",
       "source": "auto",
       "count": 3
     },
@@ -6311,6 +6316,13 @@
       "count": 2
     },
     {
+      "id": "tag:named",
+      "type": "tag",
+      "label": "named",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:network",
       "type": "tag",
       "label": "network",
@@ -6430,6 +6442,13 @@
       "count": 2
     },
     {
+      "id": "tag:public",
+      "type": "tag",
+      "label": "public",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:rank",
       "type": "tag",
       "label": "rank",
@@ -6440,6 +6459,13 @@
       "id": "tag:react",
       "type": "tag",
       "label": "react",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:reinforcement",
+      "type": "tag",
+      "label": "reinforcement",
       "source": "auto",
       "count": 2
     },
@@ -6528,6 +6554,13 @@
       "count": 2
     },
     {
+      "id": "tag:similar",
+      "type": "tag",
+      "label": "similar",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:solves",
       "type": "tag",
       "label": "solves",
@@ -6566,6 +6599,13 @@
       "id": "tag:storage",
       "type": "tag",
       "label": "storage",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:style",
+      "type": "tag",
+      "label": "style",
       "source": "auto",
       "count": 2
     },
@@ -6696,6 +6736,13 @@
       "count": 1
     },
     {
+      "id": "tag:facts",
+      "type": "tag",
+      "label": "facts",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:folder",
       "type": "tag",
       "label": "folder",
@@ -6773,13 +6820,6 @@
       "count": 1
     },
     {
-      "id": "tag:public",
-      "type": "tag",
-      "label": "public",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:rest",
       "type": "tag",
       "label": "rest",
@@ -6825,13 +6865,6 @@
       "id": "tag:stdio",
       "type": "tag",
       "label": "stdio",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:style",
-      "type": "tag",
-      "label": "style",
       "source": "auto",
       "count": 1
     },
@@ -6923,7 +6956,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 160
+      "count": 161
     },
     {
       "id": "kind:article",
@@ -6965,7 +6998,7 @@
       "id": "kind:course",
       "type": "kind",
       "label": "course",
-      "count": 11
+      "count": 12
     },
     {
       "id": "kind:dataset",
@@ -7771,9 +7804,19 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:rag-&-knowledge/graphs-&-ontologies",
+      "target": "resource:223",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "branch:models-&-infra",
       "target": "topic:models-&-infra/evaluation-&-observability",
       "type": "HAS_TOPIC"
+    },
+    {
+      "source": "topic:models-&-infra/evaluation-&-observability",
+      "target": "resource:223",
+      "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:models-&-infra/evaluation-&-observability",
@@ -8662,6 +8705,11 @@
     },
     {
       "source": "resource:220",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:223",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -9906,6 +9954,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:evaluation",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:5",
       "target": "tag:frameworks",
       "type": "HAS_TAG"
@@ -10257,6 +10310,11 @@
     },
     {
       "source": "resource:217",
+      "target": "tag:knowledge-graph",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:223",
       "target": "tag:knowledge-graph",
       "type": "HAS_TAG"
     },
@@ -10776,6 +10834,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:models-&-infra",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:22",
       "target": "tag:observability",
       "type": "HAS_TAG"
@@ -10832,6 +10895,11 @@
     },
     {
       "source": "resource:219",
+      "target": "tag:observability",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:223",
       "target": "tag:observability",
       "type": "HAS_TAG"
     },
@@ -11086,6 +11154,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:rag",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:1",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
@@ -11277,6 +11350,11 @@
     },
     {
       "source": "resource:221",
+      "target": "tag:rag-&-knowledge",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:223",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
     },
@@ -13886,6 +13964,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:evaluation-observability",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:37",
       "target": "tag:execution",
       "type": "HAS_TAG"
@@ -13978,6 +14061,11 @@
     {
       "source": "resource:147",
       "target": "tag:face",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:20",
+      "target": "tag:facts",
       "type": "HAS_TAG"
     },
     {
@@ -14507,6 +14595,11 @@
     },
     {
       "source": "resource:141",
+      "target": "tag:graphs-ontologies",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:223",
       "target": "tag:graphs-ontologies",
       "type": "HAS_TAG"
     },
@@ -15896,6 +15989,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:17",
+      "target": "tag:named",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:192",
+      "target": "tag:named",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:77",
       "target": "tag:native",
       "type": "HAS_TAG"
@@ -16076,6 +16179,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:ontologies",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:24",
       "target": "tag:ontology",
       "type": "HAS_TAG"
@@ -16121,6 +16229,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:ontology",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:106",
       "target": "tag:ontology-mcp",
       "type": "HAS_TAG"
@@ -16147,6 +16260,11 @@
     },
     {
       "source": "resource:106",
+      "target": "tag:operations",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:223",
       "target": "tag:operations",
       "type": "HAS_TAG"
     },
@@ -16357,11 +16475,6 @@
     },
     {
       "source": "resource:4",
-      "target": "tag:persistent",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:17",
       "target": "tag:persistent",
       "type": "HAS_TAG"
     },
@@ -16676,6 +16789,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:public",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:117",
       "target": "tag:quality",
       "type": "HAS_TAG"
@@ -16792,11 +16910,6 @@
     },
     {
       "source": "resource:12",
-      "target": "tag:reinforcement",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:192",
       "target": "tag:reinforcement",
       "type": "HAS_TAG"
     },
@@ -17476,11 +17589,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:20",
-      "target": "tag:similar",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:54",
       "target": "tag:similar",
       "type": "HAS_TAG"
@@ -17726,6 +17834,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:223",
+      "target": "tag:style",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:31",
       "target": "tag:subagents",
       "type": "HAS_TAG"
@@ -17967,6 +18080,11 @@
     },
     {
       "source": "resource:199",
+      "target": "tag:test",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:223",
       "target": "tag:test",
       "type": "HAS_TAG"
     },
@@ -19206,6 +19324,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:223",
+      "target": "kind:course",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:19",
       "target": "kind:dataset",
       "type": "HAS_KIND"
@@ -20377,6 +20500,11 @@
     },
     {
       "source": "resource:222",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:223",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },

@@ -1117,8 +1117,8 @@
     ],
     "auto_tags": [
       "index",
+      "named",
       "operations",
-      "persistent",
       "personal",
       "query",
       "specific",
@@ -5632,12 +5632,12 @@
       "understand RDF, OWL and SHACL for retrieval"
     ],
     "auto_tags": [
+      "facts",
       "graph",
       "graphs ontologies",
       "hard",
       "inference",
       "ontologies",
-      "similar",
       "tech",
       "validation"
     ]
@@ -6066,6 +6066,57 @@
       "introducing",
       "layer",
       "ontology"
+    ]
+  },
+  {
+    "id": 223,
+    "url": "https://github.com/FareedKhan-dev/ontology-driven-observability",
+    "title": "FareedKhan-dev / ontology-driven-observability",
+    "summary": "Course-style notebook that rebuilds Netflix's ontology-based incident diagnosis on 1.9 billion rows of public operations data and tests twelve of its claims.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "evaluation",
+      "knowledge-graph",
+      "models-&-infra",
+      "observability",
+      "rag",
+      "rag-&-knowledge"
+    ],
+    "placements": [
+      {
+        "branch": "rag-&-knowledge",
+        "topic": "Graphs & Ontologies"
+      },
+      {
+        "branch": "models-&-infra",
+        "topic": "Evaluation & Observability"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-25",
+    "added_at": "2026-12-25",
+    "date_source": "sheet",
+    "notes": "29 stars, no license chosen (all rights reserved), Jupyter Notebook (Python 3.12). Last commit Nov 2026. Independent rebuild of Netflix's Oct 2026 ontology-driven observability design; not affiliated with Netflix. Uses RDF/OWL/SHACL/SPARQL, Oxigraph and DuckDB; public data from Wikimedia, OpenRCA, RCAEval and Wikipedia pageviews. Of 12 pre-registered claims: 5 supported, 4 inconclusive, 2 not supported, 1 not testable. On 24 labelled test incidents, graph facts in a single prompt named the right trigger 42% of the time vs 33% for specialist agents at 17x the cost. Executed notebook readable without running. Not installed or run.",
+    "kinds": [
+      "course",
+      "repo"
+    ],
+    "use_when": [
+      "check whether an ontology helps find the root cause of an incident",
+      "study a knowledge graph for alerts, deploys and logs",
+      "compare specialist agents with a single prompt for diagnosis",
+      "see which claims about graph-based observability hold on public data"
+    ],
+    "auto_tags": [
+      "evaluation observability",
+      "graphs ontologies",
+      "ontologies",
+      "ontology",
+      "operations",
+      "public",
+      "style",
+      "test"
     ]
   },
   {
@@ -7124,8 +7175,8 @@
       "draws",
       "frontier",
       "intelligence",
+      "named",
       "optimized",
-      "reinforcement",
       "typesafe"
     ]
   },

@@ -1,6 +1,6 @@
 # Amit's AI Knowledge Base
 
-> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet several times a day. 220 resources across 7 branches.
+> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet several times a day. 221 resources across 7 branches.
 
 ## Links
 
@@ -21,14 +21,14 @@
 - memory & context (17)
 - automation & workflows (9)
 
-### RAG & Knowledge (39 resources)
+### RAG & Knowledge (40 resources)
 - retrieval & vector dbs (17)
-- graphs & ontologies (12)
+- graphs & ontologies (13)
 - data ingestion (10)
 
-### Models & Infra (35 resources)
+### Models & Infra (36 resources)
 - serving & cost (12)
-- evaluation & observability (10)
+- evaluation & observability (11)
 - how llms work (6)
 - training & fine-tuning (4)
 - classic ml (3)
