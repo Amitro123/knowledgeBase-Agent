@@ -403,11 +403,11 @@
       "build a playbook of lessons across sessions"
     ],
     "auto_tags": [
+      "across",
       "adding",
       "agentic",
       "failure",
       "learn",
-      "learning",
       "loop",
       "persistent",
       "sessions"
@@ -3045,11 +3045,11 @@
       "approvals",
       "claude codex",
       "coding agent",
+      "commercial",
       "copilot",
       "free",
       "human",
-      "others",
-      "week"
+      "others"
     ]
   },
   {
@@ -5687,7 +5687,7 @@
       "langgraph",
       "orchestration",
       "retrieval",
-      "retrieval augmented",
+      "routing",
       "vector",
       "vector store"
     ]
@@ -6776,9 +6776,9 @@
       "rank or classify with decision trees"
     ],
     "auto_tags": [
+      "algorithms",
       "boosting",
       "classic",
-      "framework",
       "gradient",
       "gradient boosting",
       "learning",
@@ -9355,10 +9355,10 @@
     ],
     "auto_tags": [
       "compiler",
-      "curl",
       "dev utilities",
       "mistakes",
       "parallel",
+      "programming",
       "proofs",
       "uses",
       "utilities"
@@ -9477,12 +9477,12 @@
       "snap GPS tracks to roads"
     ],
     "auto_tags": [
+      "commercial",
       "dev utilities",
-      "embedding",
-      "existing",
       "instructions",
       "launch",
       "routes",
+      "routing",
       "standalone",
       "utilities"
     ]
@@ -9612,13 +9612,13 @@
       "draw a graph with matplotlib or graphviz"
     ],
     "auto_tags": [
+      "algorithms",
       "dev utilities",
       "general",
       "graph",
       "high",
       "path",
       "performance",
-      "utilities",
       "written"
     ]
   },
@@ -9656,11 +9656,54 @@
     "auto_tags": [
       "database",
       "dev utilities",
-      "domain",
       "languages",
       "llms",
+      "programming",
       "scratch",
       "tutorial",
+      "utilities"
+    ]
+  },
+  {
+    "id": 245,
+    "url": "https://github.com/google/or-tools",
+    "title": "google / or-tools",
+    "summary": "Google's open-source suite for combinatorial optimization, with constraint programming, linear and mixed-integer solvers, routing, packing and graph algorithms.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "developer-tools"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "Dev Utilities"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-27",
+    "added_at": "2026-12-27",
+    "date_source": "sheet",
+    "notes": "~15.3k stars, Apache-2.0, C++ with Python, C# and Java wrappers. Latest stable release v9.15 (Jan 12, 2026; PyPI ortools 9.15.6755); prerelease v10.0-rc.1 (Nov 23, 2026). Last commit Dec 24, 2026. Includes CP and CP-SAT constraint solvers, Glop and PDLP linear solvers, MPSolver and MathOpt wrappers around commercial and open-source solvers, bin packing, set covering and knapsack, traveling salesman and vehicle routing, and graph algorithms (shortest paths, min-cost and max flow, linear sum assignment). Python install: pip install ortools. Docs: https://developers.google.com/optimization/. Operations research library, not machine learning. Not installed or run.",
+    "kinds": [
+      "library",
+      "repo"
+    ],
+    "use_when": [
+      "solve a scheduling or assignment problem with constraints",
+      "plan vehicle routes with capacity limits",
+      "optimize a linear or mixed-integer model",
+      "pack items into bins under a size limit",
+      "find shortest paths or max flow in a graph"
+    ],
+    "auto_tags": [
+      "algorithms",
+      "dev utilities",
+      "google",
+      "graph",
+      "linear",
+      "programming",
+      "routing",
       "utilities"
     ]
   }
