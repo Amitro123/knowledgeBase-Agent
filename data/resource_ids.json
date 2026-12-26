@@ -241,5 +241,6 @@
   "https://github.com/qualifire-dev/rogue": 240,
   "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch": 241,
   "https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch": 242,
-  "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29": 243
+  "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29": 243,
+  "https://github.com/codecrafters-io/build-your-own-x": 244
 }

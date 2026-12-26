@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:30:16+00:00",
+  "generated_at": "2026-12-26T18:44:33+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -61,7 +61,7 @@
       "label": "Apps & Tools",
       "slug": "apps-&-tools",
       "about": "Finished AI products for end users and developer tools that aren't AI-specific.",
-      "count": 22,
+      "count": 23,
       "topic_count": 2
     },
     {
@@ -123,20 +123,20 @@
       "count": 17
     },
     {
+      "id": "topic:apps-&-tools/dev-utilities",
+      "type": "topic",
+      "label": "dev utilities",
+      "branch": "branch:apps-&-tools",
+      "about": "General developer libraries, frameworks and utilities.",
+      "count": 13
+    },
+    {
       "id": "topic:rag-&-knowledge/graphs-&-ontologies",
       "type": "topic",
       "label": "graphs & ontologies",
       "branch": "branch:rag-&-knowledge",
       "about": "Knowledge graphs, graph databases, ontologies and taxonomies.",
       "count": 13
-    },
-    {
-      "id": "topic:apps-&-tools/dev-utilities",
-      "type": "topic",
-      "label": "dev utilities",
-      "branch": "branch:apps-&-tools",
-      "about": "General developer libraries, frameworks and utilities.",
-      "count": 12
     },
     {
       "id": "topic:models-&-infra/serving-&-cost",
@@ -2891,6 +2891,23 @@
       ]
     },
     {
+      "id": "resource:244",
+      "type": "resource",
+      "label": "codecrafters-io / build-your-own-x",
+      "url": "https://github.com/codecrafters-io/build-your-own-x",
+      "github_repo": "codecrafters-io/build-your-own-x",
+      "summary": "Curated list of step-by-step tutorials for recreating technologies from scratch, such as Git, databases, programming languages, neural networks and LLMs.",
+      "notes": "~571k stars, CC0-1.0 (public domain dedication; GitHub detects no license file), Markdown. Last commit Dec 22, 2026. About 383 tutorial links in 31 sections, from 3D renderers, Git, databases and operating systems to neural networks. The AI Model section links guides to build an LLM, a reasoning model, diffusion models, an LLM evaluation harness, RAG and a coding agent from scratch, including rasbt/LLMs-from-scratch. Started by Daniel Stefanovic and now maintained by CodeCrafters, Inc.; the README opens with a banner linking to codecrafters.io. General programming list, not AI-specific. Not installed or run.",
+      "added_at": "2026-12-26",
+      "date_source": "sheet",
+      "branches": [
+        "apps-&-tools"
+      ],
+      "topics": [
+        "dev utilities"
+      ]
+    },
+    {
       "id": "resource:25",
       "type": "resource",
       "label": "LinkedIn Post",
@@ -4292,7 +4309,7 @@
       "type": "tag",
       "label": "apps-&-tools",
       "source": "curated",
-      "count": 22
+      "count": 23
     },
     {
       "id": "tag:mcp",
@@ -4351,6 +4368,13 @@
       "count": 17
     },
     {
+      "id": "tag:developer-tools",
+      "type": "tag",
+      "label": "developer-tools",
+      "source": "curated",
+      "count": 16
+    },
+    {
       "id": "tag:search",
       "type": "tag",
       "label": "search",
@@ -4368,13 +4392,6 @@
       "id": "tag:data-ingestion",
       "type": "tag",
       "label": "data-ingestion",
-      "source": "curated",
-      "count": 15
-    },
-    {
-      "id": "tag:developer-tools",
-      "type": "tag",
-      "label": "developer-tools",
       "source": "curated",
       "count": 15
     },
@@ -4407,13 +4424,6 @@
       "count": 13
     },
     {
-      "id": "tag:retrieval",
-      "type": "tag",
-      "label": "retrieval",
-      "source": "auto",
-      "count": 13
-    },
-    {
       "id": "tag:memory-context",
       "type": "tag",
       "label": "memory context",
@@ -4424,6 +4434,13 @@
       "id": "tag:product",
       "type": "tag",
       "label": "product",
+      "source": "auto",
+      "count": 12
+    },
+    {
+      "id": "tag:retrieval",
+      "type": "tag",
+      "label": "retrieval",
       "source": "auto",
       "count": 12
     },
@@ -4442,9 +4459,30 @@
       "count": 12
     },
     {
+      "id": "tag:database",
+      "type": "tag",
+      "label": "database",
+      "source": "auto",
+      "count": 11
+    },
+    {
+      "id": "tag:dev-utilities",
+      "type": "tag",
+      "label": "dev utilities",
+      "source": "auto",
+      "count": 11
+    },
+    {
       "id": "tag:llms",
       "type": "tag",
       "label": "llms",
+      "source": "auto",
+      "count": 11
+    },
+    {
+      "id": "tag:utilities",
+      "type": "tag",
+      "label": "utilities",
       "source": "auto",
       "count": 11
     },
@@ -4481,20 +4519,6 @@
       "type": "tag",
       "label": "cost",
       "source": "curated",
-      "count": 10
-    },
-    {
-      "id": "tag:database",
-      "type": "tag",
-      "label": "database",
-      "source": "auto",
-      "count": 10
-    },
-    {
-      "id": "tag:dev-utilities",
-      "type": "tag",
-      "label": "dev utilities",
-      "source": "auto",
       "count": 10
     },
     {
@@ -4536,13 +4560,6 @@
       "id": "tag:serving-cost",
       "type": "tag",
       "label": "serving cost",
-      "source": "auto",
-      "count": 10
-    },
-    {
-      "id": "tag:utilities",
-      "type": "tag",
-      "label": "utilities",
       "source": "auto",
       "count": 10
     },
@@ -4827,6 +4844,13 @@
       "count": 5
     },
     {
+      "id": "tag:augmented",
+      "type": "tag",
+      "label": "augmented",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:benchmark",
       "type": "tag",
       "label": "benchmark",
@@ -4953,6 +4977,13 @@
       "count": 5
     },
     {
+      "id": "tag:scratch",
+      "type": "tag",
+      "label": "scratch",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:semantic",
       "type": "tag",
       "label": "semantic",
@@ -5054,13 +5085,6 @@
       "id": "tag:audit",
       "type": "tag",
       "label": "audit",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:augmented",
-      "type": "tag",
-      "label": "augmented",
       "source": "auto",
       "count": 4
     },
@@ -5296,9 +5320,9 @@
       "count": 4
     },
     {
-      "id": "tag:scratch",
+      "id": "tag:retrieval-augmented",
       "type": "tag",
-      "label": "scratch",
+      "label": "retrieval augmented",
       "source": "auto",
       "count": 4
     },
@@ -6059,6 +6083,13 @@
       "count": 3
     },
     {
+      "id": "tag:reads",
+      "type": "tag",
+      "label": "reads",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:records",
       "type": "tag",
       "label": "records",
@@ -6076,13 +6107,6 @@
       "id": "tag:repositories",
       "type": "tag",
       "label": "repositories",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:retrieval-augmented",
-      "type": "tag",
-      "label": "retrieval augmented",
       "source": "auto",
       "count": 3
     },
@@ -6437,6 +6461,13 @@
       "count": 2
     },
     {
+      "id": "tag:domain",
+      "type": "tag",
+      "label": "domain",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:draft",
       "type": "tag",
       "label": "draft",
@@ -6675,6 +6706,13 @@
       "count": 2
     },
     {
+      "id": "tag:maintained",
+      "type": "tag",
+      "label": "maintained",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:maps",
       "type": "tag",
       "label": "maps",
@@ -6832,13 +6870,6 @@
       "id": "tag:queries",
       "type": "tag",
       "label": "queries",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:reads",
-      "type": "tag",
-      "label": "reads",
       "source": "auto",
       "count": 2
     },
@@ -7567,7 +7598,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 172
+      "count": 173
     },
     {
       "id": "kind:cli",
@@ -8900,6 +8931,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:apps-&-tools/dev-utilities",
+      "target": "resource:244",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "resource:99",
       "target": "resource:131",
       "type": "INTEGRATES_WITH"
@@ -9561,6 +9597,11 @@
     },
     {
       "source": "resource:234",
+      "target": "tag:apps-&-tools",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
       "target": "tag:apps-&-tools",
       "type": "HAS_TAG"
     },
@@ -10661,6 +10702,11 @@
     },
     {
       "source": "resource:234",
+      "target": "tag:developer-tools",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
       "target": "tag:developer-tools",
       "type": "HAS_TAG"
     },
@@ -13235,6 +13281,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:31",
+      "target": "tag:augmented",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:61",
       "target": "tag:augmented",
       "type": "HAS_TAG"
@@ -14445,6 +14496,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:244",
+      "target": "tag:database",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:78",
       "target": "tag:dataset",
       "type": "HAS_TAG"
@@ -14705,6 +14761,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:244",
+      "target": "tag:dev-utilities",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:46",
       "target": "tag:development",
       "type": "HAS_TAG"
@@ -14807,6 +14868,16 @@
     {
       "source": "resource:126",
       "target": "tag:documents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:199",
+      "target": "tag:domain",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
+      "target": "tag:domain",
       "type": "HAS_TAG"
     },
     {
@@ -16645,7 +16716,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:180",
+      "source": "resource:244",
       "target": "tag:languages",
       "type": "HAS_TAG"
     },
@@ -16940,11 +17011,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:61",
-      "target": "tag:llms",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:69",
       "target": "tag:llms",
       "type": "HAS_TAG"
@@ -16961,6 +17027,11 @@
     },
     {
       "source": "resource:183",
+      "target": "tag:llms",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
       "target": "tag:llms",
       "type": "HAS_TAG"
     },
@@ -17032,6 +17103,16 @@
     {
       "source": "resource:208",
       "target": "tag:macos",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:33",
+      "target": "tag:maintained",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:174",
+      "target": "tag:maintained",
       "type": "HAS_TAG"
     },
     {
@@ -18270,6 +18351,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:180",
+      "target": "tag:reads",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:124",
       "target": "tag:records",
       "type": "HAS_TAG"
@@ -18440,11 +18526,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:33",
-      "target": "tag:retrieval",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:43",
       "target": "tag:retrieval",
       "type": "HAS_TAG"
@@ -18471,6 +18552,11 @@
     },
     {
       "source": "resource:2",
+      "target": "tag:retrieval-augmented",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:3",
       "target": "tag:retrieval-augmented",
       "type": "HAS_TAG"
     },
@@ -18666,6 +18752,11 @@
     },
     {
       "source": "resource:242",
+      "target": "tag:scratch",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
       "target": "tag:scratch",
       "type": "HAS_TAG"
     },
@@ -19710,22 +19801,22 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:3",
-      "target": "tag:tutorial",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:23",
       "target": "tag:tutorial",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:31",
+      "source": "resource:61",
       "target": "tag:tutorial",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:202",
+      "target": "tag:tutorial",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
       "target": "tag:tutorial",
       "type": "HAS_TAG"
     },
@@ -19886,6 +19977,11 @@
     },
     {
       "source": "resource:234",
+      "target": "tag:utilities",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
       "target": "tag:utilities",
       "type": "HAS_TAG"
     },
@@ -22151,6 +22247,11 @@
     },
     {
       "source": "resource:240",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:244",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },

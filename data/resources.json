@@ -330,9 +330,9 @@
       "augmented",
       "hands",
       "learning",
-      "llms",
       "production",
       "retrieval augmented",
+      "tutorial",
       "world"
     ]
   },
@@ -2961,6 +2961,7 @@
     ],
     "auto_tags": [
       "deepseek",
+      "domain",
       "loop",
       "ontology",
       "test"
@@ -3611,9 +3612,9 @@
       "chat",
       "different",
       "draws",
-      "languages",
       "maps",
       "names",
+      "reads",
       "steps",
       "subagents"
     ]
@@ -5123,12 +5124,12 @@
       "delegate document analysis to subagents"
     ],
     "auto_tags": [
+      "augmented",
       "deep",
       "documentation",
       "langchain",
       "retrieval",
       "subagents",
-      "tutorial",
       "vector",
       "vector store"
     ]
@@ -5686,7 +5687,7 @@
       "langgraph",
       "orchestration",
       "retrieval",
-      "tutorial",
+      "retrieval augmented",
       "vector",
       "vector store"
     ]
@@ -6054,7 +6055,7 @@
     "auto_tags": [
       "documents",
       "knowledge",
-      "retrieval",
+      "maintained",
       "retrieval vector",
       "search",
       "search rag",
@@ -8396,6 +8397,7 @@
       "guardrails access",
       "include",
       "injection",
+      "maintained",
       "prompts"
     ]
   },
@@ -9618,6 +9620,48 @@
       "performance",
       "utilities",
       "written"
+    ]
+  },
+  {
+    "id": 244,
+    "url": "https://github.com/codecrafters-io/build-your-own-x",
+    "title": "codecrafters-io / build-your-own-x",
+    "summary": "Curated list of step-by-step tutorials for recreating technologies from scratch, such as Git, databases, programming languages, neural networks and LLMs.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "developer-tools"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "Dev Utilities"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~571k stars, CC0-1.0 (public domain dedication; GitHub detects no license file), Markdown. Last commit Dec 22, 2026. About 383 tutorial links in 31 sections, from 3D renderers, Git, databases and operating systems to neural networks. The AI Model section links guides to build an LLM, a reasoning model, diffusion models, an LLM evaluation harness, RAG and a coding agent from scratch, including rasbt/LLMs-from-scratch. Started by Daniel Stefanovic and now maintained by CodeCrafters, Inc.; the README opens with a banner linking to codecrafters.io. General programming list, not AI-specific. Not installed or run.",
+    "kinds": [
+      "repo"
+    ],
+    "use_when": [
+      "learn how a database or Git works internally",
+      "follow a tutorial to build a programming language",
+      "implement a neural network from scratch",
+      "find guides for writing an LLM step by step",
+      "practice systems programming by rebuilding tools"
+    ],
+    "auto_tags": [
+      "database",
+      "dev utilities",
+      "domain",
+      "languages",
+      "llms",
+      "scratch",
+      "tutorial",
+      "utilities"
     ]
   }
 ]
