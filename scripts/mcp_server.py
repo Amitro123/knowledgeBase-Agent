@@ -206,10 +206,25 @@ def _clean_text(value):
     return value
 
 
+_resources_load_cache: tuple[tuple, list[dict]] | None = None
+
+
 def _load_resources() -> list[dict]:
+    """resources.json, parsed once per file version (path, mtime, size).
+
+    Callers share the returned list and dicts and must not mutate them; the
+    shared objects are what lets the per-resource search caches hit.
+    """
+    global _resources_load_cache
     if not RESOURCES_FILE.exists():
         return []
-    return _clean_text(json.loads(RESOURCES_FILE.read_text(encoding="utf-8")))
+    st = RESOURCES_FILE.stat()
+    key = (str(RESOURCES_FILE), st.st_mtime_ns, st.st_size, st.st_ino)
+    if _resources_load_cache is not None and _resources_load_cache[0] == key:
+        return _resources_load_cache[1]
+    data = _clean_text(json.loads(RESOURCES_FILE.read_text(encoding="utf-8")))
+    _resources_load_cache = (key, data)
+    return data
 
 
 def _load_graph() -> dict:
@@ -384,6 +399,7 @@ def _stem_en(word: str) -> str:
 
 # ── Hebrew normalization ──────────────────────────────────────────────────────
 
+@functools.lru_cache(maxsize=16384)
 def _normalize_hebrew(word: str) -> str:
     """Normalize a Hebrew token: strip common prefixes and suffixes.
 
@@ -537,42 +553,73 @@ def _build_idf(resources: list[dict]) -> dict[str, float]:
     return {w: math.log(n / c) for w, c in df.items()}
 
 
+# Hebrew-normalized forms and >=5-char prefixes of a field's word set, keyed by
+# id(set); the set is kept in the value so its id stays valid.  Most sets
+# passed in are cached per resource (_resource_fields, _resource_words), so
+# this stays small; the size cap only guards against callers passing one-off
+# sets.
+_heb_forms_cache: dict[int, tuple[set[str], frozenset[str], frozenset[str]]] = {}
+
+
+def _field_aux_sets(field_words: set[str]) -> tuple[frozenset[str], frozenset[str]]:
+    cached = _heb_forms_cache.get(id(field_words))
+    if cached is not None and cached[0] is field_words:
+        return cached[1], cached[2]
+    if len(_heb_forms_cache) > 20000:
+        _heb_forms_cache.clear()
+    heb = frozenset(_normalize_hebrew(hw) for hw in field_words)
+    prefixes = frozenset(
+        hw[:i] for hw in field_words if len(hw) > 5 for i in range(5, len(hw))
+    )
+    _heb_forms_cache[id(field_words)] = (field_words, heb, prefixes)
+    return heb, prefixes
+
+
+def _heb_forms(field_words: set[str]) -> frozenset[str]:
+    return _field_aux_sets(field_words)[0]
+
+
 def _field_match_quality(keyword: str, field_words: set[str],
-                         field_stems: set[str]) -> float:
+                         field_stems: set[str],
+                         kw_stem: str | None = None,
+                         kw_heb: str | None = None) -> float:
     """Match keyword against field words and their stems.
 
     Returns 1.0 for exact match (word or stem), 0.5 for prefix-like
     partial match.  Partial substring matches require the keyword to be
     at least 5 chars and the match to be a prefix, not an arbitrary infix.
+
+    Set lookups replace the per-word loops of both exact and prefix checks;
+    the order of the checks (exact, then prefix 0.5, then Hebrew) is unchanged.
     """
-    kw_stem = _stem_en(keyword)
-    kw_heb = _normalize_hebrew(keyword)
+    if kw_stem is None:
+        kw_stem = _stem_en(keyword)
+    if kw_heb is None:
+        kw_heb = _normalize_hebrew(keyword)
+    heb_forms, prefixes = _field_aux_sets(field_words)
 
-    for hw in field_words:
-        if keyword == hw or kw_stem == hw:
-            return 1.0
-        hw_heb = _normalize_hebrew(hw)
-        if kw_heb == hw_heb and kw_heb != keyword:
-            return 1.0
+    if keyword in field_words or kw_stem in field_words:
+        return 1.0
+    if kw_heb != keyword and kw_heb in heb_forms:
+        return 1.0
+    if kw_stem in field_stems:
+        return 1.0
 
-    for hs in field_stems:
-        if kw_stem == hs:
-            return 1.0
-
-    if len(keyword) >= 5:
-        for hw in field_words:
-            # Reverse prefix only when the field word is most of the keyword
-            # (two thirds): "open" is not "openrouter" (nor its stem
-            # "openrout").  Inflections are matched by stem above.
-            if hw.startswith(keyword) or (keyword.startswith(hw) and len(hw) >= _MIN_REVERSE_LEN
-                                          and 3 * len(hw) >= 2 * len(keyword)):
+    kw_len = len(keyword)
+    if kw_len >= 5:
+        if keyword in prefixes:
+            return 0.5
+        # Reverse prefix only when the field word is most of the keyword
+        # (two thirds): "open" is not "openrouter" (nor its stem
+        # "openrout").  Inflections are matched by stem above.
+        min_len = max(_MIN_REVERSE_LEN, (2 * kw_len + 2) // 3)
+        for length in range(min_len, kw_len):
+            if keyword[:length] in field_words:
                 return 0.5
 
     # Hebrew bidirectional match (prefix-attachment)
-    for hw in field_words:
-        hw_heb = _normalize_hebrew(hw)
-        if keyword == hw_heb or kw_heb == hw_heb:
-            return 1.0
+    if keyword in heb_forms or kw_heb in heb_forms:
+        return 1.0
 
     return 0.0
 
@@ -633,6 +680,72 @@ def _search_resources(question: str, resources: list[dict],
                      lambda: _search_resources_all(question, resources))[:max_results]
 
 
+# ── Per-resource / per-corpus caches for BM25 ─────────────────────────────────
+#
+# The searchable fields of a resource, tokenized and stemmed, do not depend on
+# the query; neither does the IDF table of a resource list.  Both used to be
+# rebuilt on every query (seconds per query at a few hundred resources).
+# Keyed by id(); the object is kept in the value so the id stays valid, and a
+# reloaded resources.json (new dicts / new list) misses the cache.
+
+_resource_fields_cache: dict[int, tuple[dict, list, str]] = {}
+_idf_cache: dict[int, tuple[list, int, dict[str, float]]] = {}
+
+
+def _resource_fields(r: dict) -> tuple[list[tuple[str, set[str], set[str], float]], str]:
+    """(field_name, words, stems, weight) per searchable field, and the
+    lowercased joined text used for the phrase bonus."""
+    cached = _resource_fields_cache.get(id(r))
+    if cached is not None and cached[0] is r:
+        return cached[1], cached[2]
+    placements_text = " ".join(
+        f"{p.get('branch', '')} {p.get('topic') or ''}"
+        for p in r.get("placements", [])
+    )
+
+    # Structural tags (like repos-in-github) get near-zero weight
+    all_tags = (r.get("tags", []) or []) + (r.get("auto_tags", []) or [])
+    content_tags = [t for t in all_tags if t.lower() not in _STRUCTURAL_TAGS]
+    structural_tags = [t for t in all_tags if t.lower() in _STRUCTURAL_TAGS]
+
+    fields = {
+        "title": r.get("title", ""),
+        "tags": " ".join(content_tags),
+        "branch_topic": placements_text,
+        "summary": r.get("summary", ""),
+        "use_when": _use_when_text(r),
+        "notes": r.get("notes", "") or "",
+        "url": r.get("url", ""),
+        "category": r.get("category", ""),
+    }
+    if structural_tags:
+        fields["structural_tags"] = " ".join(structural_tags)
+
+    index = []
+    for field_name, field_text in fields.items():
+        words = set(_tokenize(field_text))
+        stems = {_stem_en(w) for w in words}
+        weight = 0.1 if field_name == "structural_tags" else _FIELD_WEIGHTS.get(field_name, 1.0)
+        index.append((field_name, words, stems, weight))
+    all_text = " ".join(fields.values()).lower()
+    if len(_resource_fields_cache) > 20000:
+        _resource_fields_cache.clear()
+    _resource_fields_cache[id(r)] = (r, index, all_text)
+    return index, all_text
+
+
+def _cached_idf(resources: list[dict]) -> dict[str, float]:
+    """_build_idf(resources), computed once per resource list."""
+    cached = _idf_cache.get(id(resources))
+    if cached is not None and cached[0] is resources and cached[1] == len(resources):
+        return cached[2]
+    if len(_idf_cache) > 64:
+        _idf_cache.clear()
+    idf = _build_idf(resources)
+    _idf_cache[id(resources)] = (resources, len(resources), idf)
+    return idf
+
+
 def _search_resources_all(question: str,
                           resources: list[dict]) -> list[tuple[float, dict, list[str]]]:
     """Ranked keyword search with stemming, IDF weighting, and relevance threshold.
@@ -646,51 +759,31 @@ def _search_resources_all(question: str,
         return []
 
     keywords = _expand_keywords(keywords)
-    idf = _build_idf(resources)
+    idf = _cached_idf(resources)
+    kw_info = [
+        (kw, stem, _normalize_hebrew(kw), idf.get(kw, idf.get(stem, 1.0)))
+        for kw in keywords
+        for stem in (_stem_en(kw),)
+    ]
     query_lower = question.strip().lower()
+    query_terms = {w for w in _tokenize(question) if w not in _STOP}
 
     scored: list[tuple[float, dict, list[str]]] = []
     for r in resources:
-        placements_text = " ".join(
-            f"{p.get('branch', '')} {p.get('topic') or ''}"
-            for p in r.get("placements", [])
-        )
-
-        # Structural tags (like repos-in-github) get near-zero weight
-        all_tags = (r.get("tags", []) or []) + (r.get("auto_tags", []) or [])
-        content_tags = [t for t in all_tags if t.lower() not in _STRUCTURAL_TAGS]
-        structural_tags = [t for t in all_tags if t.lower() in _STRUCTURAL_TAGS]
-
-        fields = {
-            "title": r.get("title", ""),
-            "tags": " ".join(content_tags),
-            "branch_topic": placements_text,
-            "summary": r.get("summary", ""),
-            "use_when": _use_when_text(r),
-            "notes": r.get("notes", "") or "",
-            "url": r.get("url", ""),
-            "category": r.get("category", ""),
-        }
-        if structural_tags:
-            fields["structural_tags"] = " ".join(structural_tags)
+        field_index, all_text = _resource_fields(r)
 
         total_score = 0.0
         matched_fields: list[str] = []
         matched_keywords: set[str] = set()
 
-        for field_name, field_text in fields.items():
-            field_words = set(_tokenize(field_text))
-            field_stems = {_stem_en(w) for w in field_words}
-            if field_name == "structural_tags":
-                weight = 0.1
-            else:
-                weight = _FIELD_WEIGHTS.get(field_name, 1.0)
+        for field_name, field_words, field_stems, weight in field_index:
             field_hit = False
 
-            for kw in keywords:
-                quality = _field_match_quality(kw, field_words, field_stems)
+            for kw, kw_stem, kw_heb, kw_idf in kw_info:
+                quality = _field_match_quality(
+                    kw, field_words, field_stems, kw_stem, kw_heb
+                )
                 if quality > 0:
-                    kw_idf = idf.get(kw, idf.get(_stem_en(kw), 1.0))
                     total_score += weight * kw_idf * quality
                     matched_keywords.add(kw)
                     field_hit = True
@@ -701,11 +794,9 @@ def _search_resources_all(question: str,
         if not matched_keywords:
             continue
 
-        all_text = " ".join(fields.values()).lower()
         total_score += _phrase_bonus(query_lower, all_text)
 
         # IDF-weighted coverage multiplier: rewards matching the rare terms
-        query_terms = {w for w in _tokenize(question) if w not in _STOP}
         if len(query_terms) > 1:
             total_idf = sum(idf.get(qt, idf.get(_stem_en(qt), 1.0))
                             for qt in query_terms)
@@ -1290,10 +1381,15 @@ def _resolve_concepts(
 
         # Score per query word, not per expanded form: one word whose
         # synonyms/stems hit several label forms is still one match.
+        # Exact label token matches outrank stem-only matches (so "design"
+        # beats auto-tag "designing") and synonym matches (so "eval" beats
+        # compound topics matched only via synonym).
         hit_score = 0.0
         for kw in keywords:
-            if kw in labels or _stem_en(kw) in labels:
+            if kw in label_tokens or kw == cinfo["node"].get("slug", ""):
                 hit_score += 1.0
+            elif kw in labels or _stem_en(kw) in labels:
+                hit_score += 0.7
             elif kw_expansions[kw] & labels:
                 hit_score += 0.6
 
@@ -1307,6 +1403,8 @@ def _resolve_concepts(
             confidence *= 0.1
         elif is_broad:
             confidence *= 0.15
+        elif len(label_tokens) >= 2 and coverage < 1.0:
+            confidence *= coverage
 
         if confidence >= _CONCEPT_CONFIDENCE_MIN:
             scored.append((round(confidence, 3), cid, cinfo))
@@ -1659,11 +1757,16 @@ _refresh_state: dict = {"last_ok": None, "last_error": None, "last_changed": Non
 
 def _reset_caches() -> None:
     """Drop every cache derived from the data files."""
-    global _TAG_ALIASES_CACHE, _concept_index_cache
+    global _TAG_ALIASES_CACHE, _concept_index_cache, _resources_load_cache
     global _SYNONYM_MAP, _STRUCTURAL_TAGS
     _TAG_ALIASES_CACHE = None
     _concept_index_cache = None
+    _resources_load_cache = None
     _resource_words_cache.clear()
+    _resource_fields_cache.clear()
+    _idf_cache.clear()
+    _heb_forms_cache.clear()
+    _common_word_cache.clear()
     global _dense_index_cache
     _dense_index_cache = None
     _SYNONYM_MAP, _STRUCTURAL_TAGS = _load_synonyms()
