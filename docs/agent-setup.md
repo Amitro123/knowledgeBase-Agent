@@ -160,7 +160,7 @@ bash scripts/setup_mcp.sh
 
 The script:
 
-1. Checks for Python >= 3.10
+1. Checks for Python >= 3.11
 2. Prefers `uv` if installed; falls back to `python3 -m venv`
 3. If venv creation fails (missing `python3.X-venv` package), prints the
    exact OS-specific install command

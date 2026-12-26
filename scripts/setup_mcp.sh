@@ -15,7 +15,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 REQ_FILE="$SCRIPT_DIR/requirements-mcp.txt"
 MCP_SERVER="$SCRIPT_DIR/mcp_server.py"
-MIN_PYTHON_MINOR=10
+MIN_PYTHON_MINOR=11
 DEFAULT_VENV_DIR="$REPO_ROOT/.kb-mcp-venv"
 EMB_REQ_FILE="$SCRIPT_DIR/requirements-embeddings.txt"
 

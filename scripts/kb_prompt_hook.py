@@ -10,7 +10,7 @@ ALWAYS exits 0 and writes valid JSON to stdout.  On any error (bad input,
 missing files, corrupt JSON) it writes {}.
 
 Install in ~/.claude/settings.json — see docs/agent-setup.md.
-Requires: Python 3.10+, no third-party packages.
+Requires: Python 3.11+, no third-party packages.
 """
 
 import json
@@ -108,7 +108,7 @@ def _extract_keywords(prompt: str) -> tuple[set[str], list[str]]:
     translated = _translate_hebrew(prompt)
     words = {
         w for w in re.findall(r"\w+", translated.lower())
-        if len(w) >= MIN_KEYWORD_LEN
+        if len(w) >= MIN_KEYWORD_LEN and not w.isdigit()
     } - _STOP
     phrases = _expand_phrases(translated)
     return words, phrases
