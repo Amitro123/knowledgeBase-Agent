@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T15:27:00+00:00",
+  "generated_at": "2026-12-26T07:55:46+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -25,7 +25,7 @@
       "label": "Coding Agents",
       "slug": "coding-agents",
       "about": "Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding.",
-      "count": 58,
+      "count": 64,
       "topic_count": 3
     },
     {
@@ -34,7 +34,7 @@
       "label": "Agents",
       "slug": "agents",
       "about": "Building AI agents: frameworks, multi-agent systems, tool calling, agent memory and automations.",
-      "count": 43,
+      "count": 44,
       "topic_count": 3
     },
     {
@@ -61,7 +61,7 @@
       "label": "Apps & Tools",
       "slug": "apps-&-tools",
       "about": "Finished AI products for end users and developer tools that aren't AI-specific.",
-      "count": 20,
+      "count": 21,
       "topic_count": 2
     },
     {
@@ -83,6 +83,14 @@
       "topic_count": 2
     },
     {
+      "id": "topic:coding-agents/skills",
+      "type": "topic",
+      "label": "skills",
+      "branch": "branch:coding-agents",
+      "about": "Agent skills: skill libraries and writing, evaluating or optimising skills.",
+      "count": 28
+    },
+    {
       "id": "topic:coding-agents/harness-&-tools",
       "type": "topic",
       "label": "harness & tools",
@@ -91,12 +99,12 @@
       "count": 26
     },
     {
-      "id": "topic:coding-agents/skills",
+      "id": "topic:agents/memory-&-context",
       "type": "topic",
-      "label": "skills",
-      "branch": "branch:coding-agents",
-      "about": "Agent skills: skill libraries and writing, evaluating or optimising skills.",
-      "count": 22
+      "label": "memory & context",
+      "branch": "branch:agents",
+      "about": "Agent memory, persistent context and context engineering.",
+      "count": 18
     },
     {
       "id": "topic:agents/frameworks",
@@ -104,14 +112,6 @@
       "label": "frameworks",
       "branch": "branch:agents",
       "about": "Libraries, templates and courses for building agents and multi-agent systems.",
-      "count": 17
-    },
-    {
-      "id": "topic:agents/memory-&-context",
-      "type": "topic",
-      "label": "memory & context",
-      "branch": "branch:agents",
-      "about": "Agent memory, persistent context and context engineering.",
       "count": 17
     },
     {
@@ -155,6 +155,14 @@
       "count": 11
     },
     {
+      "id": "topic:apps-&-tools/ai-products",
+      "type": "topic",
+      "label": "ai products",
+      "branch": "branch:apps-&-tools",
+      "about": "AI products and builders an end user works with directly.",
+      "count": 10
+    },
+    {
       "id": "topic:coding-agents/code-understanding",
       "type": "topic",
       "label": "code understanding",
@@ -184,14 +192,6 @@
       "label": "automation & workflows",
       "branch": "branch:agents",
       "about": "Scheduled, triggered or browser-driven automations and workflow engines.",
-      "count": 9
-    },
-    {
-      "id": "topic:apps-&-tools/ai-products",
-      "type": "topic",
-      "label": "ai products",
-      "branch": "branch:apps-&-tools",
-      "about": "AI products and builders an end user works with directly.",
       "count": 9
     },
     {
@@ -2584,6 +2584,108 @@
       ]
     },
     {
+      "id": "resource:224",
+      "type": "resource",
+      "label": "huggingface / funes",
+      "url": "https://github.com/huggingface/funes",
+      "github_repo": "huggingface/funes",
+      "summary": "Rust CLI that indexes past coding-agent sessions into one local, searchable memory so any agent can recall earlier decisions, rationale and findings.",
+      "notes": "978 stars, Apache-2.0, Rust. Last commit Dec 16, 2026. Sessions from several coding agents go into one local Lance dataset; recall fuses vector and BM25 search and reranks with a cross-encoder, with no generative model in the loop, and keeps verbatim passages with provenance. A memory can be published as a Hugging Face dataset (private by default), with a gate that redacts credentials. Ships an MCP server (funes mcp). Sends an anonymous install id to the Hub unless DO_NOT_TRACK=1 or FUNES_NO_TELEMETRY=1. Not installed or run.",
+      "added_at": "2026-12-25",
+      "date_source": "sheet",
+      "branches": [
+        "agents"
+      ],
+      "topics": [
+        "memory & context"
+      ]
+    },
+    {
+      "id": "resource:225",
+      "type": "resource",
+      "label": "mvanhorn / last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "github_repo": "mvanhorn/last30days-skill",
+      "summary": "Agent skill that searches Reddit, X, YouTube, TikTok, Hacker News, Polymarket and other recent sources, then ranks findings by engagement into one cited brief.",
+      "notes": "~87.6k stars, MIT, Python 3.12+. Last commit Dec 21, 2026 (v5.1.2). Installs as a Claude Code or Grok plugin, via npx skills for 50+ agent hosts, or as an MCP server for Claude Desktop (.mcpb). No key needed for Reddit, HN, Polymarket, GitHub, patents and careers pages. Keys or logins unlock more: X (X_BEARER_TOKEN, browser login, XQUIK or xAI key), ScrapeCreators for TikTok, Instagram, Threads, Pinterest and LinkedIn (10,000 free calls, then pay as you go), a paid treg key for LinkedIn people and Amazon reviews, a Bluesky app password, a Perplexity or OpenRouter key, and a Brave Search key for web results; YouTube needs yt-dlp. In default auto mode, reranking sends the topic and shortlisted snippets to any reasoning-provider key found in the shell (OpenAI, xAI, OpenRouter, Google); otherwise scoring stays local. With treg, queries and person names go to treg.to. Not installed or run.",
+      "added_at": "2026-12-25",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
+      "id": "resource:226",
+      "type": "resource",
+      "label": "blader / humanizer",
+      "url": "https://github.com/blader/humanizer",
+      "github_repo": "blader/humanizer",
+      "summary": "Agent skill that rewrites AI-sounding English prose against 26 writing patterns, optionally matching a supplied writing sample, while keeping quotes, numbers and conclusions.",
+      "notes": "~84.4k stars, MIT, Python. Latest release v5.0.2 (Dec 19, 2026). Patterns are drawn from Wikipedia's Signs of AI writing. Installs via npx skills, the Claude Code or Codex plugin marketplace, gh skill, pi, or a ZIP upload to Claude.ai and Claude Desktop; the Claude Code plugin needs Claude Code 2.1.142 or newer. Can also review without rewriting, or edit prose in a file while leaving code, data and links untouched. Caveats: it can add facts that were not in the draft, so new details need checking; it edits English prose only and is not built to bypass AI detectors. The only evaluation in the README is a community blind comparison (issue #229) of an earlier version: AI judges preferred the rewrite in 16 of 16 pairs, but all judges came from one model family and detectors still flagged most rewrites. No telemetry or third-party data sharing is mentioned. Not installed or run.",
+      "added_at": "2026-12-25",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
+      "id": "resource:227",
+      "type": "resource",
+      "label": "nextlevelbuilder / ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "github_repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "summary": "Agent skill that recommends UI styles, color palettes, font pairings and UX guidelines by product type, and generates a design system across 22 tech stacks.",
+      "notes": "~172k stars, MIT, Python. Latest release v2.15.0 (Aug 13, 2026; skill.json and npm ui-ux-pro-max-cli also 2.15.0), with commits on main through Dec 26, 2026. Catalog: 80 searchable UI styles (51 active), 194 product types and palettes, 74 font pairings, 141 UX guidelines, 25 chart types, 194 reasoning rules; BM25 search in Python standard library scripts that, per the README, make no network calls. Installs with the uipro CLI (npm), the Claude Code plugin marketplace, or gh skill, for 25+ coding assistants. Can persist MASTER.md, page overrides, tokens and a preview.html, and supports RTL (--rtl). Caveats: this repo is the free Basic version; a separate paid Premium adds brand, logo and asset generation. The README shows no benchmark, only an illustrative community before/after example. No telemetry or third-party data sharing is mentioned. Not installed or run.",
+      "added_at": "2026-12-26",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
+      "id": "resource:228",
+      "type": "resource",
+      "label": "Leonxlnx / taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "github_repo": "Leonxlnx/taste-skill",
+      "summary": "Agent skills that guide a coding agent to design websites, portfolios and dashboards from a brief and assets, then check the result in a browser.",
+      "notes": "~133.7k stars, MIT, JavaScript. Latest release v2.6.0 (Dec 17, 2026); last commit Dec 25, 2026. Contains design-taste-frontend and taste-copywriting; older specialist skills moved to Leonxlnx/taste-skill-classics and Leonxlnx/imagegen-skills. Installs via npx skills, the Claude Code or Codex plugin marketplace, pi, or release ZIPs; the compact package needs no account, API key or package install. Browser checks need Node 22+ and Chrome, Edge or Chromium. SECURITY.md says the scripts send no telemetry and need no API key, but the separate skills CLI sends anonymous usage data by default (DISABLE_TELEMETRY=1 turns it off). On explicit commands, full-kit scripts contact Wikimedia Commons (search words), picsum.photos, jsDelivr, Overpass (map coordinates) and Google Fonts (font name); a checked page loads whatever it references. The checked page runs its own scripts, so check only trusted local projects. The README shows showcase examples, no benchmark. Not installed or run.",
+      "added_at": "2026-12-26",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
+      "id": "resource:229",
+      "type": "resource",
+      "label": "emilkowalski / skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "github_repo": "emilkowalski/skills",
+      "summary": "Collection of agent skills for designers and engineers that guide animation, motion review, gestures, layout-shift fixes and UI decisions when building interfaces with coding agents.",
+      "notes": "~68.2k stars, MIT, Markdown. No releases or tags; last commit Dec 17, 2026. README lists 22 skills, mostly about animation (animate, review-animations, improve-animations, animation-performance, gestures, choreograph), plus mobile-native, break-ui, fix-layout-shift, prototype, pick-ui-library, ui-research, learn-taste and ask-emil; the skills/ folder also has write-swift, which the README does not list. Installs via npx skills or as a Claude Code plugin (skills namespaced /emil:...). Guidance is based on the author's own experience at Vercel and Linear; the README gives no benchmark. No telemetry, API keys or third-party data sharing are mentioned. Not installed or run.",
+      "added_at": "2026-12-26",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
       "id": "resource:23",
       "type": "resource",
       "label": "Build a Knowledge Graph from Meeting Notes with Neo4j — Linghua Jin (CocoIndex)",
@@ -2598,6 +2700,40 @@
       ],
       "topics": [
         "graphs & ontologies"
+      ]
+    },
+    {
+      "id": "resource:230",
+      "type": "resource",
+      "label": "Nutlope / hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "github_repo": "Nutlope/hallmark",
+      "summary": "Design skill for coding agents that builds web pages from fifty themes or a custom direction, then checks the rendered page for machine-made tells.",
+      "notes": "~72.8k stars, MIT, CSS. Version 2.0.0 in package.json and SKILL.md; no GitHub releases or tags. Last commit Nov 11, 2026. Made by Together AI. Works with Claude Code, Codex, Cursor and OpenCode; installs via npx skills or as a Claude Code plugin. Needs Node 18+; browser checks (sloplint --render, screenshots) also need puppeteer-core and Chrome, otherwise only static checks run. Commands: build, /hallmark redesign <path> (keeps content and wiring) and /hallmark audit <path> (report only). Gates in three tiers: Floor (never ships: contrast, focus, reduced motion, invented facts, broken phone layout), Reflex and Finish. Photo library lists 755 Wikimedia Commons photos under their own licenses, credited on the page. Optional image generation (imagegen.mjs) needs TOGETHER_API_KEY and sends the prompt to api.together.xyz; without it, placeholders are used. The eval folder's judge sends screenshots to the Anthropic API or Together. No telemetry is mentioned. The README lists no benchmark. Not installed or run.",
+      "added_at": "2026-12-26",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
+      "id": "resource:231",
+      "type": "resource",
+      "label": "nexu-io / open-design",
+      "url": "https://github.com/nexu-io/open-design",
+      "github_repo": "nexu-io/open-design",
+      "summary": "Local-first design workspace that uses coding agents on your machine to create prototypes, websites, dashboards, slide decks, images and motion videos from a brief.",
+      "notes": "~113.6k stars, Apache-2.0 (some bundled skills and templates keep their own MIT licenses), TypeScript. Latest release Open Design 0.27.4 (Dec 9, 2026); last commit Dec 25, 2026; README says OpenDesign 1.0 is on the way. Desktop apps for macOS and Windows; Linux only from source; also Docker or a hosted OpenDesign Cloud with paid plans. Uses the coding-agent CLIs already on PATH (Claude Code, Codex, Cursor, Copilot and others) via skills, CLI and MCP, or a BYOK proxy to OpenAI, Anthropic, Google, Ollama or other OpenAI-compatible endpoints, so model use needs your own key or subscription. Ships 100+ skills, design templates, plugins and 151 design-system packages built around DESIGN.md. Telemetry: PRIVACY.md says product analytics and masked session replay are on by default (first-run banner offers Share / Don't share) and can include prompts and tool content if content sharing is enabled; scrubbed safety and reliability telemetry is always on in official builds and goes to PostHog (quality traces to Langfuse). The README calls analytics consent-gated, which differs from PRIVACY.md. Cloud model and OpenDesign Cloud requests go to those services. Not installed or run.",
+      "added_at": "2026-12-26",
+      "date_source": "sheet",
+      "branches": [
+        "apps-&-tools"
+      ],
+      "topics": [
+        "ai products"
       ]
     },
     {
@@ -4017,21 +4153,21 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 85
+      "count": 88
     },
     {
       "id": "tag:coding-agent",
       "type": "tag",
       "label": "coding-agent",
       "source": "curated",
-      "count": 74
+      "count": 82
     },
     {
       "id": "tag:coding-agents",
       "type": "tag",
       "label": "coding-agents",
       "source": "curated",
-      "count": 58
+      "count": 64
     },
     {
       "id": "tag:rag",
@@ -4055,18 +4191,18 @@
       "count": 36
     },
     {
+      "id": "tag:skills",
+      "type": "tag",
+      "label": "skills",
+      "source": "curated",
+      "count": 35
+    },
+    {
       "id": "tag:harness",
       "type": "tag",
       "label": "harness",
       "source": "curated",
       "count": 30
-    },
-    {
-      "id": "tag:skills",
-      "type": "tag",
-      "label": "skills",
-      "source": "curated",
-      "count": 29
     },
     {
       "id": "tag:knowledge-graph",
@@ -4080,7 +4216,21 @@
       "type": "tag",
       "label": "memory",
       "source": "curated",
-      "count": 23
+      "count": 24
+    },
+    {
+      "id": "tag:agent-skill",
+      "type": "tag",
+      "label": "agent skill",
+      "source": "auto",
+      "count": 21
+    },
+    {
+      "id": "tag:apps-&-tools",
+      "type": "tag",
+      "label": "apps-&-tools",
+      "source": "curated",
+      "count": 21
     },
     {
       "id": "tag:security",
@@ -4090,25 +4240,11 @@
       "count": 21
     },
     {
-      "id": "tag:apps-&-tools",
-      "type": "tag",
-      "label": "apps-&-tools",
-      "source": "curated",
-      "count": 20
-    },
-    {
       "id": "tag:mcp",
       "type": "tag",
       "label": "mcp",
       "source": "curated",
       "count": 20
-    },
-    {
-      "id": "tag:framework",
-      "type": "tag",
-      "label": "framework",
-      "source": "auto",
-      "count": 19
     },
     {
       "id": "tag:workflow",
@@ -4125,11 +4261,11 @@
       "count": 18
     },
     {
-      "id": "tag:agent-skill",
+      "id": "tag:framework",
       "type": "tag",
-      "label": "agent skill",
+      "label": "framework",
       "source": "auto",
-      "count": 17
+      "count": 18
     },
     {
       "id": "tag:evaluation",
@@ -4150,20 +4286,13 @@
       "type": "tag",
       "label": "application",
       "source": "auto",
-      "count": 16
+      "count": 15
     },
     {
       "id": "tag:data-ingestion",
       "type": "tag",
       "label": "data-ingestion",
       "source": "curated",
-      "count": 15
-    },
-    {
-      "id": "tag:graph",
-      "type": "tag",
-      "label": "graph",
-      "source": "auto",
       "count": 15
     },
     {
@@ -4174,10 +4303,24 @@
       "count": 15
     },
     {
+      "id": "tag:search",
+      "type": "tag",
+      "label": "search",
+      "source": "auto",
+      "count": 15
+    },
+    {
       "id": "tag:developer-tools",
       "type": "tag",
       "label": "developer-tools",
       "source": "curated",
+      "count": 14
+    },
+    {
+      "id": "tag:graph",
+      "type": "tag",
+      "label": "graph",
+      "source": "auto",
       "count": 14
     },
     {
@@ -4186,13 +4329,6 @@
       "label": "vector",
       "source": "auto",
       "count": 14
-    },
-    {
-      "id": "tag:llms",
-      "type": "tag",
-      "label": "llms",
-      "source": "auto",
-      "count": 13
     },
     {
       "id": "tag:memory-context",
@@ -4216,16 +4352,16 @@
       "count": 13
     },
     {
-      "id": "tag:knowledge",
+      "id": "tag:llms",
       "type": "tag",
-      "label": "knowledge",
+      "label": "llms",
       "source": "auto",
       "count": 12
     },
     {
-      "id": "tag:search",
+      "id": "tag:product",
       "type": "tag",
-      "label": "search",
+      "label": "product",
       "source": "auto",
       "count": 12
     },
@@ -4244,16 +4380,9 @@
       "count": 11
     },
     {
-      "id": "tag:claude-codex",
+      "id": "tag:knowledge",
       "type": "tag",
-      "label": "claude codex",
-      "source": "auto",
-      "count": 11
-    },
-    {
-      "id": "tag:product",
-      "type": "tag",
-      "label": "product",
+      "label": "knowledge",
       "source": "auto",
       "count": 11
     },
@@ -4270,6 +4399,20 @@
       "label": "template",
       "source": "auto",
       "count": 11
+    },
+    {
+      "id": "tag:ai-products",
+      "type": "tag",
+      "label": "ai products",
+      "source": "curated",
+      "count": 10
+    },
+    {
+      "id": "tag:claude-codex",
+      "type": "tag",
+      "label": "claude codex",
+      "source": "auto",
+      "count": 10
     },
     {
       "id": "tag:code-understanding",
@@ -4289,20 +4432,6 @@
       "id": "tag:database",
       "type": "tag",
       "label": "database",
-      "source": "auto",
-      "count": 10
-    },
-    {
-      "id": "tag:evaluation-observability",
-      "type": "tag",
-      "label": "evaluation observability",
-      "source": "auto",
-      "count": 10
-    },
-    {
-      "id": "tag:google",
-      "type": "tag",
-      "label": "google",
       "source": "auto",
       "count": 10
     },
@@ -4328,13 +4457,6 @@
       "count": 10
     },
     {
-      "id": "tag:ontologies",
-      "type": "tag",
-      "label": "ontologies",
-      "source": "auto",
-      "count": 10
-    },
-    {
       "id": "tag:ontology",
       "type": "tag",
       "label": "ontology",
@@ -4349,16 +4471,16 @@
       "count": 9
     },
     {
-      "id": "tag:ai-products",
-      "type": "tag",
-      "label": "ai products",
-      "source": "curated",
-      "count": 9
-    },
-    {
       "id": "tag:automation-workflows",
       "type": "tag",
       "label": "automation workflows",
+      "source": "auto",
+      "count": 9
+    },
+    {
+      "id": "tag:browser",
+      "type": "tag",
+      "label": "browser",
       "source": "auto",
       "count": 9
     },
@@ -4370,16 +4492,16 @@
       "count": 9
     },
     {
-      "id": "tag:ingestion",
+      "id": "tag:google",
       "type": "tag",
-      "label": "ingestion",
+      "label": "google",
       "source": "auto",
       "count": 9
     },
     {
-      "id": "tag:retrieval-vector",
+      "id": "tag:ingestion",
       "type": "tag",
-      "label": "retrieval vector",
+      "label": "ingestion",
       "source": "auto",
       "count": 9
     },
@@ -4405,9 +4527,16 @@
       "count": 8
     },
     {
-      "id": "tag:browser",
+      "id": "tag:embedding",
       "type": "tag",
-      "label": "browser",
+      "label": "embedding",
+      "source": "auto",
+      "count": 8
+    },
+    {
+      "id": "tag:evaluation-observability",
+      "type": "tag",
+      "label": "evaluation observability",
       "source": "auto",
       "count": 8
     },
@@ -4419,6 +4548,20 @@
       "count": 8
     },
     {
+      "id": "tag:ontologies",
+      "type": "tag",
+      "label": "ontologies",
+      "source": "auto",
+      "count": 8
+    },
+    {
+      "id": "tag:retrieval-vector",
+      "type": "tag",
+      "label": "retrieval vector",
+      "source": "auto",
+      "count": 8
+    },
+    {
       "id": "tag:checks",
       "type": "tag",
       "label": "checks",
@@ -4426,16 +4569,9 @@
       "count": 7
     },
     {
-      "id": "tag:embedding",
+      "id": "tag:learning",
       "type": "tag",
-      "label": "embedding",
-      "source": "auto",
-      "count": 7
-    },
-    {
-      "id": "tag:graphs-ontologies",
-      "type": "tag",
-      "label": "graphs ontologies",
+      "label": "learning",
       "source": "auto",
       "count": 7
     },
@@ -4489,6 +4625,13 @@
       "count": 6
     },
     {
+      "id": "tag:design",
+      "type": "tag",
+      "label": "design",
+      "source": "auto",
+      "count": 6
+    },
+    {
       "id": "tag:documents",
       "type": "tag",
       "label": "documents",
@@ -4499,6 +4642,20 @@
       "id": "tag:enterprise",
       "type": "tag",
       "label": "enterprise",
+      "source": "auto",
+      "count": 6
+    },
+    {
+      "id": "tag:graphs-ontologies",
+      "type": "tag",
+      "label": "graphs ontologies",
+      "source": "auto",
+      "count": 6
+    },
+    {
+      "id": "tag:index",
+      "type": "tag",
+      "label": "index",
       "source": "auto",
       "count": 6
     },
@@ -4520,13 +4677,6 @@
       "id": "tag:interactive",
       "type": "tag",
       "label": "interactive",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:learning",
-      "type": "tag",
-      "label": "learning",
       "source": "auto",
       "count": 6
     },
@@ -4566,6 +4716,13 @@
       "count": 6
     },
     {
+      "id": "tag:websites",
+      "type": "tag",
+      "label": "websites",
+      "source": "auto",
+      "count": 6
+    },
+    {
       "id": "tag:adding",
       "type": "tag",
       "label": "adding",
@@ -4587,9 +4744,16 @@
       "count": 5
     },
     {
-      "id": "tag:benchmarks",
+      "id": "tag:benchmark",
       "type": "tag",
-      "label": "benchmarks",
+      "label": "benchmark",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:blog",
+      "type": "tag",
+      "label": "blog",
       "source": "auto",
       "count": 5
     },
@@ -4636,9 +4800,9 @@
       "count": 5
     },
     {
-      "id": "tag:index",
+      "id": "tag:findings",
       "type": "tag",
-      "label": "index",
+      "label": "findings",
       "source": "auto",
       "count": 5
     },
@@ -4678,13 +4842,6 @@
       "count": 5
     },
     {
-      "id": "tag:scratch",
-      "type": "tag",
-      "label": "scratch",
-      "source": "auto",
-      "count": 5
-    },
-    {
       "id": "tag:semantic",
       "type": "tag",
       "label": "semantic",
@@ -4713,6 +4870,13 @@
       "count": 5
     },
     {
+      "id": "tag:supply-chain",
+      "type": "tag",
+      "label": "supply chain",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:test",
       "type": "tag",
       "label": "test",
@@ -4734,10 +4898,24 @@
       "count": 5
     },
     {
+      "id": "tag:uses",
+      "type": "tag",
+      "label": "uses",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:vector-db",
       "type": "tag",
       "label": "vector-db",
       "source": "curated",
+      "count": 5
+    },
+    {
+      "id": "tag:workspace",
+      "type": "tag",
+      "label": "workspace",
+      "source": "auto",
       "count": 5
     },
     {
@@ -4776,9 +4954,9 @@
       "count": 4
     },
     {
-      "id": "tag:blog",
+      "id": "tag:brief",
       "type": "tag",
-      "label": "blog",
+      "label": "brief",
       "source": "auto",
       "count": 4
     },
@@ -4814,6 +4992,13 @@
       "id": "tag:chatgpt",
       "type": "tag",
       "label": "chatgpt",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:cited",
+      "type": "tag",
+      "label": "cited",
       "source": "auto",
       "count": 4
     },
@@ -4860,6 +5045,13 @@
       "count": 4
     },
     {
+      "id": "tag:dataset",
+      "type": "tag",
+      "label": "dataset",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:deep",
       "type": "tag",
       "label": "deep",
@@ -4870,13 +5062,6 @@
       "id": "tag:detection",
       "type": "tag",
       "label": "detection",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:development",
-      "type": "tag",
-      "label": "development",
       "source": "auto",
       "count": 4
     },
@@ -4923,13 +5108,6 @@
       "count": 4
     },
     {
-      "id": "tag:findings",
-      "type": "tag",
-      "label": "findings",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:gemini",
       "type": "tag",
       "label": "gemini",
@@ -4972,6 +5150,20 @@
       "count": 4
     },
     {
+      "id": "tag:human",
+      "type": "tag",
+      "label": "human",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:images",
+      "type": "tag",
+      "label": "images",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:inference",
       "type": "tag",
       "label": "inference",
@@ -4993,20 +5185,6 @@
       "count": 4
     },
     {
-      "id": "tag:loop",
-      "type": "tag",
-      "label": "loop",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:native",
-      "type": "tag",
-      "label": "native",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:node",
       "type": "tag",
       "label": "node",
@@ -5021,9 +5199,16 @@
       "count": 4
     },
     {
-      "id": "tag:scan",
+      "id": "tag:past",
       "type": "tag",
-      "label": "scan",
+      "label": "past",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:scratch",
+      "type": "tag",
+      "label": "scratch",
       "source": "auto",
       "count": 4
     },
@@ -5049,16 +5234,16 @@
       "count": 4
     },
     {
-      "id": "tag:supply-chain",
+      "id": "tag:teams",
       "type": "tag",
-      "label": "supply chain",
+      "label": "teams",
       "source": "auto",
       "count": 4
     },
     {
-      "id": "tag:teams",
+      "id": "tag:tech",
       "type": "tag",
-      "label": "teams",
+      "label": "tech",
       "source": "auto",
       "count": 4
     },
@@ -5084,20 +5269,6 @@
       "count": 4
     },
     {
-      "id": "tag:websites",
-      "type": "tag",
-      "label": "websites",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:workspace",
-      "type": "tag",
-      "label": "workspace",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:world",
       "type": "tag",
       "label": "world",
@@ -5105,9 +5276,9 @@
       "count": 4
     },
     {
-      "id": "tag:written",
+      "id": "tag:writing",
       "type": "tag",
-      "label": "written",
+      "label": "writing",
       "source": "auto",
       "count": 4
     },
@@ -5217,24 +5388,24 @@
       "count": 3
     },
     {
-      "id": "tag:catalog",
-      "type": "tag",
-      "label": "catalog",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:cited",
-      "type": "tag",
-      "label": "cited",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:classic-ml",
       "type": "tag",
       "label": "classic-ml",
       "source": "curated",
+      "count": 3
+    },
+    {
+      "id": "tag:claude-claude",
+      "type": "tag",
+      "label": "claude claude",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:claude-marketplace",
+      "type": "tag",
+      "label": "claude marketplace",
+      "source": "auto",
       "count": 3
     },
     {
@@ -5301,6 +5472,13 @@
       "count": 3
     },
     {
+      "id": "tag:dashboards",
+      "type": "tag",
+      "label": "dashboards",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:designing",
       "type": "tag",
       "label": "designing",
@@ -5308,16 +5486,16 @@
       "count": 3
     },
     {
-      "id": "tag:detected",
+      "id": "tag:deterministic",
       "type": "tag",
-      "label": "detected",
+      "label": "deterministic",
       "source": "auto",
       "count": 3
     },
     {
-      "id": "tag:deterministic",
+      "id": "tag:development",
       "type": "tag",
-      "label": "deterministic",
+      "label": "development",
       "source": "auto",
       "count": 3
     },
@@ -5353,6 +5531,13 @@
       "id": "tag:faster",
       "type": "tag",
       "label": "faster",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:fine",
+      "type": "tag",
+      "label": "fine",
       "source": "auto",
       "count": 3
     },
@@ -5420,13 +5605,6 @@
       "count": 3
     },
     {
-      "id": "tag:guidance",
-      "type": "tag",
-      "label": "guidance",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:hands",
       "type": "tag",
       "label": "hands",
@@ -5448,16 +5626,9 @@
       "count": 3
     },
     {
-      "id": "tag:human",
+      "id": "tag:host",
       "type": "tag",
-      "label": "human",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:images",
-      "type": "tag",
-      "label": "images",
+      "label": "host",
       "source": "auto",
       "count": 3
     },
@@ -5525,9 +5696,9 @@
       "count": 3
     },
     {
-      "id": "tag:lists",
+      "id": "tag:linear",
       "type": "tag",
-      "label": "lists",
+      "label": "linear",
       "source": "auto",
       "count": 3
     },
@@ -5539,9 +5710,30 @@
       "count": 3
     },
     {
+      "id": "tag:loop",
+      "type": "tag",
+      "label": "loop",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:machine",
+      "type": "tag",
+      "label": "machine",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:macos",
       "type": "tag",
       "label": "macos",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:memory-agent",
+      "type": "tag",
+      "label": "memory agent",
       "source": "auto",
       "count": 3
     },
@@ -5570,6 +5762,13 @@
       "id": "tag:mode",
       "type": "tag",
       "label": "mode",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:native",
+      "type": "tag",
+      "label": "native",
       "source": "auto",
       "count": 3
     },
@@ -5605,13 +5804,6 @@
       "id": "tag:pass",
       "type": "tag",
       "label": "pass",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:past",
-      "type": "tag",
-      "label": "past",
       "source": "auto",
       "count": 3
     },
@@ -5686,9 +5878,9 @@
       "count": 3
     },
     {
-      "id": "tag:reads",
+      "id": "tag:react",
       "type": "tag",
-      "label": "reads",
+      "label": "react",
       "source": "auto",
       "count": 3
     },
@@ -5735,9 +5927,23 @@
       "count": 3
     },
     {
+      "id": "tag:scan",
+      "type": "tag",
+      "label": "scan",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:score",
       "type": "tag",
       "label": "score",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:scripts",
+      "type": "tag",
+      "label": "scripts",
       "source": "auto",
       "count": 3
     },
@@ -5756,9 +5962,9 @@
       "count": 3
     },
     {
-      "id": "tag:specific",
+      "id": "tag:similar",
       "type": "tag",
-      "label": "specific",
+      "label": "similar",
       "source": "auto",
       "count": 3
     },
@@ -5791,13 +5997,6 @@
       "count": 3
     },
     {
-      "id": "tag:tech",
-      "type": "tag",
-      "label": "tech",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:typed",
       "type": "tag",
       "label": "typed",
@@ -5819,20 +6018,6 @@
       "count": 3
     },
     {
-      "id": "tag:useful",
-      "type": "tag",
-      "label": "useful",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:uses",
-      "type": "tag",
-      "label": "uses",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:vector-store",
       "type": "tag",
       "label": "vector store",
@@ -5843,13 +6028,6 @@
       "id": "tag:verify",
       "type": "tag",
       "label": "verify",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:video",
-      "type": "tag",
-      "label": "video",
       "source": "auto",
       "count": 3
     },
@@ -5882,16 +6060,9 @@
       "count": 3
     },
     {
-      "id": "tag:works",
+      "id": "tag:written",
       "type": "tag",
-      "label": "works",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:writing",
-      "type": "tag",
-      "label": "writing",
+      "label": "written",
       "source": "auto",
       "count": 3
     },
@@ -5903,16 +6074,16 @@
       "count": 3
     },
     {
-      "id": "tag:actor",
+      "id": "tag:active",
       "type": "tag",
-      "label": "actor",
+      "label": "active",
       "source": "auto",
       "count": 2
     },
     {
-      "id": "tag:agent-frameworks",
+      "id": "tag:actor",
       "type": "tag",
-      "label": "agent frameworks",
+      "label": "actor",
       "source": "auto",
       "count": 2
     },
@@ -5952,6 +6123,13 @@
       "count": 2
     },
     {
+      "id": "tag:assistants",
+      "type": "tag",
+      "label": "assistants",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:backend",
       "type": "tag",
       "label": "backend",
@@ -5966,9 +6144,9 @@
       "count": 2
     },
     {
-      "id": "tag:behavior",
+      "id": "tag:because",
       "type": "tag",
-      "label": "behavior",
+      "label": "because",
       "source": "auto",
       "count": 2
     },
@@ -5994,6 +6172,13 @@
       "count": 2
     },
     {
+      "id": "tag:catalog",
+      "type": "tag",
+      "label": "catalog",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:class",
       "type": "tag",
       "label": "class",
@@ -6004,13 +6189,6 @@
       "id": "tag:classic",
       "type": "tag",
       "label": "classic",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:claude-marketplace",
-      "type": "tag",
-      "label": "claude marketplace",
       "source": "auto",
       "count": 2
     },
@@ -6064,13 +6242,6 @@
       "count": 2
     },
     {
-      "id": "tag:datasets",
-      "type": "tag",
-      "label": "datasets",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:decoding",
       "type": "tag",
       "label": "decoding",
@@ -6085,9 +6256,16 @@
       "count": 2
     },
     {
-      "id": "tag:design",
+      "id": "tag:detected",
       "type": "tag",
-      "label": "design",
+      "label": "detected",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:draft",
+      "type": "tag",
+      "label": "draft",
       "source": "auto",
       "count": 2
     },
@@ -6095,6 +6273,13 @@
       "id": "tag:drive",
       "type": "tag",
       "label": "drive",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:earlier",
+      "type": "tag",
+      "label": "earlier",
       "source": "auto",
       "count": 2
     },
@@ -6109,6 +6294,20 @@
       "id": "tag:electron",
       "type": "tag",
       "label": "electron",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:engineers",
+      "type": "tag",
+      "label": "engineers",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:english",
+      "type": "tag",
+      "label": "english",
       "source": "auto",
       "count": 2
     },
@@ -6134,13 +6333,6 @@
       "count": 2
     },
     {
-      "id": "tag:fine",
-      "type": "tag",
-      "label": "fine",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:fine-tuning",
       "type": "tag",
       "label": "fine tuning",
@@ -6148,9 +6340,23 @@
       "count": 2
     },
     {
+      "id": "tag:gates",
+      "type": "tag",
+      "label": "gates",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:gateway",
       "type": "tag",
       "label": "gateway",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:generative",
+      "type": "tag",
+      "label": "generative",
       "source": "auto",
       "count": 2
     },
@@ -6176,16 +6382,16 @@
       "count": 2
     },
     {
-      "id": "tag:grok",
+      "id": "tag:grpc",
       "type": "tag",
-      "label": "grok",
+      "label": "grpc",
       "source": "auto",
       "count": 2
     },
     {
-      "id": "tag:grpc",
+      "id": "tag:guidance",
       "type": "tag",
-      "label": "grpc",
+      "label": "guidance",
       "source": "auto",
       "count": 2
     },
@@ -6207,13 +6413,6 @@
       "id": "tag:hermes",
       "type": "tag",
       "label": "hermes",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:host",
-      "type": "tag",
-      "label": "host",
       "source": "auto",
       "count": 2
     },
@@ -6267,6 +6466,13 @@
       "count": 2
     },
     {
+      "id": "tag:layout",
+      "type": "tag",
+      "label": "layout",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:lean",
       "type": "tag",
       "label": "lean",
@@ -6281,16 +6487,16 @@
       "count": 2
     },
     {
-      "id": "tag:locally",
+      "id": "tag:lists",
       "type": "tag",
-      "label": "locally",
+      "label": "lists",
       "source": "auto",
       "count": 2
     },
     {
-      "id": "tag:machine",
+      "id": "tag:locally",
       "type": "tag",
-      "label": "machine",
+      "label": "locally",
       "source": "auto",
       "count": 2
     },
@@ -6316,6 +6522,13 @@
       "count": 2
     },
     {
+      "id": "tag:motion",
+      "type": "tag",
+      "label": "motion",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:named",
       "type": "tag",
       "label": "named",
@@ -6337,9 +6550,9 @@
       "count": 2
     },
     {
-      "id": "tag:noassertion",
+      "id": "tag:npx-skills",
       "type": "tag",
-      "label": "noassertion",
+      "label": "npx skills",
       "source": "auto",
       "count": 2
     },
@@ -6355,6 +6568,13 @@
       "type": "tag",
       "label": "openai",
       "source": "curated",
+      "count": 2
+    },
+    {
+      "id": "tag:openai-compatible",
+      "type": "tag",
+      "label": "openai compatible",
+      "source": "auto",
       "count": 2
     },
     {
@@ -6393,9 +6613,16 @@
       "count": 2
     },
     {
-      "id": "tag:path",
+      "id": "tag:people",
       "type": "tag",
-      "label": "path",
+      "label": "people",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:performance",
+      "type": "tag",
+      "label": "performance",
       "source": "auto",
       "count": 2
     },
@@ -6407,9 +6634,23 @@
       "count": 2
     },
     {
+      "id": "tag:phone",
+      "type": "tag",
+      "label": "phone",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:pinned",
       "type": "tag",
       "label": "pinned",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:plans",
+      "type": "tag",
+      "label": "plans",
       "source": "auto",
       "count": 2
     },
@@ -6435,9 +6676,9 @@
       "count": 2
     },
     {
-      "id": "tag:provider",
+      "id": "tag:provenance",
       "type": "tag",
-      "label": "provider",
+      "label": "provenance",
       "source": "auto",
       "count": 2
     },
@@ -6449,6 +6690,13 @@
       "count": 2
     },
     {
+      "id": "tag:queries",
+      "type": "tag",
+      "label": "queries",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:rank",
       "type": "tag",
       "label": "rank",
@@ -6456,9 +6704,9 @@
       "count": 2
     },
     {
-      "id": "tag:react",
+      "id": "tag:reads",
       "type": "tag",
-      "label": "react",
+      "label": "reads",
       "source": "auto",
       "count": 2
     },
@@ -6519,6 +6767,13 @@
       "count": 2
     },
     {
+      "id": "tag:sandboxed",
+      "type": "tag",
+      "label": "sandboxed",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:schemas",
       "type": "tag",
       "label": "schemas",
@@ -6533,9 +6788,9 @@
       "count": 2
     },
     {
-      "id": "tag:scripts",
+      "id": "tag:scoring",
       "type": "tag",
-      "label": "scripts",
+      "label": "scoring",
       "source": "auto",
       "count": 2
     },
@@ -6547,6 +6802,13 @@
       "count": 2
     },
     {
+      "id": "tag:several",
+      "type": "tag",
+      "label": "several",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:shell",
       "type": "tag",
       "label": "shell",
@@ -6554,16 +6816,23 @@
       "count": 2
     },
     {
-      "id": "tag:similar",
+      "id": "tag:solves",
       "type": "tag",
-      "label": "similar",
+      "label": "solves",
       "source": "auto",
       "count": 2
     },
     {
-      "id": "tag:solves",
+      "id": "tag:sources",
       "type": "tag",
-      "label": "solves",
+      "label": "sources",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:specific",
+      "type": "tag",
+      "label": "specific",
       "source": "auto",
       "count": 2
     },
@@ -6645,9 +6914,9 @@
       "count": 2
     },
     {
-      "id": "tag:understand",
+      "id": "tag:useful",
       "type": "tag",
-      "label": "understand",
+      "label": "useful",
       "source": "auto",
       "count": 2
     },
@@ -6666,6 +6935,27 @@
       "count": 2
     },
     {
+      "id": "tag:verified",
+      "type": "tag",
+      "label": "verified",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:video",
+      "type": "tag",
+      "label": "video",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:works",
+      "type": "tag",
+      "label": "works",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:רלוונטי",
       "type": "tag",
       "label": "רלוונטי",
@@ -6673,9 +6963,16 @@
       "count": 2
     },
     {
-      "id": "tag:because",
+      "id": "tag:agent-frameworks",
       "type": "tag",
-      "label": "because",
+      "label": "agent frameworks",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:behavior",
+      "type": "tag",
+      "label": "behavior",
       "source": "auto",
       "count": 1
     },
@@ -6683,6 +6980,20 @@
       "id": "tag:binary",
       "type": "tag",
       "label": "binary",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:bm25",
+      "type": "tag",
+      "label": "bm25",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:chrome",
+      "type": "tag",
+      "label": "chrome",
       "source": "auto",
       "count": 1
     },
@@ -6715,20 +7026,6 @@
       "count": 1
     },
     {
-      "id": "tag:draft",
-      "type": "tag",
-      "label": "draft",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:engineers",
-      "type": "tag",
-      "label": "engineers",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:external",
       "type": "tag",
       "label": "external",
@@ -6736,16 +7033,16 @@
       "count": 1
     },
     {
-      "id": "tag:facts",
+      "id": "tag:folder",
       "type": "tag",
-      "label": "facts",
+      "label": "folder",
       "source": "auto",
       "count": 1
     },
     {
-      "id": "tag:folder",
+      "id": "tag:grok",
       "type": "tag",
-      "label": "folder",
+      "label": "grok",
       "source": "auto",
       "count": 1
     },
@@ -6785,9 +7082,44 @@
       "count": 1
     },
     {
+      "id": "tag:installs",
+      "type": "tag",
+      "label": "installs",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:keeps",
+      "type": "tag",
+      "label": "keeps",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:mentioned",
+      "type": "tag",
+      "label": "mentioned",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:names",
+      "type": "tag",
+      "label": "names",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:needs",
       "type": "tag",
       "label": "needs",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:noassertion",
+      "type": "tag",
+      "label": "noassertion",
       "source": "auto",
       "count": 1
     },
@@ -6806,6 +7138,13 @@
       "count": 1
     },
     {
+      "id": "tag:openrouter",
+      "type": "tag",
+      "label": "openrouter",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:optional",
       "type": "tag",
       "label": "optional",
@@ -6813,9 +7152,37 @@
       "count": 1
     },
     {
+      "id": "tag:party",
+      "type": "tag",
+      "label": "party",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:path",
+      "type": "tag",
+      "label": "path",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:preview",
+      "type": "tag",
+      "label": "preview",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:protocol",
       "type": "tag",
       "label": "protocol",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:provider",
+      "type": "tag",
+      "label": "provider",
       "source": "auto",
       "count": 1
     },
@@ -6834,16 +7201,16 @@
       "count": 1
     },
     {
-      "id": "tag:sent",
+      "id": "tag:sends",
       "type": "tag",
-      "label": "sent",
+      "label": "sends",
       "source": "auto",
       "count": 1
     },
     {
-      "id": "tag:separate",
+      "id": "tag:sent",
       "type": "tag",
-      "label": "separate",
+      "label": "sent",
       "source": "auto",
       "count": 1
     },
@@ -6862,16 +7229,23 @@
       "count": 1
     },
     {
-      "id": "tag:stdio",
+      "id": "tag:specialist",
       "type": "tag",
-      "label": "stdio",
+      "label": "specialist",
       "source": "auto",
       "count": 1
     },
     {
-      "id": "tag:takeaways",
+      "id": "tag:static",
       "type": "tag",
-      "label": "takeaways",
+      "label": "static",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:stdio",
+      "type": "tag",
+      "label": "stdio",
       "source": "auto",
       "count": 1
     },
@@ -6886,6 +7260,13 @@
       "id": "tag:tested",
       "type": "tag",
       "label": "tested",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:third",
+      "type": "tag",
+      "label": "third",
       "source": "auto",
       "count": 1
     },
@@ -6911,6 +7292,13 @@
       "count": 1
     },
     {
+      "id": "tag:understand",
+      "type": "tag",
+      "label": "understand",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:vendor",
       "type": "tag",
       "label": "vendor",
@@ -6921,13 +7309,6 @@
       "id": "tag:vercel",
       "type": "tag",
       "label": "vercel",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:verified",
-      "type": "tag",
-      "label": "verified",
       "source": "auto",
       "count": 1
     },
@@ -6956,19 +7337,19 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 161
+      "count": 169
+    },
+    {
+      "id": "kind:cli",
+      "type": "kind",
+      "label": "cli",
+      "count": 41
     },
     {
       "id": "kind:article",
       "type": "kind",
       "label": "article",
       "count": 40
-    },
-    {
-      "id": "kind:cli",
-      "type": "kind",
-      "label": "cli",
-      "count": 39
     },
     {
       "id": "kind:library",
@@ -6980,19 +7361,19 @@
       "id": "kind:skill",
       "type": "kind",
       "label": "skill",
-      "count": 31
-    },
-    {
-      "id": "kind:product",
-      "type": "kind",
-      "label": "product",
-      "count": 18
+      "count": 37
     },
     {
       "id": "kind:mcp-server",
       "type": "kind",
       "label": "mcp-server",
-      "count": 17
+      "count": 20
+    },
+    {
+      "id": "kind:product",
+      "type": "kind",
+      "label": "product",
+      "count": 19
     },
     {
       "id": "kind:course",
@@ -7236,6 +7617,11 @@
     {
       "source": "topic:agents/automation-&-workflows",
       "target": "resource:216",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:agents/memory-&-context",
+      "target": "resource:224",
       "type": "HAS_RESOURCE"
     },
     {
@@ -7551,6 +7937,36 @@
     {
       "source": "topic:coding-agents/skills",
       "target": "resource:222",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:225",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:226",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:227",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:228",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:229",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:230",
       "type": "HAS_RESOURCE"
     },
     {
@@ -8229,6 +8645,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:apps-&-tools/ai-products",
+      "target": "resource:231",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "resource:99",
       "target": "resource:131",
       "type": "INTEGRATES_WITH"
@@ -8714,6 +9135,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:224",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:8",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
@@ -8755,6 +9191,11 @@
     },
     {
       "source": "resource:144",
+      "target": "tag:ai-products",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
     },
@@ -8855,6 +9296,11 @@
     },
     {
       "source": "resource:214",
+      "target": "tag:apps-&-tools",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
       "target": "tag:apps-&-tools",
       "type": "HAS_TAG"
     },
@@ -9414,6 +9860,46 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:224",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:16",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
@@ -9700,6 +10186,36 @@
     },
     {
       "source": "resource:222",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
     },
@@ -10655,6 +11171,11 @@
     },
     {
       "source": "resource:221",
+      "target": "tag:memory",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:224",
       "target": "tag:memory",
       "type": "HAS_TAG"
     },
@@ -11634,6 +12155,36 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:225",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:1",
       "target": "tag:vector-db",
       "type": "HAS_TAG"
@@ -11724,11 +12275,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:65",
-      "target": "tag:across",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:68",
       "target": "tag:across",
       "type": "HAS_TAG"
@@ -11751,6 +12297,21 @@
     {
       "source": "resource:207",
       "target": "tag:across",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:across",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:218",
+      "target": "tag:active",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:active",
       "type": "HAS_TAG"
     },
     {
@@ -11801,11 +12362,6 @@
     {
       "source": "resource:182",
       "target": "tag:agent-architecture",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:201",
-      "target": "tag:agent-frameworks",
       "type": "HAS_TAG"
     },
     {
@@ -11929,17 +12485,37 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:166",
-      "target": "tag:agent-skill",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:205",
       "target": "tag:agent-skill",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:213",
+      "target": "tag:agent-skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:agent-skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:agent-skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:agent-skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:agent-skill",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
       "target": "tag:agent-skill",
       "type": "HAS_TAG"
     },
@@ -12124,11 +12700,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:73",
-      "target": "tag:application",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:80",
       "target": "tag:application",
       "type": "HAS_TAG"
@@ -12246,6 +12817,16 @@
     {
       "source": "resource:212",
       "target": "tag:arxiv",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:102",
+      "target": "tag:assistants",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:assistants",
       "type": "HAS_TAG"
     },
     {
@@ -12424,12 +13005,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:74",
-      "target": "tag:behavior",
+      "source": "resource:202",
+      "target": "tag:because",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:173",
+      "source": "resource:74",
       "target": "tag:behavior",
       "type": "HAS_TAG"
     },
@@ -12460,27 +13041,27 @@
     },
     {
       "source": "resource:19",
-      "target": "tag:benchmarks",
+      "target": "tag:benchmark",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:114",
-      "target": "tag:benchmarks",
+      "target": "tag:benchmark",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:148",
-      "target": "tag:benchmarks",
+      "target": "tag:benchmark",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:202",
-      "target": "tag:benchmarks",
+      "target": "tag:benchmark",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:215",
-      "target": "tag:benchmarks",
+      "target": "tag:benchmark",
       "type": "HAS_TAG"
     },
     {
@@ -12539,6 +13120,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:28",
+      "target": "tag:blog",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:97",
       "target": "tag:blog",
       "type": "HAS_TAG"
@@ -12551,6 +13137,11 @@
     {
       "source": "resource:220",
       "target": "tag:blog",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:bm25",
       "type": "HAS_TAG"
     },
     {
@@ -12591,6 +13182,26 @@
     {
       "source": "resource:195",
       "target": "tag:brew",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:97",
+      "target": "tag:brief",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:brief",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:brief",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
+      "target": "tag:brief",
       "type": "HAS_TAG"
     },
     {
@@ -12644,8 +13255,8 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:28",
-      "target": "tag:builds",
+      "source": "resource:228",
+      "target": "tag:browser",
       "type": "HAS_TAG"
     },
     {
@@ -12660,6 +13271,11 @@
     },
     {
       "source": "resource:139",
+      "target": "tag:builds",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
       "target": "tag:builds",
       "type": "HAS_TAG"
     },
@@ -12720,11 +13336,6 @@
     },
     {
       "source": "resource:136",
-      "target": "tag:catalog",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:202",
       "target": "tag:catalog",
       "type": "HAS_TAG"
     },
@@ -12794,11 +13405,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:88",
-      "target": "tag:checks",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:137",
       "target": "tag:checks",
       "type": "HAS_TAG"
@@ -12829,6 +13435,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:230",
+      "target": "tag:checks",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:165",
+      "target": "tag:chrome",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:52",
       "target": "tag:cited",
       "type": "HAS_TAG"
@@ -12840,6 +13456,11 @@
     },
     {
       "source": "resource:139",
+      "target": "tag:cited",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
       "target": "tag:cited",
       "type": "HAS_TAG"
     },
@@ -12864,8 +13485,18 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:15",
-      "target": "tag:claude-codex",
+      "source": "resource:142",
+      "target": "tag:claude-claude",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:154",
+      "target": "tag:claude-claude",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:claude-claude",
       "type": "HAS_TAG"
     },
     {
@@ -12925,6 +13556,11 @@
     },
     {
       "source": "resource:179",
+      "target": "tag:claude-marketplace",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
       "target": "tag:claude-marketplace",
       "type": "HAS_TAG"
     },
@@ -13314,7 +13950,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:19",
+      "source": "resource:230",
       "target": "tag:custom",
       "type": "HAS_TAG"
     },
@@ -13331,6 +13967,21 @@
     {
       "source": "resource:97",
       "target": "tag:daily",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:25",
+      "target": "tag:dashboards",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:dashboards",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
+      "target": "tag:dashboards",
       "type": "HAS_TAG"
     },
     {
@@ -13385,12 +14036,22 @@
     },
     {
       "source": "resource:78",
-      "target": "tag:datasets",
+      "target": "tag:dataset",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:141",
+      "target": "tag:dataset",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:162",
-      "target": "tag:datasets",
+      "target": "tag:dataset",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:224",
+      "target": "tag:dataset",
       "type": "HAS_TAG"
     },
     {
@@ -13499,6 +14160,26 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:227",
+      "target": "tag:design",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:design",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
+      "target": "tag:design",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
+      "target": "tag:design",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:16",
       "target": "tag:designing",
       "type": "HAS_TAG"
@@ -13520,11 +14201,6 @@
     },
     {
       "source": "resource:158",
-      "target": "tag:detected",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:165",
       "target": "tag:detected",
       "type": "HAS_TAG"
     },
@@ -13624,11 +14300,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:218",
-      "target": "tag:development",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:166",
       "target": "tag:diagrams",
       "type": "HAS_TAG"
@@ -13724,6 +14395,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:226",
+      "target": "tag:draft",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:146",
       "target": "tag:draws",
       "type": "HAS_TAG"
@@ -13749,6 +14425,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:224",
+      "target": "tag:earlier",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:earlier",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:132",
       "target": "tag:edges",
       "type": "HAS_TAG"
@@ -13756,11 +14442,6 @@
     {
       "source": "resource:141",
       "target": "tag:edges",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:23",
-      "target": "tag:edit",
       "type": "HAS_TAG"
     },
     {
@@ -13780,6 +14461,11 @@
     },
     {
       "source": "resource:198",
+      "target": "tag:edit",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
       "target": "tag:edit",
       "type": "HAS_TAG"
     },
@@ -13819,6 +14505,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:145",
+      "target": "tag:embedding",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:189",
       "target": "tag:embedding",
       "type": "HAS_TAG"
@@ -13831,6 +14522,21 @@
     {
       "source": "resource:59",
       "target": "tag:engineers",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:engineers",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:146",
+      "target": "tag:english",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:english",
       "type": "HAS_TAG"
     },
     {
@@ -13916,16 +14622,6 @@
     {
       "source": "resource:162",
       "target": "tag:evaluating",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:22",
-      "target": "tag:evaluation-observability",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:25",
-      "target": "tag:evaluation-observability",
       "type": "HAS_TAG"
     },
     {
@@ -14064,11 +14760,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:20",
-      "target": "tag:facts",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:14",
       "target": "tag:failures",
       "type": "HAS_TAG"
@@ -14114,17 +14805,27 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:211",
-      "target": "tag:findings",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:212",
       "target": "tag:findings",
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:224",
+      "target": "tag:findings",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:findings",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:12",
+      "target": "tag:fine",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:15",
       "target": "tag:fine",
       "type": "HAS_TAG"
     },
@@ -14219,11 +14920,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:162",
-      "target": "tag:framework",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:168",
       "target": "tag:framework",
       "type": "HAS_TAG"
@@ -14274,6 +14970,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:158",
+      "target": "tag:gates",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:162",
+      "target": "tag:gates",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:70",
       "target": "tag:gateway",
       "type": "HAS_TAG"
@@ -14316,6 +15022,16 @@
     {
       "source": "resource:222",
       "target": "tag:gemini-cli",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:63",
+      "target": "tag:generative",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:73",
+      "target": "tag:generative",
       "type": "HAS_TAG"
     },
     {
@@ -14370,11 +15086,6 @@
     },
     {
       "source": "resource:9",
-      "target": "tag:google",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:18",
       "target": "tag:google",
       "type": "HAS_TAG"
     },
@@ -14499,11 +15210,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:85",
-      "target": "tag:graph",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:99",
       "target": "tag:graph",
       "type": "HAS_TAG"
@@ -14589,11 +15295,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:140",
-      "target": "tag:graphs-ontologies",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:141",
       "target": "tag:graphs-ontologies",
       "type": "HAS_TAG"
@@ -14605,11 +15306,6 @@
     },
     {
       "source": "resource:144",
-      "target": "tag:grok",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:158",
       "target": "tag:grok",
       "type": "HAS_TAG"
     },
@@ -14740,11 +15436,6 @@
     },
     {
       "source": "resource:125",
-      "target": "tag:guidance",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:144",
       "target": "tag:guidance",
       "type": "HAS_TAG"
     },
@@ -14884,6 +15575,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:225",
+      "target": "tag:host",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:121",
       "target": "tag:hosting",
       "type": "HAS_TAG"
@@ -14944,6 +15640,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:190",
+      "target": "tag:human",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:216",
       "target": "tag:human",
       "type": "HAS_TAG"
@@ -14965,6 +15666,11 @@
     },
     {
       "source": "resource:178",
+      "target": "tag:images",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
       "target": "tag:images",
       "type": "HAS_TAG"
     },
@@ -15025,6 +15731,11 @@
     },
     {
       "source": "resource:221",
+      "target": "tag:index",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:224",
       "target": "tag:index",
       "type": "HAS_TAG"
     },
@@ -15151,6 +15862,11 @@
     {
       "source": "resource:210",
       "target": "tag:injection",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:75",
+      "target": "tag:installs",
       "type": "HAS_TAG"
     },
     {
@@ -15314,6 +16030,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:186",
+      "target": "tag:keeps",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:161",
       "target": "tag:kept",
       "type": "HAS_TAG"
@@ -15350,11 +16071,6 @@
     },
     {
       "source": "resource:106",
-      "target": "tag:knowledge",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:131",
       "target": "tag:knowledge",
       "type": "HAS_TAG"
     },
@@ -15484,6 +16200,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:140",
+      "target": "tag:layout",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:layout",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:8",
       "target": "tag:lead",
       "type": "HAS_TAG"
@@ -15549,6 +16275,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:65",
+      "target": "tag:learning",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:141",
       "target": "tag:learning",
       "type": "HAS_TAG"
@@ -15609,6 +16340,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:131",
+      "target": "tag:linear",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:201",
+      "target": "tag:linear",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:linear",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:96",
       "target": "tag:linux",
       "type": "HAS_TAG"
@@ -15624,12 +16370,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:202",
-      "target": "tag:lists",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:205",
+      "source": "resource:230",
       "target": "tag:lists",
       "type": "HAS_TAG"
     },
@@ -15709,11 +16450,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:131",
-      "target": "tag:llms",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:147",
       "target": "tag:llms",
       "type": "HAS_TAG"
@@ -15759,11 +16495,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:190",
-      "target": "tag:loop",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:199",
       "target": "tag:loop",
       "type": "HAS_TAG"
@@ -15775,6 +16506,11 @@
     },
     {
       "source": "resource:152",
+      "target": "tag:machine",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
       "target": "tag:machine",
       "type": "HAS_TAG"
     },
@@ -15811,6 +16547,21 @@
     {
       "source": "resource:188",
       "target": "tag:marketplace",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:142",
+      "target": "tag:memory-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:182",
+      "target": "tag:memory-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:224",
+      "target": "tag:memory-agent",
       "type": "HAS_TAG"
     },
     {
@@ -15876,6 +16627,11 @@
     {
       "source": "resource:191",
       "target": "tag:memory-context",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:mentioned",
       "type": "HAS_TAG"
     },
     {
@@ -15989,6 +16745,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:229",
+      "target": "tag:motion",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
+      "target": "tag:motion",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:17",
       "target": "tag:named",
       "type": "HAS_TAG"
@@ -15996,6 +16762,11 @@
     {
       "source": "resource:192",
       "target": "tag:named",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:180",
+      "target": "tag:names",
       "type": "HAS_TAG"
     },
     {
@@ -16010,11 +16781,6 @@
     },
     {
       "source": "resource:122",
-      "target": "tag:native",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:214",
       "target": "tag:native",
       "type": "HAS_TAG"
     },
@@ -16049,11 +16815,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:204",
-      "target": "tag:noassertion",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:32",
       "target": "tag:node",
       "type": "HAS_TAG"
@@ -16071,6 +16832,16 @@
     {
       "source": "resource:163",
       "target": "tag:node",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:151",
+      "target": "tag:npx-skills",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:npx-skills",
       "type": "HAS_TAG"
     },
     {
@@ -16164,17 +16935,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:136",
-      "target": "tag:ontologies",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:140",
-      "target": "tag:ontologies",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:141",
       "target": "tag:ontologies",
       "type": "HAS_TAG"
     },
@@ -16241,6 +17002,21 @@
     {
       "source": "resource:18",
       "target": "tag:openai",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:82",
+      "target": "tag:openai-compatible",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:105",
+      "target": "tag:openai-compatible",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:openrouter",
       "type": "HAS_TAG"
     },
     {
@@ -16424,6 +17200,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:181",
+      "target": "tag:party",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:127",
       "target": "tag:pass",
       "type": "HAS_TAG"
@@ -16454,13 +17235,33 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:205",
+      "source": "resource:224",
+      "target": "tag:past",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
       "target": "tag:path",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:215",
-      "target": "tag:path",
+      "source": "resource:23",
+      "target": "tag:people",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:52",
+      "target": "tag:people",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:165",
+      "target": "tag:performance",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:performance",
       "type": "HAS_TAG"
     },
     {
@@ -16524,6 +17325,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:123",
+      "target": "tag:phone",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:205",
+      "target": "tag:phone",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:152",
       "target": "tag:pinned",
       "type": "HAS_TAG"
@@ -16546,6 +17357,16 @@
     {
       "source": "resource:203",
       "target": "tag:plain",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:85",
+      "target": "tag:plans",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:166",
+      "target": "tag:plans",
       "type": "HAS_TAG"
     },
     {
@@ -16586,6 +17407,11 @@
     {
       "source": "resource:203",
       "target": "tag:postgresql",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:208",
+      "target": "tag:preview",
       "type": "HAS_TAG"
     },
     {
@@ -16669,6 +17495,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:227",
+      "target": "tag:product",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:5",
       "target": "tag:production",
       "type": "HAS_TAG"
@@ -16744,12 +17575,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:197",
-      "target": "tag:provider",
+      "source": "resource:87",
+      "target": "tag:provenance",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:208",
+      "source": "resource:136",
+      "target": "tag:provenance",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:197",
       "target": "tag:provider",
       "type": "HAS_TAG"
     },
@@ -16809,6 +17645,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:131",
+      "target": "tag:queries",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:173",
+      "target": "tag:queries",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:17",
       "target": "tag:query",
       "type": "HAS_TAG"
@@ -16864,17 +17710,17 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:144",
+      "target": "tag:react",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:88",
       "target": "tag:reads",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:97",
-      "target": "tag:reads",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:180",
       "target": "tag:reads",
       "type": "HAS_TAG"
     },
@@ -17119,11 +17965,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:52",
-      "target": "tag:retrieval-vector",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:58",
       "target": "tag:retrieval-vector",
       "type": "HAS_TAG"
@@ -17199,17 +18040,22 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:19",
+      "target": "tag:sandboxed",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:214",
+      "target": "tag:sandboxed",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:27",
       "target": "tag:scan",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:150",
-      "target": "tag:scan",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:165",
       "target": "tag:scan",
       "type": "HAS_TAG"
     },
@@ -17254,6 +18100,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:22",
+      "target": "tag:scoring",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:41",
+      "target": "tag:scoring",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:5",
       "target": "tag:scratch",
       "type": "HAS_TAG"
@@ -17274,17 +18130,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:181",
-      "target": "tag:scratch",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:205",
       "target": "tag:scripts",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:215",
+      "target": "tag:scripts",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
       "target": "tag:scripts",
       "type": "HAS_TAG"
     },
@@ -17339,12 +18195,27 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:186",
+      "target": "tag:search",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:188",
       "target": "tag:search",
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:204",
+      "target": "tag:search",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:221",
+      "target": "tag:search",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
       "target": "tag:search",
       "type": "HAS_TAG"
     },
@@ -17384,13 +18255,13 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:97",
-      "target": "tag:sent",
+      "source": "resource:230",
+      "target": "tag:sends",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:145",
-      "target": "tag:separate",
+      "source": "resource:97",
+      "target": "tag:sent",
       "type": "HAS_TAG"
     },
     {
@@ -17529,11 +18400,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:82",
-      "target": "tag:sessions",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:100",
       "target": "tag:sessions",
       "type": "HAS_TAG"
@@ -17546,6 +18412,21 @@
     {
       "source": "resource:178",
       "target": "tag:sessions",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:224",
+      "target": "tag:sessions",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:88",
+      "target": "tag:several",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:126",
+      "target": "tag:several",
       "type": "HAS_TAG"
     },
     {
@@ -17586,6 +18467,11 @@
     {
       "source": "resource:206",
       "target": "tag:shows",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:20",
+      "target": "tag:similar",
       "type": "HAS_TAG"
     },
     {
@@ -17644,6 +18530,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:17",
+      "target": "tag:sources",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:sources",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:46",
       "target": "tag:spec",
       "type": "HAS_TAG"
@@ -17664,17 +18560,17 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:75",
+      "target": "tag:specialist",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:17",
       "target": "tag:specific",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:35",
-      "target": "tag:specific",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:154",
       "target": "tag:specific",
       "type": "HAS_TAG"
     },
@@ -17799,6 +18695,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:215",
+      "target": "tag:static",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:100",
       "target": "tag:stdio",
       "type": "HAS_TAG"
@@ -17904,6 +18805,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:211",
+      "target": "tag:supply-chain",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:218",
       "target": "tag:supply-chain",
       "type": "HAS_TAG"
@@ -17944,11 +18850,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:97",
-      "target": "tag:takeaways",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:208",
       "target": "tag:task",
       "type": "HAS_TAG"
@@ -17985,6 +18886,11 @@
     },
     {
       "source": "resource:119",
+      "target": "tag:tech",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
       "target": "tag:tech",
       "type": "HAS_TAG"
     },
@@ -18091,6 +18997,11 @@
     {
       "source": "resource:222",
       "target": "tag:tested",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:181",
+      "target": "tag:third",
       "type": "HAS_TAG"
     },
     {
@@ -18269,11 +19180,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:146",
-      "target": "tag:understand",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:27",
       "target": "tag:understanding",
       "type": "HAS_TAG"
@@ -18309,11 +19215,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:17",
-      "target": "tag:useful",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:76",
       "target": "tag:useful",
       "type": "HAS_TAG"
@@ -18321,6 +19222,11 @@
     {
       "source": "resource:77",
       "target": "tag:useful",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:18",
+      "target": "tag:uses",
       "type": "HAS_TAG"
     },
     {
@@ -18335,6 +19241,11 @@
     },
     {
       "source": "resource:198",
+      "target": "tag:uses",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
       "target": "tag:uses",
       "type": "HAS_TAG"
     },
@@ -18539,6 +19450,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:202",
+      "target": "tag:verified",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:168",
       "target": "tag:verify",
       "type": "HAS_TAG"
@@ -18551,11 +19467,6 @@
     {
       "source": "resource:212",
       "target": "tag:verify",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:87",
-      "target": "tag:video",
       "type": "HAS_TAG"
     },
     {
@@ -18615,6 +19526,16 @@
     },
     {
       "source": "resource:125",
+      "target": "tag:websites",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:228",
+      "target": "tag:websites",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
       "target": "tag:websites",
       "type": "HAS_TAG"
     },
@@ -18754,11 +19675,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:142",
-      "target": "tag:works",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:197",
       "target": "tag:works",
       "type": "HAS_TAG"
@@ -18785,6 +19701,11 @@
     },
     {
       "source": "resource:208",
+      "target": "tag:workspace",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:231",
       "target": "tag:workspace",
       "type": "HAS_TAG"
     },
@@ -18824,17 +19745,17 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:226",
+      "target": "tag:writing",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:25",
       "target": "tag:written",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:70",
-      "target": "tag:written",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:181",
       "target": "tag:written",
       "type": "HAS_TAG"
     },
@@ -19269,6 +20190,16 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:224",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:227",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:2",
       "target": "kind:course",
       "type": "HAS_KIND"
@@ -19614,6 +20545,21 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:224",
+      "target": "kind:mcp-server",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:225",
+      "target": "kind:mcp-server",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:231",
+      "target": "kind:mcp-server",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:29",
       "target": "kind:product",
       "type": "HAS_KIND"
@@ -19700,6 +20646,11 @@
     },
     {
       "source": "resource:135",
+      "target": "kind:product",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:231",
       "target": "kind:product",
       "type": "HAS_KIND"
     },
@@ -20509,6 +21460,46 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:224",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:225",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:226",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:227",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:228",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:229",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:230",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:231",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:75",
       "target": "kind:skill",
       "type": "HAS_KIND"
@@ -20660,6 +21651,36 @@
     },
     {
       "source": "resource:222",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:225",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:226",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:227",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:228",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:229",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:230",
       "target": "kind:skill",
       "type": "HAS_KIND"
     }

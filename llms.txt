@@ -1,6 +1,6 @@
 # Amit's AI Knowledge Base
 
-> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet several times a day. 221 resources across 7 branches.
+> A curated collection of AI/ML resources — tools, repos, research, tutorials, and references — organised by branch (domain) and topic. Synced automatically from a Google Sheet several times a day. 229 resources across 7 branches.
 
 ## Links
 
@@ -11,14 +11,14 @@
 
 ## Branches and Topics
 
-### Coding Agents (58 resources)
+### Coding Agents (64 resources)
+- skills (28)
 - harness & tools (26)
-- skills (22)
 - code understanding (10)
 
-### Agents (43 resources)
+### Agents (44 resources)
+- memory & context (18)
 - frameworks (17)
-- memory & context (17)
 - automation & workflows (9)
 
 ### RAG & Knowledge (40 resources)
@@ -33,9 +33,9 @@
 - training & fine-tuning (4)
 - classic ml (3)
 
-### Apps & Tools (20 resources)
+### Apps & Tools (21 resources)
 - dev utilities (11)
-- ai products (9)
+- ai products (10)
 
 ### Security (18 resources)
 - guardrails & access (10)

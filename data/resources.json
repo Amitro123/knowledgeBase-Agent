@@ -402,11 +402,11 @@
       "build a playbook of lessons across sessions"
     ],
     "auto_tags": [
-      "across",
       "adding",
       "agentic",
       "failures",
       "learn",
+      "learning",
       "loop",
       "persistent",
       "sessions"
@@ -599,10 +599,10 @@
     ],
     "auto_tags": [
       "agentic",
-      "application",
       "awesome",
       "core",
       "free",
+      "generative",
       "introducing",
       "tree",
       "world"
@@ -719,6 +719,7 @@
       "cloud",
       "gemini",
       "google",
+      "memory agent",
       "memory context",
       "persistent"
     ]
@@ -1121,8 +1122,8 @@
       "operations",
       "personal",
       "query",
+      "sources",
       "specific",
-      "useful",
       "wiki"
     ]
   },
@@ -1244,8 +1245,10 @@
       "keep long-term memory without summarization"
     ],
     "auto_tags": [
+      "keeps",
       "memory context",
-      "personal"
+      "personal",
+      "search"
     ]
   },
   {
@@ -1450,9 +1453,9 @@
       "anthropic",
       "badge",
       "detected",
-      "google",
       "hands",
       "openai",
+      "uses",
       "workflow"
     ]
   },
@@ -1488,11 +1491,11 @@
     "auto_tags": [
       "automation workflows",
       "blog",
+      "brief",
       "covering",
       "daily",
       "reads",
       "sent",
-      "takeaways",
       "workflow"
     ]
   },
@@ -1580,8 +1583,8 @@
       "draft",
       "edit",
       "electron",
+      "human",
       "lets",
-      "loop",
       "memory context",
       "shows"
     ]
@@ -1709,6 +1712,50 @@
       "kept",
       "routes",
       "workflow"
+    ]
+  },
+  {
+    "id": 224,
+    "url": "https://github.com/huggingface/funes",
+    "title": "huggingface / funes",
+    "summary": "Rust CLI that indexes past coding-agent sessions into one local, searchable memory so any agent can recall earlier decisions, rationale and findings.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "memory",
+      "coding-agent"
+    ],
+    "placements": [
+      {
+        "branch": "agents",
+        "topic": "Memory & Context"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-25",
+    "added_at": "2026-12-25",
+    "date_source": "sheet",
+    "notes": "978 stars, Apache-2.0, Rust. Last commit Dec 16, 2026. Sessions from several coding agents go into one local Lance dataset; recall fuses vector and BM25 search and reranks with a cross-encoder, with no generative model in the loop, and keeps verbatim passages with provenance. A memory can be published as a Hugging Face dataset (private by default), with a gate that redacts credentials. Ships an MCP server (funes mcp). Sends an anonymous install id to the Hub unless DO_NOT_TRACK=1 or FUNES_NO_TELEMETRY=1. Not installed or run.",
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "look up why an earlier decision was made",
+      "carry context from one coding session to the next",
+      "reuse history recorded by a different agent",
+      "share recorded sessions with a teammate"
+    ],
+    "auto_tags": [
+      "coding agent",
+      "dataset",
+      "earlier",
+      "findings",
+      "index",
+      "memory agent",
+      "past",
+      "sessions"
     ]
   },
   {
@@ -1909,7 +1956,9 @@
     "auto_tags": [
       "antigravity",
       "google",
+      "installs",
       "persistent",
+      "specialist",
       "workflow"
     ]
   },
@@ -2109,6 +2158,7 @@
     "auto_tags": [
       "agent skill",
       "coding agent",
+      "npx skills",
       "pack",
       "shell",
       "spec"
@@ -2281,8 +2331,8 @@
       "hermes",
       "infrastructure",
       "openai",
-      "others",
-      "sessions"
+      "openai compatible",
+      "others"
     ]
   },
   {
@@ -2410,7 +2460,7 @@
       "across",
       "agent skill",
       "bash",
-      "benchmarks",
+      "benchmark",
       "copilot",
       "eval",
       "evaluating",
@@ -2739,11 +2789,11 @@
     "auto_tags": [
       "agent skill",
       "audit",
+      "claude claude",
       "configs",
       "instructions",
       "parent",
       "prompts",
-      "specific",
       "whole"
     ]
   },
@@ -3165,7 +3215,7 @@
       "coding agent",
       "detected",
       "deterministic",
-      "grok",
+      "gates",
       "mode",
       "quality",
       "score"
@@ -3288,11 +3338,11 @@
       "benchmark agents on software tasks"
     ],
     "auto_tags": [
-      "agent frameworks",
       "bash",
       "bench",
       "coding agent",
       "history",
+      "linear",
       "solves",
       "verified",
       "works"
@@ -3332,11 +3382,12 @@
     "auto_tags": [
       "agent memory",
       "behind",
+      "claude claude",
       "include",
       "maps",
+      "memory agent",
       "records",
-      "understanding",
-      "works"
+      "understanding"
     ]
   },
   {
@@ -3424,12 +3475,12 @@
     "auto_tags": [
       "claude codex",
       "draws",
+      "english",
       "health",
       "interactive",
       "parts",
       "plain",
-      "showing",
-      "understand"
+      "showing"
     ]
   },
   {
@@ -3511,7 +3562,7 @@
       "draws",
       "languages",
       "maps",
-      "reads",
+      "names",
       "steps",
       "subagents"
     ]
@@ -3549,11 +3600,11 @@
     "auto_tags": [
       "agent harness",
       "awesome",
-      "benchmarks",
-      "catalog",
+      "because",
+      "benchmark",
       "guides",
-      "lists",
       "tutorial",
+      "verified",
       "yaml"
     ]
   },
@@ -3598,10 +3649,10 @@
     ],
     "auto_tags": [
       "agent skill",
-      "datasets",
+      "dataset",
       "detection",
       "evaluating",
-      "framework",
+      "gates",
       "nvidia",
       "quality",
       "template"
@@ -3681,12 +3732,12 @@
     "auto_tags": [
       "agent skill",
       "browser",
+      "chrome",
       "coding agent",
       "compatibility",
-      "detected",
       "guidance",
-      "plus",
-      "scan"
+      "performance",
+      "plus"
     ]
   },
   {
@@ -3763,10 +3814,10 @@
       "claude codex",
       "curl",
       "macos",
+      "party",
       "scan",
-      "scratch",
       "snapshots",
-      "written"
+      "third"
     ]
   },
   {
@@ -3801,12 +3852,12 @@
       "explain a system visually"
     ],
     "auto_tags": [
-      "agent skill",
       "codebases",
       "diagrams",
       "html",
       "interactive",
       "others",
+      "plans",
       "skill claude",
       "turns"
     ]
@@ -3845,9 +3896,9 @@
     "auto_tags": [
       "agent skill",
       "anything",
-      "lists",
+      "claude marketplace",
       "parts",
-      "path",
+      "phone",
       "scripts",
       "solves",
       "video"
@@ -3890,7 +3941,7 @@
       "coding agent",
       "diagrams",
       "macos",
-      "provider",
+      "preview",
       "reviewing",
       "task",
       "workspace"
@@ -4027,14 +4078,14 @@
       "check whether a mesh is a closed solid"
     ],
     "auto_tags": [
-      "benchmarks",
+      "benchmark",
       "checks",
       "command",
       "imports",
       "lets",
       "mistakes",
-      "path",
-      "scripts"
+      "scripts",
+      "static"
     ]
   },
   {
@@ -4176,6 +4227,272 @@
       "research",
       "spec",
       "tested"
+    ]
+  },
+  {
+    "id": 225,
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "title": "mvanhorn / last30days-skill",
+    "summary": "Agent skill that searches Reddit, X, YouTube, TikTok, Hacker News, Polymarket and other recent sources, then ranks findings by engagement into one cited brief.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-25",
+    "added_at": "2026-12-25",
+    "date_source": "sheet",
+    "notes": "~87.6k stars, MIT, Python 3.12+. Last commit Dec 21, 2026 (v5.1.2). Installs as a Claude Code or Grok plugin, via npx skills for 50+ agent hosts, or as an MCP server for Claude Desktop (.mcpb). No key needed for Reddit, HN, Polymarket, GitHub, patents and careers pages. Keys or logins unlock more: X (X_BEARER_TOKEN, browser login, XQUIK or xAI key), ScrapeCreators for TikTok, Instagram, Threads, Pinterest and LinkedIn (10,000 free calls, then pay as you go), a paid treg key for LinkedIn people and Amazon reviews, a Bluesky app password, a Perplexity or OpenRouter key, and a Brave Search key for web results; YouTube needs yt-dlp. In default auto mode, reranking sends the topic and shortlisted snippets to any reasoning-provider key found in the shell (OpenAI, xAI, OpenRouter, Google); otherwise scoring stays local. With treg, queries and person names go to treg.to. Not installed or run.",
+    "kinds": [
+      "mcp-server",
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "research what people said about a topic recently",
+      "prepare for a meeting by reading recent posts",
+      "check a product before buying it",
+      "spot rising topics across social platforms"
+    ],
+    "auto_tags": [
+      "agent skill",
+      "brief",
+      "cited",
+      "findings",
+      "host",
+      "openrouter",
+      "search",
+      "sources"
+    ]
+  },
+  {
+    "id": 226,
+    "url": "https://github.com/blader/humanizer",
+    "title": "blader / humanizer",
+    "summary": "Agent skill that rewrites AI-sounding English prose against 26 writing patterns, optionally matching a supplied writing sample, while keeping quotes, numbers and conclusions.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-25",
+    "added_at": "2026-12-25",
+    "date_source": "sheet",
+    "notes": "~84.4k stars, MIT, Python. Latest release v5.0.2 (Dec 19, 2026). Patterns are drawn from Wikipedia's Signs of AI writing. Installs via npx skills, the Claude Code or Codex plugin marketplace, gh skill, pi, or a ZIP upload to Claude.ai and Claude Desktop; the Claude Code plugin needs Claude Code 2.1.142 or newer. Can also review without rewriting, or edit prose in a file while leaving code, data and links untouched. Caveats: it can add facts that were not in the draft, so new details need checking; it edits English prose only and is not built to bypass AI detectors. The only evaluation in the README is a community blind comparison (issue #229) of an earlier version: AI judges preferred the rewrite in 16 of 16 pairs, but all judges came from one model family and detectors still flagged most rewrites. No telemetry or third-party data sharing is mentioned. Not installed or run.",
+    "kinds": [
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "remove AI tells from a draft",
+      "make generated text sound like a person wrote it",
+      "match a rewrite to your own writing style",
+      "review prose for stock AI phrasing",
+      "copyedit release notes or emails"
+    ],
+    "auto_tags": [
+      "agent skill",
+      "claude claude",
+      "draft",
+      "earlier",
+      "edit",
+      "english",
+      "mentioned",
+      "writing"
+    ]
+  },
+  {
+    "id": 227,
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "title": "nextlevelbuilder / ui-ux-pro-max-skill",
+    "summary": "Agent skill that recommends UI styles, color palettes, font pairings and UX guidelines by product type, and generates a design system across 22 tech stacks.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~172k stars, MIT, Python. Latest release v2.15.0 (Aug 13, 2026; skill.json and npm ui-ux-pro-max-cli also 2.15.0), with commits on main through Dec 26, 2026. Catalog: 80 searchable UI styles (51 active), 194 product types and palettes, 74 font pairings, 141 UX guidelines, 25 chart types, 194 reasoning rules; BM25 search in Python standard library scripts that, per the README, make no network calls. Installs with the uipro CLI (npm), the Claude Code plugin marketplace, or gh skill, for 25+ coding assistants. Can persist MASTER.md, page overrides, tokens and a preview.html, and supports RTL (--rtl). Caveats: this repo is the free Basic version; a separate paid Premium adds brand, logo and asset generation. The README shows no benchmark, only an illustrative community before/after example. No telemetry or third-party data sharing is mentioned. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "choose a color palette and fonts for a landing page",
+      "generate a design system for a product type",
+      "restyle an existing app with design tokens",
+      "check a UI for accessibility and layout anti-patterns",
+      "design a right-to-left interface"
+    ],
+    "auto_tags": [
+      "across",
+      "active",
+      "agent skill",
+      "assistants",
+      "bm25",
+      "design",
+      "product",
+      "tech"
+    ]
+  },
+  {
+    "id": 228,
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "title": "Leonxlnx / taste-skill",
+    "summary": "Agent skills that guide a coding agent to design websites, portfolios and dashboards from a brief and assets, then check the result in a browser.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~133.7k stars, MIT, JavaScript. Latest release v2.6.0 (Dec 17, 2026); last commit Dec 25, 2026. Contains design-taste-frontend and taste-copywriting; older specialist skills moved to Leonxlnx/taste-skill-classics and Leonxlnx/imagegen-skills. Installs via npx skills, the Claude Code or Codex plugin marketplace, pi, or release ZIPs; the compact package needs no account, API key or package install. Browser checks need Node 22+ and Chrome, Edge or Chromium. SECURITY.md says the scripts send no telemetry and need no API key, but the separate skills CLI sends anonymous usage data by default (DISABLE_TELEMETRY=1 turns it off). On explicit commands, full-kit scripts contact Wikimedia Commons (search words), picsum.photos, jsDelivr, Overpass (map coordinates) and Google Fonts (font name); a checked page loads whatever it references. The checked page runs its own scripts, so check only trusted local projects. The README shows showcase examples, no benchmark. Not installed or run.",
+    "kinds": [
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "stop an agent from producing generic-looking pages",
+      "design a landing page from a brief",
+      "write clearer web copy",
+      "review a built page in a browser at several screen sizes",
+      "audit an existing page before redesigning it"
+    ],
+    "auto_tags": [
+      "agent skill",
+      "brief",
+      "browser",
+      "coding agent",
+      "dashboards",
+      "design",
+      "scripts",
+      "websites"
+    ]
+  },
+  {
+    "id": 229,
+    "url": "https://github.com/emilkowalski/skills",
+    "title": "emilkowalski / skills",
+    "summary": "Collection of agent skills for designers and engineers that guide animation, motion review, gestures, layout-shift fixes and UI decisions when building interfaces with coding agents.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~68.2k stars, MIT, Markdown. No releases or tags; last commit Dec 17, 2026. README lists 22 skills, mostly about animation (animate, review-animations, improve-animations, animation-performance, gestures, choreograph), plus mobile-native, break-ui, fix-layout-shift, prototype, pick-ui-library, ui-research, learn-taste and ask-emil; the skills/ folder also has write-swift, which the README does not list. Installs via npx skills or as a Claude Code plugin (skills namespaced /emil:...). Guidance is based on the author's own experience at Vercel and Linear; the README gives no benchmark. No telemetry, API keys or third-party data sharing are mentioned. Not installed or run.",
+    "kinds": [
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "choose the right easing and duration for an animation",
+      "review UI animations against design rules",
+      "find and fix layout shifts",
+      "make a web app feel native on a phone",
+      "test a UI with worst-case data"
+    ],
+    "auto_tags": [
+      "agent skill",
+      "coding agent",
+      "engineers",
+      "layout",
+      "linear",
+      "motion",
+      "npx skills",
+      "performance"
+    ]
+  },
+  {
+    "id": 230,
+    "url": "https://github.com/Nutlope/hallmark",
+    "title": "Nutlope / hallmark",
+    "summary": "Design skill for coding agents that builds web pages from fifty themes or a custom direction, then checks the rendered page for machine-made tells.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~72.8k stars, MIT, CSS. Version 2.0.0 in package.json and SKILL.md; no GitHub releases or tags. Last commit Nov 11, 2026. Made by Together AI. Works with Claude Code, Codex, Cursor and OpenCode; installs via npx skills or as a Claude Code plugin. Needs Node 18+; browser checks (sloplint --render, screenshots) also need puppeteer-core and Chrome, otherwise only static checks run. Commands: build, /hallmark redesign <path> (keeps content and wiring) and /hallmark audit <path> (report only). Gates in three tiers: Floor (never ships: contrast, focus, reduced motion, invented facts, broken phone layout), Reflex and Finish. Photo library lists 755 Wikimedia Commons photos under their own licenses, credited on the page. Optional image generation (imagegen.mjs) needs TOGETHER_API_KEY and sends the prompt to api.together.xyz; without it, placeholders are used. The eval folder's judge sends screenshots to the Anthropic API or Together. No telemetry is mentioned. The README lists no benchmark. Not installed or run.",
+    "kinds": [
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "stop generated websites from looking machine-made",
+      "pick a visual theme for a landing page",
+      "redesign an existing page without losing content",
+      "audit a page for design tells",
+      "check contrast and mobile layout before shipping"
+    ],
+    "auto_tags": [
+      "builds",
+      "checks",
+      "custom",
+      "design",
+      "lists",
+      "machine",
+      "path",
+      "sends"
     ]
   },
   {
@@ -4329,9 +4646,9 @@
       "navigate a large codebase like an IDE"
     ],
     "auto_tags": [
+      "assistants",
       "claude codex",
       "clients",
-      "coding agent",
       "connect",
       "gives",
       "launch",
@@ -4462,6 +4779,7 @@
       "network",
       "node",
       "openai",
+      "openai compatible",
       "private"
     ]
   },
@@ -4544,7 +4862,7 @@
     ],
     "auto_tags": [
       "augmented",
-      "builds",
+      "blog",
       "face",
       "hugging",
       "hugging face",
@@ -4863,9 +5181,9 @@
       "cited",
       "enterprise",
       "layer",
+      "people",
       "permission",
       "providing",
-      "retrieval vector",
       "search"
     ]
   },
@@ -4976,7 +5294,7 @@
       "build data preparation pipelines"
     ],
     "auto_tags": [
-      "datasets",
+      "dataset",
       "framework",
       "ingestion",
       "training",
@@ -5389,9 +5707,9 @@
       "goal",
       "graph",
       "graphrag",
-      "knowledge",
       "knowledge graph",
-      "llms",
+      "linear",
+      "queries",
       "stated"
     ]
   },
@@ -5510,10 +5828,10 @@
     "auto_tags": [
       "blast",
       "blast radius",
-      "graph",
       "graphs ontologies",
       "ontologies",
       "ontology",
+      "plans",
       "production",
       "radius"
     ]
@@ -5552,10 +5870,10 @@
     "auto_tags": [
       "chat",
       "grounded",
-      "noassertion",
       "permission",
       "retrieval",
       "retrieval vector",
+      "search",
       "vector",
       "vector dbs"
     ]
@@ -5632,12 +5950,12 @@
       "understand RDF, OWL and SHACL for retrieval"
     ],
     "auto_tags": [
-      "facts",
       "graph",
       "graphs ontologies",
       "hard",
       "inference",
       "ontologies",
+      "similar",
       "tech",
       "validation"
     ]
@@ -5759,8 +6077,8 @@
       "enterprise",
       "grounded",
       "nvidia",
-      "ontologies",
       "ontology",
+      "provenance",
       "semantic"
     ]
   },
@@ -5796,10 +6114,10 @@
     ],
     "auto_tags": [
       "graph",
-      "graphs ontologies",
       "json",
       "knowledge",
       "knowledge graph",
+      "layout",
       "ontologies",
       "semantic",
       "visual"
@@ -5837,12 +6155,12 @@
       "build learning paths for children"
     ],
     "auto_tags": [
+      "dataset",
       "edges",
       "graphs ontologies",
       "json",
       "learn",
       "learning",
-      "ontologies",
       "standards",
       "topics"
     ]
@@ -5921,13 +6239,13 @@
       "build a graph from markdown files"
     ],
     "auto_tags": [
-      "edit",
       "extraction",
       "graph",
       "graphs ontologies",
       "knowledge",
       "knowledge graph",
       "ontologies",
+      "people",
       "tutorial"
     ]
   },
@@ -5981,7 +6299,7 @@
       "grpc",
       "images",
       "ontology",
-      "video"
+      "provenance"
     ]
   },
   {
@@ -6016,13 +6334,13 @@
     ],
     "auto_tags": [
       "cases",
-      "checks",
       "gogoymh",
       "lean",
       "meta",
       "ontologies",
       "ontology",
-      "reads"
+      "reads",
+      "several"
     ]
   },
   {
@@ -6152,8 +6470,8 @@
     "auto_tags": [
       "claude codex",
       "copilot",
+      "dashboards",
       "evaluating",
-      "evaluation observability",
       "metrics",
       "usage",
       "vendor",
@@ -6362,7 +6680,8 @@
       "llm applications",
       "metrics",
       "observability",
-      "rag"
+      "rag",
+      "scoring"
     ]
   },
   {
@@ -6550,6 +6869,7 @@
     ],
     "auto_tags": [
       "cost",
+      "generative",
       "serving",
       "serving cost"
     ]
@@ -6776,7 +7096,7 @@
     ],
     "auto_tags": [
       "across",
-      "benchmarks",
+      "benchmark",
       "embedding",
       "evaluation observability",
       "face",
@@ -7132,8 +7452,8 @@
     "auto_tags": [
       "across",
       "agent harness",
-      "claude codex",
       "face",
+      "fine",
       "harnesses",
       "hugging",
       "hugging face",
@@ -7256,13 +7576,13 @@
       "turn production failures into regression tests"
     ],
     "auto_tags": [
-      "benchmarks",
-      "custom",
+      "benchmark",
       "decoding",
       "failures",
       "hidden",
       "production",
       "regression",
+      "sandboxed",
       "test"
     ]
   },
@@ -7385,11 +7705,11 @@
       "application",
       "designing",
       "evaluating",
-      "evaluation observability",
       "learning",
       "llm applications",
       "machine",
-      "observability"
+      "observability",
+      "scoring"
     ]
   },
   {
@@ -7878,11 +8198,11 @@
       "access",
       "agentic",
       "attack",
-      "behavior",
       "detection",
       "framework",
       "guardrails",
-      "guardrails access"
+      "guardrails access",
+      "queries"
     ]
   },
   {
@@ -8122,11 +8442,11 @@
     "auto_tags": [
       "chain",
       "docker",
-      "findings",
       "parallel",
       "rank",
       "repositories",
       "supply",
+      "supply chain",
       "vulnerabilities"
     ]
   },
@@ -8163,11 +8483,11 @@
       "load domain checklists for a penetration test"
     ],
     "auto_tags": [
+      "active",
       "attack",
       "cases",
       "chain",
       "cloud",
-      "development",
       "stated",
       "supply",
       "supply chain"
@@ -8673,6 +8993,7 @@
       "mcp",
       "offering",
       "official",
+      "phone",
       "product",
       "utilities"
     ]
@@ -8712,6 +9033,7 @@
       "documents",
       "images",
       "product",
+      "several",
       "video",
       "workspace"
     ]
@@ -8952,8 +9274,8 @@
       "approvals",
       "backend",
       "grok",
-      "guidance",
       "product",
+      "react",
       "showing",
       "teams",
       "usage"
@@ -8992,11 +9314,11 @@
     ],
     "auto_tags": [
       "dev utilities",
+      "embedding",
       "existing",
       "instructions",
       "launch",
       "routes",
-      "separate",
       "standalone",
       "utilities"
     ]
@@ -9040,11 +9362,57 @@
       "dev utilities",
       "mcp",
       "mobile",
-      "native",
       "ollama",
       "package",
+      "sandboxed",
       "utilities",
       "written"
+    ]
+  },
+  {
+    "id": 231,
+    "url": "https://github.com/nexu-io/open-design",
+    "title": "nexu-io / open-design",
+    "summary": "Local-first design workspace that uses coding agents on your machine to create prototypes, websites, dashboards, slide decks, images and motion videos from a brief.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "ai products",
+      "agents",
+      "coding-agent"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "AI Products"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~113.6k stars, Apache-2.0 (some bundled skills and templates keep their own MIT licenses), TypeScript. Latest release Open Design 0.27.4 (Dec 9, 2026); last commit Dec 25, 2026; README says OpenDesign 1.0 is on the way. Desktop apps for macOS and Windows; Linux only from source; also Docker or a hosted OpenDesign Cloud with paid plans. Uses the coding-agent CLIs already on PATH (Claude Code, Codex, Cursor, Copilot and others) via skills, CLI and MCP, or a BYOK proxy to OpenAI, Anthropic, Google, Ollama or other OpenAI-compatible endpoints, so model use needs your own key or subscription. Ships 100+ skills, design templates, plugins and 151 design-system packages built around DESIGN.md. Telemetry: PRIVACY.md says product analytics and masked session replay are on by default (first-run banner offers Share / Don't share) and can include prompts and tool content if content sharing is enabled; scrubbed safety and reliability telemetry is always on in official builds and goes to PostHog (quality traces to Langfuse). The README calls analytics consent-gated, which differs from PRIVACY.md. Cloud model and OpenDesign Cloud requests go to those services. Not installed or run.",
+    "kinds": [
+      "mcp-server",
+      "product",
+      "repo"
+    ],
+    "use_when": [
+      "generate a website prototype from a brief",
+      "create a slide deck with an AI agent",
+      "keep generated designs consistent with a design system",
+      "turn a design into React or Next.js code",
+      "make a product motion video"
+    ],
+    "auto_tags": [
+      "brief",
+      "dashboards",
+      "design",
+      "images",
+      "motion",
+      "uses",
+      "websites",
+      "workspace"
     ]
   }
 ]
