@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:23:21+00:00",
+  "generated_at": "2026-12-26T16:30:16+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -421,23 +421,6 @@
       ]
     },
     {
-      "id": "resource:109",
-      "type": "resource",
-      "label": "Monarch",
-      "url": "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch?utm_campaign=akshay&utm_medium=newsletter",
-      "github_repo": null,
-      "summary": "Hosted Lightning Studio template for interactive multi-node distributed training of Llama models using Meta's Monarch and TorchTitan.",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "models-&-infra"
-      ],
-      "topics": [
-        "training & fine-tuning"
-      ]
-    },
-    {
       "id": "resource:11",
       "type": "resource",
       "label": "Miguel Otero Pedrido",
@@ -472,23 +455,6 @@
       ]
     },
     {
-      "id": "resource:111",
-      "type": "resource",
-      "label": "Build your own ChatGPT from scratch",
-      "url": "https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch?utm_campaign=akshay&utm_medium=newsletter",
-      "github_repo": null,
-      "summary": "Build your own ChatGPT from scratch",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "models-&-infra"
-      ],
-      "topics": [
-        "how llms work"
-      ]
-    },
-    {
       "id": "resource:112",
       "type": "resource",
       "label": "Gamma",
@@ -503,40 +469,6 @@
       ],
       "topics": [
         "ai products"
-      ]
-    },
-    {
-      "id": "resource:113",
-      "type": "resource",
-      "label": "Apify (AI Agent Blog)",
-      "url": "https://blog.apify.com/how-to-build-an-ai-agent/?utm_source=reddit&utm_content=ai_agents",
-      "github_repo": null,
-      "summary": "Apify blog guide building a Python AI agent with CrewAI and an Apify Actor that summarizes Instagram posts, then deploying it on Apify for monetization.",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "agents"
-      ],
-      "topics": [
-        "frameworks"
-      ]
-    },
-    {
-      "id": "resource:114",
-      "type": "resource",
-      "label": "MTEB Leaderboard",
-      "url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29&utm_source=fnf&utm_medium=newsletter&utm_term=daily-dose-data-science&utm_content=embedding-leaderboard-rteb%28beta%29",
-      "github_repo": null,
-      "summary": "MTEB leaderboard is a Hugging Face Space comparing text embedding models across benchmark tasks, including retrieval benchmarks such as RTEB, to help choose embedding models.",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "models-&-infra"
-      ],
-      "topics": [
-        "evaluation & observability"
       ]
     },
     {
@@ -580,7 +512,7 @@
       "url": "https://chat.inceptionlabs.ai/c/f06c8d8a-986d-47d4-8ad6-71cce8876746",
       "github_repo": null,
       "summary": "AI Chat/Agent development environment.",
-      "notes": "",
+      "notes": "Archived 2026-12-26: private chat link, not a public resource (Issue #81).",
       "added_at": "2026-10-02",
       "date_source": "first_seen",
       "branches": [
@@ -588,7 +520,8 @@
       ],
       "topics": [
         "ai products"
-      ]
+      ],
+      "status": "archived"
     },
     {
       "id": "resource:119",
@@ -596,7 +529,7 @@
       "label": "Rival Tech SOTA",
       "url": "https://sota.rival.tech/",
       "github_repo": null,
-      "summary": "Leaderboard for State-of-the-Art models.",
+      "summary": "Leaderboard for comparing state-of-the-art AI models, showing which models rank highest and how their benchmark results compare with each other.",
       "notes": "",
       "added_at": "2026-06-13",
       "date_source": "first_seen",
@@ -2805,6 +2738,74 @@
       ]
     },
     {
+      "id": "resource:236",
+      "type": "resource",
+      "label": "deepagents",
+      "url": "https://github.com/langchain-ai/deepagents",
+      "github_repo": "langchain-ai/deepagents",
+      "summary": "Deep Agents is an open-source, model-agnostic agent harness built on LangGraph, providing sub-agents, a filesystem, and context management for long-horizon, multi-step tasks.",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "agents"
+      ],
+      "topics": [
+        "frameworks"
+      ]
+    },
+    {
+      "id": "resource:237",
+      "type": "resource",
+      "label": "ai_agents_az",
+      "url": "https://github.com/gyoridavid/ai_agents_az",
+      "github_repo": "gyoridavid/ai_agents_az",
+      "summary": "Repository containing the n8n workflow templates created for episodes of the AI Agents A-Z series, covering agents for digests, research, lead generation, and content creation.",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "agents"
+      ],
+      "topics": [
+        "automation & workflows"
+      ]
+    },
+    {
+      "id": "resource:238",
+      "type": "resource",
+      "label": "Apify (AI Agent Blog)",
+      "url": "https://blog.apify.com/how-to-build-an-ai-agent/",
+      "github_repo": null,
+      "summary": "Apify blog guide building a Python AI agent with CrewAI and an Apify Actor that summarizes Instagram posts, then deploying it on Apify for monetization.",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "agents"
+      ],
+      "topics": [
+        "frameworks"
+      ]
+    },
+    {
+      "id": "resource:239",
+      "type": "resource",
+      "label": "toon",
+      "url": "https://github.com/johannschopplich/toon",
+      "github_repo": "johannschopplich/toon",
+      "summary": "Tools for creating and working with vector embeddings.",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "rag-&-knowledge"
+      ],
+      "topics": [
+        "retrieval & vector dbs"
+      ]
+    },
+    {
       "id": "resource:24",
       "type": "resource",
       "label": "Introducing Unity Ontology: the open, governed context layer for enterprise AI — Matei Zaharia, Patrick Wendell et al. (Databricks)",
@@ -2819,6 +2820,74 @@
       ],
       "topics": [
         "graphs & ontologies"
+      ]
+    },
+    {
+      "id": "resource:240",
+      "type": "resource",
+      "label": "rogue",
+      "url": "https://github.com/qualifire-dev/rogue",
+      "github_repo": "qualifire-dev/rogue",
+      "summary": "Rogue is an AI agent evaluation and red teaming platform that tests agents against business policies and simulates adversarial attacks to find security vulnerabilities.",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "models-&-infra"
+      ],
+      "topics": [
+        "evaluation & observability"
+      ]
+    },
+    {
+      "id": "resource:241",
+      "type": "resource",
+      "label": "Monarch",
+      "url": "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch",
+      "github_repo": null,
+      "summary": "Hosted Lightning Studio template for interactive multi-node distributed training of Llama models using Meta's Monarch and TorchTitan.",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "models-&-infra"
+      ],
+      "topics": [
+        "training & fine-tuning"
+      ]
+    },
+    {
+      "id": "resource:242",
+      "type": "resource",
+      "label": "Build your own ChatGPT from scratch",
+      "url": "https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch",
+      "github_repo": null,
+      "summary": "Lightning Studio environment for Nanochat, a minimal ChatGPT-like codebase covering tokenization, pretraining, finetuning, evaluation, inference and a web chat UI.",
+      "notes": "",
+      "added_at": "2026-06-13",
+      "date_source": "first_seen",
+      "branches": [
+        "models-&-infra"
+      ],
+      "topics": [
+        "how llms work"
+      ]
+    },
+    {
+      "id": "resource:243",
+      "type": "resource",
+      "label": "MTEB Leaderboard",
+      "url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29",
+      "github_repo": null,
+      "summary": "MTEB leaderboard is a Hugging Face Space comparing text embedding models across benchmark tasks, including retrieval benchmarks such as RTEB, to help choose embedding models.",
+      "notes": "",
+      "added_at": "2026-12-26",
+      "date_source": "first_seen",
+      "branches": [
+        "models-&-infra"
+      ],
+      "topics": [
+        "evaluation & observability"
       ]
     },
     {
@@ -3231,57 +3300,6 @@
       ]
     },
     {
-      "id": "resource:47",
-      "type": "resource",
-      "label": "deepagents",
-      "url": "https://github.com/langchain-ai/deepagents.git",
-      "github_repo": "langchain-ai/deepagents",
-      "summary": "Deep Agents is an open-source, model-agnostic agent harness built on LangGraph, providing sub-agents, a filesystem, and context management for long-horizon, multi-step tasks.",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "agents"
-      ],
-      "topics": [
-        "frameworks"
-      ]
-    },
-    {
-      "id": "resource:48",
-      "type": "resource",
-      "label": "rogue",
-      "url": "https://github.com/qualifire-dev/rogue.git",
-      "github_repo": "qualifire-dev/rogue",
-      "summary": "Rogue is an AI agent evaluation and red teaming platform that tests agents against business policies and simulates adversarial attacks to find security vulnerabilities.",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "models-&-infra"
-      ],
-      "topics": [
-        "evaluation & observability"
-      ]
-    },
-    {
-      "id": "resource:49",
-      "type": "resource",
-      "label": "toon",
-      "url": "https://github.com/johannschopplich/toon?utm_source=tldrai",
-      "github_repo": "johannschopplich/toon",
-      "summary": "Tools for creating and working with vector embeddings.",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "rag-&-knowledge"
-      ],
-      "topics": [
-        "retrieval & vector dbs"
-      ]
-    },
-    {
       "id": "resource:5",
       "type": "resource",
       "label": "Tool Calling from Scratch to Production",
@@ -3585,23 +3603,6 @@
       ],
       "topics": [
         "memory & context"
-      ]
-    },
-    {
-      "id": "resource:66",
-      "type": "resource",
-      "label": "ai_agents_az",
-      "url": "https://github.com/gyoridavid/ai_agents_az.git",
-      "github_repo": "gyoridavid/ai_agents_az",
-      "summary": "Repository containing the n8n workflow templates created for episodes of the AI Agents A-Z series, covering agents for digests, research, lead generation, and content creation.",
-      "notes": "",
-      "added_at": "2026-10-02",
-      "date_source": "first_seen",
-      "branches": [
-        "agents"
-      ],
-      "topics": [
-        "automation & workflows"
       ]
     },
     {
@@ -4413,13 +4414,6 @@
       "count": 13
     },
     {
-      "id": "tag:llms",
-      "type": "tag",
-      "label": "llms",
-      "source": "auto",
-      "count": 12
-    },
-    {
       "id": "tag:memory-context",
       "type": "tag",
       "label": "memory context",
@@ -4446,6 +4440,13 @@
       "label": "template",
       "source": "auto",
       "count": 12
+    },
+    {
+      "id": "tag:llms",
+      "type": "tag",
+      "label": "llms",
+      "source": "auto",
+      "count": 11
     },
     {
       "id": "tag:access",
@@ -4721,6 +4722,13 @@
       "count": 6
     },
     {
+      "id": "tag:environment",
+      "type": "tag",
+      "label": "environment",
+      "source": "auto",
+      "count": 6
+    },
+    {
       "id": "tag:failure",
       "type": "tag",
       "label": "failure",
@@ -4833,9 +4841,23 @@
       "count": 5
     },
     {
+      "id": "tag:business",
+      "type": "tag",
+      "label": "business",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:chain",
       "type": "tag",
       "label": "chain",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:chat",
+      "type": "tag",
+      "label": "chat",
       "source": "auto",
       "count": 5
     },
@@ -4850,6 +4872,13 @@
       "id": "tag:cloud",
       "type": "tag",
       "label": "cloud",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:covering",
+      "type": "tag",
+      "label": "covering",
       "source": "auto",
       "count": 5
     },
@@ -4871,13 +4900,6 @@
       "id": "tag:edit",
       "type": "tag",
       "label": "edit",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:environment",
-      "type": "tag",
-      "label": "environment",
       "source": "auto",
       "count": 5
     },
@@ -5071,23 +5093,9 @@
       "count": 4
     },
     {
-      "id": "tag:business",
-      "type": "tag",
-      "label": "business",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:catalog",
       "type": "tag",
       "label": "catalog",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:chat",
-      "type": "tag",
-      "label": "chat",
       "source": "auto",
       "count": 4
     },
@@ -5116,13 +5124,6 @@
       "id": "tag:content",
       "type": "tag",
       "label": "content",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:covering",
-      "type": "tag",
-      "label": "covering",
       "source": "auto",
       "count": 4
     },
@@ -5298,6 +5299,13 @@
       "id": "tag:scratch",
       "type": "tag",
       "label": "scratch",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:showing",
+      "type": "tag",
+      "label": "showing",
       "source": "auto",
       "count": 4
     },
@@ -5785,6 +5793,13 @@
       "count": 3
     },
     {
+      "id": "tag:issue",
+      "type": "tag",
+      "label": "issue",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:langgraph",
       "type": "tag",
       "label": "langgraph",
@@ -5858,6 +5873,13 @@
       "id": "tag:metrics",
       "type": "tag",
       "label": "metrics",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:minimal",
+      "type": "tag",
+      "label": "minimal",
       "source": "auto",
       "count": 3
     },
@@ -5967,6 +5989,13 @@
       "count": 3
     },
     {
+      "id": "tag:private",
+      "type": "tag",
+      "label": "private",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:processing",
       "type": "tag",
       "label": "processing",
@@ -5988,6 +6017,13 @@
       "count": 3
     },
     {
+      "id": "tag:public",
+      "type": "tag",
+      "label": "public",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:quality",
       "type": "tag",
       "label": "quality",
@@ -6005,6 +6041,13 @@
       "id": "tag:radius",
       "type": "tag",
       "label": "radius",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:rank",
+      "type": "tag",
+      "label": "rank",
       "source": "auto",
       "count": 3
     },
@@ -6082,13 +6125,6 @@
       "id": "tag:several",
       "type": "tag",
       "label": "several",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:showing",
-      "type": "tag",
-      "label": "showing",
       "source": "auto",
       "count": 3
     },
@@ -6334,6 +6370,13 @@
       "id": "tag:community",
       "type": "tag",
       "label": "community",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:compare",
+      "type": "tag",
+      "label": "compare",
       "source": "auto",
       "count": 2
     },
@@ -6772,20 +6815,6 @@
       "count": 2
     },
     {
-      "id": "tag:postgres",
-      "type": "tag",
-      "label": "postgres",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:private",
-      "type": "tag",
-      "label": "private",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:proofs",
       "type": "tag",
       "label": "proofs",
@@ -6800,23 +6829,9 @@
       "count": 2
     },
     {
-      "id": "tag:public",
-      "type": "tag",
-      "label": "public",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:queries",
       "type": "tag",
       "label": "queries",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:rank",
-      "type": "tag",
-      "label": "rank",
       "source": "auto",
       "count": 2
     },
@@ -6996,6 +7011,13 @@
       "count": 2
     },
     {
+      "id": "tag:studio",
+      "type": "tag",
+      "label": "studio",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:style",
       "type": "tag",
       "label": "style",
@@ -7027,13 +7049,6 @@
       "id": "tag:tokens",
       "type": "tag",
       "label": "tokens",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:tuning",
-      "type": "tag",
-      "label": "tuning",
       "source": "auto",
       "count": 2
     },
@@ -7353,6 +7368,13 @@
       "count": 1
     },
     {
+      "id": "tag:postgres",
+      "type": "tag",
+      "label": "postgres",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:preview",
       "type": "tag",
       "label": "preview",
@@ -7405,13 +7427,6 @@
       "id": "tag:sandboxed",
       "type": "tag",
       "label": "sandboxed",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:sharing",
-      "type": "tag",
-      "label": "sharing",
       "source": "auto",
       "count": 1
     },
@@ -7489,6 +7504,13 @@
       "id": "tag:training-fine",
       "type": "tag",
       "label": "training fine",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:tuning",
+      "type": "tag",
+      "label": "tuning",
       "source": "auto",
       "count": 1
     },
@@ -7593,7 +7615,7 @@
       "id": "kind:dataset",
       "type": "kind",
       "label": "dataset",
-      "count": 3
+      "count": 4
     }
   ],
   "edges": [
@@ -7614,7 +7636,7 @@
     },
     {
       "source": "topic:agents/frameworks",
-      "target": "resource:47",
+      "target": "resource:236",
       "type": "HAS_RESOURCE"
     },
     {
@@ -7669,7 +7691,7 @@
     },
     {
       "source": "topic:agents/automation-&-workflows",
-      "target": "resource:66",
+      "target": "resource:237",
       "type": "HAS_RESOURCE"
     },
     {
@@ -7699,7 +7721,7 @@
     },
     {
       "source": "topic:agents/frameworks",
-      "target": "resource:113",
+      "target": "resource:238",
       "type": "HAS_RESOURCE"
     },
     {
@@ -8284,7 +8306,7 @@
     },
     {
       "source": "topic:rag-&-knowledge/retrieval-&-vector-dbs",
-      "target": "resource:49",
+      "target": "resource:239",
       "type": "HAS_RESOURCE"
     },
     {
@@ -8499,7 +8521,7 @@
     },
     {
       "source": "topic:models-&-infra/evaluation-&-observability",
-      "target": "resource:48",
+      "target": "resource:240",
       "type": "HAS_RESOURCE"
     },
     {
@@ -8549,17 +8571,17 @@
     },
     {
       "source": "topic:models-&-infra/training-&-fine-tuning",
-      "target": "resource:109",
+      "target": "resource:241",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:models-&-infra/how-llms-work",
-      "target": "resource:111",
+      "target": "resource:242",
       "type": "HAS_RESOURCE"
     },
     {
       "source": "topic:models-&-infra/evaluation-&-observability",
-      "target": "resource:114",
+      "target": "resource:243",
       "type": "HAS_RESOURCE"
     },
     {
@@ -9033,16 +9055,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:47",
-      "target": "tag:agents",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:48",
-      "target": "tag:agents",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:51",
       "target": "tag:agents",
       "type": "HAS_TAG"
@@ -9089,11 +9101,6 @@
     },
     {
       "source": "resource:65",
-      "target": "tag:agents",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:66",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -9194,11 +9201,6 @@
     },
     {
       "source": "resource:105",
-      "target": "tag:agents",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:113",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -9379,6 +9381,26 @@
     },
     {
       "source": "resource:235",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:236",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:238",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
       "target": "tag:agents",
       "type": "HAS_TAG"
     },
@@ -9573,11 +9595,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
-      "target": "tag:automation",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:67",
       "target": "tag:automation",
       "type": "HAS_TAG"
@@ -9629,6 +9646,11 @@
     },
     {
       "source": "resource:216",
+      "target": "tag:automation",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
       "target": "tag:automation",
       "type": "HAS_TAG"
     },
@@ -10663,16 +10685,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
-      "target": "tag:evaluation",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:114",
-      "target": "tag:evaluation",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:117",
       "target": "tag:evaluation",
       "type": "HAS_TAG"
@@ -10728,6 +10740,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:240",
+      "target": "tag:evaluation",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:243",
+      "target": "tag:evaluation",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:5",
       "target": "tag:frameworks",
       "type": "HAS_TAG"
@@ -10754,11 +10776,6 @@
     },
     {
       "source": "resource:44",
-      "target": "tag:frameworks",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:47",
       "target": "tag:frameworks",
       "type": "HAS_TAG"
     },
@@ -10808,12 +10825,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:113",
+      "source": "resource:235",
       "target": "tag:frameworks",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:235",
+      "source": "resource:236",
+      "target": "tag:frameworks",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:238",
       "target": "tag:frameworks",
       "type": "HAS_TAG"
     },
@@ -10834,11 +10856,6 @@
     },
     {
       "source": "resource:46",
-      "target": "tag:harness",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:47",
       "target": "tag:harness",
       "type": "HAS_TAG"
     },
@@ -10969,6 +10986,11 @@
     },
     {
       "source": "resource:232",
+      "target": "tag:harness",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:236",
       "target": "tag:harness",
       "type": "HAS_TAG"
     },
@@ -11128,22 +11150,22 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
-      "target": "tag:llm-fundamentals",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:111",
-      "target": "tag:llm-fundamentals",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:192",
       "target": "tag:llm-fundamentals",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:209",
+      "target": "tag:llm-fundamentals",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:241",
+      "target": "tag:llm-fundamentals",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:242",
       "target": "tag:llm-fundamentals",
       "type": "HAS_TAG"
     },
@@ -11513,11 +11535,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
-      "target": "tag:models-&-infra",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:50",
       "target": "tag:models-&-infra",
       "type": "HAS_TAG"
@@ -11549,21 +11566,6 @@
     },
     {
       "source": "resource:70",
-      "target": "tag:models-&-infra",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:109",
-      "target": "tag:models-&-infra",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:111",
-      "target": "tag:models-&-infra",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:114",
       "target": "tag:models-&-infra",
       "type": "HAS_TAG"
     },
@@ -11633,6 +11635,26 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:240",
+      "target": "tag:models-&-infra",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:241",
+      "target": "tag:models-&-infra",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:242",
+      "target": "tag:models-&-infra",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:243",
+      "target": "tag:models-&-infra",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:22",
       "target": "tag:observability",
       "type": "HAS_TAG"
@@ -11644,11 +11666,6 @@
     },
     {
       "source": "resource:41",
-      "target": "tag:observability",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:48",
       "target": "tag:observability",
       "type": "HAS_TAG"
     },
@@ -11694,6 +11711,11 @@
     },
     {
       "source": "resource:223",
+      "target": "tag:observability",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
       "target": "tag:observability",
       "type": "HAS_TAG"
     },
@@ -11819,11 +11841,6 @@
     },
     {
       "source": "resource:45",
-      "target": "tag:rag",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:49",
       "target": "tag:rag",
       "type": "HAS_TAG"
     },
@@ -11958,6 +11975,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:239",
+      "target": "tag:rag",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:1",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
@@ -12044,11 +12066,6 @@
     },
     {
       "source": "resource:45",
-      "target": "tag:rag-&-knowledge",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:49",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
     },
@@ -12158,8 +12175,8 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
-      "target": "tag:security",
+      "source": "resource:239",
+      "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
     },
     {
@@ -12264,6 +12281,11 @@
     },
     {
       "source": "resource:233",
+      "target": "tag:security",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
       "target": "tag:security",
       "type": "HAS_TAG"
     },
@@ -12578,11 +12600,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:114",
-      "target": "tag:across",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:148",
       "target": "tag:across",
       "type": "HAS_TAG"
@@ -12598,6 +12615,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:243",
+      "target": "tag:across",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:218",
       "target": "tag:active",
       "type": "HAS_TAG"
@@ -12608,12 +12630,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:113",
+      "source": "resource:171",
       "target": "tag:actor",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:171",
+      "source": "resource:238",
       "target": "tag:actor",
       "type": "HAS_TAG"
     },
@@ -12668,11 +12690,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:47",
-      "target": "tag:agent-harness",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:184",
       "target": "tag:agent-harness",
       "type": "HAS_TAG"
@@ -12684,6 +12701,11 @@
     },
     {
       "source": "resource:202",
+      "target": "tag:agent-harness",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:236",
       "target": "tag:agent-harness",
       "type": "HAS_TAG"
     },
@@ -12863,12 +12885,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:47",
+      "source": "resource:235",
       "target": "tag:agents-agent",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:235",
+      "source": "resource:236",
       "target": "tag:agents-agent",
       "type": "HAS_TAG"
     },
@@ -13143,11 +13165,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
-      "target": "tag:attack",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:173",
       "target": "tag:attack",
       "type": "HAS_TAG"
@@ -13159,6 +13176,11 @@
     },
     {
       "source": "resource:219",
+      "target": "tag:attack",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
       "target": "tag:attack",
       "type": "HAS_TAG"
     },
@@ -13223,11 +13245,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
-      "target": "tag:automation-workflows",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:67",
       "target": "tag:automation-workflows",
       "type": "HAS_TAG"
@@ -13259,6 +13276,11 @@
     },
     {
       "source": "resource:216",
+      "target": "tag:automation-workflows",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
       "target": "tag:automation-workflows",
       "type": "HAS_TAG"
     },
@@ -13358,7 +13380,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:114",
+      "source": "resource:119",
       "target": "tag:benchmark",
       "type": "HAS_TAG"
     },
@@ -13373,7 +13395,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:215",
+      "source": "resource:243",
       "target": "tag:benchmark",
       "type": "HAS_TAG"
     },
@@ -13443,12 +13465,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:113",
+      "source": "resource:220",
       "target": "tag:blog",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:220",
+      "source": "resource:238",
       "target": "tag:blog",
       "type": "HAS_TAG"
     },
@@ -13593,12 +13615,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:24",
+      "source": "resource:20",
       "target": "tag:business",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
+      "source": "resource:24",
       "target": "tag:business",
       "type": "HAS_TAG"
     },
@@ -13609,6 +13631,11 @@
     },
     {
       "source": "resource:122",
+      "target": "tag:business",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
       "target": "tag:business",
       "type": "HAS_TAG"
     },
@@ -13708,6 +13735,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:242",
+      "target": "tag:chat",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:10",
       "target": "tag:chatgpt",
       "type": "HAS_TAG"
@@ -13718,12 +13750,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:111",
+      "source": "resource:129",
       "target": "tag:chatgpt",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:129",
+      "source": "resource:242",
       "target": "tag:chatgpt",
       "type": "HAS_TAG"
     },
@@ -14043,6 +14075,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:119",
+      "target": "tag:compare",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:215",
+      "target": "tag:compare",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:79",
       "target": "tag:compatibility",
       "type": "HAS_TAG"
@@ -14123,17 +14165,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
-      "target": "tag:content",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:126",
       "target": "tag:content",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:175",
+      "target": "tag:content",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
       "target": "tag:content",
       "type": "HAS_TAG"
     },
@@ -14243,12 +14285,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
+      "source": "resource:97",
       "target": "tag:covering",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:97",
+      "source": "resource:237",
+      "target": "tag:covering",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:242",
       "target": "tag:covering",
       "type": "HAS_TAG"
     },
@@ -14278,7 +14325,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:113",
+      "source": "resource:238",
       "target": "tag:crewai",
       "type": "HAS_TAG"
     },
@@ -14463,12 +14510,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:47",
+      "source": "resource:159",
       "target": "tag:deep",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:159",
+      "source": "resource:236",
       "target": "tag:deep",
       "type": "HAS_TAG"
     },
@@ -14508,7 +14555,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:113",
+      "source": "resource:238",
       "target": "tag:deploying",
       "type": "HAS_TAG"
     },
@@ -14863,17 +14910,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:49",
-      "target": "tag:embedding",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:58",
-      "target": "tag:embedding",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:114",
       "target": "tag:embedding",
       "type": "HAS_TAG"
     },
@@ -14889,6 +14926,16 @@
     },
     {
       "source": "resource:203",
+      "target": "tag:embedding",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:239",
+      "target": "tag:embedding",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:243",
       "target": "tag:embedding",
       "type": "HAS_TAG"
     },
@@ -14973,6 +15020,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:242",
+      "target": "tag:environment",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:41",
       "target": "tag:eval",
       "type": "HAS_TAG"
@@ -15008,16 +15060,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
-      "target": "tag:evaluation-observability",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:114",
-      "target": "tag:evaluation-observability",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:119",
       "target": "tag:evaluation-observability",
       "type": "HAS_TAG"
@@ -15039,6 +15081,16 @@
     },
     {
       "source": "resource:223",
+      "target": "tag:evaluation-observability",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
+      "target": "tag:evaluation-observability",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:243",
       "target": "tag:evaluation-observability",
       "type": "HAS_TAG"
     },
@@ -15128,12 +15180,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:114",
+      "source": "resource:147",
       "target": "tag:face",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:147",
+      "source": "resource:243",
       "target": "tag:face",
       "type": "HAS_TAG"
     },
@@ -15218,7 +15270,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
+      "source": "resource:241",
       "target": "tag:fine",
       "type": "HAS_TAG"
     },
@@ -15228,7 +15280,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
+      "source": "resource:241",
       "target": "tag:fine-tuning",
       "type": "HAS_TAG"
     },
@@ -16033,12 +16085,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:114",
+      "source": "resource:147",
       "target": "tag:hugging",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:147",
+      "source": "resource:243",
       "target": "tag:hugging",
       "type": "HAS_TAG"
     },
@@ -16053,17 +16105,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:114",
-      "target": "tag:hugging-face",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:147",
       "target": "tag:hugging-face",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:233",
+      "target": "tag:hugging-face",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:243",
       "target": "tag:hugging-face",
       "type": "HAS_TAG"
     },
@@ -16178,11 +16230,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:20",
-      "target": "tag:inference",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:50",
       "target": "tag:inference",
       "type": "HAS_TAG"
@@ -16194,6 +16241,11 @@
     },
     {
       "source": "resource:220",
+      "target": "tag:inference",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:242",
       "target": "tag:inference",
       "type": "HAS_TAG"
     },
@@ -16383,11 +16435,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
-      "target": "tag:interactive",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:128",
       "target": "tag:interactive",
       "type": "HAS_TAG"
@@ -16409,6 +16456,11 @@
     },
     {
       "source": "resource:197",
+      "target": "tag:interactive",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:241",
       "target": "tag:interactive",
       "type": "HAS_TAG"
     },
@@ -16445,6 +16497,21 @@
     {
       "source": "resource:207",
       "target": "tag:isolated",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:118",
+      "target": "tag:issue",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:191",
+      "target": "tag:issue",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:issue",
       "type": "HAS_TAG"
     },
     {
@@ -16563,12 +16630,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:47",
+      "source": "resource:68",
       "target": "tag:langgraph",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:68",
+      "source": "resource:236",
       "target": "tag:langgraph",
       "type": "HAS_TAG"
     },
@@ -16658,17 +16725,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
-      "target": "tag:lead",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:90",
       "target": "tag:lead",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:200",
+      "target": "tag:lead",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
       "target": "tag:lead",
       "type": "HAS_TAG"
     },
@@ -16888,11 +16955,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:111",
-      "target": "tag:llms",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:147",
       "target": "tag:llms",
       "type": "HAS_TAG"
@@ -17083,7 +17145,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
+      "source": "resource:241",
       "target": "tag:meta",
       "type": "HAS_TAG"
     },
@@ -17140,6 +17202,21 @@
     {
       "source": "resource:220",
       "target": "tag:microsoft",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:197",
+      "target": "tag:minimal",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:201",
+      "target": "tag:minimal",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:242",
+      "target": "tag:minimal",
       "type": "HAS_TAG"
     },
     {
@@ -17843,11 +17920,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:191",
-      "target": "tag:postgres",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:42",
       "target": "tag:postgresql",
       "type": "HAS_TAG"
@@ -17869,6 +17941,11 @@
     },
     {
       "source": "resource:105",
+      "target": "tag:private",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:118",
       "target": "tag:private",
       "type": "HAS_TAG"
     },
@@ -18043,17 +18120,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:47",
-      "target": "tag:providing",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:52",
       "target": "tag:providing",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:71",
+      "target": "tag:providing",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:236",
       "target": "tag:providing",
       "type": "HAS_TAG"
     },
@@ -18070,6 +18147,11 @@
     {
       "source": "resource:137",
       "target": "tag:proxy",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:118",
+      "target": "tag:public",
       "type": "HAS_TAG"
     },
     {
@@ -18145,6 +18227,11 @@
     {
       "source": "resource:37",
       "target": "tag:rag",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:119",
+      "target": "tag:rank",
       "type": "HAS_TAG"
     },
     {
@@ -18283,11 +18370,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
-      "target": "tag:research",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:76",
       "target": "tag:research",
       "type": "HAS_TAG"
@@ -18309,6 +18391,11 @@
     },
     {
       "source": "resource:222",
+      "target": "tag:research",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
       "target": "tag:research",
       "type": "HAS_TAG"
     },
@@ -18363,22 +18450,22 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:49",
-      "target": "tag:retrieval",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:58",
       "target": "tag:retrieval",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:114",
+      "source": "resource:204",
       "target": "tag:retrieval",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:204",
+      "source": "resource:239",
+      "target": "tag:retrieval",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:243",
       "target": "tag:retrieval",
       "type": "HAS_TAG"
     },
@@ -18418,17 +18505,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:49",
-      "target": "tag:retrieval-vector",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:58",
       "target": "tag:retrieval-vector",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:204",
+      "target": "tag:retrieval-vector",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:239",
       "target": "tag:retrieval-vector",
       "type": "HAS_TAG"
     },
@@ -18578,7 +18665,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:111",
+      "source": "resource:242",
       "target": "tag:scratch",
       "type": "HAS_TAG"
     },
@@ -18893,11 +18980,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:226",
-      "target": "tag:sharing",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:37",
       "target": "tag:shell",
       "type": "HAS_TAG"
@@ -18905,6 +18987,11 @@
     {
       "source": "resource:151",
       "target": "tag:shell",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:119",
+      "target": "tag:showing",
       "type": "HAS_TAG"
     },
     {
@@ -19218,6 +19305,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:241",
+      "target": "tag:studio",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:242",
+      "target": "tag:studio",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:76",
       "target": "tag:style",
       "type": "HAS_TAG"
@@ -19413,11 +19510,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
-      "target": "tag:template",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:71",
       "target": "tag:template",
       "type": "HAS_TAG"
@@ -19433,11 +19525,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
-      "target": "tag:template",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:162",
       "target": "tag:template",
       "type": "HAS_TAG"
@@ -19449,6 +19536,16 @@
     },
     {
       "source": "resource:232",
+      "target": "tag:template",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
+      "target": "tag:template",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:241",
       "target": "tag:template",
       "type": "HAS_TAG"
     },
@@ -19478,11 +19575,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
-      "target": "tag:test",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:137",
       "target": "tag:test",
       "type": "HAS_TAG"
@@ -19494,6 +19586,11 @@
     },
     {
       "source": "resource:223",
+      "target": "tag:test",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
       "target": "tag:test",
       "type": "HAS_TAG"
     },
@@ -19543,12 +19640,12 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
+      "source": "resource:241",
       "target": "tag:training",
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:109",
+      "source": "resource:241",
       "target": "tag:training-fine",
       "type": "HAS_TAG"
     },
@@ -19574,11 +19671,6 @@
     },
     {
       "source": "resource:12",
-      "target": "tag:tuning",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:109",
       "target": "tag:tuning",
       "type": "HAS_TAG"
     },
@@ -19853,11 +19945,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:49",
-      "target": "tag:vector",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:58",
       "target": "tag:vector",
       "type": "HAS_TAG"
@@ -19874,6 +19961,11 @@
     },
     {
       "source": "resource:221",
+      "target": "tag:vector",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:239",
       "target": "tag:vector",
       "type": "HAS_TAG"
     },
@@ -19908,17 +20000,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:49",
-      "target": "tag:vector-dbs",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:58",
       "target": "tag:vector-dbs",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:204",
+      "target": "tag:vector-dbs",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:239",
       "target": "tag:vector-dbs",
       "type": "HAS_TAG"
     },
@@ -20008,17 +20100,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:48",
-      "target": "tag:vulnerabilities",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:150",
       "target": "tag:vulnerabilities",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:211",
+      "target": "tag:vulnerabilities",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:240",
       "target": "tag:vulnerabilities",
       "type": "HAS_TAG"
     },
@@ -20118,11 +20210,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:66",
-      "target": "tag:workflow",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:67",
       "target": "tag:workflow",
       "type": "HAS_TAG"
@@ -20189,6 +20276,11 @@
     },
     {
       "source": "resource:216",
+      "target": "tag:workflow",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:237",
       "target": "tag:workflow",
       "type": "HAS_TAG"
     },
@@ -20468,16 +20560,6 @@
       "type": "HAS_KIND"
     },
     {
-      "source": "resource:111",
-      "target": "kind:article",
-      "type": "HAS_KIND"
-    },
-    {
-      "source": "resource:113",
-      "target": "kind:article",
-      "type": "HAS_KIND"
-    },
-    {
       "source": "resource:124",
       "target": "kind:article",
       "type": "HAS_KIND"
@@ -20518,6 +20600,16 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:238",
+      "target": "kind:article",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:242",
+      "target": "kind:article",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:7",
       "target": "kind:cli",
       "type": "HAS_KIND"
@@ -20534,11 +20626,6 @@
     },
     {
       "source": "resource:46",
-      "target": "kind:cli",
-      "type": "HAS_KIND"
-    },
-    {
-      "source": "resource:49",
       "target": "kind:cli",
       "type": "HAS_KIND"
     },
@@ -20728,6 +20815,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:239",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:2",
       "target": "kind:course",
       "type": "HAS_KIND"
@@ -20773,11 +20865,6 @@
       "type": "HAS_KIND"
     },
     {
-      "source": "resource:111",
-      "target": "kind:course",
-      "type": "HAS_KIND"
-    },
-    {
       "source": "resource:178",
       "target": "kind:course",
       "type": "HAS_KIND"
@@ -20788,17 +20875,27 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:242",
+      "target": "kind:course",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:19",
       "target": "kind:dataset",
       "type": "HAS_KIND"
     },
     {
-      "source": "resource:114",
+      "source": "resource:119",
       "target": "kind:dataset",
       "type": "HAS_KIND"
     },
     {
       "source": "resource:141",
+      "target": "kind:dataset",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:243",
       "target": "kind:dataset",
       "type": "HAS_KIND"
     },
@@ -20854,16 +20951,6 @@
     },
     {
       "source": "resource:44",
-      "target": "kind:library",
-      "type": "HAS_KIND"
-    },
-    {
-      "source": "resource:47",
-      "target": "kind:library",
-      "type": "HAS_KIND"
-    },
-    {
-      "source": "resource:49",
       "target": "kind:library",
       "type": "HAS_KIND"
     },
@@ -20989,6 +21076,16 @@
     },
     {
       "source": "resource:234",
+      "target": "kind:library",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:236",
+      "target": "kind:library",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:239",
       "target": "kind:library",
       "type": "HAS_KIND"
     },
@@ -21123,11 +21220,6 @@
       "type": "HAS_KIND"
     },
     {
-      "source": "resource:109",
-      "target": "kind:product",
-      "type": "HAS_KIND"
-    },
-    {
       "source": "resource:110",
       "target": "kind:product",
       "type": "HAS_KIND"
@@ -21194,6 +21286,11 @@
     },
     {
       "source": "resource:232",
+      "target": "kind:product",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:241",
       "target": "kind:product",
       "type": "HAS_KIND"
     },
@@ -21288,21 +21385,6 @@
       "type": "HAS_KIND"
     },
     {
-      "source": "resource:47",
-      "target": "kind:repo",
-      "type": "HAS_KIND"
-    },
-    {
-      "source": "resource:48",
-      "target": "kind:repo",
-      "type": "HAS_KIND"
-    },
-    {
-      "source": "resource:49",
-      "target": "kind:repo",
-      "type": "HAS_KIND"
-    },
-    {
       "source": "resource:50",
       "target": "kind:repo",
       "type": "HAS_KIND"
@@ -21379,11 +21461,6 @@
     },
     {
       "source": "resource:65",
-      "target": "kind:repo",
-      "type": "HAS_KIND"
-    },
-    {
-      "source": "resource:66",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },
@@ -22054,6 +22131,26 @@
     },
     {
       "source": "resource:235",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:236",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:237",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:239",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:240",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },

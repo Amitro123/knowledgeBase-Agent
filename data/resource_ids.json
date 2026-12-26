@@ -233,5 +233,13 @@
   "https://www.aitmpl.com": 232,
   "https://github.com/vulnerability-lookup/VulnMCP": 233,
   "https://github.com/Qiskit/rustworkx": 234,
-  "https://github.com/Shubhamsaboo/awesome-llm-apps": 235
+  "https://github.com/Shubhamsaboo/awesome-llm-apps": 235,
+  "https://github.com/langchain-ai/deepagents": 236,
+  "https://github.com/gyoridavid/ai_agents_az": 237,
+  "https://blog.apify.com/how-to-build-an-ai-agent": 238,
+  "https://github.com/johannschopplich/toon": 239,
+  "https://github.com/qualifire-dev/rogue": 240,
+  "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch": 241,
+  "https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch": 242,
+  "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29": 243
 }

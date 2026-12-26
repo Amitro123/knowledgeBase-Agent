@@ -80,8 +80,8 @@
     ]
   },
   {
-    "id": 47,
-    "url": "https://github.com/langchain-ai/deepagents.git",
+    "id": 236,
+    "url": "https://github.com/langchain-ai/deepagents",
     "title": "deepagents",
     "summary": "Deep Agents is an open-source, model-agnostic agent harness built on LangGraph, providing sub-agents, a filesystem, and context management for long-horizon, multi-step tasks.",
     "category": "other",
@@ -98,7 +98,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-06-13",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -414,8 +414,8 @@
     ]
   },
   {
-    "id": 66,
-    "url": "https://github.com/gyoridavid/ai_agents_az.git",
+    "id": 237,
+    "url": "https://github.com/gyoridavid/ai_agents_az",
     "title": "ai_agents_az",
     "summary": "Repository containing the n8n workflow templates created for episodes of the AI Agents A-Z series, covering agents for digests, research, lead generation, and content creation.",
     "category": "other",
@@ -431,7 +431,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-06-13",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -650,8 +650,8 @@
     ]
   },
   {
-    "id": 113,
-    "url": "https://blog.apify.com/how-to-build-an-ai-agent/?utm_source=reddit&utm_content=ai_agents",
+    "id": 238,
+    "url": "https://blog.apify.com/how-to-build-an-ai-agent/",
     "title": "Apify (AI Agent Blog)",
     "summary": "Apify blog guide building a Python AI agent with CrewAI and an Apify Actor that summarizes Instagram posts, then deploying it on Apify for monetization.",
     "category": "other",
@@ -667,7 +667,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-06-13",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -1666,9 +1666,9 @@
       "coding agent",
       "history",
       "index",
+      "issue",
       "memory context",
       "past",
-      "postgres",
       "symbol",
       "verify"
     ]
@@ -2718,8 +2718,8 @@
     ],
     "auto_tags": [
       "agent harness",
-      "coding agent",
       "interactive",
+      "minimal",
       "provider",
       "runtime",
       "template",
@@ -3391,9 +3391,9 @@
     "auto_tags": [
       "bash",
       "bench",
-      "coding agent",
       "history",
       "linear",
+      "minimal",
       "solves",
       "verified",
       "works"
@@ -4129,9 +4129,9 @@
       "check whether a mesh is a closed solid"
     ],
     "auto_tags": [
-      "benchmark",
       "checks",
       "command",
+      "compare",
       "imports",
       "lets",
       "mistakes",
@@ -4365,7 +4365,7 @@
       "earlier",
       "edit",
       "english",
-      "sharing",
+      "issue",
       "writing"
     ]
   },
@@ -5250,8 +5250,8 @@
     ]
   },
   {
-    "id": 49,
-    "url": "https://github.com/johannschopplich/toon?utm_source=tldrai",
+    "id": 239,
+    "url": "https://github.com/johannschopplich/toon",
     "title": "toon",
     "summary": "Tools for creating and working with vector embeddings.",
     "category": "other",
@@ -5267,7 +5267,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-06-13",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -6093,10 +6093,10 @@
       "understand RDF, OWL and SHACL for retrieval"
     ],
     "auto_tags": [
+      "business",
       "graph",
       "graphs ontologies",
       "hard",
-      "inference",
       "ontologies",
       "similar",
       "tech",
@@ -6828,8 +6828,8 @@
     ]
   },
   {
-    "id": 48,
-    "url": "https://github.com/qualifire-dev/rogue.git",
+    "id": 240,
+    "url": "https://github.com/qualifire-dev/rogue",
     "title": "rogue",
     "summary": "Rogue is an AI agent evaluation and red teaming platform that tests agents against business policies and simulates adversarial attacks to find security vulnerabilities.",
     "category": "other",
@@ -6847,7 +6847,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-06-13",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -7134,8 +7134,8 @@
     ]
   },
   {
-    "id": 109,
-    "url": "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch?utm_campaign=akshay&utm_medium=newsletter",
+    "id": 241,
+    "url": "https://lightning.ai/meta-ai/environments/large-scale-interactive-training-with-monarch",
     "title": "Monarch",
     "summary": "Hosted Lightning Studio template for interactive multi-node distributed training of Llama models using Meta's Monarch and TorchTitan.",
     "category": "other",
@@ -7151,7 +7151,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-06-13",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -7167,17 +7167,17 @@
       "fine tuning",
       "interactive",
       "meta",
+      "studio",
       "template",
       "training",
-      "training fine",
-      "tuning"
+      "training fine"
     ]
   },
   {
-    "id": 111,
-    "url": "https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch?utm_campaign=akshay&utm_medium=newsletter",
+    "id": 242,
+    "url": "https://lightning.ai/lightning-purchase-test/environments/build-your-own-chatgpt-from-scratch",
     "title": "Build your own ChatGPT from scratch",
-    "summary": "Build your own ChatGPT from scratch",
+    "summary": "Lightning Studio environment for Nanochat, a minimal ChatGPT-like codebase covering tokenization, pretraining, finetuning, evaluation, inference and a web chat UI.",
     "category": "other",
     "tags": [
       "models-&-infra",
@@ -7191,7 +7191,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-06-13",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -7204,14 +7204,19 @@
       "reproduce a minimal ChatGPT-like pipeline"
     ],
     "auto_tags": [
+      "chat",
       "chatgpt",
-      "llms",
-      "scratch"
+      "covering",
+      "environment",
+      "inference",
+      "minimal",
+      "scratch",
+      "studio"
     ]
   },
   {
-    "id": 114,
-    "url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29&utm_source=fnf&utm_medium=newsletter&utm_term=daily-dose-data-science&utm_content=embedding-leaderboard-rteb%28beta%29",
+    "id": 243,
+    "url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=RTEB%28beta%29",
     "title": "MTEB Leaderboard",
     "summary": "MTEB leaderboard is a Hugging Face Space comparing text embedding models across benchmark tasks, including retrieval benchmarks such as RTEB, to help choose embedding models.",
     "category": "other",
@@ -7227,7 +7232,7 @@
     ],
     "source_file": "",
     "created": "",
-    "added_at": "2026-10-02",
+    "added_at": "2026-12-26",
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
@@ -7291,7 +7296,7 @@
     "id": 119,
     "url": "https://sota.rival.tech/",
     "title": "Rival Tech SOTA",
-    "summary": "Leaderboard for State-of-the-Art models.",
+    "summary": "Leaderboard for comparing state-of-the-art AI models, showing which models rank highest and how their benchmark results compare with each other.",
     "category": "other",
     "tags": [
       "models-&-infra",
@@ -7309,6 +7314,7 @@
     "date_source": "first_seen",
     "notes": "",
     "kinds": [
+      "dataset",
       "product"
     ],
     "use_when": [
@@ -7317,8 +7323,12 @@
       "check model performance tables"
     ],
     "auto_tags": [
+      "benchmark",
+      "compare",
       "evaluation observability",
       "observability",
+      "rank",
+      "showing",
       "state",
       "tech"
     ]
@@ -9010,7 +9020,7 @@
     "created": "",
     "added_at": "2026-10-02",
     "date_source": "first_seen",
-    "notes": "",
+    "notes": "Archived 2026-12-26: private chat link, not a public resource (Issue #81).",
     "kinds": [
       "product"
     ],
@@ -9019,11 +9029,15 @@
       "try fast text generation in a browser",
       "test quick code and writing prompts"
     ],
+    "status": "archived",
     "auto_tags": [
       "chat",
       "development",
       "environment",
-      "product"
+      "issue",
+      "private",
+      "product",
+      "public"
     ]
   },
   {
