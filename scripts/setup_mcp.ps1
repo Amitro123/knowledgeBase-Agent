@@ -4,7 +4,7 @@
     One-command MCP server bootstrap for the Knowledge Base (Windows).
 
 .DESCRIPTION
-    Detects Python (>= 3.10), creates a venv (or uses uv), installs pinned
+    Detects Python (>= 3.11), creates a venv (or uses uv), installs pinned
     dependencies, prints ready-to-paste MCP config JSON, and runs the
     self-test.  Idempotent: safe to re-run after updates.
 
@@ -26,7 +26,7 @@ $RepoRoot = Split-Path -Parent $ScriptDir
 $ReqFile = Join-Path $ScriptDir "requirements-mcp.txt"
 $EmbReqFile = Join-Path $ScriptDir "requirements-embeddings.txt"
 $McpServer = Join-Path $ScriptDir "mcp_server.py"
-$MinPythonMinor = 10
+$MinPythonMinor = 11
 
 if (-not $VenvDir) { $VenvDir = Join-Path $RepoRoot ".kb-mcp-venv" }
 

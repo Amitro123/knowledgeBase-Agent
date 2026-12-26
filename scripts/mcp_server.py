@@ -1407,6 +1407,7 @@ def _graph_retrieve(
 
     concept_max = max(item_scores.values()) if item_scores else 0
     full_weights = _query_term_weights(question, resources) if len(query_terms) > 1 else None
+    single_term = next(iter(query_terms)) if len(query_terms) == 1 else None
     for rid, bm25_score in bm25_scores.items():
         norm_bm25 = bm25_score / bm25_max
         # A resource covering most of the query (by rarity-weighted terms, the
@@ -1416,7 +1417,9 @@ def _graph_retrieve(
             continue
         if norm_bm25 < 0.3 and not (
                 full_weights is not None and rid in res_by_id
-                and _weighted_coverage(res_by_id[rid], full_weights) >= 0.6):
+                and _weighted_coverage(res_by_id[rid], full_weights) >= 0.6) and not (
+                single_term is not None and rid in res_by_id
+                and _resource_has_phrase(res_by_id[rid], single_term)):
             continue
         item_scores[rid] = max(norm_bm25 * concept_max * 0.8, norm_bm25 * 10.0)
         item_concepts.setdefault(rid, [])

@@ -991,3 +991,23 @@ class TestShortPrefixIsNotAMatch:
             rid = int(ln.split("id=")[1].split("*")[0])
             if kb._weighted_coverage(resources[rid], weights) == 0:
                 assert "confidence: low" in ln, ln
+
+
+class TestSingleTermLiteralKeep:
+    """When the query is a single term, BM25 candidates below the relative
+    cutoff must still be kept if the resource literally contains the term."""
+
+    def test_single_term_keeps_literal_matches_below_cutoff(self):
+        import mcp_server as kb
+        resources = kb._load_resources()
+        graph = kb._load_graph()
+        results, _, _ = kb._graph_retrieve("OpenRouter", resources, graph, 10)
+        ids = [r.get("id") for _, r, _, _ in results]
+        phrase_ids = sorted(
+            r["id"] for r in resources if kb._resource_has_phrase(r, "openrouter")
+        )
+        missing = [eid for eid in phrase_ids if eid not in ids]
+        assert not missing, (
+            f"Single-term 'OpenRouter': resources {missing} contain the term "
+            f"but are missing from top-{len(ids)} results {ids}"
+        )
