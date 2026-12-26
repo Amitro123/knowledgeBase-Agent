@@ -1,5 +1,5 @@
 {
-  "total_resources": 229,
+  "total_resources": 232,
   "validation": [],
   "off_list_placements": [],
   "no_summary": [],
@@ -18,11 +18,11 @@
     },
     {
       "tag": "coding-agent",
-      "count": 81
+      "count": 82
     },
     {
       "tag": "coding-agents",
-      "count": 64
+      "count": 65
     }
   ],
   "security_branch_missing_security_tag": [],

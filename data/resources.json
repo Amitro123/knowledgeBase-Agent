@@ -404,7 +404,7 @@
     "auto_tags": [
       "adding",
       "agentic",
-      "failures",
+      "failure",
       "learn",
       "learning",
       "loop",
@@ -559,8 +559,8 @@
     "auto_tags": [
       "across",
       "documents",
+      "giving",
       "graph",
-      "knowledge",
       "knowledge graph",
       "persistent",
       "sessions",
@@ -838,6 +838,7 @@
     "auto_tags": [
       "automation",
       "infrastructure",
+      "interface",
       "orchestration"
     ]
   },
@@ -1492,11 +1493,11 @@
       "automation workflows",
       "blog",
       "brief",
+      "common",
       "covering",
       "daily",
-      "reads",
-      "sent",
-      "workflow"
+      "failure",
+      "reads"
     ]
   },
   {
@@ -1915,6 +1916,7 @@
       "application",
       "documents",
       "providing",
+      "slash",
       "stack",
       "template",
       "tree"
@@ -2075,6 +2077,7 @@
     ],
     "auto_tags": [
       "agentic",
+      "computer",
       "environment",
       "llms",
       "research",
@@ -2326,7 +2329,7 @@
     ],
     "auto_tags": [
       "codex claude",
-      "compatible",
+      "failure",
       "harnesses",
       "hermes",
       "infrastructure",
@@ -2747,6 +2750,7 @@
       "analyze post performance"
     ],
     "auto_tags": [
+      "analytics",
       "codex claude",
       "public",
       "research",
@@ -3423,7 +3427,7 @@
     ],
     "auto_tags": [
       "coding agent",
-      "failures",
+      "failure",
       "frontier",
       "goal",
       "guides",
@@ -3520,8 +3524,8 @@
       "coding agent",
       "hidden",
       "kept",
+      "later",
       "pack",
-      "parent",
       "pass"
     ]
   },
@@ -3735,8 +3739,8 @@
       "chrome",
       "coding agent",
       "compatibility",
+      "detected",
       "guidance",
-      "performance",
       "plus"
     ]
   },
@@ -4127,7 +4131,7 @@
       "blast radius",
       "cloud",
       "google",
-      "graph",
+      "path",
       "query",
       "radius",
       "repositories"
@@ -4226,7 +4230,7 @@
       "proofs",
       "research",
       "spec",
-      "tested"
+      "those"
     ]
   },
   {
@@ -4314,7 +4318,7 @@
       "earlier",
       "edit",
       "english",
-      "mentioned",
+      "sharing",
       "writing"
     ]
   },
@@ -4444,11 +4448,11 @@
       "agent skill",
       "coding agent",
       "engineers",
+      "guidance",
       "layout",
       "linear",
       "motion",
-      "npx skills",
-      "performance"
+      "npx skills"
     ]
   },
   {
@@ -4496,6 +4500,52 @@
     ]
   },
   {
+    "id": 232,
+    "url": "https://www.aitmpl.com/",
+    "title": "Claude Code Templates (aitmpl.com)",
+    "summary": "Catalog website and CLI for browsing and installing Claude Code components such as skills, subagents, slash commands, hooks, MCP servers, settings and mods.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "harness",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Harness & Tools"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "Backing repo: https://github.com/davila7/claude-code-templates (~35.2k stars, MIT, Python; latest GitHub release v1.29.7 from Oct 9, 2026, latest tag and npm claude-code-templates 1.35.0). Run with npx claude-code-templates@latest; the site says each component is a plain file you can read before installing, and several can be combined into one install command. Catalog lists 2,180+ components, including 918 skills, 422 agents, 288 commands and 119 MCPs, many copied from third-party collections (K-Dense, anthropics/skills, obra/superpowers, wshobson/agents and others) that keep their own licenses. Review: each PR gets Claude Code's plugin validator, an NVIDIA SkillSpector scan and AI review; hooks with scripts, mods and anything that runs code or sends data off the machine are flagged for manual maintainer review. Privacy: the site uses Google Analytics cookies and event tracking. The CLI sends install usage events (component, CLI and Node versions, OS, and on failure an error message that can contain local paths) plus the IP address; opt out with CCT_NO_TRACKING=true. Optional sign-in via Clerk. Not installed or run.",
+    "kinds": [
+      "cli",
+      "product"
+    ],
+    "use_when": [
+      "find ready-made skills for a coding assistant",
+      "install a subagent or slash command into a project",
+      "browse MCP server configurations",
+      "add hooks or settings to a coding setup",
+      "compare popular community components"
+    ],
+    "auto_tags": [
+      "analytics",
+      "catalog",
+      "mcp",
+      "mcp servers",
+      "sends",
+      "servers",
+      "slash",
+      "subagents",
+      "template"
+    ]
+  },
+  {
     "id": 98,
     "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
     "title": "Google Workspace MCP Configuration",
@@ -4528,6 +4578,7 @@
       "clients",
       "google",
       "integration",
+      "mcp servers",
       "official",
       "protocol",
       "servers",
@@ -4736,6 +4787,7 @@
       "compiler",
       "database",
       "docker",
+      "giving",
       "governed",
       "postgres"
     ]
@@ -4829,6 +4881,50 @@
       "operations",
       "personal",
       "sqlite"
+    ]
+  },
+  {
+    "id": 233,
+    "url": "https://github.com/vulnerability-lookup/VulnMCP",
+    "title": "vulnerability-lookup / VulnMCP",
+    "summary": "MCP server giving AI clients vulnerability management tools: CVE lookup and search, KEV catalog checks, CPE guessing, and severity, CWE and ATT&CK classification from descriptions.",
+    "category": "other",
+    "tags": [
+      "mcp",
+      "servers",
+      "security"
+    ],
+    "placements": [
+      {
+        "branch": "mcp",
+        "topic": "Servers"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "79 stars, AGPL-3.0-or-later, Python 3.11+. Latest release v2.0.0 (Aug 30, 2026); last commit Dec 16, 2026. Built with FastMCP; runs over stdio (default) or HTTP. 19 tools: lookup, search, sightings, comments and bundles from the Vulnerability Lookup API (vulnerability.circl.lu by default), KEV catalog entries (CISA, CIRCL, EUVD), GCVE registry and CNA partner records, cpe-guesser, and local classification with CIRCL models on Hugging Face (severity in English, Chinese or Russian; CWE; ATT&CK techniques). Depends on those remote services for lookups; lookups need no key, but create_sighting needs VULNMCP_API_KEY. Classification models download from Hugging Face and run on CPU by default (optional CUDA extra, about 2.5 GB more). No telemetry mentioned. Repo says it currently accepts only computer-assisted (AI-related) contributions. Funded via the EU AIPITCH project and CIRCL. Not installed or run.",
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "look up details for a CVE",
+      "check whether a vulnerability is known to be exploited",
+      "find recent vulnerabilities for a product or weakness type",
+      "estimate severity from a vulnerability description",
+      "map a vulnerability to weakness categories or attack techniques"
+    ],
+    "auto_tags": [
+      "catalog",
+      "checks",
+      "classification",
+      "clients",
+      "giving",
+      "hugging face",
+      "search",
+      "vulnerability"
     ]
   },
   {
@@ -6551,13 +6647,13 @@
     ],
     "auto_tags": [
       "boosting",
+      "classification",
       "gradient",
       "gradient boosting",
       "implementing",
       "optimized",
       "parallel",
-      "regression",
-      "tree"
+      "regression"
     ]
   },
   {
@@ -6592,7 +6688,7 @@
     ],
     "auto_tags": [
       "boosting",
-      "classic",
+      "classification",
       "decision",
       "gradient",
       "gradient boosting",
@@ -6756,6 +6852,7 @@
     ],
     "auto_tags": [
       "cost",
+      "high",
       "inference",
       "serving",
       "serving cost"
@@ -7411,7 +7508,7 @@
       "architecture",
       "article",
       "cost",
-      "failures",
+      "failure",
       "processing",
       "reliable",
       "serving",
@@ -7578,7 +7675,7 @@
     "auto_tags": [
       "benchmark",
       "decoding",
-      "failures",
+      "failure",
       "hidden",
       "production",
       "regression",
@@ -7751,8 +7848,8 @@
       "cost",
       "folder",
       "hidden",
-      "serving",
-      "serving cost"
+      "high",
+      "serving"
     ]
   },
   {
@@ -7839,9 +7936,9 @@
       "agent frameworks",
       "environment",
       "execution",
+      "harnesses",
       "reinforcement",
       "reinforcement learning",
-      "remote",
       "stateful",
       "substrate"
     ]
@@ -7915,11 +8012,11 @@
       "check skills for malicious behavior"
     ],
     "auto_tags": [
-      "agent skill",
       "chain",
       "injection",
       "nvidia",
       "scan",
+      "skillspector",
       "supply",
       "supply chain",
       "vulnerabilities"
@@ -8041,7 +8138,8 @@
       "framework",
       "guardrails",
       "guardrails access",
-      "package"
+      "package",
+      "pypi"
     ]
   },
   {
@@ -8355,10 +8453,10 @@
       "keep provider credentials away from the agent"
     ],
     "auto_tags": [
-      "access",
       "across",
       "application",
       "automation",
+      "computer",
       "guardrails",
       "guardrails access",
       "isolated",
@@ -8399,12 +8497,12 @@
     "auto_tags": [
       "access",
       "application",
-      "arxiv",
       "command",
       "guardrails",
       "guardrails access",
       "injection",
-      "nvidia"
+      "nvidia",
+      "vulnerability"
     ]
   },
   {
@@ -8650,6 +8748,7 @@
       "adding",
       "behavior",
       "dev utilities",
+      "general",
       "operations",
       "utilities"
     ]
@@ -8691,7 +8790,7 @@
       "command",
       "community",
       "drive",
-      "google",
+      "interface",
       "json",
       "workspace"
     ]
@@ -9413,6 +9512,49 @@
       "uses",
       "websites",
       "workspace"
+    ]
+  },
+  {
+    "id": 234,
+    "url": "https://github.com/Qiskit/rustworkx",
+    "title": "Qiskit / rustworkx",
+    "summary": "High-performance, general-purpose graph library for Python, written in Rust, with directed and undirected graph types and algorithms such as shortest paths.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "developer-tools"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "Dev Utilities"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~1.8k stars, Apache-2.0, Rust with a Python interface (PyO3). Latest release 0.18.1 (Jul 29, 2026; PyPI also 0.18.1); last commit Dec 21, 2026. Install with pip install rustworkx; prebuilt wheels for common platforms, otherwise build from source with Rust >= 1.85. Nodes and edges are addressed by integer indices and can hold arbitrary Python objects; API has type annotations. Optional visualization via matplotlib (rustworkx[mpl]) or graphviz plus pillow (rustworkx[graphviz]). Originally called retworkx, created as a faster replacement for NetworkX in Qiskit's transpiler DAG, later generalized to all graph workloads. JOSS paper doi 10.21105/joss.03968. General graph library, not AI- or knowledge-graph-specific. No telemetry mentioned. Not installed or run.",
+    "kinds": [
+      "library",
+      "repo"
+    ],
+    "use_when": [
+      "compute shortest paths in a graph",
+      "work with directed acyclic graphs in Python",
+      "speed up graph algorithms that are slow in pure Python",
+      "model nodes and edges with custom data",
+      "draw a graph with matplotlib or graphviz"
+    ],
+    "auto_tags": [
+      "dev utilities",
+      "general",
+      "graph",
+      "high",
+      "path",
+      "performance",
+      "utilities",
+      "written"
     ]
   }
 ]
