@@ -186,7 +186,8 @@
     ],
     "auto_tags": [
       "designing",
-      "memory context"
+      "memory context",
+      "placed"
     ]
   },
   {
@@ -600,7 +601,7 @@
     "auto_tags": [
       "agentic",
       "awesome",
-      "core",
+      "crash",
       "free",
       "generative",
       "introducing",
@@ -715,12 +716,12 @@
     ],
     "auto_tags": [
       "agent architecture",
+      "always",
       "architecture",
       "cloud",
       "gemini",
       "google",
       "memory agent",
-      "memory context",
       "persistent"
     ]
   },
@@ -1760,6 +1761,51 @@
     ]
   },
   {
+    "id": 235,
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "title": "Shubhamsaboo / awesome-llm-apps",
+    "summary": "Open-source collection of runnable example AI agents, multi-agent teams, agent skills, MCP agents and RAG apps built with several model providers.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "frameworks",
+      "rag",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "agents",
+        "topic": "Frameworks"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-26",
+    "added_at": "2026-12-26",
+    "date_source": "sheet",
+    "notes": "~149k stars, Apache-2.0, Python. No GitHub releases. Last commit Dec 26, 2026. The description says 100+ projects; the README lists about 89 entries in sections: agent skills, coding agent plugins, standalone apps, starter agents, always-on agents, multi-agent teams, voice agents, generative UI, game-playing agents, MCP agents, RAG tutorials, and crash courses for Google ADK and the OpenAI Agents SDK. Examples run with pip install -r requirements.txt and streamlit; skills install with npx skills add. Built with Gemini, OpenAI, Claude and open-source models. Not a framework itself: a template collection, placed next to 500-AI-Agents-Projects and Hands-On-AI-Engineering. Not installed or run.",
+    "kinds": [
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "copy a working starter agent project",
+      "find example multi-agent team implementations",
+      "browse retrieval pipeline tutorials with code",
+      "install a ready-made skill into a coding agent",
+      "learn an agent SDK through hands-on modules"
+    ],
+    "auto_tags": [
+      "agent skill",
+      "agents agent",
+      "always",
+      "awesome",
+      "crash",
+      "openai",
+      "several",
+      "teams"
+    ]
+  },
+  {
     "id": 27,
     "url": "https://www.linkedin.com/posts/osherove_reposwarm-give-ai-agents-context-across-activity-7374297774332272640-OynJ",
     "title": "Roy Osherove (Reposwarm)",
@@ -2123,6 +2169,7 @@
       "native",
       "skill claude",
       "useful",
+      "voice",
       "writing"
     ]
   },
@@ -3604,8 +3651,8 @@
     "auto_tags": [
       "agent harness",
       "awesome",
-      "because",
       "benchmark",
+      "entries",
       "guides",
       "tutorial",
       "verified",
@@ -4229,7 +4276,7 @@
       "intent",
       "proofs",
       "research",
-      "spec",
+      "skills coding",
       "those"
     ]
   },
@@ -4404,10 +4451,10 @@
       "agent skill",
       "brief",
       "browser",
-      "coding agent",
       "dashboards",
       "design",
       "scripts",
+      "skills coding",
       "websites"
     ]
   },
@@ -4450,9 +4497,9 @@
       "engineers",
       "guidance",
       "layout",
+      "learn",
       "linear",
-      "motion",
-      "npx skills"
+      "motion"
     ]
   },
   {
@@ -4491,9 +4538,9 @@
     "auto_tags": [
       "builds",
       "checks",
+      "coding agent",
       "custom",
       "design",
-      "lists",
       "machine",
       "path",
       "sends"
@@ -6088,10 +6135,10 @@
       "follow a beginner implementation of retrieval"
     ],
     "auto_tags": [
+      "crash",
       "daily",
       "database",
       "explaining",
-      "retrieval vector",
       "science",
       "vector",
       "vector databases",
@@ -7392,6 +7439,7 @@
       "pick a cheaper model when quality allows"
     ],
     "auto_tags": [
+      "requirements",
       "serving",
       "serving cost"
     ]
@@ -8053,9 +8101,9 @@
     "auto_tags": [
       "application",
       "community",
-      "framework",
       "guides",
       "intelligence",
+      "requirements",
       "standards",
       "standards guides",
       "verify"
@@ -8904,7 +8952,8 @@
       "apis",
       "audio",
       "product",
-      "understanding"
+      "understanding",
+      "voice"
     ]
   },
   {
@@ -9463,7 +9512,7 @@
       "mobile",
       "ollama",
       "package",
-      "sandboxed",
+      "placed",
       "utilities",
       "written"
     ]
