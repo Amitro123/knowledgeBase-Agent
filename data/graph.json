@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T22:37:14+00:00",
+  "generated_at": "2026-12-27T16:27:41+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -43,7 +43,7 @@
       "label": "RAG & Knowledge",
       "slug": "rag-&-knowledge",
       "about": "Retrieval, vector databases, document ingestion, knowledge graphs and ontologies.",
-      "count": 40,
+      "count": 41,
       "topic_count": 3
     },
     {
@@ -136,7 +136,7 @@
       "label": "graphs & ontologies",
       "branch": "branch:rag-&-knowledge",
       "about": "Knowledge graphs, graph databases, ontologies and taxonomies.",
-      "count": 13
+      "count": 14
     },
     {
       "id": "topic:models-&-infra/serving-&-cost",
@@ -2925,6 +2925,23 @@
       ]
     },
     {
+      "id": "resource:246",
+      "type": "resource",
+      "label": "ad-freiburg / qlever",
+      "url": "https://github.com/ad-freiburg/qlever",
+      "github_repo": "ad-freiburg/qlever",
+      "summary": "Graph database implementing the RDF and SPARQL standards, built to load and query very large knowledge graphs on a single commodity machine.",
+      "notes": "~1k stars, Apache-2.0, C++. Latest release v0.7.0 (Dec 4, 2026); last commit Dec 22, 2026. Implements full SPARQL 1.1, including federated queries, named graphs, Graph Store HTTP Protocol and updates. Also offers materialized views, text search, context-sensitive SPARQL autocompletion, live query analysis, spatial queries and map visualization, and can run embedded in C++ code. Controlled through the qlever CLI; native packages for Debian, Ubuntu and macOS, plus a Docker/Podman image (adfreiburg/qlever). Public demos at qlever.dev include Wikidata, OpenStreetMap, UniProt and DBLP. README claims it outperforms other RDF/SPARQL databases on most queries; that comparison is the project's own. Known issue: Linux 7.0 and 7.1 on arm64 can stall or corrupt data; fixed in 7.1.9 and later. Not installed or run.",
+      "added_at": "2026-12-27",
+      "date_source": "sheet",
+      "branches": [
+        "rag-&-knowledge"
+      ],
+      "topics": [
+        "graphs & ontologies"
+      ]
+    },
+    {
       "id": "resource:25",
       "type": "resource",
       "label": "LinkedIn Post",
@@ -4277,14 +4294,14 @@
       "type": "tag",
       "label": "rag",
       "source": "curated",
-      "count": 52
+      "count": 53
     },
     {
       "id": "tag:rag-&-knowledge",
       "type": "tag",
       "label": "rag-&-knowledge",
       "source": "curated",
-      "count": 40
+      "count": 41
     },
     {
       "id": "tag:skills",
@@ -4312,7 +4329,7 @@
       "type": "tag",
       "label": "knowledge-graph",
       "source": "curated",
-      "count": 25
+      "count": 26
     },
     {
       "id": "tag:apps-&-tools",
@@ -4392,6 +4409,13 @@
       "count": 16
     },
     {
+      "id": "tag:graph",
+      "type": "tag",
+      "label": "graph",
+      "source": "auto",
+      "count": 16
+    },
+    {
       "id": "tag:search",
       "type": "tag",
       "label": "search",
@@ -4410,13 +4434,6 @@
       "type": "tag",
       "label": "data-ingestion",
       "source": "curated",
-      "count": 15
-    },
-    {
-      "id": "tag:graph",
-      "type": "tag",
-      "label": "graph",
-      "source": "auto",
       "count": 15
     },
     {
@@ -4444,13 +4461,6 @@
       "id": "tag:dev-utilities",
       "type": "tag",
       "label": "dev utilities",
-      "source": "auto",
-      "count": 12
-    },
-    {
-      "id": "tag:memory-context",
-      "type": "tag",
-      "label": "memory context",
       "source": "auto",
       "count": 12
     },
@@ -4493,6 +4503,13 @@
       "id": "tag:llms",
       "type": "tag",
       "label": "llms",
+      "source": "auto",
+      "count": 11
+    },
+    {
+      "id": "tag:memory-context",
+      "type": "tag",
+      "label": "memory context",
       "source": "auto",
       "count": 11
     },
@@ -4630,13 +4647,6 @@
       "count": 8
     },
     {
-      "id": "tag:checks",
-      "type": "tag",
-      "label": "checks",
-      "source": "auto",
-      "count": 8
-    },
-    {
       "id": "tag:evaluation-observability",
       "type": "tag",
       "label": "evaluation observability",
@@ -4663,6 +4673,13 @@
       "label": "servers",
       "source": "curated",
       "count": 8
+    },
+    {
+      "id": "tag:checks",
+      "type": "tag",
+      "label": "checks",
+      "source": "auto",
+      "count": 7
     },
     {
       "id": "tag:embedding",
@@ -4966,6 +4983,13 @@
       "count": 5
     },
     {
+      "id": "tag:instructions",
+      "type": "tag",
+      "label": "instructions",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:json",
       "type": "tag",
       "label": "json",
@@ -5190,13 +5214,6 @@
       "count": 4
     },
     {
-      "id": "tag:docker",
-      "type": "tag",
-      "label": "docker",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:documentation",
       "type": "tag",
       "label": "documentation",
@@ -5260,16 +5277,16 @@
       "count": 4
     },
     {
-      "id": "tag:human",
+      "id": "tag:image",
       "type": "tag",
-      "label": "human",
+      "label": "image",
       "source": "auto",
       "count": 4
     },
     {
-      "id": "tag:images",
+      "id": "tag:implementing",
       "type": "tag",
-      "label": "images",
+      "label": "implementing",
       "source": "auto",
       "count": 4
     },
@@ -5281,9 +5298,9 @@
       "count": 4
     },
     {
-      "id": "tag:instructions",
+      "id": "tag:large",
       "type": "tag",
-      "label": "instructions",
+      "label": "large",
       "source": "auto",
       "count": 4
     },
@@ -5326,6 +5343,13 @@
       "id": "tag:past",
       "type": "tag",
       "label": "past",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:query",
+      "type": "tag",
+      "label": "query",
       "source": "auto",
       "count": 4
     },
@@ -5666,6 +5690,13 @@
       "count": 3
     },
     {
+      "id": "tag:docker",
+      "type": "tag",
+      "label": "docker",
+      "source": "curated",
+      "count": 3
+    },
+    {
       "id": "tag:draws",
       "type": "tag",
       "label": "draws",
@@ -5813,9 +5844,9 @@
       "count": 3
     },
     {
-      "id": "tag:implementing",
+      "id": "tag:human",
       "type": "tag",
-      "label": "implementing",
+      "label": "human",
       "source": "auto",
       "count": 3
     },
@@ -5841,23 +5872,9 @@
       "count": 3
     },
     {
-      "id": "tag:issue",
-      "type": "tag",
-      "label": "issue",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:langgraph",
       "type": "tag",
       "label": "langgraph",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:large",
-      "type": "tag",
-      "label": "large",
       "source": "auto",
       "count": 3
     },
@@ -6079,9 +6096,9 @@
       "count": 3
     },
     {
-      "id": "tag:query",
+      "id": "tag:queries",
       "type": "tag",
-      "label": "query",
+      "label": "queries",
       "source": "auto",
       "count": 3
     },
@@ -6124,6 +6141,13 @@
       "id": "tag:regression",
       "type": "tag",
       "label": "regression",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:reinforcement",
+      "type": "tag",
+      "label": "reinforcement",
       "source": "auto",
       "count": 3
     },
@@ -6534,6 +6558,13 @@
       "count": 2
     },
     {
+      "id": "tag:embedded",
+      "type": "tag",
+      "label": "embedded",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:engineers",
       "type": "tag",
       "label": "engineers",
@@ -6625,13 +6656,6 @@
       "count": 2
     },
     {
-      "id": "tag:grpc",
-      "type": "tag",
-      "label": "grpc",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:hard",
       "type": "tag",
       "label": "hard",
@@ -6677,6 +6701,13 @@
       "id": "tag:isolated",
       "type": "tag",
       "label": "isolated",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:issue",
+      "type": "tag",
+      "label": "issue",
       "source": "auto",
       "count": 2
     },
@@ -6775,13 +6806,6 @@
       "id": "tag:motion",
       "type": "tag",
       "label": "motion",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:named",
-      "type": "tag",
-      "label": "named",
       "source": "auto",
       "count": 2
     },
@@ -6894,20 +6918,6 @@
       "id": "tag:provenance",
       "type": "tag",
       "label": "provenance",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:queries",
-      "type": "tag",
-      "label": "queries",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:reinforcement",
-      "type": "tag",
-      "label": "reinforcement",
       "source": "auto",
       "count": 2
     },
@@ -7031,16 +7041,16 @@
       "count": 2
     },
     {
-      "id": "tag:specific",
+      "id": "tag:sparql",
       "type": "tag",
-      "label": "specific",
+      "label": "sparql",
       "source": "auto",
       "count": 2
     },
     {
-      "id": "tag:standalone",
+      "id": "tag:specific",
       "type": "tag",
-      "label": "standalone",
+      "label": "specific",
       "source": "auto",
       "count": 2
     },
@@ -7111,6 +7121,13 @@
       "id": "tag:tokens",
       "type": "tag",
       "label": "tokens",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:updates",
+      "type": "tag",
+      "label": "updates",
       "source": "auto",
       "count": 2
     },
@@ -7241,6 +7258,13 @@
       "count": 1
     },
     {
+      "id": "tag:comparison",
+      "type": "tag",
+      "label": "comparison",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:containers",
       "type": "tag",
       "label": "containers",
@@ -7300,6 +7324,13 @@
       "id": "tag:grok",
       "type": "tag",
       "label": "grok",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:grpc",
+      "type": "tag",
+      "label": "grpc",
       "source": "auto",
       "count": 1
     },
@@ -7367,6 +7398,13 @@
       "count": 1
     },
     {
+      "id": "tag:named",
+      "type": "tag",
+      "label": "named",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:names",
       "type": "tag",
       "label": "names",
@@ -7391,6 +7429,13 @@
       "id": "tag:npx-skills",
       "type": "tag",
       "label": "npx skills",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:offers",
+      "type": "tag",
+      "label": "offers",
       "source": "auto",
       "count": 1
     },
@@ -7535,6 +7580,13 @@
       "count": 1
     },
     {
+      "id": "tag:standalone",
+      "type": "tag",
+      "label": "standalone",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:static",
       "type": "tag",
       "label": "static",
@@ -7643,13 +7695,13 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 174
+      "count": 175
     },
     {
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 42
+      "count": 43
     },
     {
       "id": "kind:article",
@@ -8553,6 +8605,11 @@
     {
       "source": "topic:models-&-infra/evaluation-&-observability",
       "target": "resource:223",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:rag-&-knowledge/graphs-&-ontologies",
+      "target": "resource:246",
       "type": "HAS_RESOURCE"
     },
     {
@@ -10771,6 +10828,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:246",
+      "target": "tag:docker",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:19",
       "target": "tag:evaluation",
       "type": "HAS_TAG"
@@ -11222,6 +11284,11 @@
     },
     {
       "source": "resource:223",
+      "target": "tag:knowledge-graph",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:246",
       "target": "tag:knowledge-graph",
       "type": "HAS_TAG"
     },
@@ -12086,6 +12153,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:246",
+      "target": "tag:rag",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:1",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
@@ -12282,6 +12354,11 @@
     },
     {
       "source": "resource:239",
+      "target": "tag:rag-&-knowledge",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:246",
       "target": "tag:rag-&-knowledge",
       "type": "HAS_TAG"
     },
@@ -13901,11 +13978,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:213",
-      "target": "tag:checks",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:215",
       "target": "tag:checks",
       "type": "HAS_TAG"
@@ -14223,6 +14295,11 @@
     {
       "source": "resource:215",
       "target": "tag:compare",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:comparison",
       "type": "HAS_TAG"
     },
     {
@@ -14901,16 +14978,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:195",
-      "target": "tag:docker",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:211",
-      "target": "tag:docker",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:12",
       "target": "tag:documentation",
       "type": "HAS_TAG"
@@ -15053,6 +15120,16 @@
     {
       "source": "resource:190",
       "target": "tag:electron",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:189",
+      "target": "tag:embedded",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:219",
+      "target": "tag:embedded",
       "type": "HAS_TAG"
     },
     {
@@ -15861,6 +15938,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:246",
+      "target": "tag:graph",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:132",
       "target": "tag:graphify",
       "type": "HAS_TAG"
@@ -15932,11 +16014,6 @@
     },
     {
       "source": "resource:87",
-      "target": "tag:grpc",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:189",
       "target": "tag:grpc",
       "type": "HAS_TAG"
     },
@@ -16286,28 +16363,23 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:219",
-      "target": "tag:human",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:87",
-      "target": "tag:images",
+      "target": "tag:image",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:126",
-      "target": "tag:images",
+      "target": "tag:image",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:178",
-      "target": "tag:images",
+      "target": "tag:image",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:231",
-      "target": "tag:images",
+      "target": "tag:image",
       "type": "HAS_TAG"
     },
     {
@@ -16322,6 +16394,11 @@
     },
     {
       "source": "resource:69",
+      "target": "tag:implementing",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:246",
       "target": "tag:implementing",
       "type": "HAS_TAG"
     },
@@ -16526,6 +16603,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:175",
+      "target": "tag:instructions",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:6",
       "target": "tag:integration",
       "type": "HAS_TAG"
@@ -16657,11 +16739,6 @@
     },
     {
       "source": "resource:191",
-      "target": "tag:issue",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:226",
       "target": "tag:issue",
       "type": "HAS_TAG"
     },
@@ -16812,6 +16889,11 @@
     },
     {
       "source": "resource:69",
+      "target": "tag:large",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:246",
       "target": "tag:large",
       "type": "HAS_TAG"
     },
@@ -17286,11 +17368,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:189",
-      "target": "tag:memory-context",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:190",
       "target": "tag:memory-context",
       "type": "HAS_TAG"
@@ -17441,11 +17518,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:192",
-      "target": "tag:named",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:180",
       "target": "tag:names",
       "type": "HAS_TAG"
@@ -17563,6 +17635,11 @@
     {
       "source": "resource:123",
       "target": "tag:offering",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:145",
+      "target": "tag:offers",
       "type": "HAS_TAG"
     },
     {
@@ -18371,6 +18448,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:246",
+      "target": "tag:queries",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:17",
       "target": "tag:query",
       "type": "HAS_TAG"
@@ -18382,6 +18464,11 @@
     },
     {
       "source": "resource:221",
+      "target": "tag:query",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:246",
       "target": "tag:query",
       "type": "HAS_TAG"
     },
@@ -18482,6 +18569,11 @@
     },
     {
       "source": "resource:12",
+      "target": "tag:reinforcement",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:192",
       "target": "tag:reinforcement",
       "type": "HAS_TAG"
     },
@@ -19316,6 +19408,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:189",
+      "target": "tag:sparql",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:246",
+      "target": "tag:sparql",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:46",
       "target": "tag:spec",
       "type": "HAS_TAG"
@@ -19396,11 +19498,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:145",
-      "target": "tag:standalone",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:141",
       "target": "tag:standards",
       "type": "HAS_TAG"
@@ -19411,7 +19508,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:175",
+      "source": "resource:246",
       "target": "tag:standards",
       "type": "HAS_TAG"
     },
@@ -19983,6 +20080,16 @@
     {
       "source": "resource:193",
       "target": "tag:understanding",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:151",
+      "target": "tag:updates",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:213",
+      "target": "tag:updates",
       "type": "HAS_TAG"
     },
     {
@@ -21016,6 +21123,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:246",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:2",
       "target": "kind:course",
       "type": "HAS_KIND"
@@ -22362,6 +22474,11 @@
     },
     {
       "source": "resource:245",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:246",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },

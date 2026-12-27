@@ -1,5 +1,5 @@
 {
-  "total_resources": 235,
+  "total_resources": 236,
   "validation": [],
   "off_list_placements": [],
   "no_summary": [],
@@ -7,6 +7,7 @@
     118
   ],
   "single_use_tags": [
+    "docker",
     "openai"
   ],
   "high_frequency_structural_tags": [

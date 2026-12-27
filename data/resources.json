@@ -1534,14 +1534,14 @@
     ],
     "auto_tags": [
       "agent memory",
+      "embedded",
       "embedding",
       "graph",
-      "grpc",
       "knowledge",
       "knowledge graph",
       "mcp",
-      "memory context",
       "rag",
+      "sparql",
       "sqlite"
     ]
   },
@@ -2211,7 +2211,8 @@
       "npx skills",
       "pack",
       "shell",
-      "spec"
+      "spec",
+      "updates"
     ]
   },
   {
@@ -2590,7 +2591,7 @@
       "discover useful commands and hooks"
     ],
     "auto_tags": [
-      "images",
+      "image",
       "package",
       "prompts",
       "sessions",
@@ -4084,13 +4085,13 @@
     ],
     "auto_tags": [
       "agent skill",
-      "checks",
       "configs",
       "diagrams",
       "infrastructure",
       "prompts",
       "schemas",
-      "turns"
+      "turns",
+      "updates"
     ]
   },
   {
@@ -4362,11 +4363,11 @@
     "auto_tags": [
       "agent skill",
       "claude claude",
+      "comparison",
       "draft",
       "earlier",
       "edit",
       "english",
-      "issue",
       "writing"
     ]
   },
@@ -6441,7 +6442,7 @@
       "gogoymh",
       "grounded",
       "grpc",
-      "images",
+      "image",
       "ontology",
       "provenance"
     ]
@@ -6579,6 +6580,51 @@
       "public",
       "style",
       "test"
+    ]
+  },
+  {
+    "id": 246,
+    "url": "https://github.com/ad-freiburg/qlever",
+    "title": "ad-freiburg / qlever",
+    "summary": "Graph database implementing the RDF and SPARQL standards, built to load and query very large knowledge graphs on a single commodity machine.",
+    "category": "other",
+    "tags": [
+      "rag-&-knowledge",
+      "rag",
+      "knowledge-graph",
+      "docker"
+    ],
+    "placements": [
+      {
+        "branch": "rag-&-knowledge",
+        "topic": "Graphs & Ontologies"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-27",
+    "added_at": "2026-12-27",
+    "date_source": "sheet",
+    "notes": "~1k stars, Apache-2.0, C++. Latest release v0.7.0 (Dec 4, 2026); last commit Dec 22, 2026. Implements full SPARQL 1.1, including federated queries, named graphs, Graph Store HTTP Protocol and updates. Also offers materialized views, text search, context-sensitive SPARQL autocompletion, live query analysis, spatial queries and map visualization, and can run embedded in C++ code. Controlled through the qlever CLI; native packages for Debian, Ubuntu and macOS, plus a Docker/Podman image (adfreiburg/qlever). Public demos at qlever.dev include Wikidata, OpenStreetMap, UniProt and DBLP. README claims it outperforms other RDF/SPARQL databases on most queries; that comparison is the project's own. Known issue: Linux 7.0 and 7.1 on arm64 can stall or corrupt data; fixed in 7.1.9 and later. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "query a large RDF knowledge graph with SPARQL",
+      "host a SPARQL endpoint for Wikidata-scale data",
+      "combine text search with graph queries",
+      "autocomplete SPARQL queries while writing them",
+      "run spatial queries over geographic linked data"
+    ],
+    "auto_tags": [
+      "graph",
+      "implementing",
+      "knowledge graph",
+      "large",
+      "queries",
+      "query",
+      "sparql",
+      "standards"
     ]
   },
   {
@@ -7651,8 +7697,8 @@
       "draws",
       "frontier",
       "intelligence",
-      "named",
       "optimized",
+      "reinforcement",
       "typesafe"
     ]
   },
@@ -8435,8 +8481,8 @@
       "content",
       "external",
       "injection",
+      "instructions",
       "private",
-      "standards",
       "standards guides"
     ]
   },
@@ -8687,10 +8733,10 @@
       "anthropic",
       "attack",
       "control",
+      "embedded",
       "frontier",
       "guardrails",
-      "guardrails access",
-      "human"
+      "guardrails access"
     ]
   },
   {
@@ -9195,7 +9241,7 @@
     "auto_tags": [
       "content",
       "documents",
-      "images",
+      "image",
       "product",
       "several",
       "video",
@@ -9481,9 +9527,9 @@
       "dev utilities",
       "instructions",
       "launch",
+      "offers",
       "routes",
       "routing",
-      "standalone",
       "utilities"
     ]
   },
@@ -9572,7 +9618,7 @@
       "brief",
       "dashboards",
       "design",
-      "images",
+      "image",
       "motion",
       "uses",
       "websites",
