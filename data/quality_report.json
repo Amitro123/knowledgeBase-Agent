@@ -1,5 +1,5 @@
 {
-  "total_resources": 236,
+  "total_resources": 237,
   "validation": [],
   "off_list_placements": [],
   "no_summary": [],
@@ -13,7 +13,7 @@
   "high_frequency_structural_tags": [
     {
       "tag": "agents",
-      "count": 89
+      "count": 90
     },
     {
       "tag": "coding-agent",

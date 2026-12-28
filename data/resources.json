@@ -1370,7 +1370,7 @@
     "auto_tags": [
       "automation workflows",
       "copilot",
-      "docker",
+      "event",
       "host",
       "infrastructure",
       "orchestration",
@@ -1491,14 +1491,14 @@
       "connect an agent to chat and code activity"
     ],
     "auto_tags": [
-      "automation workflows",
       "blog",
       "brief",
       "common",
       "covering",
       "daily",
       "failure",
-      "reads"
+      "reads",
+      "scheduled"
     ]
   },
   {
@@ -1797,12 +1797,55 @@
     "auto_tags": [
       "agent skill",
       "agents agent",
-      "always",
       "awesome",
       "crash",
+      "entries",
       "openai",
       "several",
       "teams"
+    ]
+  },
+  {
+    "id": 247,
+    "url": "https://claude.com/resources/articles/building-always-on-agents",
+    "title": "Building always-on agents — William Hu (Claude by Anthropic)",
+    "summary": "Guide to designing always-on agents around five primitives: an event inbox, timers, memory, permissions and an outbox, shown as one repeating cycle.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "automation",
+      "memory"
+    ],
+    "placements": [
+      {
+        "branch": "agents",
+        "topic": "Automation & Workflows"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-28",
+    "added_at": "2026-12-28",
+    "date_source": "sheet",
+    "notes": "Published Nov 13, 2026 by William Hu (Applied AI @ Anthropic); 14 min read; category Best practices, product Claude Platform. Always-on agents are stateful and proactive, running brief runs separated by sleep. Event inbox: durable list fed by webhooks, schedules and messages, read by one worker. Timers: follow-ups and schedules fired by a scheduler into the inbox. Memory: files on durable storage for user instructions, user notes, past messages and task progress. Permissions: credential proxy, auto mode classifiers and deferred tool calls. Outbox: outgoing messages delivered by a dispatcher. Ends with the Claude Managed Agents (beta) option, which hosts memory, vault and permission policies, and scheduled deployments. No anthropic/claude vendor tag exists in the vocabulary.",
+    "kinds": [
+      "article"
+    ],
+    "use_when": [
+      "design an agent that runs on its own between sessions",
+      "trigger agent runs from webhooks or schedules",
+      "keep agent memory across separate runs",
+      "decide when an unattended agent needs approval",
+      "control how often a background agent messages the user"
+    ],
+    "auto_tags": [
+      "always",
+      "anthropic",
+      "automation workflows",
+      "designing",
+      "event",
+      "messages",
+      "permission",
+      "workflow"
     ]
   },
   {
@@ -3136,6 +3179,7 @@
       "microsoft",
       "records",
       "reusable",
+      "scheduled",
       "steps"
     ]
   },
@@ -3436,7 +3480,7 @@
       "agent memory",
       "behind",
       "claude claude",
-      "include",
+      "exists",
       "maps",
       "memory agent",
       "records",
@@ -4321,7 +4365,7 @@
       "brief",
       "cited",
       "findings",
-      "host",
+      "login",
       "openrouter",
       "search",
       "sources"
@@ -5560,8 +5604,8 @@
       "codebases",
       "documents",
       "incremental",
-      "ingestion",
       "llm applications",
+      "messages",
       "processing",
       "turns"
     ]
@@ -6910,6 +6954,7 @@
       "business",
       "evaluation observability",
       "observability",
+      "policies",
       "test",
       "vulnerabilities"
     ]
@@ -8044,7 +8089,7 @@
       "harnesses",
       "reinforcement",
       "reinforcement learning",
-      "stateful",
+      "remote",
       "substrate"
     ]
   },
@@ -8360,13 +8405,13 @@
     ],
     "auto_tags": [
       "access",
-      "application",
       "audit",
       "execution",
       "governance",
       "guardrails",
       "guardrails access",
-      "microsoft"
+      "microsoft",
+      "policies"
     ]
   },
   {
@@ -8481,8 +8526,8 @@
       "content",
       "external",
       "injection",
-      "instructions",
       "private",
+      "standards",
       "standards guides"
     ]
   },
@@ -9570,9 +9615,9 @@
     "auto_tags": [
       "browser",
       "dev utilities",
+      "exists",
       "mcp",
       "mobile",
-      "ollama",
       "package",
       "placed",
       "utilities",
