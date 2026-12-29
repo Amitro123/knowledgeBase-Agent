@@ -2084,6 +2084,115 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
     return text
 
 
+# ── Experimental query decomposition (disabled by default) ────────────────────
+# Set KB_DECOMPOSE=1 to enable. Splits broad multi-topic queries into focused
+# sub-queries when the primary pipeline returns 0 results.
+
+_DECOMPOSE_MIN_TERMS = 4
+_DECOMPOSE_MIN_KNOWN_RATIO = 0.5
+_DECOMPOSE_MAX_UNK_RATIO = 0.35
+
+
+def _decompose_enabled() -> bool:
+    return os.environ.get("KB_DECOMPOSE", "").strip() == "1"
+
+
+def _decompose_query(question: str, resources: list[dict],
+                     all_resources: list[dict], graph: dict,
+                     max_results: int, kind: str,
+                     ) -> tuple[list, list[str]]:
+    """Split a broad multi-topic query into focused sub-queries and merge."""
+    corpus = all_resources
+    terms = [w for w in _tokenize(question.replace("-", " ")) if w not in _STOP]
+    if len(terms) < _DECOMPOSE_MIN_TERMS:
+        return [], []
+    known = [t for t in terms
+             if any(_term_covered_by(t, *_resource_words(r), r) for r in corpus)]
+    if len(known) < _DECOMPOSE_MIN_KNOWN_RATIO * len(terms):
+        return [], []
+    weights = _query_term_weights(question, corpus)
+    unk_total = sum(weights.values())
+    unk_unknown = sum(
+        w for t, w in weights.items()
+        if not any(_term_covered_by(t, *_resource_words(r), r) for r in corpus)
+    )
+    if unk_total > 0 and unk_unknown / unk_total > _DECOMPOSE_MAX_UNK_RATIO:
+        return [], []
+
+    sub_queries = _build_sub_queries(known, graph)
+    candidate_map: dict[int, tuple[float, dict, list[str], list[str]]] = {}
+    used: list[str] = []
+    for sq in sub_queries:
+        semantic: dict[int, float] = {}
+        if _search_mode() == "cascade":
+            fused = _fused_retrieve(sq, resources, graph, max_results, kind,
+                                    strategy="cascade")
+            sq_results = [(it["score"], it["resource"], it["fields"],
+                           it["concepts"] + ([f"semantic {it['cos']}"] if it["cos"] else []))
+                          for it in fused]
+        else:
+            sq_results_raw, _, _ = _graph_retrieve(sq, resources, graph, max_results, kind)
+            sq_results = sq_results_raw
+        if sq_results:
+            used.append(sq)
+            for score, r, fields, *rest in sq_results:
+                concepts = rest[0] if rest else []
+                rid = r.get("id")
+                if rid not in candidate_map or score > candidate_map[rid][0]:
+                    candidate_map[rid] = (score, r, fields, concepts)
+    if not candidate_map:
+        return [], used
+
+    n_resources = len(corpus) or 1
+    significant = [
+        t for t in known
+        if sum(1 for r in corpus if _term_covered_by(t, *_resource_words(r), r))
+        < 0.3 * n_resources
+    ]
+    min_sig = max(2, (len(significant) + 2) // 3) if significant else 2
+    ranked: list[tuple[int, float, int, dict, list[str], list[str]]] = []
+    for rid, (score, r, fields, concepts) in candidate_map.items():
+        words, stems = _resource_words(r)
+        sig_hits = sum(1 for t in significant
+                       if _term_covered_by(t, words, stems, r))
+        if sig_hits >= min_sig:
+            ranked.append((sig_hits, score, rid, r, fields, concepts))
+    ranked.sort(key=lambda t: (-t[0], -t[1]))
+    merged = [(score, r, fields, concepts)
+              for _, score, _, r, fields, concepts in ranked[:max_results]]
+    return merged, used
+
+
+def _build_sub_queries(known_terms: list[str], graph: dict) -> list[str]:
+    """Group known terms into sub-queries by graph concept proximity."""
+    concepts = _build_concept_index(graph, _load_resources())
+    term_concepts: dict[str, set[str]] = {}
+    for t in known_terms:
+        expanded = _expand_keywords({t})
+        matched = set()
+        for cid, cinfo in concepts.items():
+            if expanded & cinfo["all_labels"]:
+                matched.add(cid)
+        term_concepts[t] = matched
+    groups: list[list[str]] = []
+    used: set[str] = set()
+    for i, t1 in enumerate(known_terms):
+        if t1 in used:
+            continue
+        group = [t1]
+        used.add(t1)
+        for t2 in known_terms[i + 1:]:
+            if t2 in used:
+                continue
+            if term_concepts[t1] & term_concepts[t2]:
+                group.append(t2)
+                used.add(t2)
+                if len(group) >= 3:
+                    break
+        groups.append(group)
+    return [" ".join(g) for g in groups if g]
+
+
 def _query_kb(query: str, max_results: int, kind: str, question: str,
               meta: dict) -> str:
     question = (query or question).strip()
@@ -2119,6 +2228,19 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         results, resolved_concepts, mode = _graph_retrieve(
             question, resources, graph, max_results, kind,
         )
+
+    decomposed = False
+    sub_queries_used: list[str] = []
+    if not results and _decompose_enabled():
+        terms = {w for w in _tokenize(question.replace("-", " "))
+                 if w not in _STOP}
+        if len(terms) >= _DECOMPOSE_MIN_TERMS:
+            extra, sub_queries_used = _decompose_query(
+                question, resources, all_resources, graph, max_results, kind)
+            if extra:
+                decomposed = True
+                results = extra
+                resolved_concepts = []
 
     if not results:
         keywords = set(re.findall(r"\w+", question.lower()))
@@ -2178,6 +2300,12 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         f"{label} ({conf:.1f})" for conf, label in resolved_concepts[:8]
     )
     lines = [f"## Matching resources (search_mode: {mode})\n"]
+    if decomposed:
+        lines.append(
+            f"**Note:** the original multi-topic query was decomposed into "
+            f"focused sub-queries: {', '.join(repr(sq) for sq in sub_queries_used)}. "
+            f"Each result may cover only part of the original query.\n"
+        )
     if concept_header:
         lines.append(f"**Resolved concepts:** {concept_header}\n")
     has_low = False
