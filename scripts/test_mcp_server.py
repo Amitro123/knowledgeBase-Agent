@@ -1065,20 +1065,104 @@ class TestPhraseFragmentPenalty:
         factor = kb._phrase_fragment_factor("security", ppl, paf, qaf)
         assert factor == pytest.approx(1.0), f"Expected 1.0, got {factor}"
 
-    def test_graph_retrieve_uses_helper(self, kb_real):
-        """End-to-end: _graph_retrieve applies the phrase-fragment factor via
-        _phrase_fragment_factor.  SkillSpector (150) must appear for a query
-        about scanning MCP servers for vulnerabilities."""
-        resources = json.loads(kb_real.RESOURCES_FILE.read_text(encoding="utf-8"))
-        graph = kb_real._load_graph()
-        kb_real._skip_embeddings = True
+    def test_graph_retrieve_invokes_helper_and_affects_score(self, kb):
+        """End-to-end with synthetic data: _graph_retrieve calls
+        _phrase_fragment_factor at least once, and the factor changes
+        a resource's score.
+
+        Corpus (8 resources): df["red"]=3, df["team"]=8, phrase_df=3,
+        so _query_phrases detects "red team" (3 >= 0.5*3 and 3 < 0.5*8).
+        Resource 3 is under the fragment concept "Teams" (not "Red Team")
+        but contains the phrase "red team" so it passes coverage.  Its
+        graph score from "Teams" is penalised (factor 0.25), producing a
+        lower score than when the penalty is disabled.
+        """
+        base = dict(category="tool", notes="", source_file="",
+                    created="2026-01-01", added_at="2026-01-01")
+        resources = [
+            {**base, "id": 1, "url": "https://x/1", "tags": ["red-team"],
+             "title": "Red Team Toolkit",
+             "summary": "Automated red team testing for LLM agents",
+             "placements": [{"branch": "security", "topic": "Red Team"}]},
+            {**base, "id": 2, "url": "https://x/2", "tags": ["red-team"],
+             "title": "Red Team Exercise Guide",
+             "summary": "How to run red team exercises against LLM applications",
+             "placements": [{"branch": "security", "topic": "Red Team"}]},
+            {**base, "id": 3, "url": "https://x/3", "tags": ["teams"],
+             "title": "Team Red-Team Drills",
+             "summary": "Run red team drills with your engineering team",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 4, "url": "https://x/4", "tags": ["teams"],
+             "title": "Team Standup Bot",
+             "summary": "Automate daily standup for engineering teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 5, "url": "https://x/5", "tags": ["teams"],
+             "title": "Team Performance Dashboard",
+             "summary": "Metrics and analytics for engineering teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 6, "url": "https://x/6", "tags": ["teams"],
+             "title": "Team Chat Platform",
+             "summary": "Real-time messaging for distributed teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 7, "url": "https://x/7", "tags": ["teams"],
+             "title": "Team Wiki Builder",
+             "summary": "Collaborative knowledge base for teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 8, "url": "https://x/8", "tags": ["teams"],
+             "title": "Team Onboarding Workflow",
+             "summary": "Automated onboarding workflow for new team members",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+        ]
+        kb.RESOURCES_FILE.write_text(json.dumps(resources), encoding="utf-8")
+        graph = kb.build_graph(
+            resources, {"security": "Security", "tools": "Tools"})
+        kb.GRAPH_FILE.write_text(json.dumps(graph), encoding="utf-8")
+        kb._reset_caches()
+
+        wts = kb._query_term_weights("red team", resources)
+        assert "red team" in wts, (
+            f"Phrase 'red team' not detected in synthetic corpus: {wts}")
+
+        call_log = []
+        original = kb._phrase_fragment_factor
+
+        def spy(*args, **kwargs):
+            result = original(*args, **kwargs)
+            call_log.append((args[0], result))
+            return result
+
+        kb._phrase_fragment_factor = spy
+        kb._skip_embeddings = True
         try:
-            results, _, _ = kb_real._graph_retrieve(
-                "scan MCP servers for vulnerabilities", resources, graph, 10)
+            results, _, _ = kb._graph_retrieve(
+                "red team", resources, graph, 10)
         finally:
-            kb_real._skip_embeddings = False
-        ids = [r.get("id") for _, r, _, _ in results]
-        assert 150 in ids, f"SkillSpector (150) not in top 10: {ids}"
+            kb._phrase_fragment_factor = original
+            kb._skip_embeddings = False
+
+        assert len(call_log) >= 1, (
+            "_phrase_fragment_factor was never called")
+        fragment_calls = [(lbl, f) for lbl, f in call_log if f < 1.0]
+        assert fragment_calls, (
+            f"No concept was penalised (all factors 1.0): {call_log}")
+
+        scores = {r.get("id"): s for s, r, _, _ in results}
+        assert 3 in scores, f"Resource 3 not in results: {scores}"
+
+        kb._phrase_fragment_factor = lambda *a, **k: 1.0
+        kb._skip_embeddings = True
+        try:
+            results_np, _, _ = kb._graph_retrieve(
+                "red team", resources, graph, 10)
+        finally:
+            kb._phrase_fragment_factor = original
+            kb._skip_embeddings = False
+
+        scores_np = {r.get("id"): s for s, r, _, _ in results_np}
+        assert scores[3] < scores_np[3], (
+            f"Penalty should lower resource 3's score: "
+            f"with={scores[3]}, without={scores_np[3]}"
+        )
 
 
 class TestShortPrefixIsNotAMatch:
