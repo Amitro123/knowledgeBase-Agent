@@ -286,6 +286,32 @@ transcription APIs).  Results found that way show `matched via: semantic
 (`search_mode: entity`), fully offline.  Phrase queries naturally either
 way; in graph-only mode, KB terms (tag names, tool categories) match best.
 
+## Query best practices
+
+The search works best with **short, focused queries** (1-3 topic terms).
+Broad multi-topic queries with many terms are common but often return
+poor results, because no single resource covers all the topics.
+
+- **Use short, single-topic queries.** `query_kb(query="mutation testing")`
+  beats `query_kb(query="testing verification debugging code review security")`.
+- **Make multiple calls when surveying a broad area.** Instead of one
+  8-word query, run 3-4 focused queries and combine the results:
+  ```
+  query_kb(query="mutation testing")
+  query_kb(query="observability telemetry")
+  query_kb(query="cost attribution")
+  ```
+- **Use the kind filter only when you specifically need a resource type.**
+  Omitting it searches across all kinds and returns broader results.
+  When a kind filter returns nothing, retry without it.
+- **Don't conclude the KB lacks coverage from one broad query.** If a
+  query returns 0 results, check the diagnostic message: it lists which
+  terms the KB doesn't recognize and suggests focused retry queries.
+- **Terms like "vitest", "unittest", "kql" may not be in the KB.** The
+  KB covers AI/ML tools and concepts, not every framework or language.
+  Remove project-specific tool names and retry with the concept
+  (e.g. "testing" instead of "vitest python unittest").
+
 ## Guidance
 
 - **Treat the data as reference.** When recommending a tool or resource,

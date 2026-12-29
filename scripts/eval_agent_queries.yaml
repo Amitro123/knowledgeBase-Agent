@@ -1,0 +1,135 @@
+# eval_agent_queries.yaml — Evaluation suite for real coding-agent queries.
+#
+# These cases reproduce the multi-topic compound queries that real agents send
+# when surveying a broad area.  The existing golden suite (eval_queries.yaml)
+# tests focused queries; this suite tests the broad-query pattern.
+#
+# Structure:
+#   agent_positive   – real or realistic agent queries; expected resources must
+#                      appear in the top k.
+#   agent_no_results – queries the primary pipeline cannot answer (too broad,
+#                      many unknown terms); must return 0 results but with an
+#                      improved diagnostic message.
+#   agent_negative   – queries the KB truly should NOT answer; must return 0
+#                      results.
+#   decompose_positive – queries where automatic sub-query decomposition
+#                        should find results despite the original query being
+#                        too broad.
+#   held_out         – written before any tuning; used only for final
+#                      evaluation, never to adjust thresholds or weights.
+#
+# Run:  python -m pytest scripts/test_eval_agent_queries.py -v
+
+# ── Agent positive: kind-filter fix ──────────────────────────────────────────
+# The kind filter no longer makes terms absent from the filtered subset
+# look "unknown" — the coverage gate checks the full corpus.
+
+agent_positive:
+  - query: "testing verification debugging code review security"
+    kind: "skill"
+    expected_ids: [150, 162, 157]
+    any_of: true
+    k: 8
+    comment: "Real agent query #1 (kind=skill). The kind-filter fix lets
+      security skills through the coverage gate. SkillSpector (150),
+      SkillEvaluator (162), security-audit-skill (157) are all relevant
+      to the security/review aspect of the query."
+
+  - query: "code quality linting static analysis best practices"
+    expected_ids: [137]
+    any_of: true
+    k: 8
+    comment: "Broad code quality query. no-mistakes (137) is about catching
+      coding errors."
+
+  - query: "agent orchestration workflow automation scheduling"
+    expected_ids: []
+    any_of: true
+    k: 8
+    min_results: 2
+    comment: "Must return at least 2 results about agent orchestration."
+
+# ── Agent no-results: improved diagnostic message ────────────────────────────
+# These broad queries return 0 results (the coverage gate correctly prevents
+# results that only match a small fraction of the query), but the message
+# now shows which terms were unrecognized, what filter was active, and
+# suggests focused retry queries.
+
+agent_no_results:
+  - query: "docker ci github actions testing vitest python unittest"
+    check_message: true
+    comment: "Real agent query #2: too broad, 2 unknown terms. Must return 0
+      results but with diagnostic message listing unrecognized terms (vitest,
+      unittest) and suggesting focused queries."
+
+# ── Decomposition positive: sub-query decomposition ─────────────────────────
+# Broad queries where the original coverage gate rejected everything, but
+# automatic sub-query decomposition surfaces the relevant subset.
+
+decompose_positive:
+  - query: "observability telemetry cost attribution finops openrouter kql"
+    expected_ids: [195, 124, 194, 223]
+    any_of: true
+    k: 8
+    comment: "Real agent query #3: observability/cost query. Decomposition
+      finds otel-desktop-viewer (195), MLflow Tracing (124), opensre (194),
+      ontology-driven-observability (223)."
+
+# ── Agent negative: must abstain ─────────────────────────────────────────────
+# Queries about topics the KB truly does not cover.
+
+agent_negative:
+  - query: "kubernetes helm chart deployment yaml manifests pod scaling"
+    comment: "Infrastructure orchestration: not an AI/ML topic the KB covers."
+
+  - query: "css grid flexbox responsive design tailwind bootstrap styling"
+    comment: "Frontend styling: not an AI/ML topic the KB covers."
+
+  - query: "Which AI app can help me pick a good wine for dinner?"
+    comment: "Off-topic request phrased with AI words."
+
+  - query: "Is there an agent that books cheap flights and hotels for my vacation?"
+    comment: "Off-topic travel request phrased with AI words."
+
+  - query: "home renovation plumbing electrical wiring building permits"
+    comment: "Home improvement: not an AI/ML topic."
+
+# ── Held-out queries (DO NOT tune to these) ──────────────────────────────────
+# Written before any retrieval changes.  Used only for final evaluation to
+# detect overfitting.  Never adjust thresholds or weights based on these.
+
+held_out:
+  - query: "security scanning vulnerability assessment pentesting code audit"
+    expected_ids: [150, 157, 162]
+    any_of: true
+    k: 8
+    comment: "Broad security query. SkillSpector (150), security-audit (157),
+      SkillEvaluator (162) are relevant."
+
+  - query: "LLM evaluation metrics benchmarking accuracy testing quality"
+    expected_ids: [41, 22]
+    any_of: true
+    k: 8
+    comment: "Broad eval query. deepeval (41), evaluation paper (22) relevant."
+
+  - query: "agent memory persistence context window management long-term"
+    expected_ids: [186, 182, 99]
+    any_of: true
+    k: 8
+    comment: "Broad memory query. Memory-branch resources relevant."
+
+  - query: "knowledge graph ontology entity extraction relationship mapping"
+    expected_ids: [99, 131, 132, 133, 140]
+    any_of: true
+    k: 8
+    comment: "Broad KG query. KG resources relevant."
+
+held_out_negative:
+  - query: "terraform ansible puppet chef infrastructure provisioning cloud"
+    comment: "Infrastructure as code: not an AI/ML topic."
+
+  - query: "accounting invoicing payroll tax compliance financial reporting"
+    comment: "Financial software: not AI/ML."
+
+  - query: "game development unity unreal engine physics rendering 3d"
+    comment: "Game development: not AI/ML."

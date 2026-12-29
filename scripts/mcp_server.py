@@ -650,6 +650,7 @@ def _phrase_bonus(query_lower: str, text_lower: str) -> float:
 # call, so the resource lists it keys on (by id) stay alive and unchanged.
 
 _query_memo: dict | None = None
+_full_corpus: list[dict] | None = None
 
 
 @contextlib.contextmanager
@@ -810,7 +811,8 @@ def _search_resources_all(question: str,
 
         scored.append((round(total_score, 2), r, matched_fields))
 
-    weights = _partial_topic_weights(question, resources)
+    corpus = _full_corpus if _full_corpus is not None else resources
+    weights = _partial_topic_weights(question, resources, corpus=corpus)
     if weights is not None:
         scored = [t for t in scored if _weighted_coverage(t[1], weights) >= 0.5]
 
@@ -999,7 +1001,8 @@ def _is_common_word(word: str, resources: list[dict]) -> bool:
 
 
 def _partial_topic_weights(question: str,
-                           resources: list[dict]) -> dict[str, float] | None:
+                           resources: list[dict],
+                           corpus: list[dict] | None = None) -> dict[str, float] | None:
     """Term weights when part of a multi-word query is outside the KB, else None.
 
     A term no resource contains (after synonyms) means part of the query is a
@@ -1007,15 +1010,43 @@ def _partial_topic_weights(question: str,
     weather.  That term carries the top weight, so a result missing it covers
     under half of the query's weight and answers a different question; callers
     drop such results.
+
+    *corpus*: when the search runs on a kind-filtered subset, pass the full
+    resource list here.  Unknown-term detection then checks the whole KB,
+    so that "debugging" (which exists in the KB, just not in skills) is not
+    mis-flagged as an unknown topic.
     """
     terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
     if len(terms) < 2:
         return None
     weights = _query_term_weights(question, resources)
+    check_against = corpus if corpus is not None else resources
     for t in weights:
-        if not any(_term_covered_by(t, *_resource_words(r), r) for r in resources):
+        if not any(_term_covered_by(t, *_resource_words(r), r) for r in check_against):
             return weights
     return None
+
+
+def _unknown_weight_ratio(weights: dict[str, float],
+                          resources: list[dict]) -> float:
+    """Fraction of the query's total weight from terms absent from *resources*."""
+    total = sum(weights.values())
+    if total <= 0:
+        return 0.0
+    unknown = sum(
+        w for t, w in weights.items()
+        if not any(_term_covered_by(t, *_resource_words(r), r) for r in resources)
+    )
+    return unknown / total
+
+
+def _known_term_weights(weights: dict[str, float],
+                        resources: list[dict]) -> dict[str, float]:
+    """Subset of *weights* keeping only terms that exist in at least one resource."""
+    return {
+        t: w for t, w in weights.items()
+        if any(_term_covered_by(t, *_resource_words(r), r) for r in resources)
+    }
 
 
 def _weighted_coverage(r: dict, weights: dict[str, float]) -> float:
@@ -1578,16 +1609,16 @@ def _graph_retrieve(
     # Rarity-weighted coverage: a resource matching only generic terms
     # ("agent", "MCP", "tool") must not outrank one matching the intent term.
     if len(query_terms) > 1:
-        partial = _partial_topic_weights(question, resources)
+        corpus = _full_corpus if _full_corpus is not None else resources
+        partial = _partial_topic_weights(question, resources, corpus=corpus)
         weights = partial or _query_term_weights(question, resources)
+
         for rid in list(item_scores.keys()):
             r = res_by_id.get(rid)
             if r is None:
                 continue
             cov = _weighted_coverage(r, weights)
             if (partial is not None and cov < 0.5) or cov == 0:
-                # cov 0: it matched a concept but none of the query's terms
-                # ("teams" for "red team").
                 del item_scores[rid]
                 continue
             if cov >= 0.5:
@@ -2041,6 +2072,212 @@ mcp = MCPServer(
 )
 
 
+def _run_retrieval(
+    question: str, resources: list[dict], all_resources: list[dict],
+    graph: dict, max_results: int, kind: str,
+) -> tuple[list, list, str, dict]:
+    """Run the main retrieval pipeline and return (results, concepts, mode, semantic)."""
+    semantic: dict[int, float] = {}
+    if _search_mode() == "cascade":
+        fused = _fused_retrieve(question, resources, graph, max_results, kind,
+                                strategy="cascade")
+        results = [(it["score"], it["resource"], it["fields"],
+                    it["concepts"] + ([f"semantic {it['cos']}"] if it["cos"] else []))
+                   for it in fused]
+        semantic = {it["id"]: it["cos"] for it in fused if it["cos"] is not None}
+        return results, [], "cascade", semantic
+    results, resolved_concepts, mode = _graph_retrieve(
+        question, resources, graph, max_results, kind,
+    )
+    return results, resolved_concepts, mode, semantic
+
+
+_DECOMPOSE_MIN_TERMS = 4
+_DECOMPOSE_MIN_KNOWN_RATIO = 0.5
+
+
+def _decompose_query(question: str, resources: list[dict],
+                     all_resources: list[dict], graph: dict,
+                     max_results: int, kind: str,
+                     ) -> tuple[list, list[str]]:
+    """Split a broad multi-topic query into focused sub-queries and merge.
+
+    Only activates when:
+    - The original query has >= _DECOMPOSE_MIN_TERMS non-stop terms
+    - At least _DECOMPOSE_MIN_KNOWN_RATIO of the terms exist in the full corpus
+
+    Results are ranked by how many of the original query's known terms each
+    resource covers, then by score.  This rewards breadth across the query's
+    topics.
+
+    Returns (merged_results, sub_queries_used).
+    """
+    corpus = all_resources
+    terms = [w for w in _tokenize(question.replace("-", " ")) if w not in _STOP]
+    if len(terms) < _DECOMPOSE_MIN_TERMS:
+        return [], []
+
+    known = [t for t in terms
+             if any(_term_covered_by(t, *_resource_words(r), r) for r in corpus)]
+    if len(known) < _DECOMPOSE_MIN_KNOWN_RATIO * len(terms):
+        return [], []
+
+    weights = _query_term_weights(question, corpus)
+    unk_ratio = _unknown_weight_ratio(weights, corpus)
+    if unk_ratio > 0.35:
+        return [], []
+
+    sub_queries = _build_sub_queries(known, graph)
+    candidate_map: dict[int, tuple[float, dict, list[str], list[str]]] = {}
+    used: list[str] = []
+
+    for sq in sub_queries:
+        results, _, _, _ = _run_retrieval(sq, resources, all_resources, graph,
+                                          max_results, kind)
+        if results:
+            used.append(sq)
+            for score, r, fields, concepts in results:
+                rid = r.get("id")
+                if rid not in candidate_map or score > candidate_map[rid][0]:
+                    candidate_map[rid] = (score, r, fields, concepts)
+
+    if not candidate_map:
+        return [], used
+
+    n_resources = len(corpus) or 1
+    significant = [
+        t for t in known
+        if sum(1 for r in corpus if _term_covered_by(t, *_resource_words(r), r))
+        < 0.3 * n_resources
+    ]
+    min_sig = max(2, (len(significant) + 2) // 3) if significant else 2
+
+    ranked: list[tuple[float, float, int, dict, list[str], list[str]]] = []
+    for rid, (score, r, fields, concepts) in candidate_map.items():
+        words, stems = _resource_words(r)
+        sig_hits = sum(
+            1 for t in significant
+            if _term_covered_by(t, words, stems, r)
+        )
+        if sig_hits >= min_sig:
+            ranked.append((sig_hits, score, rid, r, fields, concepts))
+
+    ranked.sort(key=lambda t: (-t[0], -t[1]))
+    merged = [(score, r, fields, concepts)
+              for _, score, _, r, fields, concepts in ranked[:max_results]]
+    return merged, used
+
+
+def _build_sub_queries(known_terms: list[str], graph: dict) -> list[str]:
+    """Group known terms into 2-3-word sub-queries using graph proximity.
+
+    Prefers pairs of terms that share graph concepts (they target the same
+    area).  Terms that don't share concepts with any other known term form
+    singleton sub-queries.  When all singletons are common words, pairs of
+    adjacent terms from the original list are used instead.
+    """
+    concepts = _build_concept_index(graph, _load_resources())
+    term_concepts: dict[str, set[str]] = {}
+    for t in known_terms:
+        expanded = _expand_keywords({t})
+        matched = set()
+        for cid, cinfo in concepts.items():
+            if expanded & cinfo["all_labels"]:
+                matched.add(cid)
+        term_concepts[t] = matched
+
+    groups: list[list[str]] = []
+    used: set[str] = set()
+
+    for i, t1 in enumerate(known_terms):
+        if t1 in used:
+            continue
+        group = [t1]
+        used.add(t1)
+        for t2 in known_terms[i + 1:]:
+            if t2 in used:
+                continue
+            if term_concepts[t1] & term_concepts[t2]:
+                group.append(t2)
+                used.add(t2)
+                if len(group) >= 3:
+                    break
+        groups.append(group)
+
+    return [" ".join(g) for g in groups if g]
+
+
+def _no_results_message(question: str, kind: str,
+                        all_resources: list[dict], meta: dict) -> str:
+    """Build a diagnostic no-results message instead of the absolute
+    'The KB does not cover this topic'.
+    """
+    keywords = set(re.findall(r"\w+", question.lower()))
+    if keywords.issubset(_STOP):
+        meta["outcome"] = "stop_words"
+        return (
+            f"All words in '{question}' are common stop words. "
+            "Use topic-specific terms like 'RAG', 'agents', 'MCP', "
+            "'vector database', 'כלים', 'מחקר'."
+        )
+
+    terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
+    unknown_terms = [
+        t for t in sorted(terms)
+        if not any(_term_covered_by(t, *_resource_words(r), r) for r in all_resources)
+    ]
+    known_terms = sorted(terms - set(unknown_terms))
+
+    tag_result = search_tags(query=question, max_results=5)
+    suggestion = ""
+    if "Matching tags" in tag_result or "Matching concept tags" in tag_result:
+        suggestion = f"\n\nClosest existing concepts:\n{tag_result}"
+
+    lines = [f"No relevant resources for '{question}'"
+             f"{f' (kind={kind})' if kind else ''}."]
+
+    if unknown_terms and known_terms:
+        lines.append(
+            f"\n**Unrecognized terms:** {', '.join(unknown_terms)} "
+            f"(not in any KB resource)."
+        )
+        lines.append(
+            f"**Recognized terms:** {', '.join(known_terms)}."
+        )
+        focused = known_terms[:4]
+        if len(focused) >= 2:
+            lines.append(
+                f"\n**Suggested retry:** try shorter, focused queries with "
+                f"recognized terms — e.g. `query_kb(query=\"{' '.join(focused[:2])}\")`"
+                + (f", `query_kb(query=\"{' '.join(focused[2:4])}\")`"
+                   if len(focused) > 2 else "")
+                + " — and combine the results."
+            )
+        elif focused:
+            lines.append(
+                f"\n**Suggested retry:** `query_kb(query=\"{focused[0]}\")`"
+            )
+    elif unknown_terms and not known_terms:
+        lines.append("\nNone of the query terms appear in the knowledge base.")
+    else:
+        lines.append(
+            "\nAll terms exist in the KB but no single resource covers enough "
+            "of them together. Try a shorter, more focused query."
+        )
+
+    if kind:
+        lines.append(
+            f"\n**Note:** kind='{kind}' filter was active, restricting to "
+            f"{len([r for r in all_resources if kind.lower() in r.get('kinds', [])])} "
+            f"of {len(all_resources)} resources. "
+            f"Try without the kind filter for broader results."
+        )
+
+    lines.append(suggestion)
+    meta["outcome"] = "no_match"
+    return "\n".join(lines)
+
+
 @mcp.tool(
     structured_output=False,
     description=(
@@ -2050,7 +2287,18 @@ mcp = MCPServer(
         "Accepts English or Hebrew keywords; Hebrew↔English synonyms are "
         "expanded automatically (e.g. אבטחה→security, סוכן→agent). "
         "Title and tag matches score higher than notes. "
-        "Full detail of the top match is included. "
+        "Full detail of the top match is included.\n\n"
+        "**Best practices for agents:**\n"
+        "- Use short, focused queries of 1-3 topic terms (e.g. 'mutation testing', "
+        "'observability telemetry', 'prompt injection').\n"
+        "- When surveying a broad area, make multiple calls with different focused "
+        "queries rather than one long multi-topic query.\n"
+        "- Use the kind filter only when you specifically need a certain resource "
+        "type; omit it for broader results.\n"
+        "- If a query returns no results, try removing project-specific terms "
+        "(tool names, framework names) that the KB may not contain.\n"
+        "- Do not conclude the KB lacks coverage from a single broad query; "
+        "retry with focused sub-queries first.\n\n"
         "Optional kind filter narrows to a resource type: "
         "repo, skill, mcp-server, cli, library, article, product, paper, course, dataset."
     )
@@ -2086,6 +2334,7 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
 
 def _query_kb(query: str, max_results: int, kind: str, question: str,
               meta: dict) -> str:
+    global _full_corpus
     question = (query or question).strip()
     if not question:
         meta["outcome"] = "empty_query"
@@ -2104,43 +2353,40 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
                 f"No resources with kind '{kind}'. "
                 f"Available kinds: {', '.join(all_kinds)}"
             )
+        _full_corpus = all_resources
+    else:
+        _full_corpus = None
 
     graph = _load_graph()
-    semantic: dict[int, float] = {}
-    if _search_mode() == "cascade":
-        fused = _fused_retrieve(question, resources, graph, max_results, kind,
-                                strategy="cascade")
-        results = [(it["score"], it["resource"], it["fields"],
-                    it["concepts"] + ([f"semantic {it['cos']}"] if it["cos"] else []))
-                   for it in fused]
-        semantic = {it["id"]: it["cos"] for it in fused if it["cos"] is not None}
-        resolved_concepts, mode = [], "cascade"
-    else:
-        results, resolved_concepts, mode = _graph_retrieve(
-            question, resources, graph, max_results, kind,
-        )
+    decomposed = False
+    sub_queries_used: list[str] = []
+
+    try:
+        results, resolved_concepts, mode, semantic = _run_retrieval(
+            question, resources, all_resources, graph, max_results, kind)
+
+        terms = {w for w in _tokenize(question.replace("-", " "))
+                 if w not in _STOP}
+        should_decompose = not results and len(terms) >= _DECOMPOSE_MIN_TERMS
+        if should_decompose:
+            extra, sub_queries_used = _decompose_query(
+                question, resources, all_resources, graph, max_results, kind)
+            if extra:
+                decomposed = True
+                seen = {r.get("id") for _, r, _, _ in results}
+                for item in extra:
+                    if item[1].get("id") not in seen:
+                        results.append(item)
+                        seen.add(item[1].get("id"))
+                results.sort(key=lambda t: -t[0])
+                results = results[:max_results]
+                if not resolved_concepts:
+                    resolved_concepts = []
+    finally:
+        _full_corpus = None
 
     if not results:
-        keywords = set(re.findall(r"\w+", question.lower()))
-        if keywords.issubset(_STOP):
-            meta["outcome"] = "stop_words"
-            return (
-                f"All words in '{question}' are common stop words. "
-                "Use topic-specific terms like 'RAG', 'agents', 'MCP', "
-                "'vector database', 'כלים', 'מחקר'."
-            )
-
-        tag_result = search_tags(query=question, max_results=5)
-        suggestion = ""
-        if "Matching tags" in tag_result or "Matching concept tags" in tag_result:
-            suggestion = f"\n\nClosest existing concepts:\n{tag_result}"
-
-        meta["outcome"] = "no_match"
-        return (
-            f"No relevant resources for '{question}'"
-            f"{f' (kind={kind})' if kind else ''}. "
-            f"The KB does not cover this topic.{suggestion}"
-        )
+        return _no_results_message(question, kind, all_resources, meta)
 
     # Deprecated / archived resources stay findable but rank below active ones.
     if any(m.get("status", "active") != "active" for _, m, _, _ in results):
@@ -2178,6 +2424,12 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         f"{label} ({conf:.1f})" for conf, label in resolved_concepts[:8]
     )
     lines = [f"## Matching resources (search_mode: {mode})\n"]
+    if decomposed:
+        lines.append(
+            f"**Note:** the original multi-topic query was decomposed into "
+            f"focused sub-queries: {', '.join(repr(sq) for sq in sub_queries_used)}. "
+            f"Each result may cover only part of the original query.\n"
+        )
     if concept_header:
         lines.append(f"**Resolved concepts:** {concept_header}\n")
     has_low = False
@@ -2211,6 +2463,27 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             "\n> **Note:** results marked `low` confidence are weak matches. "
             "Do not recommend them as answers."
         )
+
+    # Partial-coverage note for multi-topic queries
+    terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
+    if len(terms) >= 4:
+        unknown_terms = [
+            t for t in sorted(terms)
+            if not any(_term_covered_by(t, *_resource_words(r), r)
+                       for r in all_resources)
+        ]
+        known_terms = sorted(terms - set(unknown_terms))
+        if unknown_terms:
+            lines.append(
+                f"\n> **Partial coverage:** the terms {', '.join(unknown_terms)} "
+                f"are not in the KB. Results cover: {', '.join(known_terms)}."
+            )
+            focused = [t for t in known_terms if t not in _STOP][:3]
+            if len(focused) >= 2:
+                lines.append(
+                    f"> Try focused follow-up queries for uncovered topics: "
+                    f"`query_kb(query=\"{' '.join(focused[:2])}\")`"
+                )
 
     top_score, top, top_fields, top_concepts = results[0]
     meta.update(outcome="ok", results=len(results), top_id=top.get("id"),
