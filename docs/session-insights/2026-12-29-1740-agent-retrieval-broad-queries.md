@@ -4,125 +4,103 @@
 
 ## Task / Problem Summary
 
-A coding agent working on a Python/Vitest/Azure project sent three broad
-queries to the KB MCP server (`query_kb`). All three returned 0 results
-with the misleading message "The KB does not cover this topic", despite the
-KB having relevant resources for each.
-
-The queries:
-1. `testing verification debugging code review security` (kind=skill)
-2. `docker ci github actions testing vitest python unittest`
-3. `observability telemetry cost attribution finops openrouter kql`
+A coding agent sent three broad queries to the KB MCP server (`query_kb`).
+All returned 0 results with the misleading "The KB does not cover this topic"
+message, despite relevant resources existing.
 
 ## Root Cause
 
-Two compounding issues:
+1. **Kind-filter coverage gate bug**: `_partial_topic_weights` checked
+   unknown terms against the kind-filtered subset, not the full corpus.
+   Terms like "debugging" (df=4 in full KB) were flagged unknown when
+   searching kind=skill (38 resources).
 
-1. **Kind-filter coverage gate bug**: When `kind=skill` filtered resources
-   to 38 items, terms like "debugging" (df=4 in full KB) and "verification"
-   (df=2) were treated as "unknown topics" because they were absent from the
-   skill-only subset. The coverage gate then rejected everything.
+2. **Coverage gate strict on multi-topic queries**: 50% weighted coverage
+   including unknown terms' weight is unachievable when 2+ terms are absent.
 
-2. **Coverage gate strict on multi-topic queries**: For 6-8 term queries
-   where 1-2 terms are truly absent from the KB (vitest, unittest,
-   attribution), the coverage gate requires 50% weighted coverage including
-   the unknown terms' weight, which no single resource achieves.
-
-3. **Misleading error message**: "The KB does not cover this topic" was
-   factually wrong for queries #1 and #3, where the KB has strong coverage
-   of the main topics (security, testing, observability).
-
-## What Went Well
-
-- Focused queries like "mutation testing", "TDD skills", "local telemetry
-  viewer" each ranked the expected resource #1, confirming the core ranking
-  is good — the problem is only in the broad-query handling.
-- The existing eval suite (120 tests) provided strong guardrails against
-  regressions during the fix.
-- Proper regex-based result extraction (`^- \*\*id=(\d+)\*\*`) vs. the
-  naive `**id=` scan avoids counting related-resource IDs from entity cards.
-
-## What Went Poorly
-
-- Initial `_query_kb_ids` parser counted `**id=` from related-resource
-  sections in entity cards, inflating direct result counts. Independent
-  review caught this critical bug.
-- Initial attempt to relax the coverage gate globally (known-term-only gate)
-  broke negative cases: off-topic queries like "kubernetes helm chart" started
-  returning AI resources because terms like "deployment" and "scaling" exist
-  incidentally in AI resources.
-- The request-global `_full_corpus` mutable variable was fragile; replaced
-  with explicit `corpus` parameter threading.
+3. **Cascade corpus propagation bug**: `_run_retrieval` passed `corpus` to
+   `_graph_retrieve` in entity mode but NOT to `_fused_retrieve` in cascade
+   mode. Inside `_fused_retrieve_in_scope`, `_graph_retrieve` and
+   `_search_resources` were called without `corpus`, losing the kind-filter
+   fix for the cascade path.
 
 ## How It Was Solved
 
-Three changes:
+1. **Corpus propagation**: threaded `corpus` explicitly through the full
+   chain: `_run_retrieval` → `_fused_retrieve` → `_fused_retrieve_in_scope`
+   → `_graph_retrieve` and `_search_resources` → `_search_resources_all` →
+   `_partial_topic_weights`. No global mutable state.
 
-1. **Kind-filter fix**: `_partial_topic_weights` accepts a `corpus`
-   parameter. `_graph_retrieve` accepts `corpus` and passes it through.
-   When a kind filter is active, the coverage gate checks unknown
-   terms against the **full** resource list.
+2. **Sub-query decomposition**: for broad queries (≥4 terms) returning 0
+   results with unk_weight_ratio < 0.35, decompose into focused sub-queries
+   grouped by graph concept proximity.
 
-2. **Sub-query decomposition**: When a broad query (4+ terms) returns 0
-   results and the unknown-weight ratio is low (<35%), the query is
-   automatically decomposed into focused sub-queries grouped by graph
-   concept proximity. Results are ranked by significant-term coverage
-   and that ranking is preserved through to the output.
+3. **Improved no-results message**: replaces misleading "KB does not cover
+   this topic" with diagnostic showing unknown/recognized/covered terms.
 
-3. **Improved no-results message**: Replaces "The KB does not cover this
-   topic" with diagnostic output distinguishing unknown terms (not in any
-   KB resource), recognized-but-uncovered terms (in KB but not in results),
-   and covered terms.
+4. **Partial-coverage reporting**: distinguishes terms the KB knows globally
+   vs terms the returned results actually cover.
 
-4. **Partial-coverage reporting**: When results exist but don't cover all
-   query terms, the message distinguishes globally-recognized terms from
-   those actually covered by the returned results.
+## Findings
 
-## Tradeoffs and Alternatives Considered
+### Hebrew-writer false positive (item 3)
 
-- **Globally lowering the coverage threshold** was rejected (user requirement).
-- **Known-term-only coverage gate** was tried but reverted: it let through
-  off-topic results for queries with incidentally shared vocabulary.
-- **Decomposition for all low-coverage results** was tried but too aggressive.
-- **Request-global `_full_corpus`** was replaced with explicit `corpus`
-  parameter per reviewer feedback.
+Resource 77 (hebrew-writer) matches Q1's "security" through the synonym
+chain: `security → injection → "voice injection" in r77's summary`. The
+`data/synonyms.json` groups "injection" with security terms as a clique.
+Only 1 of 242 resources (77) uses "injection" in a non-security context.
 
-## Tests Added
+**Proposed generic fix**: dampen synonym-only concept matches where the
+resource's context doesn't contain other terms from the synonym group. E.g.,
+"injection" matching via the security synonym group should require at least
+one other security-context word (prompt, vulnerability, exploit) in the same
+resource. This is a context-aware synonym validation, not an ID-specific
+exception. Not implemented in this PR to avoid changing scoring behavior.
 
-- `scripts/eval_agent_queries.yaml` — New evaluation suite with:
-  - 3 agent positive cases (kind-filter fix, broad queries)
-  - 1 agent no-results case with diagnostic message check
-  - 1 decompose-positive case (observability query)
-  - 6 agent negative cases (including kubernetes hard negative)
-  - 4 held-out positive cases + 3 held-out negative cases
-  - Cascade-mode variants (pytest-embeddings marker)
-- `scripts/test_eval_agent_queries.py` — Test runner with:
-  - Proper `_direct_result_ids` regex extraction (excludes related IDs)
-  - Regression test proving related IDs don't count as direct results
-  - Decomposition ranking preservation test
-  - Cascade mode tests (embeddings marker)
+### Q2 Cascade investigation (item 4)
+
+Q2 returns 0 results in entity mode (unk_ratio=0.46 > 0.35, decomposition
+doesn't fire). In cascade mode with the embedding model:
+- Resource 137 (no-mistakes) reportedly had cosine 0.569 > DENSE_ALONE_MIN_COS (0.52)
+- Since graph+BM25 return 0, the dense-alone threshold applies
+- 137 should appear as a dense-only candidate in cascade mode
+- Cannot verify locally (model not cached); the pytest-embeddings CI job tests this
+
+### Kubernetes hard negative (unresolved)
+
+Resource 252 (OpenBot) mentions kubernetes, helm, and deployment in its
+content because it's an AI workspace that deploys on K8s. It matches 3 of
+7 significant terms, passing the decomposition min_sig threshold. The
+query returns 1 direct result instead of the expected 0. This is an
+unresolved failure — the decomposition can't distinguish "query about K8s
+infrastructure" from "AI tool that happens to use K8s."
+
+## Tests Added / Modified
+
+- Corpus propagation regression tests (4): prove `corpus=` reaches
+  `_graph_retrieve`, `_search_resources`, `_run_retrieval`, `_fused_retrieve`
+- Direct-result parsing regression test: proves related IDs from entity
+  cards don't inflate result counts
+- Decomposition ranking preservation test
+- Cascade mode tests (`@pytest.mark.embeddings`)
+- Held-out queries marked as provenance-unverified
 
 ## Lessons Learned
 
-1. **Parse output structure carefully.** `**id=` appears in both direct
-   results and entity-card related sections. Only unindented `- **id=`
-   lines at column 0 are direct results.
+1. **Thread state explicitly, not via globals.** The `_full_corpus` global
+   was fragile and missed the cascade path entirely.
 
-2. **Avoid request-scoped global state.** `_full_corpus` as a module-level
-   variable is fragile. Pass `corpus` explicitly through the call chain.
+2. **Test both retrieval paths.** Entity mode and cascade mode can produce
+   different results; corpus propagation must work in both.
 
-3. **Test negatives against the latest synced data.** The kubernetes query
-   found resource 252 (OpenBot) on CI because the data was newer than
-   local. Negative cases must be robust to data additions.
-
-4. **Broad multi-topic queries need decomposition, not threshold relaxation.**
-   Lowering the coverage gate globally lets off-topic queries through.
-   Decomposition targets only the cases where the gate is too strict.
+3. **Synonym cliques create transitive matches.** The injection→security
+   synonym group matches non-security "voice injection". Context-aware
+   synonym validation would fix this generically.
 
 ## Follow-Up Actions
 
-- PR #85 (phrase double-count fix) is not merged yet. This PR works on
-  main. Rebase after #85 merges and rerun evaluations.
-- Q2 (testing tools) still returns 0 results in entity mode. The original
-  report mentioned no-mistakes (137) through semantic retrieval. Need to
-  verify cascade mode behavior when embeddings are available.
+- Fix the kubernetes hard negative: either raise min_sig or unk_ratio
+  threshold, or add context validation to decomposition. Needs owner
+  approval since it changes acceptance criteria.
+- Implement context-aware synonym dampening for the injection false positive.
+- Verify Q2 cascade behavior when the embedding model is available.

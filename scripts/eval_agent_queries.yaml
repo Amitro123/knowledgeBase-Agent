@@ -27,21 +27,20 @@
 agent_positive:
   - query: "testing verification debugging code review security"
     kind: "skill"
-    expected_ids: [150, 162, 157, 222]
+    expected_ids: [150, 162, 157]
     any_of: true
     k: 8
     comment: "Real agent query #1 (kind=skill). The kind-filter fix lets
-      skills through the coverage gate. Entity mode ranks security skills
-      (150, 162, 157); cascade mode may rank pdd-kit (222) higher via
-      dense retrieval. any_of covers both paths."
+      security skills through the coverage gate. SkillSpector (150),
+      SkillEvaluator (162), security-audit-skill (157) are all relevant
+      to the security/review aspect of the query."
 
   - query: "code quality linting static analysis best practices"
-    expected_ids: [137, 158, 162, 150]
+    expected_ids: [137]
     any_of: true
     k: 8
-    comment: "Broad code quality query. no-mistakes (137) catches coding errors;
-      ub-mode (158) does mutation testing; SkillEvaluator (162) and SkillSpector
-      (150) evaluate/scan code. any_of covers entity and cascade rankings."
+    comment: "Broad code quality query. no-mistakes (137) is about catching
+      coding errors."
 
   - query: "agent orchestration workflow automation scheduling"
     expected_ids: []
@@ -80,18 +79,9 @@ decompose_positive:
 # Queries about topics the KB truly does not cover.
 
 agent_negative:
-  # Hard negative: K8s ops shares vocabulary with AI resources (deployment,
-  # scaling, kubernetes) but the query is about infrastructure orchestration.
-  # On 242 resources only OpenBot (252) is a direct result with low
-  # confidence; 144, 126 and 231 are related-resource IDs from the entity
-  # card, NOT direct results. The _direct_result_ids parser must exclude
-  # those.  With the latest sync (252 added), this may return 1 direct
-  # result; the test checks direct-result count only.
   - query: "kubernetes helm chart deployment yaml manifests pod scaling"
-    max_direct: 1
-    comment: "Hard negative: infrastructure orchestration. At most 1 low-confidence
-      direct result (OpenBot 252) is acceptable; related-resource IDs must not inflate
-      the count."
+    comment: "Hard negative: infrastructure orchestration, not an AI/ML topic.
+      Must return zero direct results."
 
   - query: "sourdough bread baking fermentation flour yeast oven temperature"
     comment: "Baking: not an AI/ML topic the KB covers."
@@ -109,8 +99,10 @@ agent_negative:
     comment: "Home improvement: not an AI/ML topic."
 
 # ── Held-out queries (DO NOT tune to these) ──────────────────────────────────
-# Written before any retrieval changes.  Used only for final evaluation to
-# detect overfitting.  Never adjust thresholds or weights based on these.
+# Provenance: UNVERIFIED.  These were introduced in the same commit as the
+# initial retrieval changes, which does not establish independent pre-tuning
+# provenance.  Used only for final evaluation to detect overfitting.
+# Never adjust thresholds or weights based on these.
 
 held_out:
   - query: "security scanning vulnerability assessment pentesting code audit"

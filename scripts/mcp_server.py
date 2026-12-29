@@ -674,10 +674,14 @@ def _memoized(key: tuple, compute):
 
 
 def _search_resources(question: str, resources: list[dict],
-                      max_results: int = 10) -> list[tuple[float, dict, list[str]]]:
+                      max_results: int = 10,
+                      corpus: list[dict] | None = None,
+                      ) -> list[tuple[float, dict, list[str]]]:
     """Ranked keyword search (see _search_resources_all), top max_results."""
-    return _memoized(("bm25", question, id(resources)),
-                     lambda: _search_resources_all(question, resources))[:max_results]
+    corpus_id = id(corpus) if corpus is not None else 0
+    return _memoized(("bm25", question, id(resources), corpus_id),
+                     lambda: _search_resources_all(question, resources,
+                                                   corpus=corpus))[:max_results]
 
 
 # ── Per-resource / per-corpus caches for BM25 ─────────────────────────────────
@@ -747,7 +751,9 @@ def _cached_idf(resources: list[dict]) -> dict[str, float]:
 
 
 def _search_resources_all(question: str,
-                          resources: list[dict]) -> list[tuple[float, dict, list[str]]]:
+                          resources: list[dict],
+                          corpus: list[dict] | None = None,
+                          ) -> list[tuple[float, dict, list[str]]]:
     """Ranked keyword search with stemming, IDF weighting, and relevance threshold.
 
     Returns a list of (score, resource, matched_fields) tuples, filtered by
@@ -810,7 +816,8 @@ def _search_resources_all(question: str,
 
         scored.append((round(total_score, 2), r, matched_fields))
 
-    weights = _partial_topic_weights(question, resources)
+    _corpus = corpus if corpus is not None else resources
+    weights = _partial_topic_weights(question, resources, corpus=_corpus)
     if weights is not None:
         scored = [t for t in scored if _weighted_coverage(t[1], weights) >= 0.5]
 
@@ -1290,7 +1297,8 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
                     max_results: int = 10, kind: str = "",
                     paths: tuple[str, ...] = ("graph", "bm25", "dense"),
                     min_cos: float | None = None,
-                    strategy: str = "rrf") -> list[dict]:
+                    strategy: str = "rrf",
+                    corpus: list[dict] | None = None) -> list[dict]:
     """Combine the chosen retrieval paths.
 
     strategy "rrf": Reciprocal Rank Fusion of all paths.
@@ -1305,11 +1313,13 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
     cosine (if dense found it), lexical fields and graph concepts."""
     with _memo_scope():
         return _fused_retrieve_in_scope(question, resources, graph, max_results,
-                                        kind, paths, min_cos, strategy)
+                                        kind, paths, min_cos, strategy,
+                                        corpus=corpus)
 
 
 def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
-                             paths, min_cos, strategy, alone_min_cos=None) -> list[dict]:
+                             paths, min_cos, strategy, alone_min_cos=None,
+                             corpus=None) -> list[dict]:
     import dense_retrieval
     depth = max(max_results, 20)
     rankings: list[list[int]] = []
@@ -1324,12 +1334,13 @@ def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
                 item[key] = value
 
     if "graph" in paths:
-        results, _, _ = _graph_retrieve(question, resources, graph, depth, kind)
+        results, _, _ = _graph_retrieve(question, resources, graph, depth, kind,
+                                        corpus=corpus)
         rankings.append([r["id"] for _, r, _, _ in results])
         for rank, (_, r, fields, concepts) in enumerate(results, 1):
             note(r["id"], r, "graph", rank, fields=fields, concepts=concepts)
     if "bm25" in paths:
-        results = _search_resources(question, resources, depth)
+        results = _search_resources(question, resources, depth, corpus=corpus)
         rankings.append([r["id"] for _, r, _ in results])
         for rank, (_, r, fields) in enumerate(results, 1):
             note(r["id"], r, "bm25", rank, fields=fields)
@@ -2080,7 +2091,7 @@ def _run_retrieval(
     semantic: dict[int, float] = {}
     if _search_mode() == "cascade":
         fused = _fused_retrieve(question, resources, graph, max_results, kind,
-                                strategy="cascade")
+                                strategy="cascade", corpus=corpus)
         results = [(it["score"], it["resource"], it["fields"],
                     it["concepts"] + ([f"semantic {it['cos']}"] if it["cos"] else []))
                    for it in fused]

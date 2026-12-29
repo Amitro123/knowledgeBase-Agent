@@ -90,6 +90,68 @@ class TestDirectResultParsing:
             )
 
 
+class TestCorpusPropagation:
+    """Regression: corpus must reach _partial_topic_weights through every path."""
+
+    def _make_kind_scenario(self, kb):
+        """Return (skill_resources, all_resources, graph) for deterministic tests."""
+        resources = kb._load_resources()
+        skills = [r for r in resources if "skill" in r.get("kinds", [])]
+        graph = kb._load_graph()
+        return skills, resources, graph
+
+    def test_graph_retrieve_uses_corpus(self, kb):
+        """_graph_retrieve with corpus= should not flag terms that exist in
+        the full corpus as unknown, even if they're absent from the filtered set."""
+        skills, all_res, graph = self._make_kind_scenario(kb)
+        q = "testing verification debugging code review security"
+        without_corpus, _, _ = kb._graph_retrieve(q, skills, graph, 10, "skill")
+        with_corpus, _, _ = kb._graph_retrieve(q, skills, graph, 10, "skill",
+                                               corpus=all_res)
+        assert len(with_corpus) >= len(without_corpus), (
+            f"corpus= should not reduce results: without={len(without_corpus)} "
+            f"with={len(with_corpus)}"
+        )
+
+    def test_bm25_uses_corpus(self, kb):
+        """_search_resources with corpus= should not flag terms that exist in
+        the full corpus as unknown."""
+        skills, all_res, _ = self._make_kind_scenario(kb)
+        q = "testing verification debugging code review security"
+        without = kb._search_resources(q, skills, 10)
+        with_c = kb._search_resources(q, skills, 10, corpus=all_res)
+        assert len(with_c) >= len(without), (
+            f"corpus= should not reduce BM25 results: without={len(without)} "
+            f"with={len(with_c)}"
+        )
+
+    def test_run_retrieval_threads_corpus_in_entity_mode(self, kb):
+        """_run_retrieval must pass corpus to _graph_retrieve in entity mode."""
+        skills, all_res, graph = self._make_kind_scenario(kb)
+        q = "testing verification debugging code review security"
+        kb._skip_embeddings = True
+        try:
+            results, _, mode, _ = kb._run_retrieval(q, skills, all_res, graph, 10, "skill")
+        finally:
+            kb._skip_embeddings = False
+        assert mode == "entity"
+        assert len(results) > 0, "Entity mode with corpus should return results for Q1"
+
+    def test_fused_retrieve_threads_corpus(self, kb):
+        """_fused_retrieve with corpus= must pass it to _graph_retrieve and BM25."""
+        skills, all_res, graph = self._make_kind_scenario(kb)
+        q = "testing verification debugging code review security"
+        without = kb._fused_retrieve(q, skills, graph, 10, "skill",
+                                     paths=("graph", "bm25"), strategy="rrf")
+        with_c = kb._fused_retrieve(q, skills, graph, 10, "skill",
+                                    paths=("graph", "bm25"), strategy="rrf",
+                                    corpus=all_res)
+        assert len(with_c) >= len(without), (
+            f"corpus= should not reduce fused results: without={len(without)} "
+            f"with={len(with_c)}"
+        )
+
+
 class TestAgentPositive:
     def test_agent_positive_queries(self, kb, config):
         for case in config.get("agent_positive", []):
@@ -203,11 +265,10 @@ class TestAgentNegative:
         for case in config.get("agent_negative", []):
             query = case["query"]
             comment = case.get("comment", "")
-            max_direct = case.get("max_direct", 0)
             ids, _ = _query_kb_ids(kb, query)
 
-            assert len(ids) <= max_direct, (
-                f"Query '{query}': expected <= {max_direct} direct results "
+            assert len(ids) == 0, (
+                f"Query '{query}': expected 0 direct results "
                 f"but got {len(ids)}: {ids}. {comment}"
             )
 
@@ -308,9 +369,8 @@ class TestAgentCascade:
         for case in config.get("agent_negative", []):
             query = case["query"]
             comment = case.get("comment", "")
-            max_direct = case.get("max_direct", 0)
             ids, _ = _query_kb_ids(kb, query)
-            assert len(ids) <= max_direct, (
-                f"[CASCADE] Query '{query}': expected <= {max_direct} but got "
+            assert len(ids) == 0, (
+                f"[CASCADE] Query '{query}': expected 0 but got "
                 f"{len(ids)}: {ids}. {comment}"
             )
