@@ -975,6 +975,196 @@ class TestQueryPhrases:
                 assert "confidence: low" in ln, ln
 
 
+class TestPhraseFragmentPenalty:
+    """Regression tests for _phrase_fragment_factor (production helper).
+
+    PR #84 introduced phrase-aware entity ranking but the coverage ratio
+    counted set-intersection size (tokens ∪ stems) instead of unique phrase
+    positions.  When a word's token and stem are both in the intersection
+    (e.g. "servers" and "server"), the same position was counted twice,
+    defeating the penalty.  The fix counts positions, not forms.
+
+    Every test calls the production function directly with deterministic
+    inputs.  The fragment tests (< 1.0) FAIL with the original
+    set-intersection count and PASS only with position counting.
+    """
+
+    @staticmethod
+    def _build_args(phrase_parts: list[str]):
+        """Build the phrase_parts_list, phrase_all_forms, and query_all_forms
+        arguments that _graph_retrieve passes to _phrase_fragment_factor."""
+        import mcp_server as kb
+        phrase_all_forms: set[str] = set()
+        for part in phrase_parts:
+            phrase_all_forms.add(part)
+            phrase_all_forms.add(kb._stem_en(part))
+        query_all_forms = set(phrase_parts) | {kb._stem_en(w) for w in phrase_parts}
+        return [phrase_parts], phrase_all_forms, query_all_forms
+
+    def test_single_word_fragment_penalised(self):
+        """'servers' matching only 1 of 2 phrase positions → factor 0.25."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("servers", ppl, paf, qaf)
+        assert factor == pytest.approx(0.25), f"Expected 0.25, got {factor}"
+
+    def test_plural_form_counts_one_position(self):
+        """'server' (singular) still covers only 1 position of 'mcp servers'."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("server", ppl, paf, qaf)
+        assert factor == pytest.approx(0.25), f"Expected 0.25, got {factor}"
+
+    def test_full_phrase_no_penalty(self):
+        """'mcp servers' covers both positions → factor 1.0."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("mcp servers", ppl, paf, qaf)
+        assert factor == pytest.approx(1.0), f"Expected 1.0, got {factor}"
+
+    def test_plural_full_phrase_no_penalty(self):
+        """'mcp server' (singular) still covers both positions via stem."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("mcp server", ppl, paf, qaf)
+        assert factor == pytest.approx(1.0), f"Expected 1.0, got {factor}"
+
+    def test_vulnerability_singular_vs_plural(self):
+        """Both 'vulnerability' and 'vulnerabilities' cover the same 1 position."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["prompt", "vulnerability"])
+        for label in ("vulnerability", "vulnerabilities"):
+            factor = kb._phrase_fragment_factor(label, ppl, paf, qaf)
+            assert factor == pytest.approx(0.25), (
+                f"'{label}' should cover 1/2 positions, got factor {factor}"
+            )
+
+    def test_injection_singular_vs_plural(self):
+        """'injection' and 'injections' each cover 1 position of 'prompt injection'."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["prompt", "injection"])
+        for label in ("injection", "injections"):
+            factor = kb._phrase_fragment_factor(label, ppl, paf, qaf)
+            assert factor == pytest.approx(0.25), (
+                f"'{label}' should cover 1/2 positions, got factor {factor}"
+            )
+
+    def test_no_double_count_three_word_phrase(self):
+        """A three-word phrase: 1-of-3 position coverage → factor ~0.11."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["red", "team", "tools"])
+        factor = kb._phrase_fragment_factor("teams", ppl, paf, qaf)
+        assert factor == pytest.approx((1 / 3) ** 2, abs=0.01), (
+            f"Expected ~0.11, got {factor}"
+        )
+
+    def test_no_overlap_returns_one(self):
+        """A concept whose tokens don't overlap with phrase forms is not penalised."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("security", ppl, paf, qaf)
+        assert factor == pytest.approx(1.0), f"Expected 1.0, got {factor}"
+
+    def test_graph_retrieve_invokes_helper_and_affects_score(self, kb):
+        """End-to-end with synthetic data: _graph_retrieve calls
+        _phrase_fragment_factor at least once, and the factor changes
+        a resource's score.
+
+        Corpus (8 resources): df["red"]=3, df["team"]=8, phrase_df=3,
+        so _query_phrases detects "red team" (3 >= 0.5*3 and 3 < 0.5*8).
+        Resource 3 is under the fragment concept "Teams" (not "Red Team")
+        but contains the phrase "red team" so it passes coverage.  Its
+        graph score from "Teams" is penalised (factor 0.25), producing a
+        lower score than when the penalty is disabled.
+        """
+        base = dict(category="tool", notes="", source_file="",
+                    created="2026-01-01", added_at="2026-01-01")
+        resources = [
+            {**base, "id": 1, "url": "https://x/1", "tags": ["red-team"],
+             "title": "Red Team Toolkit",
+             "summary": "Automated red team testing for LLM agents",
+             "placements": [{"branch": "security", "topic": "Red Team"}]},
+            {**base, "id": 2, "url": "https://x/2", "tags": ["red-team"],
+             "title": "Red Team Exercise Guide",
+             "summary": "How to run red team exercises against LLM applications",
+             "placements": [{"branch": "security", "topic": "Red Team"}]},
+            {**base, "id": 3, "url": "https://x/3", "tags": ["teams"],
+             "title": "Team Red-Team Drills",
+             "summary": "Run red team drills with your engineering team",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 4, "url": "https://x/4", "tags": ["teams"],
+             "title": "Team Standup Bot",
+             "summary": "Automate daily standup for engineering teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 5, "url": "https://x/5", "tags": ["teams"],
+             "title": "Team Performance Dashboard",
+             "summary": "Metrics and analytics for engineering teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 6, "url": "https://x/6", "tags": ["teams"],
+             "title": "Team Chat Platform",
+             "summary": "Real-time messaging for distributed teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 7, "url": "https://x/7", "tags": ["teams"],
+             "title": "Team Wiki Builder",
+             "summary": "Collaborative knowledge base for teams",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+            {**base, "id": 8, "url": "https://x/8", "tags": ["teams"],
+             "title": "Team Onboarding Workflow",
+             "summary": "Automated onboarding workflow for new team members",
+             "placements": [{"branch": "tools", "topic": "Teams"}]},
+        ]
+        kb.RESOURCES_FILE.write_text(json.dumps(resources), encoding="utf-8")
+        graph = kb.build_graph(
+            resources, {"security": "Security", "tools": "Tools"})
+        kb.GRAPH_FILE.write_text(json.dumps(graph), encoding="utf-8")
+        kb._reset_caches()
+
+        wts = kb._query_term_weights("red team", resources)
+        assert "red team" in wts, (
+            f"Phrase 'red team' not detected in synthetic corpus: {wts}")
+
+        call_log = []
+        original = kb._phrase_fragment_factor
+
+        def spy(*args, **kwargs):
+            result = original(*args, **kwargs)
+            call_log.append((args[0], result))
+            return result
+
+        kb._phrase_fragment_factor = spy
+        kb._skip_embeddings = True
+        try:
+            results, _, _ = kb._graph_retrieve(
+                "red team", resources, graph, 10)
+        finally:
+            kb._phrase_fragment_factor = original
+            kb._skip_embeddings = False
+
+        assert len(call_log) >= 1, (
+            "_phrase_fragment_factor was never called")
+        fragment_calls = [(lbl, f) for lbl, f in call_log if f < 1.0]
+        assert fragment_calls, (
+            f"No concept was penalised (all factors 1.0): {call_log}")
+
+        scores = {r.get("id"): s for s, r, _, _ in results}
+        assert 3 in scores, f"Resource 3 not in results: {scores}"
+
+        kb._phrase_fragment_factor = lambda *a, **k: 1.0
+        kb._skip_embeddings = True
+        try:
+            results_np, _, _ = kb._graph_retrieve(
+                "red team", resources, graph, 10)
+        finally:
+            kb._phrase_fragment_factor = original
+            kb._skip_embeddings = False
+
+        scores_np = {r.get("id"): s for s, r, _, _ in results_np}
+        assert scores[3] < scores_np[3], (
+            f"Penalty should lower resource 3's score: "
+            f"with={scores[3]}, without={scores_np[3]}"
+        )
+
+
 class TestShortPrefixIsNotAMatch:
     def test_open_does_not_match_openrouter(self):
         import mcp_server as kb
