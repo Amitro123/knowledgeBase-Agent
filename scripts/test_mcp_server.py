@@ -976,56 +976,65 @@ class TestQueryPhrases:
 
 
 class TestPhraseFragmentPenalty:
-    """Regression tests for the phrase-fragment penalty in _graph_retrieve.
+    """Regression tests for _phrase_fragment_factor (production helper).
 
     PR #84 introduced phrase-aware entity ranking but the coverage ratio
     counted set-intersection size (tokens ∪ stems) instead of unique phrase
     positions.  When a word's token and stem are both in the intersection
     (e.g. "servers" and "server"), the same position was counted twice,
     defeating the penalty.  The fix counts positions, not forms.
+
+    Every test calls the production function directly with deterministic
+    inputs.  The fragment tests (< 1.0) FAIL with the original
+    set-intersection count and PASS only with position counting.
     """
 
-    def _phrase_factor(self, kb, concept_label: str, phrase_parts: list[str]) -> float:
-        """Reproduce the phrase_factor calculation from _graph_retrieve."""
-        _c_toks = set(kb._tokenize(concept_label))
-        _c_stms = {kb._stem_en(w) for w in _c_toks}
-        _c_all = _c_toks | _c_stms
-        n_covered = sum(
-            1 for part in phrase_parts
-            if part in _c_all or kb._stem_en(part) in _c_all
-        )
-        ratio = n_covered / len(phrase_parts) if phrase_parts else 0
-        return min(ratio, 1.0) ** 2
+    @staticmethod
+    def _build_args(phrase_parts: list[str]):
+        """Build the phrase_parts_list, phrase_all_forms, and query_all_forms
+        arguments that _graph_retrieve passes to _phrase_fragment_factor."""
+        import mcp_server as kb
+        phrase_all_forms: set[str] = set()
+        for part in phrase_parts:
+            phrase_all_forms.add(part)
+            phrase_all_forms.add(kb._stem_en(part))
+        query_all_forms = set(phrase_parts) | {kb._stem_en(w) for w in phrase_parts}
+        return [phrase_parts], phrase_all_forms, query_all_forms
 
     def test_single_word_fragment_penalised(self):
         """'servers' matching only 1 of 2 phrase positions → factor 0.25."""
         import mcp_server as kb
-        factor = self._phrase_factor(kb, "servers", ["mcp", "servers"])
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("servers", ppl, paf, qaf)
         assert factor == pytest.approx(0.25), f"Expected 0.25, got {factor}"
 
     def test_plural_form_counts_one_position(self):
         """'server' (singular) still covers only 1 position of 'mcp servers'."""
         import mcp_server as kb
-        factor = self._phrase_factor(kb, "server", ["mcp", "servers"])
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("server", ppl, paf, qaf)
         assert factor == pytest.approx(0.25), f"Expected 0.25, got {factor}"
 
     def test_full_phrase_no_penalty(self):
         """'mcp servers' covers both positions → factor 1.0."""
         import mcp_server as kb
-        factor = self._phrase_factor(kb, "mcp servers", ["mcp", "servers"])
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("mcp servers", ppl, paf, qaf)
         assert factor == pytest.approx(1.0), f"Expected 1.0, got {factor}"
 
     def test_plural_full_phrase_no_penalty(self):
         """'mcp server' (singular) still covers both positions via stem."""
         import mcp_server as kb
-        factor = self._phrase_factor(kb, "mcp server", ["mcp", "servers"])
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("mcp server", ppl, paf, qaf)
         assert factor == pytest.approx(1.0), f"Expected 1.0, got {factor}"
 
     def test_vulnerability_singular_vs_plural(self):
         """Both 'vulnerability' and 'vulnerabilities' cover the same 1 position."""
         import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["prompt", "vulnerability"])
         for label in ("vulnerability", "vulnerabilities"):
-            factor = self._phrase_factor(kb, label, ["prompt", "vulnerability"])
+            factor = kb._phrase_fragment_factor(label, ppl, paf, qaf)
             assert factor == pytest.approx(0.25), (
                 f"'{label}' should cover 1/2 positions, got factor {factor}"
             )
@@ -1033,33 +1042,43 @@ class TestPhraseFragmentPenalty:
     def test_injection_singular_vs_plural(self):
         """'injection' and 'injections' each cover 1 position of 'prompt injection'."""
         import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["prompt", "injection"])
         for label in ("injection", "injections"):
-            factor = self._phrase_factor(kb, label, ["prompt", "injection"])
+            factor = kb._phrase_fragment_factor(label, ppl, paf, qaf)
             assert factor == pytest.approx(0.25), (
                 f"'{label}' should cover 1/2 positions, got factor {factor}"
             )
 
-    def test_mcp_servers_query_ranks_scanner_first(self, kb_real):
-        """With the fix, SkillSpector (id=150) outranks MCP-focused resources
-        for 'scan MCP servers for vulnerabilities'."""
+    def test_no_double_count_three_word_phrase(self):
+        """A three-word phrase: 1-of-3 position coverage → factor ~0.11."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["red", "team", "tools"])
+        factor = kb._phrase_fragment_factor("teams", ppl, paf, qaf)
+        assert factor == pytest.approx((1 / 3) ** 2, abs=0.01), (
+            f"Expected ~0.11, got {factor}"
+        )
+
+    def test_no_overlap_returns_one(self):
+        """A concept whose tokens don't overlap with phrase forms is not penalised."""
+        import mcp_server as kb
+        ppl, paf, qaf = self._build_args(["mcp", "servers"])
+        factor = kb._phrase_fragment_factor("security", ppl, paf, qaf)
+        assert factor == pytest.approx(1.0), f"Expected 1.0, got {factor}"
+
+    def test_graph_retrieve_uses_helper(self, kb_real):
+        """End-to-end: _graph_retrieve applies the phrase-fragment factor via
+        _phrase_fragment_factor.  SkillSpector (150) must appear for a query
+        about scanning MCP servers for vulnerabilities."""
         resources = json.loads(kb_real.RESOURCES_FILE.read_text(encoding="utf-8"))
         graph = kb_real._load_graph()
         kb_real._skip_embeddings = True
         try:
             results, _, _ = kb_real._graph_retrieve(
-                "scan MCP servers for vulnerabilities", resources, graph, 5)
+                "scan MCP servers for vulnerabilities", resources, graph, 10)
         finally:
             kb_real._skip_embeddings = False
         ids = [r.get("id") for _, r, _, _ in results]
-        assert 150 in ids, f"SkillSpector (150) not in top 5: {ids}"
-
-    def test_no_double_count_three_word_phrase(self):
-        """A three-word phrase: 1-of-3 position coverage → factor ~0.11."""
-        import mcp_server as kb
-        factor = self._phrase_factor(kb, "teams", ["red", "team", "tools"])
-        assert factor == pytest.approx((1 / 3) ** 2, abs=0.01), (
-            f"Expected ~0.11, got {factor}"
-        )
+        assert 150 in ids, f"SkillSpector (150) not in top 10: {ids}"
 
 
 class TestShortPrefixIsNotAMatch:

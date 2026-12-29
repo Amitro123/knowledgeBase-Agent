@@ -888,6 +888,36 @@ def _resource_has_phrase(r: dict, phrase: str) -> bool:
     return bool(_phrase_re(phrase).search(_resource_text(r)))
 
 
+def _phrase_fragment_factor(
+    concept_label: str,
+    phrase_parts_list: list[list[str]],
+    phrase_all_forms: set[str],
+    query_all_forms: set[str],
+) -> float:
+    """Phrase-fragment penalty factor for a concept label.
+
+    Returns 1.0 when the label covers all positions of the best-matching
+    phrase, and < 1.0 (down to 0.0) when it covers only a fragment.
+
+    Each phrase position is counted at most once regardless of how many
+    token / stem forms the concept has for it.
+    """
+    _c_toks = set(_tokenize(concept_label))
+    _c_stms = {_stem_en(w) for w in _c_toks}
+    _c_all = _c_toks | _c_stms
+    overlap = _c_all & query_all_forms
+    if not overlap or not overlap.issubset(phrase_all_forms):
+        return 1.0
+    best_ratio = 0.0
+    for pp in phrase_parts_list:
+        n_covered = sum(
+            1 for part in pp
+            if part in _c_all or _stem_en(part) in _c_all
+        )
+        best_ratio = max(best_ratio, n_covered / len(pp))
+    return min(best_ratio, 1.0) ** 2
+
+
 PHRASE_MIN_SHARE = 0.5
 
 
@@ -1501,24 +1531,9 @@ def _graph_retrieve(
 
         concept_label = cinfo["node"]["label"]
 
-        # Phrase-fragment penalty: if every query keyword this concept's label
-        # matches belongs to a detected phrase AND the label doesn't cover the
-        # full phrase, the concept captures only part of the user's intent.
-        phrase_factor = 1.0
-        if _phrase_parts_list:
-            _c_toks = set(_tokenize(concept_label))
-            _c_stms = {_stem_en(w) for w in _c_toks}
-            _c_all  = _c_toks | _c_stms
-            overlap = _c_all & _query_all_forms
-            if overlap and overlap.issubset(_phrase_all_forms):
-                best_ratio = 0.0
-                for _pp in _phrase_parts_list:
-                    n_covered = sum(
-                        1 for part in _pp
-                        if part in _c_all or _stem_en(part) in _c_all
-                    )
-                    best_ratio = max(best_ratio, n_covered / len(_pp))
-                phrase_factor = min(best_ratio, 1.0) ** 2
+        phrase_factor = _phrase_fragment_factor(
+            concept_label, _phrase_parts_list, _phrase_all_forms, _query_all_forms,
+        ) if _phrase_parts_list else 1.0
 
         for rid in cinfo["resource_ids"]:
             item_bm25 = bm25_scores.get(rid, 0) / bm25_max if bm25_max > 0 else 0

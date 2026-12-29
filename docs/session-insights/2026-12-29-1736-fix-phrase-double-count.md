@@ -62,38 +62,74 @@ both token and stem still counts as one position.
 
 ## Tests added or updated
 
-8 new tests in `TestPhraseFragmentPenalty`:
+The phrase-factor calculation was extracted into a production helper
+`_phrase_fragment_factor` and tested directly.  9 tests in
+`TestPhraseFragmentPenalty`:
+
 - `test_single_word_fragment_penalised` — "servers" → factor 0.25
 - `test_plural_form_counts_one_position` — "server" → factor 0.25
 - `test_full_phrase_no_penalty` — "mcp servers" → factor 1.0
 - `test_plural_full_phrase_no_penalty` — "mcp server" → factor 1.0
 - `test_vulnerability_singular_vs_plural` — both forms → factor 0.25
 - `test_injection_singular_vs_plural` — both forms → factor 0.25
-- `test_mcp_servers_query_ranks_scanner_first` — end-to-end ranking check
 - `test_no_double_count_three_word_phrase` — 3-word phrase → factor ~0.11
+- `test_no_overlap_returns_one` — non-overlapping concept → factor 1.0
+- `test_graph_retrieve_uses_helper` — end-to-end: id=150 in top 10
 
-## Metrics
+3 of 9 tests FAIL with the old buggy set-intersection logic and PASS with
+the fix: `test_single_word_fragment_penalised`,
+`test_vulnerability_singular_vs_plural`, `test_injection_singular_vs_plural`.
+
+## Metrics (242 resources, post-OpenBot sync)
 
 | Mode  | Metric    | Before | After  | Δ     |
 |-------|-----------|--------|--------|-------|
+| BM25  | Recall@5  | 0.956  | 0.956  |  0    |
 | BM25  | Hit@k     | 0.920  | 0.920  |  0    |
 | BM25  | MRR@10    | 0.927  | 0.927  |  0    |
 | BM25  | Abstain   | 1.000  | 1.000  |  0    |
+| Graph | Recall@5  | 0.983  | 0.983  |  0    |
 | Graph | Hit@k     | 1.000  | 1.000  |  0    |
-| Graph | MRR@10    | 0.930  | 0.950  | +0.02 |
+| Graph | MRR@10    | 0.930  | 0.930  |  0    |
 | Graph | Abstain   | 1.000  | 1.000  |  0    |
 
-Ranking changes (graph mode):
-- "scan MCP servers for vulnerabilities": [250, 150] → [150, 250] (improved)
-- "knowledge graph": [23, 133, 99, 187, 189] → [23, 133, 99, 131, 140] (improved)
+With 242 resources, graph MRR is 0.930 both before and after because the
+"mcp servers" phrase is no longer detected (see threshold sensitivity below).
+With 241 resources (before the OpenBot sync), graph MRR improved from
+0.930 → 0.950.
+
+## PHRASE_MIN_SHARE threshold sensitivity
+
+The phrase "mcp servers" was detected with 241 resources but not with 242.
+`_query_phrases` requires `phrase_df >= PHRASE_MIN_SHARE * min(df[a], df[b])`.
+
+| Resources | df["servers"] | threshold (0.5 × df) | phrase_df | Detected? |
+|-----------|---------------|----------------------|-----------|-----------|
+| 241       | 46            | 23.0                 | 23        | Yes (23 ≥ 23.0) |
+| 242       | 47            | 23.5                 | 23        | No (23 < 23.5) |
+
+Adding one resource that mentions "servers" but not "mcp servers" tipped
+df["servers"] from 46 to 47, pushing the threshold past phrase_df.  This
+is a sharp cliff: half-integer boundaries make phrase detection fragile as
+the corpus grows.
+
+This is tracked as a follow-up issue (not addressed in this PR).
 
 ## Lessons learned
 
-When computing coverage of a *sequence of positions*, iterate positions and
-check membership — do not intersect token/stem bags, because one position
-can contribute multiple forms to the bag.
+1. When computing coverage of a *sequence of positions*, iterate positions and
+   check membership — do not intersect token/stem bags, because one position
+   can contribute multiple forms to the bag.
+
+2. Regression tests that duplicate production logic inside the test class
+   instead of calling the production function do not catch bugs in the
+   production code.  Extract testable helpers and call them directly.
+
+3. `PHRASE_MIN_SHARE = 0.5` creates a sharp detection cliff at exact
+   half-integer DF boundaries.  A single added resource can toggle phrase
+   detection off.
 
 ## Follow-up actions
 
-None required.  The fix is minimal and all eval suites pass with no
-regressions.
+- GitHub issue for PHRASE_MIN_SHARE threshold sensitivity (sharp cliff at
+  half-integer DF boundaries).
