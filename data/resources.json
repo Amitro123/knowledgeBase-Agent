@@ -599,8 +599,8 @@
       "get an intro to agent capabilities"
     ],
     "auto_tags": [
-      "agentic",
       "awesome",
+      "core",
       "crash",
       "free",
       "generative",
@@ -1581,11 +1581,11 @@
       }
     ],
     "auto_tags": [
+      "assistant",
       "company",
       "draft",
       "edit",
       "electron",
-      "human",
       "lets",
       "memory context",
       "shows"
@@ -1669,7 +1669,7 @@
       "issue",
       "memory context",
       "past",
-      "symbol",
+      "pull",
       "verify"
     ]
   },
@@ -1712,7 +1712,7 @@
       "enterprise",
       "human",
       "kept",
-      "routes",
+      "pull",
       "workflow"
     ]
   },
@@ -2049,6 +2049,7 @@
       "google",
       "installs",
       "persistent",
+      "safety",
       "specialist",
       "workflow"
     ]
@@ -2296,8 +2297,8 @@
       "claude marketplace",
       "loop",
       "marketplace",
-      "optional",
       "reviews",
+      "subscription",
       "usage"
     ]
   },
@@ -2597,6 +2598,7 @@
       "chat",
       "edit",
       "microsoft",
+      "parameter",
       "research",
       "validation",
       "רישיון"
@@ -2886,10 +2888,10 @@
       "audit",
       "claude claude",
       "configs",
+      "diff",
       "instructions",
       "parent",
-      "prompts",
-      "whole"
+      "prompts"
     ]
   },
   {
@@ -3005,6 +3007,7 @@
     ],
     "auto_tags": [
       "deepseek",
+      "deepseek harness",
       "domain",
       "loop",
       "ontology",
@@ -3086,9 +3089,9 @@
       "manage agent teams from a desktop app"
     ],
     "auto_tags": [
+      "agents claude",
       "approvals",
       "claude codex",
-      "coding agent",
       "commercial",
       "copilot",
       "free",
@@ -3520,9 +3523,9 @@
     ],
     "auto_tags": [
       "coding agent",
+      "deepseek harness",
       "failure",
       "frontier",
-      "goal",
       "guides",
       "learning",
       "next",
@@ -3615,8 +3618,8 @@
       "agent skill",
       "because",
       "coding agent",
+      "everything",
       "hidden",
-      "kept",
       "later",
       "pack",
       "pass"
@@ -3697,10 +3700,10 @@
     "auto_tags": [
       "agent harness",
       "awesome",
+      "because",
       "benchmark",
       "entries",
       "guides",
-      "tutorial",
       "verified",
       "yaml"
     ]
@@ -3914,7 +3917,7 @@
       "party",
       "scan",
       "snapshots",
-      "third"
+      "worktrees"
     ]
   },
   {
@@ -4040,8 +4043,8 @@
       "macos",
       "preview",
       "reviewing",
-      "task",
-      "workspace"
+      "workspace",
+      "worktrees"
     ]
   },
   {
@@ -4453,7 +4456,7 @@
       "across",
       "active",
       "agent skill",
-      "assistants",
+      "assistant",
       "bm25",
       "design",
       "product",
@@ -4544,8 +4547,8 @@
       "guidance",
       "layout",
       "learn",
-      "linear",
-      "motion"
+      "motion",
+      "npx skills"
     ]
   },
   {
@@ -4636,6 +4639,96 @@
       "slash",
       "subagents",
       "template"
+    ]
+  },
+  {
+    "id": 248,
+    "url": "https://github.com/deepseek-ai/deepseek-harness",
+    "title": "deepseek-ai / deepseek-harness",
+    "summary": "Open-source agent harness powered by Cordis, with an everything-is-a-plugin architecture and a local web interface for running agents.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "harness",
+      "agents"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Harness & Tools"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-29",
+    "added_at": "2026-12-29",
+    "date_source": "sheet",
+    "notes": "MIT license, ~301.7k stars, TypeScript. Latest release v0.4.0-rc.1 (prerelease, Dec 26, 2026); last commit Dec 26, 2026. Run with `npx @deepseek-ai/dsh web` (requires Node.js) to open the local Web UI. Built on Cordis: model adapters, tools, the session log and the agent loop are all replaceable plugins. The agent can read and edit workspace files, run commands and delegate work. Developer preview with compatibility-breaking changes; the safety notice says it has not undergone a security audit and recommends an isolated environment.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "swap out the model, tools, or execution loop of an AI assistant",
+      "fix bugs and run tests inside my project folder",
+      "start a self-hosted assistant in the browser",
+      "extend an assistant's capabilities with custom extensions"
+    ],
+    "auto_tags": [
+      "agent harness",
+      "architecture",
+      "compatibility",
+      "deepseek",
+      "deepseek harness",
+      "everything",
+      "interface",
+      "safety"
+    ]
+  },
+  {
+    "id": 249,
+    "url": "https://github.com/stablyai/orca",
+    "title": "stablyai / orca",
+    "summary": "Open-source agent development environment for running many coding agents side by side in isolated git worktrees, with bots, orchestration, diff review and mobile monitoring.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "harness"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Harness & Tools"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-29",
+    "added_at": "2026-12-29",
+    "date_source": "sheet",
+    "notes": "MIT license, ~219.9k stars, TypeScript. Latest release v1.4.326 (Dec 28, 2026); last commit Dec 28, 2026. Desktop app for macOS, Windows and Linux, plus iOS and Android companion apps that pair with it. Runs CLI agents (Claude Code, Codex, OpenCode, Pi and others) on the user's own subscription, each task in its own git worktree, locally, on an SSH host, on a remote Orca server or on a per-worktree cloud VM. Bots can be asked from Slack, Linear or GitHub and return a pull request; a coordinator agent can split a task among worker agents. Also: chat or terminal view, diff annotation, commit and PR drafting, GitHub/Linear/Jira tasks, a CLI, scheduled and triggered automations, Markdown bot memory (SOUL.md, MEMORY.md) and plugins. Install from orca.dev or `brew install --cask stablyai/orca/orca`; the README warns the bare Homebrew cask `orca` is an unrelated Plotly cask. Collects anonymous usage data, with an opt-out in its telemetry docs. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "keep several assistants working at once without them overwriting each other",
+      "hand a large job to a coordinator that starts helpers",
+      "comment on changed lines and send the notes back",
+      "check progress from a phone while away from the desk",
+      "trigger a scheduled prompt when a pull request opens"
+    ],
+    "auto_tags": [
+      "automation",
+      "development",
+      "diff",
+      "environment",
+      "isolated",
+      "mobile",
+      "observability",
+      "orchestration",
+      "side",
+      "worktrees"
     ]
   },
   {
@@ -4790,7 +4883,7 @@
       "navigate a large codebase like an IDE"
     ],
     "auto_tags": [
-      "assistants",
+      "assistant",
       "claude codex",
       "clients",
       "connect",
@@ -4833,10 +4926,10 @@
       "understand how a closed-source app works"
     ],
     "auto_tags": [
+      "agents claude",
       "binaries",
       "coding agent",
       "electron",
-      "gemini",
       "gemini cli",
       "locally",
       "native",
@@ -4919,10 +5012,10 @@
     ],
     "auto_tags": [
       "compatible",
+      "exposed",
       "google",
       "locally",
       "network",
-      "node",
       "openai",
       "openai compatible",
       "private"
@@ -5018,6 +5111,93 @@
       "hugging face",
       "search",
       "vulnerability"
+    ]
+  },
+  {
+    "id": 250,
+    "url": "https://github.com/0x4m4/hexstrike-ai",
+    "title": "0x4m4 / hexstrike-ai",
+    "summary": "MCP server that lets AI agents such as Claude, GPT and Copilot run 150+ security tools for penetration testing, vulnerability discovery and bug bounty work.",
+    "category": "other",
+    "tags": [
+      "mcp",
+      "servers",
+      "security"
+    ],
+    "placements": [
+      {
+        "branch": "mcp",
+        "topic": "Servers"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-28",
+    "added_at": "2026-12-28",
+    "date_source": "sheet",
+    "notes": "~17.1k stars, MIT, Python 3.8+. README title says v6.0 (badge 6.0.0); no GitHub releases. Last commit Aug 3, 2026. Wraps tools such as nmap, nuclei, sqlmap, gobuster and hashcat, grouped as network, web, cloud, binary, CTF and OSINT, and includes 12+ built-in agents (bug bounty, CTF, CVE intelligence, exploit generation). Integrates with Claude Desktop, Cursor, VS Code Copilot and Roo Code. Owned and developed by OTT Cybersecurity LLC; sponsored by LeaksAPI. README says to run it in isolated environments and only on authorized targets. Mentioned as a covered framework in Security row 10 (agentic-attack-detections). Not installed or run.",
+    "kinds": [
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "let an AI agent run security scanning tools through MCP",
+      "automate authorized penetration testing with an LLM",
+      "connect a desktop AI assistant to pentest tooling",
+      "run bug bounty reconnaissance with an agent",
+      "find vulnerabilities across network and web targets"
+    ],
+    "auto_tags": [
+      "agents claude",
+      "authorized",
+      "bounty",
+      "copilot",
+      "discovery",
+      "lets",
+      "targets",
+      "vulnerability"
+    ]
+  },
+  {
+    "id": 251,
+    "url": "https://fastapi.tiangolo.com/tutorial/mcp",
+    "title": "MCP - Model Context Protocol — FastAPI docs (tiangolo)",
+    "summary": "FastAPI tutorial on adding an MCP server to an application, exposing Python functions as tools, reusing them as API routes, and securing access.",
+    "category": "other",
+    "tags": [
+      "mcp",
+      "servers"
+    ],
+    "placements": [
+      {
+        "branch": "mcp",
+        "topic": "Servers"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-28",
+    "added_at": "2026-12-28",
+    "date_source": "sheet",
+    "notes": "Official FastAPI docs tutorial page. Install with the mcp extra (uv add \"fastapi[standard,mcp]\"), which includes FastMCP; built-in FastAPI integration that relies on FastMCP. app.mcp() creates a FastMCP server at /mcp (custom path supported, e.g. /assistant); @mcp.tool exposes a function, using its docstring and type annotations. Clients connect over Streamable HTTP; the page lists and calls tools with the FastMCP CLI. A simple function without dependencies can also serve as a path operation. Warning: by default anyone who can reach the MCP server can call its tools; FastAPI dependencies, including global ones, do not apply to MCP tools, and a parameter using only FastAPI Depends() may be exposed as a client-provided argument. Protect with a FastMCP auth provider via app.mcp(auth=...); FastMCP Depends() can be combined with FastAPI Depends() in one Annotated type. The returned server can add resources and prompts (see FastMCP docs). Deploy like any FastAPI app; on a public domain set FASTAPI_PUBLIC_URL (set automatically on FastAPI Cloud). No FastAPI version stated on the page.",
+    "kinds": [
+      "article",
+      "mcp-server"
+    ],
+    "use_when": [
+      "turn a web endpoint function into something an AI assistant can call",
+      "share one function between web endpoints and assistant clients",
+      "add authentication when endpoint dependencies do not cover assistant calls",
+      "mount the assistant endpoint on a custom path",
+      "deploy publicly and set the app's public URL"
+    ],
+    "auto_tags": [
+      "access",
+      "adding",
+      "application",
+      "auth",
+      "dependencies",
+      "protocol",
+      "routes",
+      "tutorial"
     ]
   },
   {
@@ -5248,6 +5428,7 @@
       "search private files locally"
     ],
     "auto_tags": [
+      "everything",
       "index",
       "retrieval",
       "retrieval vector",
@@ -5366,14 +5547,14 @@
       "give agents access to workplace data"
     ],
     "auto_tags": [
-      "across",
       "cited",
       "enterprise",
       "layer",
       "people",
       "permission",
       "providing",
-      "search"
+      "search",
+      "via mcp"
     ]
   },
   {
@@ -5730,8 +5911,8 @@
       "augmented",
       "automation",
       "langgraph",
-      "orchestration",
       "retrieval",
+      "retrieval augmented",
       "routing",
       "vector",
       "vector store"
@@ -6262,13 +6443,13 @@
     ],
     "auto_tags": [
       "builds",
-      "catalog",
       "enterprise",
+      "exposes",
       "grounded",
       "nvidia",
       "ontology",
       "provenance",
-      "semantic"
+      "via mcp"
     ]
   },
   {
@@ -6302,9 +6483,9 @@
       "see renames and merges between graph versions"
     ],
     "auto_tags": [
+      "diff",
       "graph",
       "json",
-      "knowledge",
       "knowledge graph",
       "layout",
       "ontologies",
@@ -6993,6 +7174,7 @@
       "cost",
       "high",
       "inference",
+      "serve",
       "serving",
       "serving cost"
     ]
@@ -7741,9 +7923,9 @@
       "company",
       "draws",
       "frontier",
-      "intelligence",
       "optimized",
       "reinforcement",
+      "reinforcement learning",
       "typesafe"
     ]
   },
@@ -8089,7 +8271,7 @@
       "harnesses",
       "reinforcement",
       "reinforcement learning",
-      "remote",
+      "sandboxed",
       "substrate"
     ]
   },
@@ -8245,10 +8427,10 @@
       "access",
       "coding agent",
       "detection",
+      "discovery",
       "enterprise",
       "guardrails",
       "guardrails access",
-      "sync",
       "uber"
     ]
   },
@@ -8562,13 +8744,13 @@
       "track open issues across projects"
     ],
     "auto_tags": [
+      "authorized",
       "browser",
       "chain",
       "findings",
       "reviews",
       "shows",
       "supply",
-      "supply chain",
       "terminal"
     ]
   },
@@ -8734,10 +8916,10 @@
     "auto_tags": [
       "active",
       "attack",
-      "cases",
+      "auth",
+      "authorized",
       "chain",
       "cloud",
-      "stated",
       "supply",
       "supply chain"
     ]
@@ -8818,7 +9000,7 @@
       "agentic",
       "behind",
       "blog",
-      "inference",
+      "exposed",
       "intelligence",
       "microsoft",
       "prompts",
@@ -9529,8 +9711,8 @@
       "approvals",
       "backend",
       "grok",
+      "parameter",
       "product",
-      "react",
       "showing",
       "teams",
       "usage"
@@ -9613,13 +9795,13 @@
       "let a coding assistant query layers"
     ],
     "auto_tags": [
+      "assistant",
       "browser",
       "dev utilities",
       "exists",
       "mcp",
       "mobile",
       "package",
-      "placed",
       "utilities",
       "written"
     ]
