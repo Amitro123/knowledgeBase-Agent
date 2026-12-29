@@ -1469,18 +1469,54 @@ def _graph_retrieve(
     def _group(label: str) -> str:
         return alias_canon.get(label.lower(), label.lower())
 
+    # Phrase-aware concept scoring: when the query contains a detected phrase
+    # ("mcp servers"), concepts matching only ONE word of the phrase (e.g. the
+    # topic "servers") are phrase-fragments whose contribution is reduced.
+    # Without this, resources that ARE the entity ("is an MCP server") outrank
+    # those that ACT ON it ("scans MCP servers for vulnerabilities").
+    _term_wts = _query_term_weights(question, resources) if len(query_terms) > 1 else {}
+    _phrase_parts_list: list[list[str]] = []
+    _phrase_all_forms: set[str] = set()
+    for _tw in _term_wts:
+        if " " in _tw:
+            parts = _tw.split()
+            _phrase_parts_list.append(parts)
+            _phrase_all_forms.update(parts)
+            _phrase_all_forms.update(_stem_en(w) for w in parts)
+
+    _query_stems = {_stem_en(w) for w in query_terms}
+    _query_all_forms = query_terms | _query_stems
+
     for conf, cid, cinfo in resolved:
         member_count = cinfo["member_count"]
         group = _group(cinfo["node"]["label"])
 
-        is_curated = cinfo["is_curated"]
-        edge_weight = 1.5 if is_curated else 1.0
+        # conf already carries the curated bonus from _resolve_concepts;
+        # applying it again here would over-weight curated broad concepts.
+        edge_weight = 1.0
 
         is_broad = member_count >= broad_threshold
         if is_broad and has_specific:
             edge_weight *= 0.1
 
         concept_label = cinfo["node"]["label"]
+
+        # Phrase-fragment penalty: if every query keyword this concept's label
+        # matches belongs to a detected phrase AND the label doesn't cover the
+        # full phrase, the concept captures only part of the user's intent.
+        phrase_factor = 1.0
+        if _phrase_parts_list:
+            _c_toks = set(_tokenize(concept_label))
+            _c_stms = {_stem_en(w) for w in _c_toks}
+            _c_all  = _c_toks | _c_stms
+            overlap = _c_all & _query_all_forms
+            if overlap and overlap.issubset(_phrase_all_forms):
+                best_ratio = 0.0
+                for _pp in _phrase_parts_list:
+                    _pp_forms = set(_pp) | {_stem_en(w) for w in _pp}
+                    n_covered = len(_c_all & _pp_forms)
+                    best_ratio = max(best_ratio, n_covered / len(_pp))
+                phrase_factor = min(best_ratio, 1.0) ** 2
 
         for rid in cinfo["resource_ids"]:
             item_bm25 = bm25_scores.get(rid, 0) / bm25_max if bm25_max > 0 else 0
@@ -1490,7 +1526,7 @@ def _graph_retrieve(
             # bonus from _resolve_concepts; multiplying by idf again let one
             # rare auto-tag ("optimized") outweigh a resource that covers the
             # whole query.
-            contribution = conf * edge_weight * differentiation
+            contribution = conf * edge_weight * differentiation * phrase_factor
             prev = best_by_group.get((rid, group), 0.0)
             if contribution > prev:
                 item_scores[rid] = item_scores.get(rid, 0) + contribution - prev
@@ -1537,7 +1573,10 @@ def _graph_retrieve(
                 # ("teams" for "red team").
                 del item_scores[rid]
                 continue
-            item_scores[rid] *= cov ** 2 * 2.5
+            if cov >= 0.5:
+                item_scores[rid] *= cov * 2.5
+            else:
+                item_scores[rid] *= cov ** 2 * 2.5
 
     if kind:
         kind_lower = kind.strip().lower()
