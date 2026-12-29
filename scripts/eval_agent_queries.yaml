@@ -36,11 +36,12 @@ agent_positive:
       dense retrieval. any_of covers both paths."
 
   - query: "code quality linting static analysis best practices"
-    expected_ids: [137]
+    expected_ids: [137, 158, 162, 150]
     any_of: true
     k: 8
-    comment: "Broad code quality query. no-mistakes (137) is about catching
-      coding errors."
+    comment: "Broad code quality query. no-mistakes (137) catches coding errors;
+      ub-mode (158) does mutation testing; SkillEvaluator (162) and SkillSpector
+      (150) evaluate/scan code. any_of covers entity and cascade rankings."
 
   - query: "agent orchestration workflow automation scheduling"
     expected_ids: []
