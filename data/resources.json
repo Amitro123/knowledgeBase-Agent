@@ -1849,6 +1849,56 @@
     ]
   },
   {
+    "id": 252,
+    "url": "https://github.com/CopilotKit/OpenBot",
+    "title": "CopilotKit / OpenBot",
+    "summary": "Self-hostable workspace where AI coworkers run built-in or external agents, use browsers and tools, and follow team permissions, approvals and audit policies.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "ai products",
+      "apps-&-tools",
+      "automation",
+      "frameworks",
+      "security"
+    ],
+    "placements": [
+      {
+        "branch": "agents",
+        "topic": "Frameworks"
+      },
+      {
+        "branch": "apps-&-tools",
+        "topic": "AI Products"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-29",
+    "added_at": "2026-12-29",
+    "date_source": "sheet",
+    "notes": "~17.0k stars (16,984), MIT license, TypeScript. Latest release v1.4.3 (Dec 28, 2026); last commit Dec 29, 2026. Install the macOS or Windows desktop app, use Docker image `ghcr.io/copilotkit/openbot:latest`, run from source with Docker and Bun 1.4+, or deploy to Kubernetes with Helm. Requires separately licensed CopilotKit Intelligence (free local license for personal use; production license beyond evaluation) and a model API key; source setup also needs a CopilotKit account. Built on CopilotKit and AG-UI, with governed MCP connectors. Default single-user setup makes anyone who can reach it an administrator. Product usage telemetry is opt-in on self-hosted servers, but CopilotKit runtime events are sent by default; disable with `DO_NOT_TRACK=1`. Team-licensed Kubernetes installs connect to CopilotKit management by default. Not installed or run.",
+    "kinds": [
+      "repo"
+    ],
+    "use_when": [
+      "delegate routine online tasks to an assistant on my own servers",
+      "give employees digital helpers that fill in forms and execute commands",
+      "require human confirmation before a chat bot sends a message",
+      "schedule recurring jobs and inspect a log of past actions",
+      "bring assistants from different frameworks into one company interface"
+    ],
+    "auto_tags": [
+      "approvals",
+      "audit",
+      "external",
+      "kubernetes",
+      "permission",
+      "policies",
+      "product",
+      "workspace"
+    ]
+  },
+  {
     "id": 27,
     "url": "https://www.linkedin.com/posts/osherove_reposwarm-give-ai-agents-context-across-activity-7374297774332272640-OynJ",
     "title": "Roy Osherove (Reposwarm)",
@@ -4677,11 +4727,11 @@
     "auto_tags": [
       "agent harness",
       "architecture",
-      "compatibility",
       "deepseek",
       "deepseek harness",
       "everything",
       "interface",
+      "requires",
       "safety"
     ]
   },

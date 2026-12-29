@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T16:18:27+00:00",
+  "generated_at": "2026-12-29T17:41:46+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -34,7 +34,7 @@
       "label": "Agents",
       "slug": "agents",
       "about": "Building AI agents: frameworks, multi-agent systems, tool calling, agent memory and automations.",
-      "count": 46,
+      "count": 47,
       "topic_count": 3
     },
     {
@@ -61,7 +61,7 @@
       "label": "Apps & Tools",
       "slug": "apps-&-tools",
       "about": "Finished AI products for end users and developer tools that aren't AI-specific.",
-      "count": 24,
+      "count": 25,
       "topic_count": 2
     },
     {
@@ -104,7 +104,7 @@
       "label": "frameworks",
       "branch": "branch:agents",
       "about": "Libraries, templates and courses for building agents and multi-agent systems.",
-      "count": 18
+      "count": 19
     },
     {
       "id": "topic:agents/memory-&-context",
@@ -147,6 +147,14 @@
       "count": 12
     },
     {
+      "id": "topic:apps-&-tools/ai-products",
+      "type": "topic",
+      "label": "ai products",
+      "branch": "branch:apps-&-tools",
+      "about": "AI products and builders an end user works with directly.",
+      "count": 11
+    },
+    {
       "id": "topic:models-&-infra/evaluation-&-observability",
       "type": "topic",
       "label": "evaluation & observability",
@@ -160,14 +168,6 @@
       "label": "automation & workflows",
       "branch": "branch:agents",
       "about": "Scheduled, triggered or browser-driven automations and workflow engines.",
-      "count": 10
-    },
-    {
-      "id": "topic:apps-&-tools/ai-products",
-      "type": "topic",
-      "label": "ai products",
-      "branch": "branch:apps-&-tools",
-      "about": "AI products and builders an end user works with directly.",
       "count": 10
     },
     {
@@ -3044,6 +3044,25 @@
       ]
     },
     {
+      "id": "resource:252",
+      "type": "resource",
+      "label": "CopilotKit / OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "github_repo": "CopilotKit/OpenBot",
+      "summary": "Self-hostable workspace where AI coworkers run built-in or external agents, use browsers and tools, and follow team permissions, approvals and audit policies.",
+      "notes": "~17.0k stars (16,984), MIT license, TypeScript. Latest release v1.4.3 (Dec 28, 2026); last commit Dec 29, 2026. Install the macOS or Windows desktop app, use Docker image `ghcr.io/copilotkit/openbot:latest`, run from source with Docker and Bun 1.4+, or deploy to Kubernetes with Helm. Requires separately licensed CopilotKit Intelligence (free local license for personal use; production license beyond evaluation) and a model API key; source setup also needs a CopilotKit account. Built on CopilotKit and AG-UI, with governed MCP connectors. Default single-user setup makes anyone who can reach it an administrator. Product usage telemetry is opt-in on self-hosted servers, but CopilotKit runtime events are sent by default; disable with `DO_NOT_TRACK=1`. Team-licensed Kubernetes installs connect to CopilotKit management by default. Not installed or run.",
+      "added_at": "2026-12-29",
+      "date_source": "sheet",
+      "branches": [
+        "agents",
+        "apps-&-tools"
+      ],
+      "topics": [
+        "ai products",
+        "frameworks"
+      ]
+    },
+    {
       "id": "resource:26",
       "type": "resource",
       "label": "Idan Buzaglo",
@@ -4358,7 +4377,7 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 91
+      "count": 92
     },
     {
       "id": "tag:coding-agent",
@@ -4417,18 +4436,18 @@
       "count": 26
     },
     {
+      "id": "tag:apps-&-tools",
+      "type": "tag",
+      "label": "apps-&-tools",
+      "source": "curated",
+      "count": 25
+    },
+    {
       "id": "tag:memory",
       "type": "tag",
       "label": "memory",
       "source": "curated",
       "count": 25
-    },
-    {
-      "id": "tag:apps-&-tools",
-      "type": "tag",
-      "label": "apps-&-tools",
-      "source": "curated",
-      "count": 24
     },
     {
       "id": "tag:mcp",
@@ -4442,7 +4461,7 @@
       "type": "tag",
       "label": "security",
       "source": "curated",
-      "count": 23
+      "count": 24
     },
     {
       "id": "tag:agent-skill",
@@ -4456,7 +4475,14 @@
       "type": "tag",
       "label": "automation",
       "source": "curated",
-      "count": 20
+      "count": 21
+    },
+    {
+      "id": "tag:frameworks",
+      "type": "tag",
+      "label": "frameworks",
+      "source": "curated",
+      "count": 19
     },
     {
       "id": "tag:workflow",
@@ -4464,13 +4490,6 @@
       "label": "workflow",
       "source": "auto",
       "count": 19
-    },
-    {
-      "id": "tag:frameworks",
-      "type": "tag",
-      "label": "frameworks",
-      "source": "curated",
-      "count": 18
     },
     {
       "id": "tag:developer-tools",
@@ -4543,16 +4562,16 @@
       "count": 14
     },
     {
-      "id": "tag:dev-utilities",
-      "type": "tag",
-      "label": "dev utilities",
-      "source": "auto",
-      "count": 12
-    },
-    {
       "id": "tag:product",
       "type": "tag",
       "label": "product",
+      "source": "auto",
+      "count": 13
+    },
+    {
+      "id": "tag:dev-utilities",
+      "type": "tag",
+      "label": "dev utilities",
       "source": "auto",
       "count": 12
     },
@@ -4585,6 +4604,13 @@
       "count": 11
     },
     {
+      "id": "tag:ai-products",
+      "type": "tag",
+      "label": "ai products",
+      "source": "curated",
+      "count": 11
+    },
+    {
       "id": "tag:database",
       "type": "tag",
       "label": "database",
@@ -4611,13 +4637,6 @@
       "label": "utilities",
       "source": "auto",
       "count": 11
-    },
-    {
-      "id": "tag:ai-products",
-      "type": "tag",
-      "label": "ai products",
-      "source": "curated",
-      "count": 10
     },
     {
       "id": "tag:claude-codex",
@@ -4956,9 +4975,23 @@
       "count": 6
     },
     {
+      "id": "tag:workspace",
+      "type": "tag",
+      "label": "workspace",
+      "source": "auto",
+      "count": 6
+    },
+    {
       "id": "tag:apis",
       "type": "tag",
       "label": "apis",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:audit",
+      "type": "tag",
+      "label": "audit",
       "source": "auto",
       "count": 5
     },
@@ -5159,13 +5192,6 @@
       "count": 5
     },
     {
-      "id": "tag:workspace",
-      "type": "tag",
-      "label": "workspace",
-      "source": "auto",
-      "count": 5
-    },
-    {
       "id": "tag:agent-memory",
       "type": "tag",
       "label": "agent memory",
@@ -5197,13 +5223,6 @@
       "id": "tag:attack",
       "type": "tag",
       "label": "attack",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:audit",
-      "type": "tag",
-      "label": "audit",
       "source": "auto",
       "count": 4
     },
@@ -5425,6 +5444,13 @@
       "count": 4
     },
     {
+      "id": "tag:permission",
+      "type": "tag",
+      "label": "permission",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:query",
       "type": "tag",
       "label": "query",
@@ -5579,6 +5605,13 @@
       "count": 3
     },
     {
+      "id": "tag:approvals",
+      "type": "tag",
+      "label": "approvals",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:audio",
       "type": "tag",
       "label": "audio",
@@ -5701,13 +5734,6 @@
       "id": "tag:company",
       "type": "tag",
       "label": "company",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:compatibility",
-      "type": "tag",
-      "label": "compatibility",
       "source": "auto",
       "count": 3
     },
@@ -5992,6 +6018,13 @@
       "count": 3
     },
     {
+      "id": "tag:kubernetes",
+      "type": "tag",
+      "label": "kubernetes",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:langgraph",
       "type": "tag",
       "label": "langgraph",
@@ -6146,13 +6179,6 @@
       "count": 3
     },
     {
-      "id": "tag:permission",
-      "type": "tag",
-      "label": "permission",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:personal",
       "type": "tag",
       "label": "personal",
@@ -6170,6 +6196,13 @@
       "id": "tag:plus",
       "type": "tag",
       "label": "plus",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:policies",
+      "type": "tag",
+      "label": "policies",
       "source": "auto",
       "count": 3
     },
@@ -6503,13 +6536,6 @@
       "count": 2
     },
     {
-      "id": "tag:approvals",
-      "type": "tag",
-      "label": "approvals",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:arxiv",
       "type": "tag",
       "label": "arxiv",
@@ -6611,6 +6637,13 @@
       "id": "tag:compare",
       "type": "tag",
       "label": "compare",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:compatibility",
+      "type": "tag",
+      "label": "compatibility",
       "source": "auto",
       "count": 2
     },
@@ -6776,6 +6809,13 @@
       "count": 2
     },
     {
+      "id": "tag:external",
+      "type": "tag",
+      "label": "external",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:extraction",
       "type": "tag",
       "label": "extraction",
@@ -6898,13 +6938,6 @@
       "id": "tag:issue",
       "type": "tag",
       "label": "issue",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:kubernetes",
-      "type": "tag",
-      "label": "kubernetes",
       "source": "auto",
       "count": 2
     },
@@ -7094,13 +7127,6 @@
       "id": "tag:plans",
       "type": "tag",
       "label": "plans",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:policies",
-      "type": "tag",
-      "label": "policies",
       "source": "auto",
       "count": 2
     },
@@ -7504,13 +7530,6 @@
       "count": 1
     },
     {
-      "id": "tag:external",
-      "type": "tag",
-      "label": "external",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:folder",
       "type": "tag",
       "label": "folder",
@@ -7728,6 +7747,13 @@
       "count": 1
     },
     {
+      "id": "tag:requires",
+      "type": "tag",
+      "label": "requires",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:rest",
       "type": "tag",
       "label": "rest",
@@ -7920,7 +7946,7 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 178
+      "count": 179
     },
     {
       "id": "kind:cli",
@@ -8215,6 +8241,21 @@
     {
       "source": "topic:agents/automation-&-workflows",
       "target": "resource:247",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:agents/frameworks",
+      "target": "resource:252",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "branch:apps-&-tools",
+      "target": "topic:apps-&-tools/ai-products",
+      "type": "HAS_TOPIC"
+    },
+    {
+      "source": "topic:apps-&-tools/ai-products",
+      "target": "resource:252",
       "type": "HAS_RESOURCE"
     },
     {
@@ -9183,11 +9224,6 @@
       "type": "HAS_RESOURCE"
     },
     {
-      "source": "branch:apps-&-tools",
-      "target": "topic:apps-&-tools/ai-products",
-      "type": "HAS_TOPIC"
-    },
-    {
       "source": "topic:apps-&-tools/ai-products",
       "target": "resource:90",
       "type": "HAS_RESOURCE"
@@ -9808,6 +9844,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:8",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
@@ -9854,6 +9895,11 @@
     },
     {
       "source": "resource:231",
+      "target": "tag:ai-products",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:252",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
     },
@@ -9978,6 +10024,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:apps-&-tools",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:3",
       "target": "tag:automation",
       "type": "HAS_TAG"
@@ -10074,6 +10125,11 @@
     },
     {
       "source": "resource:249",
+      "target": "tag:automation",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:252",
       "target": "tag:automation",
       "type": "HAS_TAG"
     },
@@ -11294,6 +11350,11 @@
     },
     {
       "source": "resource:238",
+      "target": "tag:frameworks",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:252",
       "target": "tag:frameworks",
       "type": "HAS_TAG"
     },
@@ -12798,6 +12859,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:security",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:102",
       "target": "tag:servers",
       "type": "HAS_TAG"
@@ -13648,6 +13714,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:approvals",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:6",
       "target": "tag:architecture",
       "type": "HAS_TAG"
@@ -13794,6 +13865,11 @@
     },
     {
       "source": "resource:179",
+      "target": "tag:audit",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:252",
       "target": "tag:audit",
       "type": "HAS_TAG"
     },
@@ -14709,11 +14785,6 @@
     },
     {
       "source": "resource:165",
-      "target": "tag:compatibility",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:248",
       "target": "tag:compatibility",
       "type": "HAS_TAG"
     },
@@ -15894,6 +15965,11 @@
     },
     {
       "source": "resource:175",
+      "target": "tag:external",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:252",
       "target": "tag:external",
       "type": "HAS_TAG"
     },
@@ -17328,6 +17404,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:kubernetes",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:31",
       "target": "tag:langchain",
       "type": "HAS_TAG"
@@ -18543,6 +18624,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:permission",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:4",
       "target": "tag:persistent",
       "type": "HAS_TAG"
@@ -18668,6 +18754,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:policies",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:104",
       "target": "tag:postgres",
       "type": "HAS_TAG"
@@ -18779,6 +18870,11 @@
     },
     {
       "source": "resource:227",
+      "target": "tag:product",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:252",
       "target": "tag:product",
       "type": "HAS_TAG"
     },
@@ -19170,6 +19266,11 @@
     {
       "source": "resource:177",
       "target": "tag:requirements",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:248",
+      "target": "tag:requires",
       "type": "HAS_TAG"
     },
     {
@@ -21183,6 +21284,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:252",
+      "target": "tag:workspace",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:181",
       "target": "tag:worktrees",
       "type": "HAS_TAG"
@@ -23099,6 +23205,11 @@
     },
     {
       "source": "resource:250",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:252",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },
