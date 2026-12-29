@@ -2050,7 +2050,18 @@ mcp = MCPServer(
         "Accepts English or Hebrew keywords; Hebrew↔English synonyms are "
         "expanded automatically (e.g. אבטחה→security, סוכן→agent). "
         "Title and tag matches score higher than notes. "
-        "Full detail of the top match is included. "
+        "Full detail of the top match is included.\n\n"
+        "**Best practices for agents:**\n"
+        "- Use short, focused queries of 1-3 topic terms (e.g. 'mutation testing', "
+        "'observability telemetry', 'prompt injection').\n"
+        "- When surveying a broad area, make multiple calls with different focused "
+        "queries rather than one long multi-topic query.\n"
+        "- Use the kind filter only when you specifically need a certain resource "
+        "type; omit it for broader results.\n"
+        "- If a query returns no results, check the diagnostic message: it lists "
+        "which terms the KB doesn't recognize and suggests focused retry queries.\n"
+        "- Do not conclude the KB lacks coverage from a single broad query; "
+        "retry with focused sub-queries first.\n\n"
         "Optional kind filter narrows to a resource type: "
         "repo, skill, mcp-server, cli, library, article, product, paper, course, dataset."
     )
@@ -2130,17 +2141,61 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
                 "'vector database', 'כלים', 'מחקר'."
             )
 
+        terms = {w for w in _tokenize(question.replace("-", " "))
+                 if w not in _STOP}
+        unknown_terms = sorted(
+            t for t in terms
+            if not any(_term_covered_by(t, *_resource_words(r), r)
+                       for r in all_resources)
+        )
+        known_terms = sorted(terms - set(unknown_terms))
+
         tag_result = search_tags(query=question, max_results=5)
         suggestion = ""
         if "Matching tags" in tag_result or "Matching concept tags" in tag_result:
             suggestion = f"\n\nClosest existing concepts:\n{tag_result}"
 
+        lines = [f"No relevant resources for '{question}'"
+                 f"{f' (kind={kind})' if kind else ''}."]
+
+        if unknown_terms and known_terms:
+            lines.append(
+                f"\n**Unrecognized terms:** {', '.join(unknown_terms)} "
+                f"(not in any KB resource)."
+            )
+            lines.append(
+                f"**Recognized terms:** {', '.join(known_terms)}."
+            )
+            focused = known_terms[:4]
+            if len(focused) >= 2:
+                lines.append(
+                    f"\n**Suggested retry:** try shorter, focused queries "
+                    f"with recognized terms — e.g. "
+                    f"`query_kb(query=\"{' '.join(focused[:2])}\")`"
+                    + (f", `query_kb(query=\"{' '.join(focused[2:4])}\")`"
+                       if len(focused) > 2 else "")
+                    + " — and combine the results."
+                )
+        elif unknown_terms and not known_terms:
+            lines.append(
+                "\nNone of the query terms appear in the knowledge base."
+            )
+        else:
+            lines.append(
+                "\nAll terms exist in the KB but no single resource covers "
+                "enough of them together. Try a shorter, more focused query."
+            )
+
+        if kind:
+            lines.append(
+                f"\n**Note:** kind='{kind}' filter was active, restricting "
+                f"to {len(resources)} of {len(all_resources)} resources. "
+                f"Try without the kind filter for broader results."
+            )
+
+        lines.append(suggestion)
         meta["outcome"] = "no_match"
-        return (
-            f"No relevant resources for '{question}'"
-            f"{f' (kind={kind})' if kind else ''}. "
-            f"The KB does not cover this topic.{suggestion}"
-        )
+        return "\n".join(lines)
 
     # Deprecated / archived resources stay findable but rank below active ones.
     if any(m.get("status", "active") != "active" for _, m, _, _ in results):
@@ -2211,6 +2266,44 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             "\n> **Note:** results marked `low` confidence are weak matches. "
             "Do not recommend them as answers."
         )
+
+    terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
+    if len(terms) >= 4:
+        unknown_terms = sorted(
+            t for t in terms
+            if not any(_term_covered_by(t, *_resource_words(r), r)
+                       for r in all_resources)
+        )
+        known_terms = sorted(terms - set(unknown_terms))
+        result_resources = [r for _, r, _, _ in results]
+        covered_terms = sorted(
+            t for t in known_terms
+            if any(_term_covered_by(t, *_resource_words(r), r)
+                   for r in result_resources)
+        )
+        uncovered_terms = sorted(set(known_terms) - set(covered_terms))
+        if unknown_terms or uncovered_terms:
+            parts = []
+            if unknown_terms:
+                parts.append(
+                    f"**unknown** (not in any KB resource): "
+                    f"{', '.join(unknown_terms)}"
+                )
+            if uncovered_terms:
+                parts.append(
+                    f"**recognized but not covered** by these results: "
+                    f"{', '.join(uncovered_terms)}"
+                )
+            if covered_terms:
+                parts.append(f"**covered**: {', '.join(covered_terms)}")
+            lines.append(f"\n> **Partial coverage:** {'; '.join(parts)}.")
+            retry_terms = [t for t in uncovered_terms + known_terms
+                           if t not in _STOP][:3]
+            if len(retry_terms) >= 2:
+                lines.append(
+                    f"> Try focused follow-up queries: "
+                    f"`query_kb(query=\"{' '.join(retry_terms[:2])}\")`"
+                )
 
     top_score, top, top_fields, top_concepts = results[0]
     meta.update(outcome="ok", results=len(results), top_id=top.get("id"),
