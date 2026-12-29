@@ -1513,8 +1513,10 @@ def _graph_retrieve(
             if overlap and overlap.issubset(_phrase_all_forms):
                 best_ratio = 0.0
                 for _pp in _phrase_parts_list:
-                    _pp_forms = set(_pp) | {_stem_en(w) for w in _pp}
-                    n_covered = len(_c_all & _pp_forms)
+                    n_covered = sum(
+                        1 for part in _pp
+                        if part in _c_all or _stem_en(part) in _c_all
+                    )
                     best_ratio = max(best_ratio, n_covered / len(_pp))
                 phrase_factor = min(best_ratio, 1.0) ** 2
 
