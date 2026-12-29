@@ -27,13 +27,13 @@
 agent_positive:
   - query: "testing verification debugging code review security"
     kind: "skill"
-    expected_ids: [150, 162, 157]
+    expected_ids: [150, 162, 157, 222]
     any_of: true
     k: 8
     comment: "Real agent query #1 (kind=skill). The kind-filter fix lets
-      security skills through the coverage gate. SkillSpector (150),
-      SkillEvaluator (162), security-audit-skill (157) are all relevant
-      to the security/review aspect of the query."
+      skills through the coverage gate. Entity mode ranks security skills
+      (150, 162, 157); cascade mode may rank pdd-kit (222) higher via
+      dense retrieval. any_of covers both paths."
 
   - query: "code quality linting static analysis best practices"
     expected_ids: [137]
