@@ -3,7 +3,7 @@
 
 The corpus parameter lets the coverage gate check unknown terms against the
 full resource list when a kind filter narrows the search set.  These tests
-verify propagation at every layer.
+verify propagation at every layer, using both real data and synthetic fixtures.
 """
 
 import importlib.util
@@ -23,6 +23,42 @@ def kb():
     if not mod.RESOURCES_FILE.exists():
         pytest.skip("data/resources.json not present")
     return mod
+
+
+@pytest.fixture()
+def synthetic(kb, tmp_path):
+    """Synthetic fixture with explicit IDs: a 'debug' term exists in the full
+    corpus but not in the kind-filtered subset, making it a coverage-gate test."""
+    spec = importlib.util.spec_from_file_location(
+        f"mcp_synth_{id(tmp_path)}",
+        str(Path(__file__).resolve().parent / "mcp_server.py"),
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    resources = [
+        {"id": 1, "url": "u1", "title": "Security Scanner", "summary": "Scans code for security vulnerabilities",
+         "tags": ["security"], "kinds": ["skill"], "notes": "", "placements": [{"branch": "security", "topic": "Tools"}]},
+        {"id": 2, "url": "u2", "title": "Debug Toolkit", "summary": "A debugging and verification tool for agents",
+         "tags": ["tools"], "kinds": ["repo"], "notes": "", "placements": [{"branch": "tools", "topic": "Debug"}]},
+        {"id": 3, "url": "u3", "title": "Code Reviewer", "summary": "Automated code review for security",
+         "tags": ["security"], "kinds": ["skill"], "notes": "", "placements": [{"branch": "security", "topic": "Review"}]},
+    ]
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "resources.json").write_text(json.dumps(resources), encoding="utf-8")
+    graph = mod.build_graph(resources, {"security": "Security", "tools": "Tools"})
+    (tmp_path / "data" / "graph.json").write_text(json.dumps(graph), encoding="utf-8")
+    (tmp_path / "data" / "tag_aliases.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "data" / "synonyms.json").write_text("{}", encoding="utf-8")
+
+    mod.ROOT = tmp_path
+    mod.RESOURCES_FILE = tmp_path / "data" / "resources.json"
+    mod.GRAPH_FILE = tmp_path / "data" / "graph.json"
+    mod.TAG_ALIASES_FILE = tmp_path / "data" / "tag_aliases.json"
+    mod._SYNONYMS_FILE = tmp_path / "data" / "synonyms.json"
+    mod.RESOURCE_EMBEDDINGS_FILE = tmp_path / "data" / "resource_embeddings.json"
+    mod._reset_caches()
+    return mod, resources
 
 
 def _make_scenario(kb):
@@ -130,5 +166,60 @@ class TestCascadeCorpusPropagation:
                                     strategy="cascade", corpus=all_res)
         assert len(with_c) >= len(without), (
             f"cascade corpus= should not reduce results: "
+            f"without={len(without)} with={len(with_c)}"
+        )
+
+
+class TestSyntheticCorpusPropagation:
+    """Synthetic fixture: 'debugging' and 'verification' exist in the full
+    corpus (id=2 repo) but not in the kind=skill subset (ids 1,3).
+
+    Without corpus: _partial_topic_weights flags them unknown → gate activates.
+    With corpus: they're found in the full corpus → gate stays off."""
+
+    def test_partial_weights_without_corpus_activates_gate(self, synthetic):
+        mod, resources = synthetic
+        skills = [r for r in resources if "skill" in r.get("kinds", [])]
+        weights = mod._partial_topic_weights("security debugging", skills)
+        assert weights is not None, (
+            "_partial_topic_weights should activate: 'debugging' absent from skills"
+        )
+
+    def test_partial_weights_with_corpus_deactivates_gate(self, synthetic):
+        mod, resources = synthetic
+        skills = [r for r in resources if "skill" in r.get("kinds", [])]
+        weights = mod._partial_topic_weights("security debugging", skills,
+                                             corpus=resources)
+        assert weights is None, (
+            "_partial_topic_weights with corpus should NOT activate: "
+            "'debugging' exists in full corpus (id=2)"
+        )
+
+    def test_bm25_corpus_changes_gate_behavior(self, synthetic):
+        """The corpus parameter reaches _partial_topic_weights inside BM25."""
+        mod, resources = synthetic
+        skills = [r for r in resources if "skill" in r.get("kinds", [])]
+        # Without corpus: gate activates, may filter results
+        without = mod._search_resources("security debugging", skills, 10)
+        # With corpus: gate deactivates, more results possible
+        with_c = mod._search_resources("security debugging", skills, 10,
+                                       corpus=resources)
+        assert len(with_c) >= len(without), (
+            f"corpus should not reduce BM25 results: "
+            f"without={len(without)} with={len(with_c)}"
+        )
+
+    def test_graph_corpus_changes_gate_behavior(self, synthetic):
+        """The corpus parameter reaches _partial_topic_weights inside graph."""
+        mod, resources = synthetic
+        skills = [r for r in resources if "skill" in r.get("kinds", [])]
+        graph = mod._load_graph()
+        without, _, _ = mod._graph_retrieve("security debugging", skills,
+                                            graph, 10, "skill")
+        with_c, _, _ = mod._graph_retrieve("security debugging", skills,
+                                           graph, 10, "skill",
+                                           corpus=resources)
+        assert len(with_c) >= len(without), (
+            f"corpus should not reduce graph results: "
             f"without={len(without)} with={len(with_c)}"
         )
