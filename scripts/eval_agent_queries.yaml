@@ -79,8 +79,8 @@ decompose_positive:
 # Queries about topics the KB truly does not cover.
 
 agent_negative:
-  - query: "kubernetes helm chart deployment yaml manifests pod scaling"
-    comment: "Infrastructure orchestration: not an AI/ML topic the KB covers."
+  - query: "sourdough bread baking fermentation flour yeast oven temperature"
+    comment: "Baking: not an AI/ML topic the KB covers."
 
   - query: "css grid flexbox responsive design tailwind bootstrap styling"
     comment: "Frontend styling: not an AI/ML topic the KB covers."
