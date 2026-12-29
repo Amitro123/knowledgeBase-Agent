@@ -10,6 +10,7 @@ Run:  python -m pytest scripts/test_eval_agent_queries.py -v
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,11 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EVAL_FILE = REPO_ROOT / "scripts" / "eval_agent_queries.yaml"
+
+# Direct result lines start with "- **id=NNN**"; related-resource lines
+# inside the entity card are indented ("  - **id=NNN**") or appear after
+# "related (" sections.  Only match unindented lines.
+_DIRECT_RESULT_RE = re.compile(r"^- \*\*id=(\d+)\*\*", re.MULTILINE)
 
 
 @pytest.fixture(scope="module")
@@ -38,26 +44,50 @@ def config():
     return yaml.safe_load(EVAL_FILE.read_text(encoding="utf-8"))
 
 
-def _top_ids(mod, query, n=10, kind=""):
-    resources = json.loads(mod.RESOURCES_FILE.read_text(encoding="utf-8"))
-    if kind:
-        resources = [r for r in resources if kind in r.get("kinds", [])]
-    graph = mod._load_graph()
-    results, _, _ = mod._graph_retrieve(query, resources, graph, n, kind)
-    return [r.get("id") for _, r, _, _ in results]
+def _direct_result_ids(output: str) -> list[int]:
+    """Extract only direct-result resource IDs from query_kb output.
+
+    Direct results are lines starting with '- **id=NNN**' at column 0.
+    Related-resource lines inside the top-match entity card are indented
+    and must NOT be counted.
+    """
+    return [int(m.group(1)) for m in _DIRECT_RESULT_RE.finditer(output)]
 
 
 def _query_kb_ids(mod, query, n=10, kind=""):
     out = mod.query_kb(query=query, max_results=n, kind=kind)
-    ids = []
-    for line in out.split("\n"):
-        if "**id=" in line:
-            try:
-                rid = int(line.split("id=")[1].split("*")[0])
-                ids.append(rid)
-            except (ValueError, IndexError):
-                pass
-    return ids, out
+    return _direct_result_ids(out), out
+
+
+class TestDirectResultParsing:
+    """Regression: related-resource IDs must not be counted as direct results."""
+
+    def test_related_ids_excluded(self, kb):
+        """query_kb output includes related IDs in the entity card, but
+        _direct_result_ids must return only the primary result lines."""
+        out = kb.query_kb(query="skill security", max_results=3)
+        direct = _direct_result_ids(out)
+        # The entity card's related section has indented "  - **id=..." lines.
+        all_ids = [
+            int(m.group(1))
+            for m in re.finditer(r"\*\*id=(\d+)\*\*", out)
+        ]
+        assert len(direct) <= 3, (
+            f"max_results=3 but got {len(direct)} direct results: {direct}"
+        )
+        assert len(all_ids) > len(direct), (
+            "Expected related IDs in the entity card to produce more "
+            f"**id= occurrences than direct results: all={len(all_ids)} "
+            f"direct={len(direct)}"
+        )
+
+    def test_direct_count_matches_max_results(self, kb):
+        for n in (2, 5):
+            out = kb.query_kb(query="agent memory", max_results=n)
+            direct = _direct_result_ids(out)
+            assert len(direct) <= n, (
+                f"max_results={n} but got {len(direct)} direct results"
+            )
 
 
 class TestAgentPositive:
@@ -105,7 +135,7 @@ class TestAgentNoResults:
                 f"{ids}. {comment}"
             )
             if case.get("check_message"):
-                assert "Unrecognized terms" in out or "not in any KB" in out, (
+                assert "Unrecognized terms" in out or "unknown" in out.lower(), (
                     f"Query '{query}': missing diagnostic in no-results "
                     f"message. {comment}"
                 )
@@ -136,17 +166,49 @@ class TestDecomposePositive:
                         f"{ids}. {comment}"
                     )
 
+    def test_decompose_preserves_ranking(self, kb):
+        """Decomposed results must keep their significant-term ranking,
+        not be re-sorted by raw score from different sub-queries."""
+        resources = kb._load_resources()
+        graph = kb._load_graph()
+        merged, used = kb._decompose_query(
+            "observability telemetry cost attribution finops openrouter kql",
+            resources, resources, graph, 10, "")
+        if len(merged) >= 2:
+            corpus = resources
+            known = [t for t in kb._tokenize(
+                "observability telemetry cost attribution finops openrouter kql".replace("-", " "))
+                if t not in kb._STOP
+                and any(kb._term_covered_by(t, *kb._resource_words(r), r)
+                        for r in corpus)]
+            sig = [t for t in known
+                   if sum(1 for r in corpus
+                          if kb._term_covered_by(t, *kb._resource_words(r), r))
+                   < 0.3 * len(corpus)]
+            prev_hits = None
+            for _, r, _, _ in merged:
+                words, stems = kb._resource_words(r)
+                hits = sum(1 for t in sig
+                           if kb._term_covered_by(t, words, stems, r))
+                if prev_hits is not None:
+                    assert hits <= prev_hits, (
+                        f"Decomposed results not ranked by sig-term hits: "
+                        f"id={r['id']} has {hits} but follows {prev_hits}"
+                    )
+                prev_hits = hits
+
 
 class TestAgentNegative:
     def test_negative_queries_abstain(self, kb, config):
         for case in config.get("agent_negative", []):
             query = case["query"]
             comment = case.get("comment", "")
+            max_direct = case.get("max_direct", 0)
             ids, _ = _query_kb_ids(kb, query)
 
-            assert len(ids) == 0, (
-                f"Query '{query}': expected 0 results but got {len(ids)}: "
-                f"{ids}. {comment}"
+            assert len(ids) <= max_direct, (
+                f"Query '{query}': expected <= {max_direct} direct results "
+                f"but got {len(ids)}: {ids}. {comment}"
             )
 
 
@@ -184,5 +246,71 @@ class TestHeldOut:
 
             assert len(ids) == 0, (
                 f"[HELD-OUT] Query '{query}': expected 0 results but got "
+                f"{len(ids)}: {ids}. {comment}"
+            )
+
+
+# ── Cascade mode (requires embedding model) ─────────────────────────────────
+
+@pytest.mark.embeddings
+class TestAgentCascade:
+    """Agent queries in cascade mode (graph + BM25 + dense)."""
+
+    def test_cascade_positive(self, kb, config):
+        if kb._search_mode() != "cascade":
+            pytest.skip("Cascade search not available")
+        for case in config.get("agent_positive", []):
+            query = case["query"]
+            kind = case.get("kind", "")
+            expected = case.get("expected_ids", [])
+            k = case.get("k", 10)
+            min_results = case.get("min_results", 0)
+            any_of = case.get("any_of", False)
+            comment = case.get("comment", "")
+
+            ids, _ = _query_kb_ids(kb, query, k, kind)
+
+            if expected:
+                if any_of:
+                    found = [eid for eid in expected if eid in ids]
+                    assert found, (
+                        f"[CASCADE] Query '{query}': none of {expected} in "
+                        f"top-{k} {ids}. {comment}"
+                    )
+            if min_results:
+                assert len(ids) >= min_results, (
+                    f"[CASCADE] Query '{query}': expected >= {min_results} "
+                    f"results, got {len(ids)}. {comment}"
+                )
+
+    def test_cascade_decompose(self, kb, config):
+        if kb._search_mode() != "cascade":
+            pytest.skip("Cascade search not available")
+        for case in config.get("decompose_positive", []):
+            query = case["query"]
+            expected = case.get("expected_ids", [])
+            k = case.get("k", 10)
+            any_of = case.get("any_of", False)
+            comment = case.get("comment", "")
+
+            ids, _ = _query_kb_ids(kb, query, k)
+
+            if expected and any_of:
+                found = [eid for eid in expected if eid in ids]
+                assert found, (
+                    f"[CASCADE] Query '{query}': none of {expected} in "
+                    f"top-{k} {ids}. {comment}"
+                )
+
+    def test_cascade_negative(self, kb, config):
+        if kb._search_mode() != "cascade":
+            pytest.skip("Cascade search not available")
+        for case in config.get("agent_negative", []):
+            query = case["query"]
+            comment = case.get("comment", "")
+            max_direct = case.get("max_direct", 0)
+            ids, _ = _query_kb_ids(kb, query)
+            assert len(ids) <= max_direct, (
+                f"[CASCADE] Query '{query}': expected <= {max_direct} but got "
                 f"{len(ids)}: {ids}. {comment}"
             )

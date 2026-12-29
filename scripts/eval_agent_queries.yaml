@@ -79,6 +79,19 @@ decompose_positive:
 # Queries about topics the KB truly does not cover.
 
 agent_negative:
+  # Hard negative: K8s ops shares vocabulary with AI resources (deployment,
+  # scaling, kubernetes) but the query is about infrastructure orchestration.
+  # On 242 resources only OpenBot (252) is a direct result with low
+  # confidence; 144, 126 and 231 are related-resource IDs from the entity
+  # card, NOT direct results. The _direct_result_ids parser must exclude
+  # those.  With the latest sync (252 added), this may return 1 direct
+  # result; the test checks direct-result count only.
+  - query: "kubernetes helm chart deployment yaml manifests pod scaling"
+    max_direct: 1
+    comment: "Hard negative: infrastructure orchestration. At most 1 low-confidence
+      direct result (OpenBot 252) is acceptable; related-resource IDs must not inflate
+      the count."
+
   - query: "sourdough bread baking fermentation flour yeast oven temperature"
     comment: "Baking: not an AI/ML topic the KB covers."
 
