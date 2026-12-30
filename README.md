@@ -422,10 +422,15 @@ active mode: `search_mode: cascade` or `entity` (graph only).
 resources whose text changed are re-embedded.  To rebuild by hand, run
 `python scripts/build_resource_embeddings.py`.
 
-Result `confidence` is absolute, not just relative to the top hit: `high`
-needs the result to cover at least 60% of the query's terms weighted by
-rarity, so a query about something the KB lacks (e.g. "secrets leakage in
-coding agents") returns only `low` results rather than a confident wrong one.
+Result `confidence` is absolute, not just relative to the top hit, so a query
+about something the KB lacks (e.g. "secrets leakage in coding agents") gets no
+confident wrong answer. It rests on coverage: the share of the query's words,
+weighted by rarity, that a result contains.
+
+- **Cascade:** `high` needs 80% coverage, or 60% with a cosine of at least
+  0.45, or a cosine of at least 0.55 alone. Words found only in the notes don't
+  count towards `high`.
+- **Entity:** `high` needs 60% coverage and a score close to the top result's.
 
 **Relations and status** come from the sheet's Relations and Status columns.
 Resource cards (`get_resource`, `get_entity`, the top match in `query_kb`)
