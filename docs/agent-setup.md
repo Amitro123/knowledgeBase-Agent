@@ -245,12 +245,14 @@ In Cursor, go to **Cursor Settings → Rules** (or **Settings → Rules** on
 older versions) and add a User Rule:
 
 ```
-Before planning, designing, or recommending AI/ML tools, libraries, or
-frameworks, consult the knowledge base. Recommended workflow: call list_tags
-once to see the tag vocabulary, map your question to tags, call query_by_tags
-with those tags, then get_entity for details. Fall back to query_kb for
-free-text search. List any relevant KB entries with links in your plan.
-If nothing relevant exists, say so explicitly.
+Consult the knowledge base MCP before searching the web when you start a task
+in an area you don't know, when you are stuck (the same fix failed twice, or
+you repeat steps), and before planning or recommending tools or libraries.
+Write the obstacle in one sentence, then call query_kb with one topic per
+query, 2-5 words. Don't search the stack already in use. Open the best one or
+two with get_entity, then say which you do: adopt the idea, propose the tool
+or skill, or pass and why. If two differently worded searches find nothing,
+say so and look elsewhere.
 ```
 
 ### 3. Add the MCP server (local Cursor)
@@ -334,8 +336,12 @@ Append to `~/.claude/CLAUDE.md` (create it if it doesn't exist):
 ```markdown
 ## Knowledge Base
 
-Before planning, designing, or recommending AI/ML tools, libraries, or
-frameworks, consult the knowledge base. Search the data at:
+Consult the knowledge base before searching the web when you start a task in
+an area you don't know, when you are stuck (the same fix failed twice, or you
+repeat steps), and before planning or recommending tools or libraries. Search
+for the obstacle, one topic at a time, then say which you do: adopt the idea,
+propose the tool or skill, or pass and why. Use the knowledge base MCP if it
+is connected; otherwise search the data at:
 https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json
 
 For a quick overview, fetch:
