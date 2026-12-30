@@ -253,6 +253,7 @@ The tab name becomes the branch, and a tag, on every resource in that tab. The t
 │   ├── mcp_server.py              ← Read-only MCP server
 │   ├── kb_cli.py                  ← `kb-mcp` command: serve, init, refresh, self-test, info, review-log
 │   ├── eval_queries.yaml          ← Search-quality evals (run after every sync)
+│   ├── eval_confidence.yaml       ← Judged results: is `confidence: high` right?
 │   ├── build_resource_embeddings.py ← Per-resource embeddings (run by the sync)
 │   ├── dense_retrieval.py         ← In-memory cosine search + rank fusion
 │   ├── benchmark_retrieval.py     ← Compares the retrieval modes (golden / paraphrase / held-out)
