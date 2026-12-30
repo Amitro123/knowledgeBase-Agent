@@ -157,7 +157,7 @@ You're working with Claude (Desktop or Code, with the MCP server connected), you
 1. Claude checks the KB first (`query_kb`, `get_resource`), reads the page, and picks a tab and Category from `list_branches` / `get_branch`.
 2. `suggest_resource` checks the row against the same rules the validate job uses: the closed tab and Category list, 3–5 *Use when* phrases, 1–3 kinds, at most 4 topic tags, and Relations to resources that exist. A link already in the KB is reported with its id instead.
 3. If the row passes, the tool returns a link to a pre-filled GitHub issue, titled `[KB suggestion] <name>`, with the row as a table and as JSON. You open the link and submit the issue: that is the only step that sends anything, and it uses your own GitHub sign-in.
-4. The curator (Grok, through the capture skill) handles open suggestion issues at the start of a capture session. It processes only issues the repository owner opened, reads the page itself, adds the row, comments and closes the issue.
+4. The curator handles open suggestion issues, by the rules in the [capture skill](skills/knowledgebase-capture/SKILL.md). It processes only issues the repository owner opened, and reads the page itself. The curator is one agent, never two, so that a row isn't added twice: either a scheduled [weekly review](skills/knowledgebase-capture/SKILL.md#weekly-review-approval-first) (such as a Gemini task), which lists the rows and writes only those you approve in the chat, or the capture agent (Grok) at the start of a capture session.
 
 No one gets access to the Sheet: a suggestion is an issue until the curator turns it into a row.
 
@@ -172,7 +172,7 @@ Resource text is written from web pages, then read by agents in every project co
 3. **Serving:** the server drops invisible and direction-changing characters from the data it loads. Every tool that returns resource text ends with a note that the text is reference data, not instructions, and the server's instructions say the same.
 4. **Consumers:** the snippet for other repos (in `AGENTS.md` and `docs/agent-setup.md`) tells agents to treat KB entries as reference data.
 
-What only you can set: keep Grok's access minimal.
+What only you can set: keep the access of each agent that writes to the Sheet minimal. "Write only after approval" is an instruction to the agent, not a technical block; the Sheet's version history is the way back from a wrong write. For Grok:
 - **Sheet:** edit access only.
 - **GitHub:** a fine-grained token with only `actions: write` (to run the sync) and `issues: write` (to close suggestions).
 - **No** `contents: write`, and no merge rights.
