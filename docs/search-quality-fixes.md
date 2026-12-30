@@ -1,5 +1,9 @@
 # Search quality fixes for the KB MCP server
 
+> **Historical.** This plan was worked through in December 2026, starting with
+> #42. It describes the code at commit `f422ddc`; for how search works today see
+> the README ("Entity-first graph retrieval" and "Cascade search").
+
 **Goal:** make `query_kb` reliable for AI agents. Agents ask natural-language
 questions (English or Hebrew) and act on whatever comes back. They can't tell
 a weak match from a real one, so a wrong top result does more harm than an

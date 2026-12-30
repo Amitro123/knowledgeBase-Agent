@@ -5,8 +5,8 @@ description: >
   system that touches AI/ML — to find relevant tools, repos, research,
   tutorials, and references in the curated knowledge base. Also use when
   recommending a tool, comparing options, choosing a library or framework,
-  or answering "is there a tool for X". Queries 202+ reviewed resources
-  across 17 branches (agents, MCP, RAG, security, memory, skills, etc.)
+  or answering "is there a tool for X". Queries 240+ reviewed resources
+  across 7 branches (agents, coding agents, MCP, RAG, models, security, apps)
   via public JSON files. No API key or MCP server required.
 ---
 
@@ -96,6 +96,7 @@ Before proposing a plan, design, or architecture for any AI/ML-related task:
    items.
 5. **Fall back to `query_kb(query)`** (free-text) when you can't map to
    tags.  This runs entity-first graph retrieval with stemming and synonyms.
+   Search in English only; translate the user's words first.
    Ask about one topic per call.  When a broad query finds nothing, the
    answer lists the words the KB doesn't have and suggests narrower queries;
    run those before concluding that the KB has no coverage.
@@ -268,8 +269,8 @@ curl -s https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/dat
 ## Entity-first graph retrieval
 
 The MCP server uses **concept-based graph retrieval**: queries are mapped
-to concept nodes (tags, kinds, branches, topics) using stemming, synonyms,
-and optional multilingual embeddings.  Items are scored by how many
+to concept nodes (tags, kinds, branches, topics) using stemming and
+synonyms.  Items are scored by how many
 resolved concepts they connect to, weighted by concept IDF and edge type
 (curated > auto).  BM25 keyword search is a secondary signal.
 

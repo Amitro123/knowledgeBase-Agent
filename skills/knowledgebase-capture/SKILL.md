@@ -42,7 +42,7 @@ below: English Summary and Category, and Notes in Hebrew or English.
 3. **Pick the tab, the Category and the Tags** from
    [`references/vocabulary.md`](references/vocabulary.md) (see "Choosing tab
    and Category" and the Tags row in "Row format").
-4. **Write the rows**: all new rows in one write, each with all eight columns (seven if the tab has no Tags column)
+4. **Write the rows**: all new rows in one write, with every column the tab has
    (see "Row format").
 5. **Reply** in Hebrew right away (see "Reply to the user"). Do not trigger
    a sync per link or per batch — the row is saved and that's enough for now.
@@ -261,8 +261,8 @@ a GitHub issue in `Amitro123/knowledgeBase-Agent` titled
 2. **Verify only if asked**, or before the next capture: `git pull` and run
    `check_link.py` on the same link. Its `duplicate` should list the tab and
    Category you wrote. With the graph MCP connected, `get_branch("<tab>")`
-   shows the same. Don't use `query_kb` (another knowledge base) or `get_node`
-   with a URL (it takes node ids like `resource:12`).
+   shows the same. Don't use `query_kb` (it searches by topic, not by URL) or
+   `get_node` with a URL (it takes node ids like `resource:12`).
 
 ## Reply to the user (in Hebrew)
 
@@ -271,14 +271,14 @@ link: the tab and topic, what the thing is (a Hebrew paraphrase of the
 Summary), and the sync status. Keep English names, tab and topic names as they
 are. Example:
 
-> engraphis נוסף ללשונית **Memory**, בנושא **Agent Memory**.
+> engraphis נוסף ללשונית **Agents**, בנושא **Memory & Context**.
 > זה זיכרון מקומי לסוכני קוד, שמממש גרף MCP שרץ אצלך.
 > הפעלתי את הסנכרון, והוא יופיע בגרף בעוד כמה דקות.
 
 Add a line only when it matters:
 
 - **Duplicate:** `הקישור כבר קיים ב-<Tab>, בנושא <Category> (מ-<Date>). עדכנתי: <fields>` or `לא היה מה לעדכן`.
-- **New topic:** `פתחתי נושא חדש, <Category>, ב-<Tab>, כי אף נושא קיים לא התאים.`
+- **No exact topic:** `אף נושא קיים לא התאים בדיוק, אז שמרתי תחת <Category> ב-<Tab>, הקרוב ביותר.`
 - **Two tabs:** `נשמר גם ב-<Tab2>, בנושא <Category2>.`
 - **Unverified:** `לא הצלחתי לקרוא את התוכן (נדרשת התחברות). אם תדביק את הטקסט, אעדכן את הסיכום.`
 - **Privacy:** `לא הוספתי: הקישור נראה פרטי (<reason>). להוסיף בכל זאת?`

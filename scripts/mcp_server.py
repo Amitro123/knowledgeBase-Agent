@@ -277,10 +277,7 @@ def _node_line(n: dict) -> str:
     return f"- **{n['id']}** — {n['label']}{count}"
 
 
-# Hebrew and English stop words — kept small and targeted, same idea as the
-# reference server.  Hebrew prefixes (ב-, ל-, מ-, ו-, כ-, ש-, ה-) attach
-# directly to a word, so bidirectional substring matching handles them;
-# the stop list just removes standalone noise.
+# English stop words, kept small and targeted.
 _STOP = {
     "the", "a", "an", "is", "in", "of", "and", "or", "how", "what",
     "does", "do", "i", "for", "to", "that", "this", "it", "be",
@@ -288,14 +285,16 @@ _STOP = {
     "my", "me", "there",
     # Filler nouns: rare in the KB, so they would weigh a lot and match nothing.
     "thing", "things", "stuff", "something", "anything",
-    "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
-    "איפה", "איזה", "איזו", "איך", "כיצד",
-    "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",
 }
 
 _SYNONYMS_FILE = DATA_DIR / "synonyms.json"
 
-_HEBREW_PREFIXES = "בלמוכשה"
+_HEBREW_RE = re.compile(r"[\u0590-\u05ff]")
+_ENGLISH_ONLY = (
+    "Search in English: the knowledge base is written in English and Hebrew "
+    "queries are not supported. Translate the query to English and try again. "
+    "This says nothing about whether the KB covers the topic."
+)
 
 # Relevance thresholds (tuned on the eval set)
 _MIN_ABSOLUTE_SCORE = 2.0
@@ -397,34 +396,6 @@ def _stem_en(word: str) -> str:
     return word
 
 
-# ── Hebrew normalization ──────────────────────────────────────────────────────
-
-@functools.lru_cache(maxsize=16384)
-def _normalize_hebrew(word: str) -> str:
-    """Normalize a Hebrew token: strip common prefixes and suffixes.
-
-    Handles construct-state ending ת→ה (אבטחת → אבטחה), and common
-    plurals ים/ות.
-    """
-    if len(word) < 2:
-        return word
-
-    # Strip up to two leading prefix letters
-    stripped = word
-    for _ in range(2):
-        if len(stripped) >= 3 and stripped[0] in _HEBREW_PREFIXES:
-            stripped = stripped[1:]
-
-    # Suffix normalization
-    if len(stripped) >= 3:
-        if stripped.endswith("ים") or stripped.endswith("ות"):
-            stripped = stripped[:-2]
-        elif stripped.endswith("ת"):
-            stripped = stripped[:-1] + "ה"
-
-    return stripped
-
-
 # ── Synonym map (loaded from data/synonyms.json) ─────────────────────────────
 
 def _load_synonyms() -> tuple[dict[str, set[str]], set[str]]:
@@ -451,12 +422,6 @@ def _load_synonyms() -> tuple[dict[str, set[str]], set[str]]:
         if stem != term:
             syn_map.setdefault(stem, set()).update(syn_map[term] | {term})
 
-    # Hebrew↔English pairs
-    for heb, eng_list in data.get("hebrew", {}).items():
-        for eng in eng_list:
-            syn_map.setdefault(heb, set()).add(eng.lower())
-            syn_map.setdefault(eng.lower(), set()).add(heb)
-
     structural = {t.lower() for t in data.get("structural_tags", [])}
 
     return syn_map, structural
@@ -466,29 +431,13 @@ _SYNONYM_MAP, _STRUCTURAL_TAGS = _load_synonyms()
 
 
 def _expand_keywords(keywords: set[str]) -> set[str]:
-    """Expand keywords via stemming, Hebrew normalization, and synonyms."""
+    """Expand keywords via stemming and synonyms."""
     expanded: set[str] = set()
     for kw in keywords:
         expanded.add(kw)
         stem = _stem_en(kw)
         if stem != kw:
             expanded.add(stem)
-
-        heb_norm = _normalize_hebrew(kw)
-        if heb_norm != kw:
-            expanded.add(heb_norm)
-
-        # Suffix-only Hebrew normalization (no prefix stripping) for cases
-        # where the first letter is both a valid prefix and part of the root
-        # (e.g. ש in שליפת is not a prefix but _normalize_hebrew strips it).
-        heb_suffix_only = kw
-        if len(kw) >= 3:
-            if kw.endswith("ים") or kw.endswith("ות"):
-                heb_suffix_only = kw[:-2]
-            elif kw.endswith("ת"):
-                heb_suffix_only = kw[:-1] + "ה"
-        if heb_suffix_only != kw and heb_suffix_only != heb_norm:
-            expanded.add(heb_suffix_only)
 
         # Intermediate English stem forms: the stemmer can double-apply
         # rules (e.g. -ies then -ity), losing the intermediate form that
@@ -500,7 +449,7 @@ def _expand_keywords(keywords: set[str]) -> set[str]:
         if kw.endswith("ing") and len(kw) > 5:
             intermediate_forms.add(kw[:-3])
 
-        all_forms = {kw, stem, heb_norm, heb_suffix_only} | intermediate_forms
+        all_forms = {kw, stem} | intermediate_forms
         for form in all_forms:
             for syn in _SYNONYM_MAP.get(form, ()):
                 expanded.add(syn)
@@ -518,10 +467,7 @@ def _query_term_covered(term: str, matched_keywords: set[str]) -> bool:
     stem = _stem_en(term)
     if stem in matched_keywords:
         return True
-    heb_norm = _normalize_hebrew(term)
-    if heb_norm in matched_keywords:
-        return True
-    for form in (term, stem, heb_norm):
+    for form in (term, stem):
         for syn in _SYNONYM_MAP.get(form, ()):
             if syn in matched_keywords or _stem_en(syn) in matched_keywords:
                 return True
@@ -553,36 +499,29 @@ def _build_idf(resources: list[dict]) -> dict[str, float]:
     return {w: math.log(n / c) for w, c in df.items()}
 
 
-# Hebrew-normalized forms and >=5-char prefixes of a field's word set, keyed by
-# id(set); the set is kept in the value so its id stays valid.  Most sets
-# passed in are cached per resource (_resource_fields, _resource_words), so
-# this stays small; the size cap only guards against callers passing one-off
-# sets.
-_heb_forms_cache: dict[int, tuple[set[str], frozenset[str], frozenset[str]]] = {}
+# The >=5-char prefixes of a field's word set, keyed by id(set); the set is kept
+# in the value so its id stays valid.  Most sets passed in are cached per
+# resource (_resource_fields, _resource_words), so this stays small; the size
+# cap only guards against callers passing one-off sets.
+_prefixes_cache: dict[int, tuple[set[str], frozenset[str]]] = {}
 
 
-def _field_aux_sets(field_words: set[str]) -> tuple[frozenset[str], frozenset[str]]:
-    cached = _heb_forms_cache.get(id(field_words))
+def _field_prefixes(field_words: set[str]) -> frozenset[str]:
+    cached = _prefixes_cache.get(id(field_words))
     if cached is not None and cached[0] is field_words:
-        return cached[1], cached[2]
-    if len(_heb_forms_cache) > 20000:
-        _heb_forms_cache.clear()
-    heb = frozenset(_normalize_hebrew(hw) for hw in field_words)
+        return cached[1]
+    if len(_prefixes_cache) > 20000:
+        _prefixes_cache.clear()
     prefixes = frozenset(
-        hw[:i] for hw in field_words if len(hw) > 5 for i in range(5, len(hw))
+        w[:i] for w in field_words if len(w) > 5 for i in range(5, len(w))
     )
-    _heb_forms_cache[id(field_words)] = (field_words, heb, prefixes)
-    return heb, prefixes
-
-
-def _heb_forms(field_words: set[str]) -> frozenset[str]:
-    return _field_aux_sets(field_words)[0]
+    _prefixes_cache[id(field_words)] = (field_words, prefixes)
+    return prefixes
 
 
 def _field_match_quality(keyword: str, field_words: set[str],
                          field_stems: set[str],
-                         kw_stem: str | None = None,
-                         kw_heb: str | None = None) -> float:
+                         kw_stem: str | None = None) -> float:
     """Match keyword against field words and their stems.
 
     Returns 1.0 for exact match (word or stem), 0.5 for prefix-like
@@ -590,24 +529,19 @@ def _field_match_quality(keyword: str, field_words: set[str],
     at least 5 chars and the match to be a prefix, not an arbitrary infix.
 
     Set lookups replace the per-word loops of both exact and prefix checks;
-    the order of the checks (exact, then prefix 0.5, then Hebrew) is unchanged.
+    exact matches are checked before prefixes.
     """
     if kw_stem is None:
         kw_stem = _stem_en(keyword)
-    if kw_heb is None:
-        kw_heb = _normalize_hebrew(keyword)
-    heb_forms, prefixes = _field_aux_sets(field_words)
 
     if keyword in field_words or kw_stem in field_words:
-        return 1.0
-    if kw_heb != keyword and kw_heb in heb_forms:
         return 1.0
     if kw_stem in field_stems:
         return 1.0
 
     kw_len = len(keyword)
     if kw_len >= 5:
-        if keyword in prefixes:
+        if keyword in _field_prefixes(field_words):
             return 0.5
         # Reverse prefix only when the field word is most of the keyword
         # (two thirds): "open" is not "openrouter" (nor its stem
@@ -616,10 +550,6 @@ def _field_match_quality(keyword: str, field_words: set[str],
         for length in range(min_len, kw_len):
             if keyword[:length] in field_words:
                 return 0.5
-
-    # Hebrew bidirectional match (prefix-attachment)
-    if keyword in heb_forms or kw_heb in heb_forms:
-        return 1.0
 
     return 0.0
 
@@ -767,7 +697,7 @@ def _search_resources_all(question: str,
     keywords = _expand_keywords(keywords)
     idf = _cached_idf(resources)
     kw_info = [
-        (kw, stem, _normalize_hebrew(kw), idf.get(kw, idf.get(stem, 1.0)))
+        (kw, stem, idf.get(kw, idf.get(stem, 1.0)))
         for kw in keywords
         for stem in (_stem_en(kw),)
     ]
@@ -785,9 +715,9 @@ def _search_resources_all(question: str,
         for field_name, field_words, field_stems, weight in field_index:
             field_hit = False
 
-            for kw, kw_stem, kw_heb, kw_idf in kw_info:
+            for kw, kw_stem, kw_idf in kw_info:
                 quality = _field_match_quality(
-                    kw, field_words, field_stems, kw_stem, kw_heb
+                    kw, field_words, field_stems, kw_stem
                 )
                 if quality > 0:
                     total_score += weight * kw_idf * quality
@@ -1110,9 +1040,6 @@ def _build_concept_index(graph: dict, resources: list[dict]) -> dict:
                     stem = _stem_en(token)
                     if stem != token:
                         all_labels.add(stem)
-                    heb = _normalize_hebrew(token)
-                    if heb != token:
-                        all_labels.add(heb)
 
         for lbl_form in list(all_labels):
             for syn in _SYNONYM_MAP.get(lbl_form, ()):
@@ -1377,8 +1304,7 @@ def _resolve_concepts(
     """Map a query to concept nodes in the graph.
 
     Returns (confidence, concept_id, concept_info) sorted by confidence desc.
-    Uses stemming + synonyms for keyword matching, and optionally
-    multilingual embeddings of concept labels for semantic matching.
+    Matches words by stemming and synonyms.
     """
     concepts = _build_concept_index(graph, resources)
     keywords = {w for w in _tokenize(question) if w not in _STOP}
@@ -1846,7 +1772,7 @@ def _reset_caches() -> None:
     _resource_words_cache.clear()
     _resource_fields_cache.clear()
     _idf_cache.clear()
-    _heb_forms_cache.clear()
+    _prefixes_cache.clear()
     _common_word_cache.clear()
     global _dense_index_cache
     _dense_index_cache = None
@@ -2042,7 +1968,7 @@ mcp = MCPServer(
     version="1.1.0",
     instructions=(
         "This server exposes a read-only AI/ML knowledge base maintained via Google Sheets. "
-        "Use query_kb to search by topic (English or Hebrew keywords). "
+        "Use query_kb to search by topic (English only). "
         "Use get_resource to fetch a specific resource by its numeric id. "
         "Use search_tags to discover which tags exist and how many resources each has. "
         "Use get_tag to list every resource carrying a specific tag. "
@@ -2072,8 +1998,7 @@ mcp = MCPServer(
         "Search the knowledge base by query (keyword or natural-language question). "
         "Returns a ranked list of matching resources with relevance scores "
         "and which fields matched (title, tags, branch_topic, summary, notes). "
-        "Accepts English or Hebrew keywords; Hebrew↔English synonyms are "
-        "expanded automatically (e.g. אבטחה→security, סוכן→agent). "
+        "English only: translate queries from other languages first. "
         "Title and tag matches score higher than notes. "
         "Full detail of the top match is included. "
         "Ask about one topic per call: a query listing several topics can "
@@ -2191,6 +2116,9 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
     if not question:
         meta["outcome"] = "empty_query"
         return "Error: 'query' cannot be empty."
+    if _HEBREW_RE.search(question):
+        meta["outcome"] = "not_english"
+        return _ENGLISH_ONLY
 
     resources = _load_resources()
     all_resources = resources
@@ -2228,7 +2156,7 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             return (
                 f"All words in '{question}' are common stop words. "
                 "Use topic-specific terms like 'RAG', 'agents', 'MCP', "
-                "'vector database', 'כלים', 'מחקר'."
+                "'vector database'."
             )
 
         meta["outcome"] = "no_match"
@@ -2354,7 +2282,7 @@ def get_resource(resource_id: int | str) -> str:
         "Search the tag index by query keyword. Returns matching tags with their "
         "resource counts — useful for discovering what topics the knowledge "
         "base covers before drilling into specific resources with query_kb. "
-        "Bidirectional substring matching supports Hebrew prefixes."
+        "English only."
     )
 )
 @_reference_data
@@ -2367,6 +2295,8 @@ def search_tags(query: str = "", max_results: int = 10,
     question = (query or question).strip()
     if not question:
         return "Error: 'query' cannot be empty."
+    if _HEBREW_RE.search(question):
+        return _ENGLISH_ONLY
 
     resources = _load_resources()
     tag_counts: dict[str, int] = {}
@@ -3018,6 +2948,8 @@ def explore_concept(concept: str) -> str:
     concept = concept.strip().lower()
     if not concept:
         return "Error: 'concept' cannot be empty."
+    if _HEBREW_RE.search(concept):
+        return _ENGLISH_ONLY
 
     resources = _load_resources()
     graph = _load_graph()
@@ -3037,7 +2969,15 @@ def explore_concept(concept: str) -> str:
     if not matches:
         return f"No concept matching '{concept}'. Try search_tags or query_kb."
 
-    matches.sort(key=lambda t: (-t[0], -t[2]["member_count"]))
+    # A concept with exactly the asked-for name comes first.  Overlap alone
+    # favours concepts with many synonyms: "graph" opened "knowledge-graph"
+    # although a "graph" tag exists.
+    def _norm(name: str) -> str:
+        return name.lower().replace("-", " ")
+
+    matches.sort(key=lambda t: (
+        _norm(t[2]["node"].get("label", "")) != _norm(concept),
+        -t[0], -t[2]["member_count"]))
     best = matches[0]
     _, cid, cinfo = best
 
