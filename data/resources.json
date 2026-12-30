@@ -599,8 +599,8 @@
       "get an intro to agent capabilities"
     ],
     "auto_tags": [
+      "agentic",
       "awesome",
-      "core",
       "crash",
       "free",
       "generative",
@@ -762,8 +762,8 @@
       "deploying",
       "hands",
       "integration",
-      "retrieval",
       "scratch",
+      "speech",
       "week"
     ]
   },
@@ -1665,9 +1665,9 @@
     "auto_tags": [
       "coding agent",
       "history",
+      "huggingface",
       "index",
       "issue",
-      "memory context",
       "past",
       "pull",
       "verify"
@@ -1750,10 +1750,10 @@
       "share recorded sessions with a teammate"
     ],
     "auto_tags": [
-      "coding agent",
       "dataset",
       "earlier",
       "findings",
+      "huggingface",
       "index",
       "memory agent",
       "past",
@@ -1896,6 +1896,49 @@
       "policies",
       "product",
       "workspace"
+    ]
+  },
+  {
+    "id": 253,
+    "url": "https://github.com/huggingface/speech-to-speech",
+    "title": "huggingface / speech-to-speech",
+    "summary": "Builds local voice agents by connecting interchangeable transcription, language-model and synthesis stages, with no API key required for default operation.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "frameworks",
+      "llm-infrastructure"
+    ],
+    "placements": [
+      {
+        "branch": "agents",
+        "topic": "Frameworks"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-30",
+    "added_at": "2026-12-30",
+    "date_source": "sheet",
+    "notes": "~14.1k stars (14,061), Apache-2.0, Python. Latest release v1.1.0 (Oct 2026); last commit Dec 2026. Install with `pip install speech-to-speech` and run `speech-to-speech local` or `speech-to-speech serve`; from source use `uv sync --python 3.11`; Docker requires NVIDIA Container Toolkit. Requires CPython 3.11–3.14; CI covers Linux and Apple Silicon macOS, not Windows. Default pipeline: Silero VAD → Parakeet TDT → Qwen3.5-4B → Qwen3-TTS; the server implements a core subset of the OpenAI Realtime protocol. First run downloads models; offline operation is possible afterwards. Hardware guidance: 16 GB unified memory on Apple Silicon, 24 GB VRAM on NVIDIA GPUs; CPU replies are slow. Default Linux TTS wheel targets CUDA 12.8 and Ubuntu 24.04; Ubuntu needs libportaudio2 and libsndfile1. Some optional model weights are non-commercial. The server has no built-in authentication or throttling, so restrict the optional LLM proxy to trusted networks or a gateway. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "talk privately with an assistant without internet access",
+      "let a robot converse with people out loud",
+      "interrupt an automated helper while it is answering",
+      "replace a hosted conversational service with software on my own machine"
+    ],
+    "auto_tags": [
+      "builds",
+      "huggingface",
+      "linux",
+      "nvidia",
+      "optional",
+      "requires",
+      "speech",
+      "voice"
     ]
   },
   {
@@ -2474,10 +2517,10 @@
       "failure",
       "harnesses",
       "hermes",
+      "implements",
       "infrastructure",
       "openai",
-      "openai compatible",
-      "others"
+      "openai compatible"
     ]
   },
   {
@@ -2813,13 +2856,13 @@
       "build on a minimal agent runtime"
     ],
     "auto_tags": [
-      "agent harness",
       "interactive",
       "minimal",
       "provider",
       "runtime",
       "template",
       "terminal",
+      "unified",
       "works"
     ]
   },
@@ -3101,7 +3144,7 @@
       "lead",
       "linux",
       "macos",
-      "needs",
+      "node",
       "persistent",
       "teams",
       "yaml"
@@ -4594,11 +4637,11 @@
       "agent skill",
       "coding agent",
       "engineers",
-      "guidance",
       "layout",
       "learn",
       "motion",
-      "npx skills"
+      "npx skills",
+      "performance"
     ]
   },
   {
@@ -4727,11 +4770,11 @@
     "auto_tags": [
       "agent harness",
       "architecture",
+      "compatibility",
       "deepseek",
       "deepseek harness",
       "everything",
       "interface",
-      "requires",
       "safety"
     ]
   },
@@ -5202,8 +5245,8 @@
       "bounty",
       "copilot",
       "discovery",
+      "environment",
       "lets",
-      "targets",
       "vulnerability"
     ]
   },
@@ -8187,7 +8230,7 @@
       "learning",
       "llm applications",
       "machine",
-      "observability",
+      "offline",
       "scoring"
     ]
   },
@@ -8520,6 +8563,7 @@
       "framework",
       "guardrails",
       "guardrails access",
+      "offline",
       "package",
       "pypi"
     ]
@@ -9088,13 +9132,13 @@
     ],
     "auto_tags": [
       "architecture",
+      "authentication",
       "database",
       "dev utilities",
       "postgresql",
       "sqlite",
       "supporting",
-      "template",
-      "utilities"
+      "template"
     ]
   },
   {
@@ -9287,6 +9331,7 @@
       "apis",
       "audio",
       "product",
+      "speech",
       "understanding",
       "voice"
     ]
@@ -9981,10 +10026,10 @@
       "dev utilities",
       "languages",
       "llms",
+      "network",
       "programming",
       "scratch",
-      "tutorial",
-      "utilities"
+      "tutorial"
     ]
   },
   {

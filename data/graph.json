@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T17:41:46+00:00",
+  "generated_at": "2026-12-30T21:15:49+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -34,7 +34,7 @@
       "label": "Agents",
       "slug": "agents",
       "about": "Building AI agents: frameworks, multi-agent systems, tool calling, agent memory and automations.",
-      "count": 47,
+      "count": 48,
       "topic_count": 3
     },
     {
@@ -104,7 +104,7 @@
       "label": "frameworks",
       "branch": "branch:agents",
       "about": "Libraries, templates and courses for building agents and multi-agent systems.",
-      "count": 19
+      "count": 20
     },
     {
       "id": "topic:agents/memory-&-context",
@@ -3063,6 +3063,23 @@
       ]
     },
     {
+      "id": "resource:253",
+      "type": "resource",
+      "label": "huggingface / speech-to-speech",
+      "url": "https://github.com/huggingface/speech-to-speech",
+      "github_repo": "huggingface/speech-to-speech",
+      "summary": "Builds local voice agents by connecting interchangeable transcription, language-model and synthesis stages, with no API key required for default operation.",
+      "notes": "~14.1k stars (14,061), Apache-2.0, Python. Latest release v1.1.0 (Oct 2026); last commit Dec 2026. Install with `pip install speech-to-speech` and run `speech-to-speech local` or `speech-to-speech serve`; from source use `uv sync --python 3.11`; Docker requires NVIDIA Container Toolkit. Requires CPython 3.11–3.14; CI covers Linux and Apple Silicon macOS, not Windows. Default pipeline: Silero VAD → Parakeet TDT → Qwen3.5-4B → Qwen3-TTS; the server implements a core subset of the OpenAI Realtime protocol. First run downloads models; offline operation is possible afterwards. Hardware guidance: 16 GB unified memory on Apple Silicon, 24 GB VRAM on NVIDIA GPUs; CPU replies are slow. Default Linux TTS wheel targets CUDA 12.8 and Ubuntu 24.04; Ubuntu needs libportaudio2 and libsndfile1. Some optional model weights are non-commercial. The server has no built-in authentication or throttling, so restrict the optional LLM proxy to trusted networks or a gateway. Not installed or run.",
+      "added_at": "2026-12-30",
+      "date_source": "sheet",
+      "branches": [
+        "agents"
+      ],
+      "topics": [
+        "frameworks"
+      ]
+    },
+    {
       "id": "resource:26",
       "type": "resource",
       "label": "Idan Buzaglo",
@@ -4377,7 +4394,7 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 92
+      "count": 93
     },
     {
       "id": "tag:coding-agent",
@@ -4482,7 +4499,7 @@
       "type": "tag",
       "label": "frameworks",
       "source": "curated",
-      "count": 19
+      "count": 20
     },
     {
       "id": "tag:workflow",
@@ -4520,6 +4537,13 @@
       "count": 16
     },
     {
+      "id": "tag:llm-infrastructure",
+      "type": "tag",
+      "label": "llm-infrastructure",
+      "source": "curated",
+      "count": 16
+    },
+    {
       "id": "tag:search",
       "type": "tag",
       "label": "search",
@@ -4541,25 +4565,18 @@
       "count": 15
     },
     {
-      "id": "tag:llm-infrastructure",
+      "id": "tag:vector",
       "type": "tag",
-      "label": "llm-infrastructure",
-      "source": "curated",
-      "count": 15
+      "label": "vector",
+      "source": "auto",
+      "count": 14
     },
     {
       "id": "tag:observability",
       "type": "tag",
       "label": "observability",
       "source": "curated",
-      "count": 14
-    },
-    {
-      "id": "tag:vector",
-      "type": "tag",
-      "label": "vector",
-      "source": "auto",
-      "count": 14
+      "count": 13
     },
     {
       "id": "tag:product",
@@ -4572,13 +4589,6 @@
       "id": "tag:dev-utilities",
       "type": "tag",
       "label": "dev utilities",
-      "source": "auto",
-      "count": 12
-    },
-    {
-      "id": "tag:retrieval",
-      "type": "tag",
-      "label": "retrieval",
       "source": "auto",
       "count": 12
     },
@@ -4625,16 +4635,9 @@
       "count": 11
     },
     {
-      "id": "tag:memory-context",
+      "id": "tag:retrieval",
       "type": "tag",
-      "label": "memory context",
-      "source": "auto",
-      "count": 11
-    },
-    {
-      "id": "tag:utilities",
-      "type": "tag",
-      "label": "utilities",
+      "label": "retrieval",
       "source": "auto",
       "count": 11
     },
@@ -4681,6 +4684,13 @@
       "count": 10
     },
     {
+      "id": "tag:memory-context",
+      "type": "tag",
+      "label": "memory context",
+      "source": "auto",
+      "count": 10
+    },
+    {
       "id": "tag:ontology",
       "type": "tag",
       "label": "ontology",
@@ -4700,6 +4710,13 @@
       "label": "serving cost",
       "source": "auto",
       "count": 10
+    },
+    {
+      "id": "tag:agentic",
+      "type": "tag",
+      "label": "agentic",
+      "source": "auto",
+      "count": 9
     },
     {
       "id": "tag:architecture",
@@ -4737,6 +4754,13 @@
       "count": 9
     },
     {
+      "id": "tag:utilities",
+      "type": "tag",
+      "label": "utilities",
+      "source": "auto",
+      "count": 9
+    },
+    {
       "id": "tag:across",
       "type": "tag",
       "label": "across",
@@ -4744,9 +4768,9 @@
       "count": 8
     },
     {
-      "id": "tag:agentic",
+      "id": "tag:environment",
       "type": "tag",
-      "label": "agentic",
+      "label": "environment",
       "source": "auto",
       "count": 8
     },
@@ -4807,9 +4831,9 @@
       "count": 7
     },
     {
-      "id": "tag:environment",
+      "id": "tag:nvidia",
       "type": "tag",
-      "label": "environment",
+      "label": "nvidia",
       "source": "auto",
       "count": 7
     },
@@ -4859,13 +4883,6 @@
       "id": "tag:adding",
       "type": "tag",
       "label": "adding",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:agent-harness",
-      "type": "tag",
-      "label": "agent harness",
       "source": "auto",
       "count": 6
     },
@@ -4940,13 +4957,6 @@
       "count": 6
     },
     {
-      "id": "tag:nvidia",
-      "type": "tag",
-      "label": "nvidia",
-      "source": "auto",
-      "count": 6
-    },
-    {
       "id": "tag:production",
       "type": "tag",
       "label": "production",
@@ -4982,6 +4992,13 @@
       "count": 6
     },
     {
+      "id": "tag:agent-harness",
+      "type": "tag",
+      "label": "agent harness",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:apis",
       "type": "tag",
       "label": "apis",
@@ -5013,6 +5030,13 @@
       "id": "tag:blog",
       "type": "tag",
       "label": "blog",
+      "source": "auto",
+      "count": 5
+    },
+    {
+      "id": "tag:builds",
+      "type": "tag",
+      "label": "builds",
       "source": "auto",
       "count": 5
     },
@@ -5248,13 +5272,6 @@
       "count": 4
     },
     {
-      "id": "tag:builds",
-      "type": "tag",
-      "label": "builds",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:chatgpt",
       "type": "tag",
       "label": "chatgpt",
@@ -5279,13 +5296,6 @@
       "id": "tag:content",
       "type": "tag",
       "label": "content",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:core",
-      "type": "tag",
-      "label": "core",
       "source": "auto",
       "count": 4
     },
@@ -5426,6 +5436,13 @@
       "id": "tag:mobile",
       "type": "tag",
       "label": "mobile",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:node",
+      "type": "tag",
+      "label": "node",
       "source": "auto",
       "count": 4
     },
@@ -5738,6 +5755,13 @@
       "count": 3
     },
     {
+      "id": "tag:compatibility",
+      "type": "tag",
+      "label": "compatibility",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:configs",
       "type": "tag",
       "label": "configs",
@@ -5755,6 +5779,13 @@
       "id": "tag:control",
       "type": "tag",
       "label": "control",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:core",
+      "type": "tag",
+      "label": "core",
       "source": "auto",
       "count": 3
     },
@@ -5955,13 +5986,6 @@
       "count": 3
     },
     {
-      "id": "tag:guidance",
-      "type": "tag",
-      "label": "guidance",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:hands",
       "type": "tag",
       "label": "hands",
@@ -5979,6 +6003,13 @@
       "id": "tag:history",
       "type": "tag",
       "label": "history",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:huggingface",
+      "type": "tag",
+      "label": "huggingface",
       "source": "auto",
       "count": 3
     },
@@ -6053,6 +6084,13 @@
       "count": 3
     },
     {
+      "id": "tag:linux",
+      "type": "tag",
+      "label": "linux",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:logs",
       "type": "tag",
       "label": "logs",
@@ -6123,9 +6161,9 @@
       "count": 3
     },
     {
-      "id": "tag:node",
+      "id": "tag:network",
       "type": "tag",
-      "label": "node",
+      "label": "network",
       "source": "auto",
       "count": 3
     },
@@ -6147,13 +6185,6 @@
       "id": "tag:optimized",
       "type": "tag",
       "label": "optimized",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:others",
-      "type": "tag",
-      "label": "others",
       "source": "auto",
       "count": 3
     },
@@ -6396,6 +6427,13 @@
       "count": 3
     },
     {
+      "id": "tag:speech",
+      "type": "tag",
+      "label": "speech",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:steps",
       "type": "tag",
       "label": "steps",
@@ -6448,6 +6486,13 @@
       "id": "tag:visual",
       "type": "tag",
       "label": "visual",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:voice",
+      "type": "tag",
+      "label": "voice",
       "source": "auto",
       "count": 3
     },
@@ -6637,13 +6682,6 @@
       "id": "tag:compare",
       "type": "tag",
       "label": "compare",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:compatibility",
-      "type": "tag",
-      "label": "compatibility",
       "source": "auto",
       "count": 2
     },
@@ -6886,6 +6924,13 @@
       "count": 2
     },
     {
+      "id": "tag:guidance",
+      "type": "tag",
+      "label": "guidance",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:hard",
       "type": "tag",
       "label": "hard",
@@ -6970,13 +7015,6 @@
       "count": 2
     },
     {
-      "id": "tag:linux",
-      "type": "tag",
-      "label": "linux",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:locally",
       "type": "tag",
       "label": "locally",
@@ -7033,13 +7071,6 @@
       "count": 2
     },
     {
-      "id": "tag:network",
-      "type": "tag",
-      "label": "network",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:next",
       "type": "tag",
       "label": "next",
@@ -7061,9 +7092,23 @@
       "count": 2
     },
     {
+      "id": "tag:offline",
+      "type": "tag",
+      "label": "offline",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:openai-compatible",
       "type": "tag",
       "label": "openai compatible",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:others",
+      "type": "tag",
+      "label": "others",
       "source": "auto",
       "count": 2
     },
@@ -7106,6 +7151,13 @@
       "id": "tag:people",
       "type": "tag",
       "label": "people",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:performance",
+      "type": "tag",
+      "label": "performance",
       "source": "auto",
       "count": 2
     },
@@ -7404,13 +7456,6 @@
       "count": 2
     },
     {
-      "id": "tag:voice",
-      "type": "tag",
-      "label": "voice",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:week",
       "type": "tag",
       "label": "week",
@@ -7435,6 +7480,13 @@
       "id": "tag:agent-frameworks",
       "type": "tag",
       "label": "agent frameworks",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:authentication",
+      "type": "tag",
+      "label": "authentication",
       "source": "auto",
       "count": 1
     },
@@ -7565,6 +7617,13 @@
       "count": 1
     },
     {
+      "id": "tag:implements",
+      "type": "tag",
+      "label": "implements",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:imports",
       "type": "tag",
       "label": "imports",
@@ -7649,13 +7708,6 @@
       "count": 1
     },
     {
-      "id": "tag:needs",
-      "type": "tag",
-      "label": "needs",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:noassertion",
       "type": "tag",
       "label": "noassertion",
@@ -7684,6 +7736,13 @@
       "count": 1
     },
     {
+      "id": "tag:optional",
+      "type": "tag",
+      "label": "optional",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:parent",
       "type": "tag",
       "label": "parent",
@@ -7694,13 +7753,6 @@
       "id": "tag:party",
       "type": "tag",
       "label": "party",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:performance",
-      "type": "tag",
-      "label": "performance",
       "source": "auto",
       "count": 1
     },
@@ -7866,13 +7918,6 @@
       "count": 1
     },
     {
-      "id": "tag:targets",
-      "type": "tag",
-      "label": "targets",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:those",
       "type": "tag",
       "label": "those",
@@ -7915,6 +7960,13 @@
       "count": 1
     },
     {
+      "id": "tag:unified",
+      "type": "tag",
+      "label": "unified",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:vendor",
       "type": "tag",
       "label": "vendor",
@@ -7946,13 +7998,13 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 179
+      "count": 180
     },
     {
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 45
+      "count": 46
     },
     {
       "id": "kind:article",
@@ -8256,6 +8308,11 @@
     {
       "source": "topic:apps-&-tools/ai-products",
       "target": "resource:252",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:agents/frameworks",
+      "target": "resource:253",
       "type": "HAS_RESOURCE"
     },
     {
@@ -9849,6 +9906,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:253",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:8",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
@@ -11359,6 +11421,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:253",
+      "target": "tag:frameworks",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:15",
       "target": "tag:harness",
       "type": "HAS_TAG"
@@ -11775,6 +11842,11 @@
     },
     {
       "source": "resource:209",
+      "target": "tag:llm-infrastructure",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:253",
       "target": "tag:llm-infrastructure",
       "type": "HAS_TAG"
     },
@@ -12201,11 +12273,6 @@
     {
       "source": "resource:243",
       "target": "tag:models-&-infra",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:22",
-      "target": "tag:observability",
       "type": "HAS_TAG"
     },
     {
@@ -13289,11 +13356,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:197",
-      "target": "tag:agent-harness",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:202",
       "target": "tag:agent-harness",
       "type": "HAS_TAG"
@@ -13445,6 +13507,11 @@
     },
     {
       "source": "resource:65",
+      "target": "tag:agentic",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:73",
       "target": "tag:agentic",
       "type": "HAS_TAG"
     },
@@ -13909,6 +13976,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:42",
+      "target": "tag:authentication",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:206",
       "target": "tag:authorized",
       "type": "HAS_TAG"
@@ -14305,6 +14377,11 @@
     },
     {
       "source": "resource:230",
+      "target": "tag:builds",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:253",
       "target": "tag:builds",
       "type": "HAS_TAG"
     },
@@ -14789,6 +14866,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:248",
+      "target": "tag:compatibility",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:105",
       "target": "tag:compatible",
       "type": "HAS_TAG"
@@ -14931,11 +15013,6 @@
     {
       "source": "resource:156",
       "target": "tag:copilot-cli",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:73",
-      "target": "tag:core",
       "type": "HAS_TAG"
     },
     {
@@ -15800,6 +15877,11 @@
     },
     {
       "source": "resource:249",
+      "target": "tag:environment",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:250",
       "target": "tag:environment",
       "type": "HAS_TAG"
     },
@@ -16724,11 +16806,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:229",
-      "target": "tag:guidance",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:2",
       "target": "tag:guides",
       "type": "HAS_TAG"
@@ -16939,6 +17016,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:191",
+      "target": "tag:huggingface",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:224",
+      "target": "tag:huggingface",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:253",
+      "target": "tag:huggingface",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:135",
       "target": "tag:human",
       "type": "HAS_TAG"
@@ -16986,6 +17078,11 @@
     {
       "source": "resource:246",
       "target": "tag:implementing",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:82",
+      "target": "tag:implements",
       "type": "HAS_TAG"
     },
     {
@@ -17679,6 +17776,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:253",
+      "target": "tag:linux",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:86",
       "target": "tag:lists",
       "type": "HAS_TAG"
@@ -17944,11 +18046,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:191",
-      "target": "tag:memory-context",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:80",
       "target": "tag:messages",
       "type": "HAS_TAG"
@@ -18124,17 +18221,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:200",
-      "target": "tag:needs",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:92",
       "target": "tag:network",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:105",
+      "target": "tag:network",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:244",
       "target": "tag:network",
       "type": "HAS_TAG"
     },
@@ -18165,6 +18262,11 @@
     },
     {
       "source": "resource:163",
+      "target": "tag:node",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:200",
       "target": "tag:node",
       "type": "HAS_TAG"
     },
@@ -18209,6 +18311,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:253",
+      "target": "tag:nvidia",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:8",
       "target": "tag:offering",
       "type": "HAS_TAG"
@@ -18236,6 +18343,16 @@
     {
       "source": "resource:123",
       "target": "tag:official",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:22",
+      "target": "tag:offline",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:170",
+      "target": "tag:offline",
       "type": "HAS_TAG"
     },
     {
@@ -18399,6 +18516,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:253",
+      "target": "tag:optional",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:45",
       "target": "tag:orchestration",
       "type": "HAS_TAG"
@@ -18416,11 +18538,6 @@
     {
       "source": "resource:249",
       "target": "tag:orchestration",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:82",
-      "target": "tag:others",
       "type": "HAS_TAG"
     },
     {
@@ -18601,6 +18718,11 @@
     {
       "source": "resource:52",
       "target": "tag:people",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:performance",
       "type": "HAS_TAG"
     },
     {
@@ -19269,7 +19391,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:248",
+      "source": "resource:253",
       "target": "tag:requires",
       "type": "HAS_TAG"
     },
@@ -19315,11 +19437,6 @@
     },
     {
       "source": "resource:3",
-      "target": "tag:retrieval",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:11",
       "target": "tag:retrieval",
       "type": "HAS_TAG"
     },
@@ -20114,6 +20231,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:11",
+      "target": "tag:speech",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:110",
+      "target": "tag:speech",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:253",
+      "target": "tag:speech",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:42",
       "target": "tag:sqlite",
       "type": "HAS_TAG"
@@ -20381,11 +20513,6 @@
     {
       "source": "resource:185",
       "target": "tag:sync",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:250",
-      "target": "tag:targets",
       "type": "HAS_TAG"
     },
     {
@@ -20729,6 +20856,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:197",
+      "target": "tag:unified",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:151",
       "target": "tag:updates",
       "type": "HAS_TAG"
@@ -20789,11 +20921,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:42",
-      "target": "tag:utilities",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:74",
       "target": "tag:utilities",
       "type": "HAS_TAG"
@@ -20830,11 +20957,6 @@
     },
     {
       "source": "resource:214",
-      "target": "tag:utilities",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:244",
       "target": "tag:utilities",
       "type": "HAS_TAG"
     },
@@ -21060,6 +21182,11 @@
     },
     {
       "source": "resource:110",
+      "target": "tag:voice",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:253",
       "target": "tag:voice",
       "type": "HAS_TAG"
     },
@@ -21825,6 +21952,11 @@
     },
     {
       "source": "resource:249",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:253",
       "target": "kind:cli",
       "type": "HAS_KIND"
     },
@@ -23210,6 +23342,11 @@
     },
     {
       "source": "resource:252",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:253",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },
