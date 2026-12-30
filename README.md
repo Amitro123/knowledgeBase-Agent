@@ -92,7 +92,6 @@ Resource ids are stable: `data/resource_ids.json` maps each normalised URL to it
 | Branch | `branch:<tab-slug>` | a sheet tab (empty tabs included) |
 | Topic | `topic:<tab-slug>/<topic-slug>` | the Category text of rows in that tab |
 | Resource | `resource:<id>` | a URL (deduplicated across tabs); `github_repo` = `owner/repo` when the link is a GitHub project |
-
 | Tag | `tag:<slug>` | curated tags (tab, Category, Tags column) and auto-derived concept tags |
 | Kind | `kind:<kind>` | what a resource is: `repo`, `skill`, `cli`, `mcp-server`, `library`, `article`, `product`, `paper`, `course`, `dataset` |
 
@@ -242,6 +241,7 @@ The tab name becomes the branch, and a tag, on every resource in that tab. The t
 │   ├── tabs.json                  ← The closed list of tabs and Categories, with descriptions
 │   ├── tag_aliases.json           ← Canonical tag vocabulary: aliases, topic signals
 │   ├── synonyms.json              ← Query synonyms for search
+│   ├── domains.json               ← Cross-branch keyword groups for the site
 │   └── resource_embeddings.json   ← Auto-managed: one embedding per resource (cascade search)
 ├── scripts/
 │   ├── sync_sheets.py             ← Sync script (Sheet → JSON)
@@ -257,6 +257,8 @@ The tab name becomes the branch, and a tag, on every resource in that tab. The t
 │   ├── dense_retrieval.py         ← In-memory cosine search + rank fusion
 │   ├── benchmark_retrieval.py     ← Compares the retrieval modes (golden / paraphrase / held-out)
 │   ├── check_link.py              ← Pre-flight link check for the capture skill
+│   ├── check_links.py             ← Dead-link report after each sync
+│   ├── kb_prompt_hook.py          ← Optional Claude Code hook: KB matches for each prompt
 │   ├── setup_mcp.sh / .ps1        ← Development bootstrap (clone + venv)
 │   ├── requirements-*.txt         ← Pinned dependencies (sync uses the hashed lock)
 │   ├── test_*.py                  ← Tests (sync, graph, server, evals, packaging, ...)
@@ -578,7 +580,7 @@ python scripts/sync_sheets.py
 ## Tests
 
 ```bash
-pip install pytest -r scripts/requirements-sheets.txt -r scripts/requirements-mcp.txt
+pip install pytest -r scripts/requirements.txt -r scripts/requirements-sheets.txt -r scripts/requirements-mcp.txt
 pytest scripts -v
 KB_OFFLINE=1 uvx --from . kb-mcp self-test     # the uvx package, from a clean install
 ```

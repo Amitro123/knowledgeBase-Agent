@@ -16,7 +16,13 @@
         {"path": "scripts/mcp_server.py", "symbol": "get_branch"},
         {"path": "scripts/mcp_server.py", "symbol": "find_topic"},
         {"path": "scripts/mcp_server.py", "symbol": "get_node"},
-        {"path": "scripts/mcp_server.py", "symbol": "list_github_repos"}
+        {"path": "scripts/mcp_server.py", "symbol": "list_github_repos"},
+        {"path": "scripts/mcp_server.py", "symbol": "list_tags"},
+        {"path": "scripts/mcp_server.py", "symbol": "query_by_tags"},
+        {"path": "scripts/mcp_server.py", "symbol": "get_entity"},
+        {"path": "scripts/mcp_server.py", "symbol": "explore_concept"},
+        {"path": "scripts/mcp_server.py", "symbol": "kb_info"},
+        {"path": "scripts/mcp_server.py", "symbol": "suggest_resource"}
       ],
       "references": ["README.md", "scripts/requirements-mcp.txt", "scripts/test_mcp_server.py"],
       "out_of_scope": ["Write to the Google Sheet or data files", "Fetch or verify the linked pages"]
@@ -24,7 +30,7 @@
     {
       "id": "sheet-sync",
       "summary": "Rebuild the knowledge base from the Google Sheet on a schedule",
-      "responsibility": "Full rebuild of data/resources.json from every sheet tab (the sheet is the source of truth), URL deduplication with merged tags, first-seen dates; run by the sync-sheets GitHub Action every 30 minutes.",
+      "responsibility": "Full rebuild of data/resources.json from every sheet tab (the sheet is the source of truth), URL deduplication with merged tags, first-seen dates; run by the scheduled sync-sheets GitHub Action (in practice a few hours apart).",
       "entrypoints": [
         {"path": "scripts/sync_sheets.py", "symbol": "main"},
         {"path": ".github/workflows/sync-sheets.yml"}
