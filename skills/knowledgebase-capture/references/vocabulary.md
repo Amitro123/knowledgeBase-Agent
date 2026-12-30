@@ -132,9 +132,11 @@ Write the canonical tag (first column), not an alias.
 | `microsoft` | 17 |  |
 | `data-ingestion` | 15 | data ingestion, document parsing, parsing & ingestion |
 | `vector-db` | 14 | vector, vector database, vector databases |
+| `azure` | 11 |  |
 | `llm-fundamentals` | 10 | llms & training, llm training, llm fundamentals |
 | `copilot` | 7 |  |
 | `openai` | 7 |  |
+| `finops` | 5 |  |
 | `browser-automation` | 4 | browser automation |
 | `classic-ml` | 3 | classic ml |
 | `docker` | 3 |  |

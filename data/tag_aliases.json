@@ -23,10 +23,12 @@
     "classic-ml": ["classic ml"],
     "docker": ["docker"],
     "microsoft": ["microsoft"],
+    "azure": ["azure"],
+    "finops": ["finops"],
     "copilot": ["copilot"],
     "openai": ["openai"]
   },
-  "structural": ["repos-in-github", "tools", "learning", "jev", "ai-solutions-linkedin", "trends", "finops", "reference", "news", "tutorial", "learning material", "guides", "tutorials", "research"],
+  "structural": ["repos-in-github", "tools", "learning", "jev", "ai-solutions-linkedin", "trends", "reference", "news", "tutorial", "learning material", "guides", "tutorials", "research"],
   "topic_signals": {
     "security": ["security", "secure", "vulnerability", "prompt injection", "exfiltration", "threat", "attack", "zero-trust", "zero trust", "malicious", "exploit", "security audit", "security scan"],
     "rag": ["rag", "retrieval augmented", "retrieval-augmented"],

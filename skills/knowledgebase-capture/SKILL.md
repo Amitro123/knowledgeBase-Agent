@@ -264,6 +264,9 @@ user answers in the chat.
    Category, Use when); a Category or tag outside
    [`references/vocabulary.md`](references/vocabulary.md); a Status other
    than empty, `deprecated` or `archived`. One link on two tabs is allowed.
+   A tag that is missing from the vocabulary but used on 2 or more rows is a
+   gap in the vocabulary: report it once, and don't propose removing it.
+   Give every problem you find a numbered fix, or say why there is none.
 3. **Prepare rows** for the owner's `[KB suggestion]` and `[KB gap]` issues,
    by all the rules above. Open the page yourself first.
 4. **Show one numbered list.** A new row: the tab and all its columns. A fix:
