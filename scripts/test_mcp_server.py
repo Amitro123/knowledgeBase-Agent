@@ -95,9 +95,12 @@ class TestQueryKb:
         assert "Alpha Resource" in result
         assert "id=1" in result
 
-    def test_hebrew_search(self, kb):
-        result = kb.query_kb(question="עברית")
-        assert "Gamma" in result
+    @pytest.mark.parametrize("tool", ["query_kb", "search_tags", "explore_concept"])
+    @pytest.mark.parametrize("query", ["עברית", "כלי RAG"])
+    def test_hebrew_query_asks_for_english(self, kb, tool, query):
+        result = getattr(kb, tool)(query)
+        assert result.startswith("Search in English")
+        assert "id=" not in result and "does not cover" not in result
 
     def test_no_results(self, kb):
         result = kb.query_kb(question="nonexistent-xyz-topic")
@@ -414,8 +417,6 @@ class TestRankingRegression:
     def test_supply_chain_top3(self, kb_real):
         ids = _top_ids(kb_real, "supply chain", 3)
         assert 150 in ids, f"SkillSpector (150) not in top 3: {ids}"
-
-    # -- Hebrew query must find security/skill resources --------
 
     # -- Non-security sanity: "agent memory" --------
 

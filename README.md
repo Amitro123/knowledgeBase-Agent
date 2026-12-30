@@ -448,7 +448,7 @@ with the id of the resource that replaced them.
 
 - `list_tags(kind?, min_count?)` — list the tag vocabulary with counts and sources (curated/auto), plus available kinds. Use this first to discover what tags exist.
 - `query_by_tags(tags, kind?, mode?, limit?)` — exact graph intersection: find resources matching ALL (or ANY) of the given tags. Ranked by matched-tag count, curated preference, then BM25 tie-break. Unknown tags return suggestions.
-- `query_kb(query, kind?)` — entity-first graph retrieval with concept resolution, relevance scores, confidence labels, matched-concept info, entity cards with related items and relations, status markers, and optional kind filter. Supports stemming and synonym expansion. `question` is accepted as a backward-compatible alias for `query`.
+- `query_kb(query, kind?)` — entity-first graph retrieval with concept resolution, relevance scores, confidence labels, matched-concept info, entity cards with related items and relations, status markers, and optional kind filter. Supports stemming and synonym expansion. English queries only: a Hebrew query gets a request to translate it. `question` is accepted as a backward-compatible alias for `query`.
 - `get_entity(resource_id)` — full entity card: kinds, tags (curated vs auto), branch, status, relations, related items with shared concepts. Accepts a bare number or `resource:N`.
 - `explore_concept(concept)` — explore a concept node (tag, kind, branch, topic): its member items and adjacent concepts.
 - `get_resource(resource_id)` — fetch one resource by ID. Accepts a bare number (`150`) or the graph-style id (`resource:150`).

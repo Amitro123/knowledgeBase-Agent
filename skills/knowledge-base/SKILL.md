@@ -96,6 +96,7 @@ Before proposing a plan, design, or architecture for any AI/ML-related task:
    items.
 5. **Fall back to `query_kb(query)`** (free-text) when you can't map to
    tags.  This runs entity-first graph retrieval with stemming and synonyms.
+   Search in English only; translate the user's words first.
    Ask about one topic per call.  When a broad query finds nothing, the
    answer lists the words the KB doesn't have and suggests narrower queries;
    run those before concluding that the KB has no coverage.
