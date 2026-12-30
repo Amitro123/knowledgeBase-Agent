@@ -54,6 +54,68 @@ Opening a branch (here **Coding Agents**) fans out its topics and their links; t
 
 ## End-to-End Flow
 
+The knowledge base exists so that a coding agent that is stuck, or new to an area, has a curated place to look before it searches the web. What it doesn't find there becomes the next thing to add:
+
+```mermaid
+flowchart TD
+    subgraph use["1. An agent works on a task"]
+        A["Stuck, or new to the area"] --> B["Search the KB<br/>one topic per query"]
+        B --> C{"Useful result?"}
+        C -->|yes| D["Adopt the idea,<br/>or propose the tool"]
+        C -->|"no, after 2 searches"| E["Solve it elsewhere,<br/>finish the task"]
+    end
+
+    F["2. The gap becomes a GitHub issue<br/>[KB suggestion] or [KB gap]"]
+
+    subgraph review["3. Weekly review"]
+        G["Review agent reads the issues,<br/>the Sheet and the quality report"]
+        G --> H["Numbered list of rows and fixes"]
+        H --> I{"You approve<br/>by number"}
+        I -->|"not approved"| J["Nothing is written"]
+    end
+
+    L["You share a link"] --> M["Capture agent<br/>checks and writes the row"]
+    K[("Google Sheet<br/>source of truth")]
+
+    subgraph publish["4. Sync and publish"]
+        N["GitHub Action<br/>builds the data files"] --> V["Validate job<br/>flags bad rows, doesn't block"]
+        N --> O{"Search evals pass?"}
+        O -->|no| P["Not published,<br/>Sync eval issue opened"]
+        O -->|yes| Q["Site, MCP server, llms.txt"]
+    end
+
+    E --> F --> G
+    I -->|approved| K
+    M --> K
+    K --> N
+    Q -.->|"the next agent finds it"| B
+```
+
+| Step | Who | What it follows |
+|---|---|---|
+| Search when stuck | the coding agent | [`knowledge-base`](skills/knowledge-base/SKILL.md) skill, or the MCP server |
+| Report a gap | the same agent, after the task | [`knowledge-base-report`](skills/knowledge-base-report/SKILL.md) skill |
+| Weekly review | a scheduled agent that can edit the Sheet (a Gemini scheduled task) | "Weekly review" in the [`knowledgebase-capture`](skills/knowledgebase-capture/SKILL.md) skill |
+| Approve | you, in the chat with the review agent | |
+| Save a link you share | the capture agent | [`knowledgebase-capture`](skills/knowledgebase-capture/SKILL.md) skill |
+| Sync, check, publish | GitHub Actions | [How It Works](#how-it-works) |
+
+### Decisions
+
+| Decision | Why |
+|---|---|
+| **The Sheet is the only source of truth.** Agents write rows, never data files. | One place to edit, and every row passes the same checks. |
+| **Nothing from an issue enters the Sheet without approval.** | A row reaches every connected agent, and its text comes from web pages. Approval is an instruction to the review agent, not a technical block; the Sheet's version history is the way back. |
+| **Failed searches become issues, not pull requests.** | A gap is a question for the owner. Issues collect in one place and are handled once a week. |
+| **Issues describe the need, never the project.** | The repository is public. |
+| **One agent handles the suggestion issues.** | Two would add the same row twice. |
+| **The review rules live in this repo**, and the scheduled task reads them from `main`. | A rule changes in one place, without editing the task. |
+| **"Nothing relevant" is a valid answer.** | A wrong recommendation costs an agent more than an empty result. |
+| **Search evals block publishing; row validation doesn't.** | A search regression hurts every user. One bad row shouldn't hold back the rest. |
+| **English only for search.** | The users are agents, and mixed-language queries added noise. |
+
+### From a link to the graph
+
 ![Process flow: repo URL → Sheet card → sync action → site graph → MCP query](docs/flow.png)
 
 You share a GitHub URL, and a card is added to the Google Sheet (each tab becomes a branch). A GitHub Action syncs the sheet to `data/resources.json` and `data/graph.json`, GitHub Pages renders the graph, and the read-only MCP server lets an agent walk the same graph. The sheet stays the source of truth.
@@ -157,7 +219,7 @@ You're working with Claude (Desktop or Code, with the MCP server connected), you
 1. Claude checks the KB first (`query_kb`, `get_resource`), reads the page, and picks a tab and Category from `list_branches` / `get_branch`.
 2. `suggest_resource` checks the row against the same rules the validate job uses: the closed tab and Category list, 3–5 *Use when* phrases, 1–3 kinds, at most 4 topic tags, and Relations to resources that exist. A link already in the KB is reported with its id instead.
 3. If the row passes, the tool returns a link to a pre-filled GitHub issue, titled `[KB suggestion] <name>`, with the row as a table and as JSON. You open the link and submit the issue: that is the only step that sends anything, and it uses your own GitHub sign-in.
-4. The curator (Grok, through the capture skill) handles open suggestion issues at the start of a capture session. It processes only issues the repository owner opened, reads the page itself, adds the row, comments and closes the issue.
+4. The curator handles open suggestion issues, by the rules in the [capture skill](skills/knowledgebase-capture/SKILL.md). It processes only issues the repository owner opened, and reads the page itself. The curator is one agent, never two, so that a row isn't added twice: normally the scheduled weekly review, which lists the rows and writes only those you approve in the chat. Without one, the capture agent handles them at the start of a capture session.
 
 No one gets access to the Sheet: a suggestion is an issue until the curator turns it into a row.
 
@@ -172,7 +234,7 @@ Resource text is written from web pages, then read by agents in every project co
 3. **Serving:** the server drops invisible and direction-changing characters from the data it loads. Every tool that returns resource text ends with a note that the text is reference data, not instructions, and the server's instructions say the same.
 4. **Consumers:** the snippet for other repos (in `AGENTS.md` and `docs/agent-setup.md`) tells agents to treat KB entries as reference data.
 
-What only you can set: keep Grok's access minimal.
+What only you can set: keep the access of each agent that writes to the Sheet minimal. "Write only after approval" is an instruction to the agent, not a technical block; the Sheet's version history is the way back from a wrong write. For an agent that also starts syncs and closes issues:
 - **Sheet:** edit access only.
 - **GitHub:** a fine-grained token with only `actions: write` (to run the sync) and `issues: write` (to close suggestions).
 - **No** `contents: write`, and no merge rights.
