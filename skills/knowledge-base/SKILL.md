@@ -100,11 +100,20 @@ Before proposing a plan, design, or architecture for any AI/ML-related task:
    Ask about one topic per call.  When a broad query finds nothing, the
    answer lists the words the KB doesn't have and suggests narrower queries;
    run those before concluding that the KB has no coverage.
-6. **List what you found** — show the user the relevant resources with their
+6. **Check each result before you use it.**  `confidence` says how well the
+   words and meaning match, not that the resource solves the task: some `high`
+   results are off-topic.
+   - Read the summary and `use_when` (`get_entity(id)` shows both).  Keep a
+     result only if they describe your task.
+   - If none fits, search once more in other words: the technical term for
+     the task ("retry with backoff"), not a description of the problem.
+   - If that finds nothing either, go to step 8.  Don't recommend the closest
+     miss.
+7. **List what you found** — show the user the relevant resources with their
    URLs and one-line summaries.  Group by relevance to the task.
-7. **Say explicitly if nothing is relevant** — "The knowledge base has no
+8. **Say explicitly if nothing is relevant** — "The knowledge base has no
    entries related to [topic]" is better than silence.
-8. **Incorporate into the plan** — reference KB resources when they inform
+9. **Incorporate into the plan** — reference KB resources when they inform
    the design.
 
 This ensures plans are grounded in the team's reviewed resource collection

@@ -973,6 +973,39 @@ def _weighted_coverage(r: dict, weights: dict[str, float]) -> float:
     return covered / total
 
 
+_without_notes_cache: dict[int, tuple[dict, dict]] = {}
+
+
+def _without_notes(r: dict) -> dict:
+    """The resource without its notes (cached, so its word sets are too)."""
+    cached = _without_notes_cache.get(id(r))
+    if cached is None or cached[0] is not r:
+        cached = (r, {**r, "notes": ""})
+        _without_notes_cache[id(r)] = cached
+    return cached[1]
+
+
+# Cascade: word coverage that means "high" on its own, or together with a
+# cosine of at least DENSE_MIN_COS.  Chosen on the judged results in
+# eval_confidence.yaml (split: tune).
+HIGH_COVERAGE = 0.8
+HIGH_COVERAGE_WITH_COS = 0.6
+
+
+def _lexical_confidence(r: dict, weights: dict[str, float], cos: float | None) -> str:
+    """Confidence of a cascade result from the query words it contains.
+
+    Words found only in the notes don't make a result "high": notes mention
+    many things a resource is not about.
+    """
+    core = _weighted_coverage(_without_notes(r), weights)
+    if core >= HIGH_COVERAGE:
+        return "high"
+    if core >= HIGH_COVERAGE_WITH_COS and (cos or 0) >= DENSE_MIN_COS:
+        return "high"
+    return "medium" if _weighted_coverage(r, weights) >= 0.4 else "low"
+
+
 # ── Concept-based graph retrieval ─────────────────────────────────────────────
 
 _concept_index_cache: dict | None = None
@@ -1770,6 +1803,7 @@ def _reset_caches() -> None:
     _concept_index_cache = None
     _resources_load_cache = None
     _resource_words_cache.clear()
+    _without_notes_cache.clear()
     _resource_fields_cache.clear()
     _idf_cache.clear()
     _prefixes_cache.clear()
@@ -2003,6 +2037,9 @@ mcp = MCPServer(
         "Full detail of the top match is included. "
         "Ask about one topic per call: a query listing several topics can "
         "return nothing even when the KB covers each of them. "
+        "Confidence measures how well the words and meaning match, not whether "
+        "the resource solves the task: read its summary before recommending it, "
+        "also at `high`. "
         "Optional kind filter narrows to a resource type: "
         "repo, skill, mcp-server, cli, library, article, product, paper, course, dataset."
     )
@@ -2181,11 +2218,12 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         cov = _weighted_coverage(r, term_weights)
         if mode == "cascade":
             # RRF scores carry rank, not relevance: judge the lexical side by
-            # coverage alone and the semantic side by cosine; the better wins.
-            lexical = "high" if cov >= 0.6 else "medium" if cov >= 0.4 else "low"
+            # coverage and the semantic side by cosine; the better wins.
             if cov == 0 and any_full:
                 return "low"
-            sem = _semantic_confidence(semantic.get(r.get("id")))
+            cos = semantic.get(r.get("id"))
+            lexical = _lexical_confidence(r, term_weights, cos)
+            sem = _semantic_confidence(cos)
             order = ("low", "medium", "high")
             return max(lexical, sem or "low", key=order.index)
         if score >= top_score * 0.7 and cov >= 0.6:

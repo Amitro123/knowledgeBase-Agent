@@ -112,6 +112,19 @@ def test_dense_candidates_skip_lexical_abstention(kb, fake_dense, monkeypatch):
     assert "semantic 1.0" in out and "confidence: high" in out
 
 
+def test_lexical_confidence_needs_most_words_or_a_close_meaning(kb):
+    weights = {"skill": 0.35, "optimization": 0.65}
+    partial = {"id": 1, "title": "Route optimization", "summary": "", "notes": ""}
+    full = {"id": 2, "title": "Skill optimization", "summary": "", "notes": ""}
+    in_notes = {"id": 3, "title": "Tool", "summary": "", "notes": "skill optimization"}
+    assert kb._lexical_confidence(partial, weights, None) == "medium"
+    assert kb._lexical_confidence(partial, weights, 0.3) == "medium"
+    assert kb._lexical_confidence(partial, weights, 0.5) == "high"
+    assert kb._lexical_confidence(full, weights, None) == "high"
+    assert kb._lexical_confidence(in_notes, weights, 0.5) == "medium"
+    assert kb._lexical_confidence(partial, {"zzqx": 1.0}, 0.5) == "low"
+
+
 def test_kb_retrieval_graph_turns_dense_off(kb, fake_dense, monkeypatch):
     monkeypatch.setenv("KB_RETRIEVAL", "graph")
     out = kb.query_kb("zzqx qqvw kkjp", max_results=3)

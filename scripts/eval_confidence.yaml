@@ -1,0 +1,230 @@
+# Judged query_kb results, for measuring whether `confidence` can be trusted.
+#
+# Every result in the top 8 of 46 queries (cascade search, 242 resources,
+# 2026-12-30) was graded from its title and summary, in shuffled order, without
+# seeing its confidence, score or rank:
+#   answers  one that could be recommended for the query
+#   related  same subject, but doesn't answer the query
+#   junk     not relevant
+# Graded by one judge (an AI agent), so treat small differences as noise.
+#
+# split: tune   the cut-offs in mcp_server.py were chosen on these
+#        check  based on queries another agent wrote; don't tune on them
+#
+# Used by test_eval_confidence.py. Results that are not graded here are ignored.
+cases:
+  - query: "skill security"
+    split: tune
+    answers: [150, 157]
+    related: [174, 175, 210, 233, 250]
+    junk: [77]
+  - query: "prompt injection"
+    split: tune
+    answers: [150, 174, 175, 210]
+    related: [220, 240]
+    junk: [211, 233]
+  - query: "supply chain"
+    split: tune
+    answers: [150]
+    related: [157, 206, 211, 218]
+  - query: "supply-chain"
+    split: tune
+    answers: [150]
+    related: [157, 206, 211, 218]
+  - query: "RAG retrieval augmented generation"
+    split: tune
+    answers: [2, 3, 28, 29, 31, 33, 61]
+    junk: [203]
+  - query: "agent memory"
+    split: tune
+    answers: [182, 186, 187, 189, 224]
+    related: [142, 190, 221]
+  - query: "MCP server"
+    split: tune
+    answers: [98, 102, 103, 106, 250, 251]
+    related: [232]
+    junk: [164]
+  - query: "is there a tool to scan MCP servers for vulnerabilities"
+    split: tune
+    answers: [150]
+    related: [210, 211, 233, 250]
+    junk: [105, 232, 251]
+  - query: "how do I protect my agent from prompt injection"
+    split: tune
+    answers: [174, 175, 210]
+    related: [150, 220, 240]
+    junk: [211, 250]
+  - query: "sandbox for running untrusted agent code"
+    split: tune
+    answers: [171, 209]
+    related: [19, 207]
+    junk: [18, 157, 235, 249]
+  - query: "vector database for semantic search"
+    split: tune
+    answers: [1, 30, 34, 43, 58]
+    related: [21, 204]
+    junk: [106]
+  - query: "LLM evaluation framework"
+    split: tune
+    answers: [22, 41]
+    related: [124, 148, 162, 202, 209]
+    junk: [194]
+  - query: "knowledge graph"
+    split: tune
+    answers: [23, 83, 99, 131, 133, 140, 187, 246]
+  - query: "agent long-term memory"
+    split: tune
+    answers: [72, 182, 186, 224]
+    related: [142, 183, 236]
+    junk: [208]
+  - query: "browser automation"
+    split: tune
+    answers: [67, 91, 94, 96]
+    related: [207]
+    junk: [165, 184, 216]
+  - query: "OpenTelemetry observability"
+    split: tune
+    answers: [124, 195]
+    related: [194, 223]
+    junk: [41, 119, 240, 243]
+  - query: "skill optimization"
+    split: tune
+    answers: [149]
+    junk: [38, 53, 176, 179, 183, 192, 245]
+  - query: "LLM gateway"
+    split: tune
+    answers: [70, 196]
+    junk: [3, 127, 145, 152, 245, 251]
+  - query: "how do I keep my agent from forgetting things between sessions"
+    split: tune
+    answers: [4, 72, 139, 185, 224]
+    related: [65, 188, 247]
+  - query: "red teaming tools for AI agents"
+    split: tune
+    answers: [210, 240]
+    related: [218]
+    junk: [122, 144, 201, 235, 252]
+  - query: "evaluate LLM outputs"
+    split: tune
+    answers: [22, 41]
+    related: [124, 210]
+    junk: [10, 32, 117, 202]
+  - query: "secrets leakage in coding agents"
+    split: tune
+    related: [128, 174, 210]
+    junk: [82, 142, 185, 201, 222]
+  - query: "speed up text generation on my own GPUs"
+    split: tune
+    answers: [50]
+    junk: [192]
+  - query: "stop a coding assistant from wasting its context budget"
+    split: tune
+    answers: [188]
+    junk: [35, 143, 178, 190, 212, 228, 249]
+  - query: "turn office files and PDFs into plain text a chatbot can read"
+    split: tune
+    answers: [36]
+    related: [80]
+    junk: [87, 121, 146, 155, 203, 213]
+  - query: "automatically try a flaky network call again"
+    split: tune
+    answers: [74]
+    junk: [92, 105, 149, 170, 198]
+  - query: "predict the monthly bill for a planned cloud setup"
+    split: tune
+    answers: [164]
+    junk: [32, 98, 100, 182, 194, 217, 218]
+  - query: "turn recorded phone calls into text"
+    split: tune
+    answers: [110]
+    related: [11]
+    junk: [121, 124, 156, 170, 205, 213]
+  - query: "let a personal assistant recall earlier chats"
+    split: tune
+    answers: [186]
+    related: [224]
+    junk: [106, 118, 139, 214, 242, 252]
+  - query: "classic machine learning on spreadsheet data without neural networks"
+    split: tune
+    answers: [38, 39, 40]
+    junk: [22, 92, 141, 230, 244]
+  - query: "see what happens inside each step of my LLM app"
+    split: tune
+    answers: [124]
+    related: [180]
+    junk: [10, 15, 26, 94, 209, 244]
+  - query: "spot hackers who use AI bots against my network"
+    split: tune
+    answers: [173]
+    junk: [105, 144, 198, 208, 225, 250, 252]
+  - query: "produce a slide deck from a short prompt"
+    split: tune
+    answers: [112, 126, 231]
+    junk: [89, 157, 174, 178, 213]
+  - query: "testing verification debugging code review security"
+    kind: skill
+    split: tune
+    answers: [157, 222]
+    related: [150, 162, 218]
+    junk: [77, 193, 229]
+  - query: "code quality linting static analysis best practices"
+    split: tune
+    answers: [158]
+    related: [117, 151]
+    junk: [18, 150, 162, 215, 247]
+  - query: "agent orchestration workflow automation scheduling"
+    split: tune
+    answers: [95, 97]
+    related: [45, 67, 93, 156, 247, 249]
+  - query: "maintain a personal wiki from articles I save"
+    kind: article
+    split: check
+    answers: [17]
+  - query: "run several coding agents in parallel on different tasks"
+    kind: cli
+    split: check
+    answers: [249]
+    related: [129, 211]
+    junk: [156, 201, 217, 222, 224]
+  - query: "skills for designing attractive user interfaces"
+    kind: skill
+    split: check
+    answers: [227, 228, 229]
+    junk: [166]
+  - query: "deploy and run AI workloads on Azure"
+    split: check
+    related: [51, 134, 171]
+    junk: [107, 164, 167, 238, 252]
+  - query: "Claude Code plugins that delegate code review"
+    kind: repo
+    split: check
+    answers: [129]
+    related: [206]
+    junk: [142, 146, 179, 205, 208, 226]
+  - query: "MCP servers for querying databases with an ontology"
+    kind: mcp-server
+    split: check
+    answers: [106, 136]
+    related: [104]
+    junk: [102, 103, 105, 217, 221]
+  - query: "store and query a large RDF knowledge graph using SPARQL"
+    split: check
+    answers: [189, 246]
+    related: [106, 131]
+    junk: [17, 132, 217, 223]
+  - query: "LLM judge to evaluate RAG answers"
+    kind: article
+    split: check
+    answers: [22]
+    related: [19, 124]
+    junk: [3, 10, 21, 23, 25]
+  - query: "lower the token costs of my language model requests"
+    split: check
+    answers: [176, 179]
+    related: [50, 60, 70, 196]
+    junk: [164, 220]
+  - query: "self-hosted team workspace with human approval"
+    split: check
+    answers: [135, 252]
+    related: [216]
+    junk: [95, 98, 134, 144, 231]
