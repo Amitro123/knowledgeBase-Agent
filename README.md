@@ -161,6 +161,8 @@ You're working with Claude (Desktop or Code, with the MCP server connected), you
 
 No one gets access to the Sheet: a suggestion is an issue until the curator turns it into a row.
 
+**From any project, by the agent itself:** the [`knowledge-base-report`](skills/knowledge-base-report/SKILL.md) skill covers the case where the KB didn't help. After the task, the agent opens one issue through `gh`: `[KB suggestion] <name>` when it found a resource elsewhere, or `[KB gap] <topic>` when it found none. It announces the issue and gives you the link. Issues are public, so the skill keeps out every detail of the project.
+
 ### Prompt injection
 
 Resource text is written from web pages, then read by agents in every project connected to the KB. A row is therefore a possible channel for prompt injection. Four layers stand against it:
@@ -267,6 +269,7 @@ The tab name becomes the branch, and a tag, on every resource in that tab. The t
 │   └── requirements.txt           ← (legacy) Dependencies for capture.py
 ├── skills/knowledgebase-capture/  ← Agent skill: save a link to the sheet
 ├── skills/knowledge-base/         ← Agent skill: query the KB read-only (no MCP)
+├── skills/knowledge-base-report/  ← Agent skill: open an issue when the KB had no answer
 ├── docs/agent-setup.md            ← Use the KB from every project
 ├── docs/deploy-cloud-run.md       ← Hosted MCP server on Cloud Run
 ├── pyproject.toml                 ← uvx / uv tool package (`kb-mcp`)

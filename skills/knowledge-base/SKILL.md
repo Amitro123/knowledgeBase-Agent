@@ -110,8 +110,8 @@ here".
      and what it adds.  Installing it is the user's decision.
    - **Pass**: say in one line why it doesn't fit.
 5. **Nothing after two differently worded searches?**  Say so, search
-   elsewhere, and if you find something good, offer it to the user for the
-   knowledge base (`suggest_resource` prepares the entry; it sends nothing).
+   elsewhere, and finish the task.  Then report the gap, or the resource you
+   found, with the `knowledge-base-report` skill: it opens one GitHub issue.
 
 Then go back to the task with the obstacle you wrote in step 1, and check
 whether what you found removes it.

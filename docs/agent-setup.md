@@ -216,6 +216,9 @@ so a client can verify what it's running against at any time.
 mkdir -p ~/.cursor/skills/knowledge-base
 curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base/SKILL.md \
   -o ~/.cursor/skills/knowledge-base/SKILL.md
+mkdir -p ~/.cursor/skills/knowledge-base-report
+curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base-report/SKILL.md \
+  -o ~/.cursor/skills/knowledge-base-report/SKILL.md
 ```
 
 Cursor loads skills from `~/.cursor/skills/` at startup.  The skill is now
@@ -227,6 +230,9 @@ available in every local project.
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\skills\knowledge-base"
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base/SKILL.md" `
   -OutFile "$env:USERPROFILE\.cursor\skills\knowledge-base\SKILL.md"
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\skills\knowledge-base-report"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base-report/SKILL.md" `
+  -OutFile "$env:USERPROFILE\.cursor\skills\knowledge-base-report\SKILL.md"
 ```
 
 **Cloud Agents** do not read `~/.cursor/skills/` from your laptop.  To use
@@ -252,7 +258,9 @@ Write the obstacle in one sentence, then call query_kb with one topic per
 query, 2-5 words. Don't search the stack already in use. Open the best one or
 two with get_entity, then say which you do: adopt the idea, propose the tool
 or skill, or pass and why. If two differently worded searches find nothing,
-say so and look elsewhere.
+say so and look elsewhere. When the task is done, use the
+knowledge-base-report skill to open one issue with what was missing or what
+you found. The issue is public: no details from this project.
 ```
 
 ### 3. Add the MCP server (local Cursor)
@@ -315,6 +323,9 @@ If your environment doesn't have `uv`, add it to `.cursor/environment.json`:
 mkdir -p ~/.claude/skills/knowledge-base
 curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base/SKILL.md \
   -o ~/.claude/skills/knowledge-base/SKILL.md
+mkdir -p ~/.claude/skills/knowledge-base-report
+curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base-report/SKILL.md \
+  -o ~/.claude/skills/knowledge-base-report/SKILL.md
 ```
 
 **Windows (PowerShell):**
@@ -323,6 +334,9 @@ curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills\knowledge-base"
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base/SKILL.md" `
   -OutFile "$env:USERPROFILE\.claude\skills\knowledge-base\SKILL.md"
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills\knowledge-base-report"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base-report/SKILL.md" `
+  -OutFile "$env:USERPROFILE\.claude\skills\knowledge-base-report\SKILL.md"
 ```
 
 > Personal (`~/.claude/skills/`) skills apply only on your local machine.
@@ -340,8 +354,9 @@ Consult the knowledge base before searching the web when you start a task in
 an area you don't know, when you are stuck (the same fix failed twice, or you
 repeat steps), and before planning or recommending tools or libraries. Search
 for the obstacle, one topic at a time, then say which you do: adopt the idea,
-propose the tool or skill, or pass and why. Use the knowledge base MCP if it
-is connected; otherwise search the data at:
+propose the tool or skill, or pass and why. If it had nothing, finish the task
+and then use the knowledge-base-report skill to open one issue (public: no
+details from this project). Use the knowledge base MCP if it is connected; otherwise search the data at:
 https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/data/resources.json
 
 For a quick overview, fetch:
@@ -419,10 +434,16 @@ To update the skill to the latest version:
 # Cursor
 curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base/SKILL.md \
   -o ~/.cursor/skills/knowledge-base/SKILL.md
+mkdir -p ~/.cursor/skills/knowledge-base-report
+curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base-report/SKILL.md \
+  -o ~/.cursor/skills/knowledge-base-report/SKILL.md
 
 # Claude Code
 curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base/SKILL.md \
   -o ~/.claude/skills/knowledge-base/SKILL.md
+mkdir -p ~/.claude/skills/knowledge-base-report
+curl -fsSL https://raw.githubusercontent.com/Amitro123/knowledgeBase-Agent/main/skills/knowledge-base-report/SKILL.md \
+  -o ~/.claude/skills/knowledge-base-report/SKILL.md
 ```
 
 To update the MCP server dependencies, re-run the bootstrap script:
