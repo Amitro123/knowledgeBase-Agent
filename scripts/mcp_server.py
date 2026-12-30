@@ -674,10 +674,14 @@ def _memoized(key: tuple, compute):
 
 
 def _search_resources(question: str, resources: list[dict],
-                      max_results: int = 10) -> list[tuple[float, dict, list[str]]]:
+                      max_results: int = 10,
+                      corpus: list[dict] | None = None,
+                      ) -> list[tuple[float, dict, list[str]]]:
     """Ranked keyword search (see _search_resources_all), top max_results."""
-    return _memoized(("bm25", question, id(resources)),
-                     lambda: _search_resources_all(question, resources))[:max_results]
+    corpus_id = id(corpus) if corpus is not None else 0
+    return _memoized(("bm25", question, id(resources), corpus_id),
+                     lambda: _search_resources_all(question, resources,
+                                                   corpus=corpus))[:max_results]
 
 
 # ── Per-resource / per-corpus caches for BM25 ─────────────────────────────────
@@ -747,7 +751,9 @@ def _cached_idf(resources: list[dict]) -> dict[str, float]:
 
 
 def _search_resources_all(question: str,
-                          resources: list[dict]) -> list[tuple[float, dict, list[str]]]:
+                          resources: list[dict],
+                          corpus: list[dict] | None = None,
+                          ) -> list[tuple[float, dict, list[str]]]:
     """Ranked keyword search with stemming, IDF weighting, and relevance threshold.
 
     Returns a list of (score, resource, matched_fields) tuples, filtered by
@@ -810,7 +816,7 @@ def _search_resources_all(question: str,
 
         scored.append((round(total_score, 2), r, matched_fields))
 
-    weights = _partial_topic_weights(question, resources)
+    weights = _partial_topic_weights(question, resources, corpus)
     if weights is not None:
         scored = [t for t in scored if _weighted_coverage(t[1], weights) >= 0.5]
 
@@ -999,7 +1005,9 @@ def _is_common_word(word: str, resources: list[dict]) -> bool:
 
 
 def _partial_topic_weights(question: str,
-                           resources: list[dict]) -> dict[str, float] | None:
+                           resources: list[dict],
+                           corpus: list[dict] | None = None,
+                           ) -> dict[str, float] | None:
     """Term weights when part of a multi-word query is outside the KB, else None.
 
     A term no resource contains (after synonyms) means part of the query is a
@@ -1007,13 +1015,20 @@ def _partial_topic_weights(question: str,
     weather.  That term carries the top weight, so a result missing it covers
     under half of the query's weight and answers a different question; callers
     drop such results.
+
+    *corpus*: the whole KB, when *resources* is a kind-filtered subset of it.
+    Both the unknown-term check and the weights use it, so a resource passes
+    or fails the gate the same way with and without the filter: "debugging"
+    (in the KB, just not in a skill) is not an unknown topic, and common words
+    don't gain weight for being rare among the few resources of one kind.
     """
     terms = {w for w in _tokenize(question.replace("-", " ")) if w not in _STOP}
     if len(terms) < 2:
         return None
-    weights = _query_term_weights(question, resources)
+    whole_kb = resources if corpus is None else corpus
+    weights = _query_term_weights(question, whole_kb)
     for t in weights:
-        if not any(_term_covered_by(t, *_resource_words(r), r) for r in resources):
+        if not any(_term_covered_by(t, *_resource_words(r), r) for r in whole_kb):
             return weights
     return None
 
@@ -1261,7 +1276,8 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
                     max_results: int = 10, kind: str = "",
                     paths: tuple[str, ...] = ("graph", "bm25", "dense"),
                     min_cos: float | None = None,
-                    strategy: str = "rrf") -> list[dict]:
+                    strategy: str = "rrf",
+                    corpus: list[dict] | None = None) -> list[dict]:
     """Combine the chosen retrieval paths.
 
     strategy "rrf": Reciprocal Rank Fusion of all paths.
@@ -1276,11 +1292,13 @@ def _fused_retrieve(question: str, resources: list[dict], graph: dict,
     cosine (if dense found it), lexical fields and graph concepts."""
     with _memo_scope():
         return _fused_retrieve_in_scope(question, resources, graph, max_results,
-                                        kind, paths, min_cos, strategy)
+                                        kind, paths, min_cos, strategy,
+                                        corpus=corpus)
 
 
 def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
-                             paths, min_cos, strategy, alone_min_cos=None) -> list[dict]:
+                             paths, min_cos, strategy, alone_min_cos=None,
+                             corpus=None) -> list[dict]:
     import dense_retrieval
     depth = max(max_results, 20)
     rankings: list[list[int]] = []
@@ -1295,12 +1313,13 @@ def _fused_retrieve_in_scope(question, resources, graph, max_results, kind,
                 item[key] = value
 
     if "graph" in paths:
-        results, _, _ = _graph_retrieve(question, resources, graph, depth, kind)
+        results, _, _ = _graph_retrieve(question, resources, graph, depth, kind,
+                                        corpus=corpus)
         rankings.append([r["id"] for _, r, _, _ in results])
         for rank, (_, r, fields, concepts) in enumerate(results, 1):
             note(r["id"], r, "graph", rank, fields=fields, concepts=concepts)
     if "bm25" in paths:
-        results = _search_resources(question, resources, depth)
+        results = _search_resources(question, resources, depth, corpus=corpus)
         rankings.append([r["id"] for _, r, _ in results])
         for rank, (_, r, fields) in enumerate(results, 1):
             note(r["id"], r, "bm25", rank, fields=fields)
@@ -1446,6 +1465,7 @@ def _resolve_concepts(
 def _graph_retrieve(
     question: str, resources: list[dict], graph: dict,
     max_results: int = 10, kind: str = "",
+    corpus: list[dict] | None = None,
 ) -> tuple[list[tuple[float, dict, list[str], list[str]]], list[tuple[float, str]], str]:
     """Entity-first graph-based retrieval.
 
@@ -1456,7 +1476,8 @@ def _graph_retrieve(
     """
     resolved = _resolve_concepts(question, graph, resources)
     if not resolved:
-        bm25_fallback = _search_resources(question, resources, max_results)
+        bm25_fallback = _search_resources(question, resources, max_results,
+                                          corpus=corpus)
         fallback_results = [(s, r, f, []) for s, r, f in bm25_fallback]
         return fallback_results, [], "entity"
 
@@ -1473,7 +1494,7 @@ def _graph_retrieve(
 
     res_by_id = {r["id"]: r for r in resources}
 
-    bm25_results = _search_resources(question, resources, 50)
+    bm25_results = _search_resources(question, resources, 50, corpus=corpus)
     bm25_scores: dict[int, float] = {}
     bm25_fields: dict[int, list[str]] = {}
     bm25_max = 1.0
@@ -1578,7 +1599,7 @@ def _graph_retrieve(
     # Rarity-weighted coverage: a resource matching only generic terms
     # ("agent", "MCP", "tool") must not outrank one matching the intent term.
     if len(query_terms) > 1:
-        partial = _partial_topic_weights(question, resources)
+        partial = _partial_topic_weights(question, resources, corpus)
         weights = partial or _query_term_weights(question, resources)
         for rid in list(item_scores.keys()):
             r = res_by_id.get(rid)
@@ -2109,7 +2130,7 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
     semantic: dict[int, float] = {}
     if _search_mode() == "cascade":
         fused = _fused_retrieve(question, resources, graph, max_results, kind,
-                                strategy="cascade")
+                                strategy="cascade", corpus=all_resources)
         results = [(it["score"], it["resource"], it["fields"],
                     it["concepts"] + ([f"semantic {it['cos']}"] if it["cos"] else []))
                    for it in fused]
@@ -2117,7 +2138,7 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         resolved_concepts, mode = [], "cascade"
     else:
         results, resolved_concepts, mode = _graph_retrieve(
-            question, resources, graph, max_results, kind,
+            question, resources, graph, max_results, kind, corpus=all_resources,
         )
 
     if not results:
