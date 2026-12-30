@@ -2076,6 +2076,8 @@ mcp = MCPServer(
         "expanded automatically (e.g. אבטחה→security, סוכן→agent). "
         "Title and tag matches score higher than notes. "
         "Full detail of the top match is included. "
+        "Ask about one topic per call: a query listing several topics can "
+        "return nothing even when the KB covers each of them. "
         "Optional kind filter narrows to a resource type: "
         "repo, skill, mcp-server, cli, library, article, product, paper, course, dataset."
     )
@@ -2107,6 +2109,80 @@ def query_kb(query: str = "", max_results: int = 10, kind: str = "",
         ms=round((time.perf_counter() - started) * 1000),
     )
     return text
+
+
+# Above this share of unknown words the query is about something else, and
+# searching for its leftover words ("ai app" of a question about wine) only
+# finds unrelated resources.
+_RETRY_MAX_UNKNOWN_SHARE = 1 / 3
+
+
+def _focused_queries(terms: list[str], resources: list[dict],
+                     limit: int = 3) -> list[str]:
+    """Two-word queries from the terms, each covered in full by some resource.
+
+    Rarest pairs first, no term used twice.  Words in over half the resources
+    are left out: "ai agents" would match nearly everything.
+    """
+    terms = [t for t in terms if not _is_common_word(t, resources)]
+    covering = {
+        t: {r["id"] for r in resources if _term_covered_by(t, *_resource_words(r))}
+        for t in terms
+    }
+    pairs = [(a, b) for i, a in enumerate(terms) for b in terms[i + 1:]
+             if covering[a] & covering[b]]
+    pairs.sort(key=lambda p: len(covering[p[0]]) * len(covering[p[1]]))
+    queries: list[str] = []
+    used: set[str] = set()
+    for a, b in pairs:
+        if len(queries) < limit and not {a, b} & used:
+            queries.append(f"{a} {b}")
+            used |= {a, b}
+    return queries
+
+
+def _no_match_message(question: str, kind: str, resources: list[dict],
+                      all_resources: list[dict]) -> str:
+    """Why nothing matched, and what (if anything) is worth trying next.
+
+    A broad query is dropped when no single resource covers enough of it, even
+    if the KB covers each of its topics, so "not covered" is said only when
+    the query's words are missing from the KB.
+    """
+    words = list(dict.fromkeys(_tokenize(question.replace("-", " "))))
+    terms = [t for t in words if t not in _STOP]
+    # A list of topics ("observability telemetry cost finops") rather than a
+    # sentence, whose leftover words ("want", "help") say nothing on their own.
+    topic_list = len(terms) >= 4 and len(terms) == len(words)
+    unknown = [t for t in terms
+               if not any(_term_covered_by(t, *_resource_words(r))
+                          for r in all_resources)]
+    known = [t for t in terms if t not in unknown]
+
+    parts = [f"No relevant resources for '{question}'"
+             f"{f' (kind={kind})' if kind else ''}."]
+    if not known:
+        parts[0] += " The KB does not cover this topic: none of its words appear in the KB."
+    elif unknown:
+        parts.append(f"Not in the KB: {', '.join(unknown)}. "
+                     "No resource covers enough of the rest of the query.")
+    else:
+        parts.append("Its words appear in the KB, but no resource covers "
+                     "enough of them together.")
+
+    if topic_list and known and len(unknown) <= _RETRY_MAX_UNKNOWN_SHARE * len(terms):
+        queries = _focused_queries(known, resources)
+        if queries:
+            parts.append("The query spans several topics; search them one at a "
+                         "time, e.g. " + ", ".join(f"`{q}`" for q in queries) + ".")
+    if kind and known:
+        parts.append(f"Only {len(resources)} of {len(all_resources)} resources "
+                     f"are kind={kind}; the others were not searched.")
+
+    tags = search_tags(query=question, max_results=5)
+    if "Matching tags" in tags or "Matching concept tags" in tags:
+        parts.append(f"Closest existing concepts:\n{tags}")
+    return "\n\n".join(parts)
 
 
 def _query_kb(query: str, max_results: int, kind: str, question: str,
@@ -2155,17 +2231,8 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
                 "'vector database', 'כלים', 'מחקר'."
             )
 
-        tag_result = search_tags(query=question, max_results=5)
-        suggestion = ""
-        if "Matching tags" in tag_result or "Matching concept tags" in tag_result:
-            suggestion = f"\n\nClosest existing concepts:\n{tag_result}"
-
         meta["outcome"] = "no_match"
-        return (
-            f"No relevant resources for '{question}'"
-            f"{f' (kind={kind})' if kind else ''}. "
-            f"The KB does not cover this topic.{suggestion}"
-        )
+        return _no_match_message(question, kind, resources, all_resources)
 
     # Deprecated / archived resources stay findable but rank below active ones.
     if any(m.get("status", "active") != "active" for _, m, _, _ in results):
