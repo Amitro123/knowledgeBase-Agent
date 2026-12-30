@@ -1377,8 +1377,7 @@ def _resolve_concepts(
     """Map a query to concept nodes in the graph.
 
     Returns (confidence, concept_id, concept_info) sorted by confidence desc.
-    Uses stemming + synonyms for keyword matching, and optionally
-    multilingual embeddings of concept labels for semantic matching.
+    Matches words by stemming and synonyms.
     """
     concepts = _build_concept_index(graph, resources)
     keywords = {w for w in _tokenize(question) if w not in _STOP}
@@ -3037,7 +3036,15 @@ def explore_concept(concept: str) -> str:
     if not matches:
         return f"No concept matching '{concept}'. Try search_tags or query_kb."
 
-    matches.sort(key=lambda t: (-t[0], -t[2]["member_count"]))
+    # A concept with exactly the asked-for name comes first.  Overlap alone
+    # favours concepts with many synonyms: "graph" opened "knowledge-graph"
+    # although a "graph" tag exists.
+    def _norm(name: str) -> str:
+        return name.lower().replace("-", " ")
+
+    matches.sort(key=lambda t: (
+        _norm(t[2]["node"].get("label", "")) != _norm(concept),
+        -t[0], -t[2]["member_count"]))
     best = matches[0]
     _, cid, cinfo = best
 
