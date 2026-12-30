@@ -2037,6 +2037,9 @@ mcp = MCPServer(
         "Full detail of the top match is included. "
         "Ask about one topic per call: a query listing several topics can "
         "return nothing even when the KB covers each of them. "
+        "Confidence measures how well the words and meaning match, not whether "
+        "the resource solves the task: read its summary before recommending it, "
+        "also at `high`. "
         "Optional kind filter narrows to a resource type: "
         "repo, skill, mcp-server, cli, library, article, product, paper, course, dataset."
     )
