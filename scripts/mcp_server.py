@@ -757,7 +757,12 @@ def _search_resources_all(question: str,
         return []
     top_score = scored[0][0]
     cutoff = max(_MIN_ABSOLUTE_SCORE, top_score * _RELATIVE_SCORE_CUTOFF)
-    return [(s, r, f) for s, r, f in scored if s >= cutoff]
+    # A one-word query keeps every resource that contains the word: one that is
+    # all about it must not hide those that mention it once in their notes.
+    single_term = next(iter(query_terms)) if len(query_terms) == 1 else None
+    return [(s, r, f) for s, r, f in scored
+            if s >= cutoff or (single_term is not None and s >= _MIN_ABSOLUTE_SCORE
+                               and _resource_has_phrase(r, single_term))]
 
 
 # ── Query-term coverage ───────────────────────────────────────────────────────

@@ -1202,3 +1202,21 @@ class TestSingleTermLiteralKeep:
             f"Single-term 'OpenRouter': resources {missing} contain the term "
             f"but are missing from top-{len(ids)} results {ids}"
         )
+
+    def test_a_keyword_dense_resource_does_not_hide_literal_mentions(self):
+        """One resource about the term must not push out those that only
+        mention it in their notes (the keyword search has its own cutoff)."""
+        import mcp_server as kb
+
+        def res(rid, **fields):
+            return {"id": rid, "url": f"https://x/{rid}", "title": f"Item {rid}",
+                    "summary": "", "notes": "", "tags": [], "kinds": ["repo"],
+                    "category": "tool", "placements": [], **fields}
+        dense = res(1, title="Zorbium tracker", summary="Tracks zorbium spend",
+                    tags=["zorbium"], notes="zorbium",
+                    use_when=["track zorbium cost", "compare zorbium bills"])
+        # The fillers make the term rare, as a product name is in the real KB.
+        resources = [dense, res(2, notes="Also works with zorbium.")]
+        resources += [res(i, notes="Something else.") for i in range(3, 63)]
+        ids = [r["id"] for _, r, _ in kb._search_resources("zorbium", resources, 10)]
+        assert ids == [1, 2]

@@ -1,13 +1,14 @@
 ---
 name: knowledge-base-query
 description: >
-  Use before planning, designing, or architecting any feature, project, or
-  system that touches AI/ML — to find relevant tools, repos, research,
-  tutorials, and references in the curated knowledge base. Also use when
-  recommending a tool, comparing options, choosing a library or framework,
-  or answering "is there a tool for X". Queries 240+ reviewed resources
-  across 7 branches (agents, coding agents, MCP, RAG, models, security, apps)
-  via public JSON files. No API key or MCP server required.
+  Use when you start a development task in an area you don't know, or when you
+  are stuck: the same fix failed twice, you repeat steps, or you can't explain
+  a result. Use it before searching the web for a library, tool or skill, and
+  before planning any feature that touches AI/ML, agents, MCP, RAG, security,
+  observability, cloud cost (FinOps) or Azure. Also use when recommending or
+  comparing tools, or answering "is there a tool for X". Searches a curated
+  knowledge base of 240+ repos, skills, articles and tools, through MCP or
+  public JSON files. No API key required.
 ---
 
 # Knowledge Base — Read-Only Query
@@ -80,6 +81,40 @@ A typed graph with `nodes` (branch / topic / resource) and `edges`
 (`HAS_TOPIC`, `HAS_RESOURCE`).  Branch nodes have `count` (resources) and
 `topic_count`.  Topic nodes have `count`.  Resource nodes carry
 `url`, `summary`, `notes`, `github_repo` (owner/repo or null).
+
+## Stuck, or new to the area: start here
+
+The knowledge base is there to move your task forward.  You leave with one of
+three things: an idea to adopt, a tool or skill to use, or a clear "nothing
+here".
+
+1. **Write the obstacle in one sentence**: what you are trying to do and what
+   blocks it.  "My cost report shows 37 calls and the provider shows 32", not
+   the list of technologies in the project.
+2. **Search the obstacle, one topic per query, 2-5 words.**  Split a problem
+   that has several parts.
+   - Bad: `observability telemetry cost attribution finops openrouter kql`
+   - Good: `reconcile usage with billing`, then `OpenRouter cost tracking`,
+     then `KQL query wrong counts`
+   - Don't search the stack you already use (`docker python unittest`).
+   - Stuck in a loop?  Also search the behaviour: `agent stuck in a loop`,
+     `systematic debugging`.
+3. **Open the best one or two** with `get_entity(id)`.  Keep a result only if
+   its summary or `use_when` describes your obstacle.
+4. **Decide, and say which:**
+   - **Adopt the idea**: read how the repo solved it (see "Reference coding"
+     below) and write your own version.  This fits when the whole tool is too
+     big for the task: a prototype you won't install can still hold the query,
+     schema or check you need.
+   - **Use it**: propose the tool or skill to the user with its URL, license
+     and what it adds.  Installing it is the user's decision.
+   - **Pass**: say in one line why it doesn't fit.
+5. **Nothing after two differently worded searches?**  Say so, search
+   elsewhere, and finish the task.  Then report the gap, or the resource you
+   found, with the `knowledge-base-report` skill: it opens one GitHub issue.
+
+Then go back to the task with the obstacle you wrote in step 1, and check
+whether what you found removes it.
 
 ## Planning workflow
 
