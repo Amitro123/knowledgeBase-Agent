@@ -1474,7 +1474,11 @@ def _graph_retrieve(
       - resolved_concepts: list of (confidence, concept_label) for the header
       - mode: always 'entity' (graph retrieval; query_kb reports cascade itself)
     """
-    resolved = _resolve_concepts(question, graph, resources)
+    # A kind filter narrows the results, not the statistics: concept rarity
+    # (graph-wide member counts over the KB size) and term coverage are judged
+    # by the whole KB.
+    whole_kb = resources if corpus is None else corpus
+    resolved = _resolve_concepts(question, graph, whole_kb)
     if not resolved:
         bm25_fallback = _search_resources(question, resources, max_results,
                                           corpus=corpus)
@@ -1600,7 +1604,7 @@ def _graph_retrieve(
     # ("agent", "MCP", "tool") must not outrank one matching the intent term.
     if len(query_terms) > 1:
         partial = _partial_topic_weights(question, resources, corpus)
-        weights = partial or _query_term_weights(question, resources)
+        weights = partial or _query_term_weights(question, whole_kb)
         for rid in list(item_scores.keys()):
             r = res_by_id.get(rid)
             if r is None:
