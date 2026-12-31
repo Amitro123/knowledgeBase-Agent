@@ -1265,3 +1265,11 @@ class TestQueryKbOutput:
         out = str(kb.query_kb("agent memory"))
         day = kb._load_graph()["generated_at"][:10]
         assert f"KB: {len(kb._load_resources())} resources, data from {day}" in out
+
+    def test_entity_card_names_each_concept_once(self):
+        import mcp_server as kb
+        for rid in (250, 258, 260):
+            line = next(ln for ln in str(kb.get_entity(rid)).splitlines()
+                        if ln.startswith("matched via: "))
+            names = line.removeprefix("matched via: ").split(", ")
+            assert len(names) == len(set(names)), line

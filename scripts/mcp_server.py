@@ -2347,7 +2347,9 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
     description=(
         "Retrieve the full detail of a specific resource by its numeric id. "
         "Accepts a bare number (150) or the graph-style id ('resource:150'). "
-        "Use query_kb first if you don't know the exact id."
+        "Use query_kb first if you don't know the exact id. "
+        "This is the one to open a result with. Skip it for query_kb's top "
+        "match, already shown in full, and don't call get_entity for the same id."
     )
 )
 @_reference_data
@@ -2994,10 +2996,11 @@ def list_github_repos(branch: str = "") -> str:
 @mcp.tool(
     structured_output=False,
     description=(
-        "Return the full entity card for a resource: all fields, kinds, "
-        "tags (curated vs auto), branch, and related items with shared concepts. "
+        "The same fields as get_resource, plus the branch and related items "
+        "with shared concepts. Use it instead of get_resource, not after it, "
+        "when you want neighbours of a resource. "
         "Accepts a bare number (150) or graph-style id ('resource:150'). "
-        "Use query_kb to find resources first; use this for deep inspection."
+        "Use query_kb to find resources first."
     )
 )
 @_reference_data
@@ -3027,6 +3030,7 @@ def get_entity(resource_id: int | str) -> str:
     for cid, cinfo in concepts.items():
         if resource_id in cinfo["resource_ids"]:
             my_concepts.append(cinfo["node"]["label"])
+    my_concepts = list(dict.fromkeys(my_concepts))  # a tag and a topic can share a name
 
     related = _find_related_items(resource_id, graph, resources, 5)
     return _format_entity_card(r, my_concepts, related)

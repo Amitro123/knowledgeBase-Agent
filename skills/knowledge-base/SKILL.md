@@ -88,6 +88,11 @@ The knowledge base is there to move your task forward.  You leave with one of
 three things: an idea to adopt, a tool or skill to use, or a clear "nothing
 here".
 
+Contradicting numbers or results are often a problem in the measurement, not a
+missing tool.  Before you search, run the **same** check twice on fixed input
+(a fixed UTC time range, the same data).  If the two runs differ, fix that
+first.
+
 1. **Write the obstacle in one sentence**: what you are trying to do and what
    blocks it.  "My cost report shows 37 calls and the provider shows 32", not
    the list of technologies in the project.
@@ -99,7 +104,8 @@ here".
    - Don't search the stack you already use (`docker python unittest`).
    - Stuck in a loop?  Also search the behaviour: `agent stuck in a loop`,
      `systematic debugging`.
-3. **Open the best one or two** with `get_entity(id)`.  Keep a result only if
+3. **Open the best one or two**, once each, with `get_resource(id)`; the top
+   match is already shown in full.  Then open its URL.  Keep a result only if
    its summary or `use_when` describes your obstacle.
 4. **Decide, and say which:**
    - **Adopt the idea**: read how the repo solved it (see "Reference coding"
@@ -127,8 +133,8 @@ Before proposing a plan, design, or architecture for any AI/ML-related task:
    tags `security`, `skills`.
 3. **Call `query_by_tags(tags=[...])` ** — exact graph intersection returns
    the items connected to those tags.  Use `mode='any'` for broader results.
-4. **Drill into results** with `get_entity(id)` for full detail and related
-   items.
+4. **Drill into results** with `get_resource(id)`, or `get_entity(id)` when
+   you also want related items.  Not both: they show the same fields.
 5. **Fall back to `query_kb(query)`** (free-text) when you can't map to
    tags.  This runs entity-first graph retrieval with stemming and synonyms.
    **English only.**  Translate the user's words yourself before you search.
@@ -140,7 +146,7 @@ Before proposing a plan, design, or architecture for any AI/ML-related task:
 6. **Check each result before you use it.**  `confidence` says how well the
    words and meaning match, not that the resource solves the task: some `high`
    results are off-topic.
-   - Read the summary and `use_when` (`get_entity(id)` shows both).  Keep a
+   - Read the summary and `use_when` (`get_resource(id)` shows both).  Keep a
      result only if they describe your task.
    - If none fits, search once more in other words: the technical term for
      the task ("retry with backoff"), not a description of the problem.
@@ -164,7 +170,7 @@ your own code.  It pays most on niche, private, or recent libraries the model
 hasn't memorised; for popular libraries you already know well it adds little.
 
 1. **Find it in the KB** (`query_kb`, `query_by_tags`), and pick an active
-   GitHub resource.  Check `get_entity`: skip `deprecated`/`archived`, and
+   GitHub resource.  Check its card: skip `deprecated`/`archived`, and
    follow `superseded by` to the replacement.
 2. **Shallow-clone into a scratch directory** outside the project:
    `git clone --depth 1 <url> <scratch>/<name>`.  Never inside the project
