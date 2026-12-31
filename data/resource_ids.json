@@ -270,5 +270,6 @@
   "https://github.com/Azure/PSRule.Rules.Azure": 269,
   "https://github.com/bridgecrewio/checkov": 270,
   "https://github.com/prowler-cloud/prowler": 271,
-  "https://github.com/betterleaks/betterleaks": 272
+  "https://github.com/betterleaks/betterleaks": 272,
+  "https://github.com/ast-grep/ast-grep": 273
 }

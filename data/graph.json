@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T00:24:53+00:00",
+  "generated_at": "2026-12-31T07:01:57+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -61,7 +61,7 @@
       "label": "Apps & Tools",
       "slug": "apps-&-tools",
       "about": "Finished AI products for end users and developer tools that aren't AI-specific.",
-      "count": 25,
+      "count": 26,
       "topic_count": 2
     },
     {
@@ -136,7 +136,7 @@
       "label": "dev utilities",
       "branch": "branch:apps-&-tools",
       "about": "General developer libraries, frameworks and utilities.",
-      "count": 14
+      "count": 15
     },
     {
       "id": "topic:models-&-infra/evaluation-&-observability",
@@ -3437,6 +3437,23 @@
       ]
     },
     {
+      "id": "resource:273",
+      "type": "resource",
+      "label": "ast-grep / ast-grep",
+      "url": "https://github.com/ast-grep/ast-grep",
+      "github_repo": "ast-grep/ast-grep",
+      "summary": "Command-line tool for searching, linting, and rewriting source code using structural patterns based on abstract syntax trees.",
+      "notes": "~17.3k stars, MIT, Rust. Latest release 0.51.4 (2026-12-12). Install with `npm install --global @ast-grep/cli`, `pip install ast-grep-cli`, `brew install ast-grep` or `cargo install ast-grep --locked`. npm install requires Node.js 20 or later; `pnpm approve-builds` may be needed. On Linux, the short command `sg` conflicts with the default system command, so use `ast-grep`. Enclose patterns in single quotes to prevent shell expansion. Based on tree-sitter parsing; custom checks are configured in YAML. Not installed or run.",
+      "added_at": "2026-12-31",
+      "date_source": "sheet",
+      "branches": [
+        "apps-&-tools"
+      ],
+      "topics": [
+        "dev utilities"
+      ]
+    },
+    {
       "id": "resource:28",
       "type": "resource",
       "label": "ngxson / Hugging Face",
@@ -4783,18 +4800,18 @@
       "count": 28
     },
     {
+      "id": "tag:apps-&-tools",
+      "type": "tag",
+      "label": "apps-&-tools",
+      "source": "curated",
+      "count": 26
+    },
+    {
       "id": "tag:knowledge-graph",
       "type": "tag",
       "label": "knowledge-graph",
       "source": "curated",
       "count": 26
-    },
-    {
-      "id": "tag:apps-&-tools",
-      "type": "tag",
-      "label": "apps-&-tools",
-      "source": "curated",
-      "count": 25
     },
     {
       "id": "tag:memory",
@@ -4815,7 +4832,7 @@
       "type": "tag",
       "label": "automation",
       "source": "curated",
-      "count": 22
+      "count": 23
     },
     {
       "id": "tag:evaluation",
@@ -4839,6 +4856,13 @@
       "count": 20
     },
     {
+      "id": "tag:developer-tools",
+      "type": "tag",
+      "label": "developer-tools",
+      "source": "curated",
+      "count": 19
+    },
+    {
       "id": "tag:observability",
       "type": "tag",
       "label": "observability",
@@ -4851,13 +4875,6 @@
       "label": "workflow",
       "source": "auto",
       "count": 19
-    },
-    {
-      "id": "tag:developer-tools",
-      "type": "tag",
-      "label": "developer-tools",
-      "source": "curated",
-      "count": 18
     },
     {
       "id": "tag:framework",
@@ -4930,6 +4947,13 @@
       "count": 14
     },
     {
+      "id": "tag:dev-utilities",
+      "type": "tag",
+      "label": "dev utilities",
+      "source": "auto",
+      "count": 13
+    },
+    {
       "id": "tag:servers",
       "type": "tag",
       "label": "servers",
@@ -4944,13 +4968,6 @@
       "count": 13
     },
     {
-      "id": "tag:dev-utilities",
-      "type": "tag",
-      "label": "dev utilities",
-      "source": "auto",
-      "count": 12
-    },
-    {
       "id": "tag:product",
       "type": "tag",
       "label": "product",
@@ -4962,13 +4979,6 @@
       "type": "tag",
       "label": "ai products",
       "source": "curated",
-      "count": 11
-    },
-    {
-      "id": "tag:database",
-      "type": "tag",
-      "label": "database",
-      "source": "auto",
       "count": 11
     },
     {
@@ -5014,6 +5024,13 @@
       "count": 10
     },
     {
+      "id": "tag:database",
+      "type": "tag",
+      "label": "database",
+      "source": "auto",
+      "count": 10
+    },
+    {
       "id": "tag:evaluation-observability",
       "type": "tag",
       "label": "evaluation observability",
@@ -5045,6 +5062,13 @@
       "id": "tag:ontology",
       "type": "tag",
       "label": "ontology",
+      "source": "auto",
+      "count": 10
+    },
+    {
+      "id": "tag:utilities",
+      "type": "tag",
+      "label": "utilities",
       "source": "auto",
       "count": 10
     },
@@ -5094,13 +5118,6 @@
       "id": "tag:knowledge",
       "type": "tag",
       "label": "knowledge",
-      "source": "auto",
-      "count": 9
-    },
-    {
-      "id": "tag:utilities",
-      "type": "tag",
-      "label": "utilities",
       "source": "auto",
       "count": 9
     },
@@ -5164,6 +5181,13 @@
       "id": "tag:embedding",
       "type": "tag",
       "label": "embedding",
+      "source": "auto",
+      "count": 7
+    },
+    {
+      "id": "tag:enterprise",
+      "type": "tag",
+      "label": "enterprise",
       "source": "auto",
       "count": 7
     },
@@ -5280,6 +5304,13 @@
       "count": 6
     },
     {
+      "id": "tag:command",
+      "type": "tag",
+      "label": "command",
+      "source": "auto",
+      "count": 6
+    },
+    {
       "id": "tag:covering",
       "type": "tag",
       "label": "covering",
@@ -5297,13 +5328,6 @@
       "id": "tag:documents",
       "type": "tag",
       "label": "documents",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:enterprise",
-      "type": "tag",
-      "label": "enterprise",
       "source": "auto",
       "count": 6
     },
@@ -5413,13 +5437,6 @@
       "count": 5
     },
     {
-      "id": "tag:builds",
-      "type": "tag",
-      "label": "builds",
-      "source": "auto",
-      "count": 5
-    },
-    {
       "id": "tag:chat",
       "type": "tag",
       "label": "chat",
@@ -5430,13 +5447,6 @@
       "id": "tag:clients",
       "type": "tag",
       "label": "clients",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:command",
-      "type": "tag",
-      "label": "command",
       "source": "auto",
       "count": 5
     },
@@ -5648,6 +5658,13 @@
       "type": "tag",
       "label": "browser-automation",
       "source": "curated",
+      "count": 4
+    },
+    {
+      "id": "tag:builds",
+      "type": "tag",
+      "label": "builds",
+      "source": "auto",
       "count": 4
     },
     {
@@ -6652,6 +6669,13 @@
       "count": 3
     },
     {
+      "id": "tag:needed",
+      "type": "tag",
+      "label": "needed",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:network",
       "type": "tag",
       "label": "network",
@@ -6690,6 +6714,13 @@
       "id": "tag:parallel",
       "type": "tag",
       "label": "parallel",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:parsing",
+      "type": "tag",
+      "label": "parsing",
       "source": "auto",
       "count": 3
     },
@@ -7457,6 +7488,13 @@
       "count": 2
     },
     {
+      "id": "tag:global",
+      "type": "tag",
+      "label": "global",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:goal",
       "type": "tag",
       "label": "goal",
@@ -7712,13 +7750,6 @@
       "id": "tag:parameter",
       "type": "tag",
       "label": "parameter",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:parsing",
-      "type": "tag",
-      "label": "parsing",
       "source": "auto",
       "count": 2
     },
@@ -8220,6 +8251,13 @@
       "count": 1
     },
     {
+      "id": "tag:grep",
+      "type": "tag",
+      "label": "grep",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:grok",
       "type": "tag",
       "label": "grok",
@@ -8374,13 +8412,6 @@
       "count": 1
     },
     {
-      "id": "tag:otherwise",
-      "type": "tag",
-      "label": "otherwise",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:parent",
       "type": "tag",
       "label": "parent",
@@ -8468,6 +8499,13 @@
       "id": "tag:side",
       "type": "tag",
       "label": "side",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:sitter",
+      "type": "tag",
+      "label": "sitter",
       "source": "auto",
       "count": 1
     },
@@ -8685,13 +8723,13 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 199
+      "count": 200
     },
     {
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 49
+      "count": 50
     },
     {
       "id": "kind:article",
@@ -10168,6 +10206,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:apps-&-tools/dev-utilities",
+      "target": "resource:273",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "resource:99",
       "target": "resource:131",
       "type": "INTEGRATES_WITH"
@@ -10873,6 +10916,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:273",
+      "target": "tag:apps-&-tools",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:3",
       "target": "tag:automation",
       "type": "HAS_TAG"
@@ -10979,6 +11027,11 @@
     },
     {
       "source": "resource:261",
+      "target": "tag:automation",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:273",
       "target": "tag:automation",
       "type": "HAS_TAG"
     },
@@ -12139,6 +12192,11 @@
     },
     {
       "source": "resource:259",
+      "target": "tag:developer-tools",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:273",
       "target": "tag:developer-tools",
       "type": "HAS_TAG"
     },
@@ -15608,11 +15666,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:136",
-      "target": "tag:builds",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:138",
       "target": "tag:builds",
       "type": "HAS_TAG"
@@ -16093,6 +16146,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:273",
+      "target": "tag:command",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:135",
       "target": "tag:commercial",
       "type": "HAS_TAG"
@@ -16503,11 +16561,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:21",
-      "target": "tag:database",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:30",
       "target": "tag:database",
       "type": "HAS_TAG"
@@ -16888,6 +16941,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:273",
+      "target": "tag:dev-utilities",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:46",
       "target": "tag:development",
       "type": "HAS_TAG"
@@ -17184,6 +17242,11 @@
     },
     {
       "source": "resource:52",
+      "target": "tag:enterprise",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:136",
       "target": "tag:enterprise",
       "type": "HAS_TAG"
     },
@@ -17953,6 +18016,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:92",
+      "target": "tag:global",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:273",
+      "target": "tag:global",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:94",
       "target": "tag:goal",
       "type": "HAS_TAG"
@@ -18200,6 +18273,11 @@
     {
       "source": "resource:223",
       "target": "tag:graphs-ontologies",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:273",
+      "target": "tag:grep",
       "type": "HAS_TAG"
     },
     {
@@ -19873,6 +19951,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:21",
+      "target": "tag:needed",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:225",
+      "target": "tag:needed",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:273",
+      "target": "tag:needed",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:92",
       "target": "tag:network",
       "type": "HAS_TAG"
@@ -20233,11 +20326,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:225",
-      "target": "tag:otherwise",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:32",
       "target": "tag:outputs",
       "type": "HAS_TAG"
@@ -20334,6 +20422,11 @@
     },
     {
       "source": "resource:132",
+      "target": "tag:parsing",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:273",
       "target": "tag:parsing",
       "type": "HAS_TAG"
     },
@@ -21953,6 +22046,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:273",
+      "target": "tag:sitter",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:205",
       "target": "tag:size",
       "type": "HAS_TAG"
@@ -22929,6 +23027,11 @@
     },
     {
       "source": "resource:245",
+      "target": "tag:utilities",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:273",
       "target": "tag:utilities",
       "type": "HAS_TAG"
     },
@@ -23979,6 +24082,11 @@
     },
     {
       "source": "resource:272",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:273",
       "target": "kind:cli",
       "type": "HAS_KIND"
     },
@@ -25519,6 +25627,11 @@
     },
     {
       "source": "resource:272",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:273",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },

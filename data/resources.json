@@ -803,6 +803,7 @@
       "automation workflows",
       "company",
       "existing",
+      "global",
       "network",
       "operation",
       "workflow"
@@ -4471,8 +4472,8 @@
       "brief",
       "cited",
       "findings",
+      "needed",
       "openrouter",
-      "otherwise",
       "search",
       "sources"
     ]
@@ -6789,8 +6790,8 @@
     "auto_tags": [
       "crash",
       "daily",
-      "database",
       "explaining",
+      "needed",
       "science",
       "vector",
       "vector databases",
@@ -6868,8 +6869,8 @@
       "give agents schema context"
     ],
     "auto_tags": [
-      "builds",
       "catalog",
+      "enterprise",
       "exposes",
       "grounded",
       "nvidia",
@@ -10933,6 +10934,49 @@
       "linear",
       "programming",
       "routing",
+      "utilities"
+    ]
+  },
+  {
+    "id": 273,
+    "url": "https://github.com/ast-grep/ast-grep",
+    "title": "ast-grep / ast-grep",
+    "summary": "Command-line tool for searching, linting, and rewriting source code using structural patterns based on abstract syntax trees.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "developer-tools",
+      "automation"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "Dev Utilities"
+      }
+    ],
+    "source_file": "",
+    "created": "2026-12-31",
+    "added_at": "2026-12-31",
+    "date_source": "sheet",
+    "notes": "~17.3k stars, MIT, Rust. Latest release 0.51.4 (2026-12-12). Install with `npm install --global @ast-grep/cli`, `pip install ast-grep-cli`, `brew install ast-grep` or `cargo install ast-grep --locked`. npm install requires Node.js 20 or later; `pnpm approve-builds` may be needed. On Linux, the short command `sg` conflicts with the default system command, so use `ast-grep`. Enclose patterns in single quotes to prevent shell expansion. Based on tree-sitter parsing; custom checks are configured in YAML. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "find every function call with a similar shape",
+      "migrate a repository after a breaking API change",
+      "enforce custom coding conventions for a team",
+      "detect unsafe language constructs in a project"
+    ],
+    "auto_tags": [
+      "command",
+      "dev utilities",
+      "global",
+      "grep",
+      "needed",
+      "parsing",
+      "sitter",
       "utilities"
     ]
   }
