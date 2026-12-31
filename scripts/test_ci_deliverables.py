@@ -648,17 +648,10 @@ class TestKbPromptHook:
         output = self._run_hook("tel me about something")
         assert output == {} or "additionalContext" not in output.get("hookSpecificOutput", {})
 
-    # ── Hebrew translation ─────────────────────────────────────────────────
+    # ── English only ───────────────────────────────────────────────────────
 
-    def test_hebrew_ontology_translates(self):
-        output = self._run_hook("אני צריך כלי אונטולוגיה")
-        assert "hookSpecificOutput" in output
-        ctx = output["hookSpecificOutput"]["additionalContext"]
-        assert "ontology" in ctx.lower()
-
-    def test_hebrew_security_translates(self):
-        output = self._run_hook("אבטחה של סקילס")
-        assert "hookSpecificOutput" in output
+    def test_hebrew_is_not_translated(self):
+        assert self._run_hook("אבטחה של סוכנים") == {}
 
     # ── phrase / hyphen handling ───────────────────────────────────────────
 

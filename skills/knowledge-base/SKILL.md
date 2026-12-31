@@ -131,7 +131,9 @@ Before proposing a plan, design, or architecture for any AI/ML-related task:
    items.
 5. **Fall back to `query_kb(query)`** (free-text) when you can't map to
    tags.  This runs entity-first graph retrieval with stemming and synonyms.
-   Search in English only; translate the user's words first.
+   **English only.**  Translate the user's words yourself before you search.
+   A Hebrew query finds nothing by design; it says nothing about coverage.
+   3-5 results are enough for most tasks: pass `max_results=5` to save tokens.
    Ask about one topic per call.  When a broad query finds nothing, the
    answer lists the words the KB doesn't have and suggests narrower queries;
    run those before concluding that the KB has no coverage.

@@ -53,7 +53,7 @@ def test_real_data_opens_concepts_by_name():
     import mcp_server as real
     index = real._build_concept_index(real._load_graph(), real._load_resources())
     labels = {c["node"]["label"].lower() for c in index.values() if c["member_count"]}
-    # Hebrew notes produce a few Hebrew auto tags; tools take English only.
+    # Tags in data synced before the auto-tagger became English only.
     labels = {label for label in labels if not real._HEBREW_RE.search(label)}
     wrong = {}
     for label in sorted(labels):

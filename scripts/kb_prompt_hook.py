@@ -4,7 +4,7 @@ kb_prompt_hook.py — Claude Code UserPromptSubmit hook.
 
 Reads the user's prompt from stdin (JSON), searches the knowledge base for
 relevant resources, and returns them as additionalContext so Claude sees them
-before answering.
+before answering.  English only: words in other languages match nothing.
 
 ALWAYS exits 0 and writes valid JSON to stdout.  On any error (bad input,
 missing files, corrupt JSON) it writes {}.
@@ -47,39 +47,7 @@ _STOP = {
     "work", "working", "works", "thing", "things", "stuff",
     "way", "ways", "time", "day", "days", "today", "yesterday",
     "going", "done", "using", "used", "first", "last", "next",
-    "אני", "צריך", "של", "את", "על", "עם", "או", "גם", "רק",
-    "כל", "יש", "אין", "לי", "מה", "איך", "למה", "כמה",
-    "הם", "הן", "היא", "הוא", "אנחנו", "אתם", "אתה", "את",
-    "טוב", "רוצה", "חושב", "יודע", "אפשר", "צריכים",
 }
-
-_HE_TO_EN = {
-    "אונטולוגיה": "ontology",
-    "גרף ידע": "knowledge graph",
-    "גרף": "graph",
-    "ידע": "knowledge",
-    "אבטחה": "security",
-    "סקיל": "skill",
-    "סקילס": "skill",
-    "סקילים": "skill",
-    "זיכרון": "memory",
-    "סוכן": "agent framework",
-    "סוכנים": "agent framework",
-    "כלי": "tool",
-    "כלים": "tools",
-    "מחקר": "research",
-    "למידה": "learning",
-    "אוטומציה": "automation",
-}
-
-
-def _translate_hebrew(text: str) -> str:
-    """Expand Hebrew terms to their English equivalents."""
-    result = text
-    for he, en in sorted(_HE_TO_EN.items(), key=lambda x: -len(x[0])):
-        if he in result:
-            result = result.replace(he, f" {en} ")
-    return result
 
 
 def _expand_phrases(text: str) -> list[str]:
@@ -105,12 +73,11 @@ def _expand_phrases(text: str) -> list[str]:
 
 def _extract_keywords(prompt: str) -> tuple[set[str], list[str]]:
     """Return (single_keywords, phrase_variants) from a prompt."""
-    translated = _translate_hebrew(prompt)
     words = {
-        w for w in re.findall(r"\w+", translated.lower())
+        w for w in re.findall(r"\w+", prompt.lower(), re.ASCII)
         if len(w) >= MIN_KEYWORD_LEN and not w.isdigit()
     } - _STOP
-    phrases = _expand_phrases(translated)
+    phrases = _expand_phrases(prompt)
     return words, phrases
 
 
