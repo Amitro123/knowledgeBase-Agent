@@ -112,7 +112,7 @@ flowchart TD
 | **The review rules live in this repo**, and the scheduled task reads them from `main`. | A rule changes in one place, without editing the task. |
 | **"Nothing relevant" is a valid answer.** | A wrong recommendation costs an agent more than an empty result. |
 | **Search evals block publishing; row validation doesn't.** | A search regression hurts every user. One bad row shouldn't hold back the rest. |
-| **English only for search.** | The users are agents, and mixed-language queries added noise. |
+| **English only: search, tags, evals and Sheet text.** No Hebrew support of any kind. | The users are agents, which work well in English. Hebrew support was tried, added noise and hurt precision. |
 
 ### From a link to the graph
 

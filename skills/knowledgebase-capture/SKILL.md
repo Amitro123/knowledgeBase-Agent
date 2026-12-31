@@ -26,7 +26,7 @@ Category, and a clean, unique Link. Get those right every time.
 
 **Language:** talk to the user in **Hebrew** (status messages, questions and
 the final report). Values written to the sheet follow the "Row format" rules
-below: English Summary and Category, and Notes in Hebrew or English.
+below: **every column in English**, Notes included. Search is English only.
 
 ## Workflow (do these in order)
 
@@ -99,7 +99,7 @@ have them yet still sync. Never rename or reorder columns.
 | **Name/Author** | Never empty: an empty cell makes the site show the raw URL. Format: GitHub repo `Owner / repo`; article `Title — Author (Site)`; post `Author (LinkedIn)` or `Author (X)`; paper `Short title — First author et al.`; product `Product name`. |
 | **Function/Summary** | One plain sentence, max ~25 words: what it is and what it's for. English. No marketing adjectives. |
 | **Category** | The topic (see below). Never empty, never `tool`, never `other`, never the tab's own name. |
-| **Review/Notes** | Key facts and why it's worth keeping (see per-type lists). Hebrew or English. No personal data, no secrets. |
+| **Review/Notes** | Key facts and why it's worth keeping (see per-type lists). English only. No personal data, no secrets. |
 | **Relations** | Optional. Typed links to other rows you know for sure: `alternative_to`, `built_on`, `integrates_with`, `superseded_by`, followed by the target's Link as it is in the sheet. Format and rules: "Relations column" in [`references/vocabulary.md`](references/vocabulary.md). Leave empty when unsure. |
 | **Status** | Optional. Empty = active. `deprecated` (no longer recommended) or `archived` (gone / read-only). Mark instead of deleting rows. |
 | **Use when** | **Required.** 3–5 short English phrases separated by `; `. Each phrase is a task or problem someone would search for when they need this resource — the searcher's wording, not a product description, no marketing. Use different words from the title and summary (the value is precisely the phrasings not already in the row). Concrete verbs and tasks ("transcribe", "retry", "estimate cost"), not adjectives ("powerful", "fast"). No names of other tools and no tags. Base it on the page/README (what it actually does); if the page is inaccessible, derive from the summary and say so in Review/Notes. See "Use when examples" below. |

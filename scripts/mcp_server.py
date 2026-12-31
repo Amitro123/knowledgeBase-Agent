@@ -283,6 +283,21 @@ _STOP = {
     "does", "do", "i", "for", "to", "that", "this", "it", "be",
     "with", "not", "from", "on", "are", "can", "but", "by", "at",
     "my", "me", "there",
+    # The rest of English grammar: pronouns, prepositions, conjunctions,
+    # auxiliaries, quantifiers.  Agents write whole sentences; without these,
+    # "into" in "turn phone calls into text" counts as a topic, and "our" as
+    # one the KB doesn't cover.
+    *"""these those myself we us our ours ourselves you your yours yourself he
+    him his she her hers its itself they them their theirs themselves who whom
+    whose which where when why about above across after against along among
+    around as before behind below beneath beside besides between beyond despite
+    down during except inside into like off onto out outside over since through
+    throughout till toward towards under underneath until up upon via within
+    without nor so yet if then than because while although though unless
+    whether both either neither am was were been being did doing done have has
+    had having could shall should will would may might must no any all some
+    each every few many much more most other another such same own only just
+    also too very again ever here now""".split(),
     # Filler nouns: rare in the KB, so they would weigh a lot and match nothing.
     "thing", "things", "stuff", "something", "anything",
 }
@@ -995,6 +1010,8 @@ def _without_notes(r: dict) -> dict:
 # eval_confidence.yaml (split: tune).
 HIGH_COVERAGE = 0.8
 HIGH_COVERAGE_WITH_COS = 0.6
+# Word coverage that means "medium", in both modes: at least half the query.
+MEDIUM_COVERAGE = 0.5
 
 
 def _lexical_confidence(r: dict, weights: dict[str, float], cos: float | None) -> str:
@@ -1008,7 +1025,7 @@ def _lexical_confidence(r: dict, weights: dict[str, float], cos: float | None) -
         return "high"
     if core >= HIGH_COVERAGE_WITH_COS and (cos or 0) >= DENSE_MIN_COS:
         return "high"
-    return "medium" if _weighted_coverage(r, weights) >= 0.4 else "low"
+    return "medium" if _weighted_coverage(r, weights) >= MEDIUM_COVERAGE else "low"
 
 
 # ── Concept-based graph retrieval ─────────────────────────────────────────────
@@ -1756,6 +1773,36 @@ def _format_resource_short(r: dict) -> str:
     )
 
 
+# Low-confidence rows after this many results are shown in one short line.
+FULL_ROWS = 3
+_SHORT_SUMMARY_CHARS = 80
+
+
+def _format_resource_brief(r: dict) -> str:
+    """Title and the start of the summary: enough to decide on get_resource."""
+    summary = r.get("summary", "") or ""
+    if len(summary) > _SHORT_SUMMARY_CHARS:
+        summary = summary[:_SHORT_SUMMARY_CHARS].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return f"- **id={r.get('id')}** — {r.get('title', '(no title)')} | {summary}"
+
+
+def _concept_header(resolved: list[tuple[float, str]], limit: int = 8) -> str:
+    """The resolved concepts, strongest first, each word once.
+
+    A tag, a topic and a kind can share a name, and auto-tags come in singular
+    and plural: "servers (4.8), servers (4.5)" says nothing twice.
+    """
+    seen: set[tuple[str, ...]] = set()
+    parts = []
+    for conf, label in resolved:
+        key = tuple(_stem_en(w) for w in _tokenize(label.replace("-", " "))) or (label,)
+        if key in seen:
+            continue
+        seen.add(key)
+        parts.append(f"{label} ({conf:.1f})")
+    return ", ".join(parts[:limit])
+
+
 def _format_resource_full(r: dict) -> str:
     tags = ", ".join(r.get("tags", []))
     auto_tags = r.get("auto_tags", [])
@@ -2040,6 +2087,8 @@ mcp = MCPServer(
         "English only: translate queries from other languages first. "
         "Title and tag matches score higher than notes. "
         "Full detail of the top match is included. "
+        "max_results (default 10) sets how many results come back: 3-5 is "
+        "enough for most tasks and costs far fewer tokens. "
         "Ask about one topic per call: a query listing several topics can "
         "return nothing even when the KB covers each of them. "
         "Confidence measures how well the words and meaning match, not whether "
@@ -2233,18 +2282,19 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
             return max(lexical, sem or "low", key=order.index)
         if score >= top_score * 0.7 and cov >= 0.6:
             return "high"
-        if score >= top_score * 0.4 and cov >= 0.4:
+        if score >= top_score * 0.4 and cov >= MEDIUM_COVERAGE:
             return "medium"
         return "low"
 
-    concept_header = ", ".join(
-        f"{label} ({conf:.1f})" for conf, label in resolved_concepts[:8]
-    )
+    concept_header = _concept_header(resolved_concepts)
     lines = [f"## Matching resources (search_mode: {mode})\n"]
+    synced = str(graph.get("generated_at") or "")[:10]
+    lines.append(f"KB: {len(all_resources)} resources"
+                 f"{f', data from {synced}' if synced else ''}\n")
     if concept_header:
         lines.append(f"**Resolved concepts:** {concept_header}\n")
-    has_low = False
-    for score, m, matched_fields, matched_concepts in results:
+    has_low = has_brief = False
+    for rank, (score, m, matched_fields, matched_concepts) in enumerate(results):
         conf = _confidence(score, m)
         if conf == "low":
             has_low = True
@@ -2254,6 +2304,10 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
                       if rel["type"] == "superseded_by"]
         if successors:
             kinds_str += f" → superseded by {', '.join(f'id={i}' for i in successors)}"
+        if conf == "low" and rank >= FULL_ROWS:
+            has_brief = True
+            lines.append(f"{_format_resource_brief(m)}{kinds_str} (confidence: low)")
+            continue
         key_tags = ", ".join((m.get("tags", []) or [])[:3])
         concepts_str = ", ".join(matched_concepts[:3]) if matched_concepts else ""
         related = _find_related_items(m.get("id"), graph, all_resources, 2)
@@ -2273,6 +2327,8 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
         lines.append(
             "\n> **Note:** results marked `low` confidence are weak matches. "
             "Do not recommend them as answers."
+            + (" The later ones are shortened: get_resource(id) has the rest."
+               if has_brief else "")
         )
 
     top_score, top, top_fields, top_concepts = results[0]
@@ -2291,7 +2347,9 @@ def _query_kb(query: str, max_results: int, kind: str, question: str,
     description=(
         "Retrieve the full detail of a specific resource by its numeric id. "
         "Accepts a bare number (150) or the graph-style id ('resource:150'). "
-        "Use query_kb first if you don't know the exact id."
+        "Use query_kb first if you don't know the exact id. "
+        "This is the one to open a result with. Skip it for query_kb's top "
+        "match, already shown in full, and don't call get_entity for the same id."
     )
 )
 @_reference_data
@@ -2938,10 +2996,11 @@ def list_github_repos(branch: str = "") -> str:
 @mcp.tool(
     structured_output=False,
     description=(
-        "Return the full entity card for a resource: all fields, kinds, "
-        "tags (curated vs auto), branch, and related items with shared concepts. "
+        "The same fields as get_resource, plus the branch and related items "
+        "with shared concepts. Use it instead of get_resource, not after it, "
+        "when you want neighbours of a resource. "
         "Accepts a bare number (150) or graph-style id ('resource:150'). "
-        "Use query_kb to find resources first; use this for deep inspection."
+        "Use query_kb to find resources first."
     )
 )
 @_reference_data
@@ -2971,6 +3030,7 @@ def get_entity(resource_id: int | str) -> str:
     for cid, cinfo in concepts.items():
         if resource_id in cinfo["resource_ids"]:
             my_concepts.append(cinfo["node"]["label"])
+    my_concepts = list(dict.fromkeys(my_concepts))  # a tag and a topic can share a name
 
     related = _find_related_items(resource_id, graph, resources, 5)
     return _format_entity_card(r, my_concepts, related)

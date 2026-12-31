@@ -256,7 +256,7 @@ in an area you don't know, when you are stuck (the same fix failed twice, or
 you repeat steps), and before planning or recommending tools or libraries.
 Write the obstacle in one sentence, then call query_kb with one topic per
 query, 2-5 words. Don't search the stack already in use. Open the best one or
-two with get_entity, then say which you do: adopt the idea, propose the tool
+two with get_resource, then say which you do: adopt the idea, propose the tool
 or skill, or pass and why. If two differently worded searches find nothing,
 say so and look elsewhere. When the task is done, use the
 knowledge-base-report skill to open one issue with what was missing or what

@@ -20,6 +20,11 @@ Public URLs (no auth needed):
 | llms-full.txt | <https://amitro123.github.io/knowledgeBase-Agent/llms-full.txt> |
 | Interactive site | <https://amitro123.github.io/knowledgeBase-Agent/> |
 
+**English only.** Search, tags, evals and every Sheet column are in English.
+Don't add Hebrew support of any kind (translation, stemming, synonyms, stop
+words, eval cases): it was tried, and it added noise and hurt precision. A
+Hebrew query gets one answer: translate it to English and ask again.
+
 For detailed query recipes and schema documentation, see
 [`skills/knowledge-base/SKILL.md`](skills/knowledge-base/SKILL.md).
 

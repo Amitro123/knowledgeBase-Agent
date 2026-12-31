@@ -64,7 +64,7 @@ def _get_topic_signals() -> dict[str, list[str]]:
     return data.get("topic_signals", {})
 
 # ── Stop words ────────────────────────────────────────────────────────────────
-# English common + Hebrew common + generic software/repo boilerplate.
+# English common + generic software/repo boilerplate.
 # These are excluded from concept extraction entirely.
 
 _STOP = {
@@ -146,36 +146,10 @@ _STOP = {
     "check", "client", "cursor", "opencode",
     "pipelines", "prompt", "trust", "zero",
     "caveat", "course",
-    # Hebrew common
-    "הוא", "היא", "הם", "האם", "מה", "מי", "מתי", "כמה",
-    "איפה", "איזה", "איזו", "איך", "כיצד",
-    "עם", "של", "על", "או", "גם", "רק", "כל", "יש", "אין",
 }
 
-_HEB_TO_ENG: dict[str, str] = {
-    "אונטולוגיה": "ontology",
-    "אבטחה": "security",
-    "סקיל": "skill",
-    "סקילס": "skills",
-    "זיכרון": "memory",
-    "סוכן": "agent",
-    "סוכנים": "agents",
-    "הזרקה": "injection",
-    "שרשרת": "chain",
-    "אספקה": "supply",
-    "זדוני": "malicious",
-    "פגיעות": "vulnerability",
-    "כלים": "tools",
-    "בדיקות": "testing",
-    "גרף": "graph",
-    "ידע": "knowledge",
-    "אוטומציה": "automation",
-    "מודל": "model",
-    "שפה": "language",
-    "למידה": "learning",
-}
-
-_HEBREW_PREFIXES = "בלמוכשה"
+# English only: a Hebrew word never becomes a tag, and is never translated.
+_HEBREW_RE = re.compile(r"[\u0590-\u05ff]")
 
 # ── Text cleaning ─────────────────────────────────────────────────────────────
 
@@ -216,17 +190,13 @@ def _tokenize(text: str) -> list[str]:
 
 
 def _normalise_token(tok: str) -> str | None:
-    """Map a token to its canonical English form; return None to drop it."""
+    """The token, or None to drop it."""
     if tok in _STOP or tok.isdigit():
         return None
     if re.match(r"^\d", tok):
         return None
-    if tok in _HEB_TO_ENG:
-        return _HEB_TO_ENG[tok]
-    if len(tok) >= 4 and tok[0] in _HEBREW_PREFIXES:
-        stripped = tok[1:]
-        if stripped in _HEB_TO_ENG:
-            return _HEB_TO_ENG[stripped]
+    if _HEBREW_RE.search(tok):
+        return None
     return tok
 
 

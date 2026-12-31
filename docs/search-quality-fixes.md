@@ -125,6 +125,9 @@ to the security topic.
 
 ## Fix 4: Hebrew queries actually work
 
+> **Reversed.** Hebrew support was removed: it added noise and hurt precision.
+> Don't bring any of this section back; see "English only" in `AGENTS.md`.
+
 **Problem:** `אבטחת סוכנים` returns eval and framework articles and no security
 resources. Prefix stripping covers `בלמוכשה`, but construct-state endings like
 `אבטחת`/`אבטחה` (ת/ה) and plurals (ים/ות) aren't handled. Only 15 of 202
