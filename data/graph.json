@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T07:01:57+00:00",
+  "generated_at": "2026-12-31T13:06:47+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -8104,13 +8104,6 @@
       "count": 2
     },
     {
-      "id": "tag:רלוונטי",
-      "type": "tag",
-      "label": "רלוונטי",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:adds",
       "type": "tag",
       "label": "adds",
@@ -8709,13 +8702,6 @@
       "id": "tag:windows",
       "type": "tag",
       "label": "windows",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:רישיון",
-      "type": "tag",
-      "label": "רישיון",
       "source": "auto",
       "count": 1
     },
@@ -23603,21 +23589,6 @@
     {
       "source": "resource:202",
       "target": "tag:yaml",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:149",
-      "target": "tag:רישיון",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:79",
-      "target": "tag:רלוונטי",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:183",
-      "target": "tag:רלוונטי",
       "type": "HAS_TAG"
     },
     {

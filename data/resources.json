@@ -887,8 +887,7 @@
       "compatibility",
       "cross",
       "hermes",
-      "stack",
-      "רלוונטי"
+      "stack"
     ]
   },
   {
@@ -928,8 +927,7 @@
       "llms",
       "memory context",
       "optimized",
-      "windows",
-      "רלוונטי"
+      "windows"
     ]
   },
   {
@@ -2702,8 +2700,7 @@
       "microsoft",
       "parameter",
       "research",
-      "validation",
-      "רישיון"
+      "validation"
     ]
   },
   {
@@ -7601,6 +7598,7 @@
       "cost",
       "high",
       "inference",
+      "memory",
       "serve",
       "serving",
       "serving cost"
