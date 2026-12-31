@@ -532,7 +532,7 @@
   {
     "id": 72,
     "url": "https://github.com/topoteretes/cognee",
-    "title": "https://github.com/topoteretes/cognee",
+    "title": "topoteretes / cognee",
     "summary": "Cognee is an open-source memory platform that turns documents, code, and conversations into a self-hosted knowledge graph, giving AI agents persistent memory across sessions.",
     "category": "other",
     "tags": [
@@ -574,7 +574,7 @@
   {
     "id": 73,
     "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course",
-    "title": "https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course",
+    "title": "aishwaryanr / Agentic AI Crash Course",
     "summary": "Free crash course by Aishwarya Reganti and Kiriti Badam introducing agentic AI, its differences from generative AI, core agent capabilities, and real-world applications.",
     "category": "other",
     "tags": [
@@ -603,12 +603,12 @@
     ],
     "auto_tags": [
       "agentic",
-      "awesome",
+      "application",
+      "core",
       "crash",
       "free",
       "generative",
       "introducing",
-      "tree",
       "world"
     ]
   },
@@ -2074,7 +2074,7 @@
   {
     "id": 71,
     "url": "https://github.com/coleam00/habit-tracker/tree/workshop",
-    "title": "https://github.com/coleam00/habit-tracker/tree/workshop",
+    "title": "coleam00 / habit-tracker",
     "summary": "Template repository for a Claude Code workshop, providing slash commands, reference documents, and a CLAUDE.md scaffold for building a full-stack application.",
     "category": "other",
     "tags": [
@@ -2108,8 +2108,7 @@
       "providing",
       "slash",
       "stack",
-      "template",
-      "tree"
+      "template"
     ]
   },
   {
@@ -2158,7 +2157,7 @@
   {
     "id": 125,
     "url": "https://github.com/omegis/Hostinger-PHP-Guide",
-    "title": "https://github.com/omegis/Hostinger-PHP-Guide",
+    "title": "omegis / Hostinger-PHP-Guide",
     "summary": "Documentation and guidance that lets Claude Code write, configure, and deploy PHP websites with databases on Hostinger shared hosting from plain-language instructions.",
     "category": "other",
     "tags": [
@@ -6061,7 +6060,7 @@
   {
     "id": 78,
     "url": "https://github.com/OpenDCAI/DataFlow",
-    "title": "https://github.com/OpenDCAI/DataFlow",
+    "title": "OpenDCAI / DataFlow",
     "summary": "DataFlow is an open-source data preparation framework with LLM-based operators and visual low-code pipelines for generating, cleaning, and preparing LLM training datasets.",
     "category": "other",
     "tags": [
@@ -7798,7 +7797,7 @@
   {
     "id": 70,
     "url": "https://github.com/maximhq/bifrost",
-    "title": "https://github.com/maximhq/bifrost",
+    "title": "maximhq / bifrost",
     "summary": "Bifrost is an AI gateway (or LLM proxy) written in Go.",
     "category": "other",
     "tags": [
@@ -8038,7 +8037,7 @@
   {
     "id": 124,
     "url": "https://mlflow.org/docs/latest/genai/tracing/",
-    "title": "https://mlflow.org/docs/latest/genai/tracing/",
+    "title": "MLflow GenAI Tracing (docs)",
     "summary": "MLflow Tracing is an OpenTelemetry-compatible observability tool for LLM applications and agents that records inputs, outputs, and metadata of each intermediate step.",
     "category": "other",
     "tags": [
@@ -10005,7 +10004,7 @@
   {
     "id": 74,
     "url": "https://github.com/jd/tenacity",
-    "title": "https://github.com/jd/tenacity",
+    "title": "jd / tenacity",
     "summary": "Tenacity is a general-purpose Python library for adding retry behavior to functions and operations, with configurable stop conditions, wait strategies, and retry conditions.",
     "category": "other",
     "tags": [
@@ -10045,7 +10044,7 @@
   {
     "id": 81,
     "url": "https://github.com/googleworkspace/cli",
-    "title": "https://github.com/googleworkspace/cli",
+    "title": "googleworkspace / cli",
     "summary": "gws is a community command-line interface for Google Workspace APIs such as Drive, Gmail, and Calendar, returning structured JSON output and including agent skills.",
     "category": "other",
     "tags": [
@@ -10395,7 +10394,7 @@
   {
     "id": 126,
     "url": "https://www.genspark.ai/",
-    "title": "https://www.genspark.ai/",
+    "title": "Genspark",
     "summary": "Genspark is an AI workspace with agents that create slides, documents, images, video, code, and designs, bringing several content-generation tools into one place.",
     "category": "other",
     "tags": [

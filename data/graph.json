@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T21:29:03+00:00",
+  "generated_at": "2026-12-31T00:24:53+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -628,7 +628,7 @@
     {
       "id": "resource:124",
       "type": "resource",
-      "label": "https://mlflow.org/docs/latest/genai/tracing/",
+      "label": "MLflow GenAI Tracing (docs)",
       "url": "https://mlflow.org/docs/latest/genai/tracing/",
       "github_repo": null,
       "summary": "MLflow Tracing is an OpenTelemetry-compatible observability tool for LLM applications and agents that records inputs, outputs, and metadata of each intermediate step.",
@@ -645,7 +645,7 @@
     {
       "id": "resource:125",
       "type": "resource",
-      "label": "https://github.com/omegis/Hostinger-PHP-Guide",
+      "label": "omegis / Hostinger-PHP-Guide",
       "url": "https://github.com/omegis/Hostinger-PHP-Guide",
       "github_repo": "omegis/Hostinger-PHP-Guide",
       "summary": "Documentation and guidance that lets Claude Code write, configure, and deploy PHP websites with databases on Hostinger shared hosting from plain-language instructions.",
@@ -662,7 +662,7 @@
     {
       "id": "resource:126",
       "type": "resource",
-      "label": "https://www.genspark.ai/",
+      "label": "Genspark",
       "url": "https://www.genspark.ai/",
       "github_repo": null,
       "summary": "Genspark is an AI workspace with agents that create slides, documents, images, video, code, and designs, bringing several content-generation tools into one place.",
@@ -4171,7 +4171,7 @@
     {
       "id": "resource:70",
       "type": "resource",
-      "label": "https://github.com/maximhq/bifrost",
+      "label": "maximhq / bifrost",
       "url": "https://github.com/maximhq/bifrost",
       "github_repo": "maximhq/bifrost",
       "summary": "Bifrost is an AI gateway (or LLM proxy) written in Go.",
@@ -4188,7 +4188,7 @@
     {
       "id": "resource:71",
       "type": "resource",
-      "label": "https://github.com/coleam00/habit-tracker/tree/workshop",
+      "label": "coleam00 / habit-tracker",
       "url": "https://github.com/coleam00/habit-tracker/tree/workshop",
       "github_repo": "coleam00/habit-tracker",
       "summary": "Template repository for a Claude Code workshop, providing slash commands, reference documents, and a CLAUDE.md scaffold for building a full-stack application.",
@@ -4205,7 +4205,7 @@
     {
       "id": "resource:72",
       "type": "resource",
-      "label": "https://github.com/topoteretes/cognee",
+      "label": "topoteretes / cognee",
       "url": "https://github.com/topoteretes/cognee",
       "github_repo": "topoteretes/cognee",
       "summary": "Cognee is an open-source memory platform that turns documents, code, and conversations into a self-hosted knowledge graph, giving AI agents persistent memory across sessions.",
@@ -4222,7 +4222,7 @@
     {
       "id": "resource:73",
       "type": "resource",
-      "label": "https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course",
+      "label": "aishwaryanr / Agentic AI Crash Course",
       "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide/tree/main/free_courses/agentic_ai_crash_course",
       "github_repo": "aishwaryanr/awesome-generative-ai-guide",
       "summary": "Free crash course by Aishwarya Reganti and Kiriti Badam introducing agentic AI, its differences from generative AI, core agent capabilities, and real-world applications.",
@@ -4239,7 +4239,7 @@
     {
       "id": "resource:74",
       "type": "resource",
-      "label": "https://github.com/jd/tenacity",
+      "label": "jd / tenacity",
       "url": "https://github.com/jd/tenacity",
       "github_repo": "jd/tenacity",
       "summary": "Tenacity is a general-purpose Python library for adding retry behavior to functions and operations, with configurable stop conditions, wait strategies, and retry conditions.",
@@ -4307,7 +4307,7 @@
     {
       "id": "resource:78",
       "type": "resource",
-      "label": "https://github.com/OpenDCAI/DataFlow",
+      "label": "OpenDCAI / DataFlow",
       "url": "https://github.com/OpenDCAI/DataFlow",
       "github_repo": "OpenDCAI/DataFlow",
       "summary": "DataFlow is an open-source data preparation framework with LLM-based operators and visual low-code pipelines for generating, cleaning, and preparing LLM training datasets.",
@@ -4375,7 +4375,7 @@
     {
       "id": "resource:81",
       "type": "resource",
-      "label": "https://github.com/googleworkspace/cli",
+      "label": "googleworkspace / cli",
       "url": "https://github.com/googleworkspace/cli",
       "github_repo": "googleworkspace/cli",
       "summary": "gws is a community command-line interface for Google Workspace APIs such as Drive, Gmail, and Calendar, returning structured JSON output and including agent skills.",
@@ -4871,7 +4871,7 @@
       "type": "tag",
       "label": "application",
       "source": "auto",
-      "count": 16
+      "count": 17
     },
     {
       "id": "tag:cost",
@@ -5637,13 +5637,6 @@
       "count": 4
     },
     {
-      "id": "tag:awesome",
-      "type": "tag",
-      "label": "awesome",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:brief",
       "type": "tag",
       "label": "brief",
@@ -5689,6 +5682,13 @@
       "id": "tag:content",
       "type": "tag",
       "label": "content",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:core",
+      "type": "tag",
+      "label": "core",
       "source": "auto",
       "count": 4
     },
@@ -6015,13 +6015,6 @@
       "count": 4
     },
     {
-      "id": "tag:tree",
-      "type": "tag",
-      "label": "tree",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:understanding",
       "type": "tag",
       "label": "understanding",
@@ -6116,6 +6109,13 @@
       "id": "tag:authorized",
       "type": "tag",
       "label": "authorized",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:awesome",
+      "type": "tag",
+      "label": "awesome",
       "source": "auto",
       "count": 3
     },
@@ -6284,13 +6284,6 @@
       "id": "tag:copy",
       "type": "tag",
       "label": "copy",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:core",
-      "type": "tag",
-      "label": "core",
       "source": "auto",
       "count": 3
     },
@@ -8013,6 +8006,13 @@
       "id": "tag:tracing",
       "type": "tag",
       "label": "tracing",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:tree",
+      "type": "tag",
+      "label": "tree",
       "source": "auto",
       "count": 2
     },
@@ -14928,6 +14928,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:73",
+      "target": "tag:application",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:80",
       "target": "tag:application",
       "type": "HAS_TAG"
@@ -15230,11 +15235,6 @@
     {
       "source": "resource:247",
       "target": "tag:automation-workflows",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:73",
-      "target": "tag:awesome",
       "type": "HAS_TAG"
     },
     {
@@ -16330,6 +16330,11 @@
     {
       "source": "resource:267",
       "target": "tag:copy",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:73",
+      "target": "tag:core",
       "type": "HAS_TAG"
     },
     {
@@ -22669,16 +22674,6 @@
     },
     {
       "source": "resource:40",
-      "target": "tag:tree",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:71",
-      "target": "tag:tree",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:73",
       "target": "tag:tree",
       "type": "HAS_TAG"
     },
