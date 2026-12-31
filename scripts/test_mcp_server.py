@@ -1220,3 +1220,48 @@ class TestSingleTermLiteralKeep:
         resources += [res(i, notes="Something else.") for i in range(3, 63)]
         ids = [r["id"] for _, r, _ in kb._search_resources("zorbium", resources, 10)]
         assert ids == [1, 2]
+
+
+class TestQueryKbOutput:
+    """What query_kb shows an agent, and what a grammar word may decide."""
+
+    @staticmethod
+    def _rows(out):
+        return [ln for ln in out.splitlines() if ln.startswith("- **id=")]
+
+    def test_grammar_words_are_not_topics(self):
+        import mcp_server as kb
+        weights = kb._query_term_weights("turn our recorded calls into text without them",
+                                         kb._load_resources())
+        assert not {"into", "our", "without", "them"} & set(weights), weights
+
+    def test_our_does_not_empty_a_query(self):
+        import mcp_server as kb
+        out = str(kb.query_kb("track our LLM spend"))
+        assert self._rows(out), out[:400]
+
+    def test_low_rows_below_the_top_are_short(self):
+        import mcp_server as kb
+        rows = self._rows(str(kb.query_kb("turn recorded phone calls into text")))
+        low = [ln for ln in rows[kb.FULL_ROWS:] if "confidence: low" in ln]
+        assert low, rows
+        for ln in low:
+            assert "score:" not in ln and "related:" not in ln, ln
+        assert all("score:" in ln for ln in rows[:kb.FULL_ROWS])
+
+    def test_brief_row_keeps_the_title_and_cuts_at_a_word(self):
+        import mcp_server as kb
+        row = kb._format_resource_brief({"id": 7, "title": "T", "summary": "word " * 40})
+        assert row.startswith("- **id=7** — T | word") and row.endswith("word…")
+
+    def test_each_concept_is_named_once(self):
+        import mcp_server as kb
+        header = kb._concept_header([(8.9, "mcp servers"), (4.8, "servers"), (4.5, "Servers"),
+                                     (4.0, "vulnerability"), (2.9, "vulnerabilities")])
+        assert header == "mcp servers (8.9), servers (4.8), vulnerability (4.0)"
+
+    def test_says_how_fresh_the_data_is(self):
+        import mcp_server as kb
+        out = str(kb.query_kb("agent memory"))
+        day = kb._load_graph()["generated_at"][:10]
+        assert f"KB: {len(kb._load_resources())} resources, data from {day}" in out
