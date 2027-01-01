@@ -271,5 +271,7 @@
   "https://github.com/bridgecrewio/checkov": 270,
   "https://github.com/prowler-cloud/prowler": 271,
   "https://github.com/betterleaks/betterleaks": 272,
-  "https://github.com/ast-grep/ast-grep": 273
+  "https://github.com/ast-grep/ast-grep": 273,
+  "https://github.com/hatchet-dev/hatchet": 274,
+  "https://github.com/datahub-project/datahub": 275
 }

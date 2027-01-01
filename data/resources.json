@@ -1090,6 +1090,7 @@
       "graph",
       "memory context",
       "rag",
+      "redis",
       "storage",
       "vector"
     ]
@@ -1803,8 +1804,8 @@
     "auto_tags": [
       "agent skill",
       "agents agent",
-      "agents mcp",
       "awesome",
+      "crash",
       "openai",
       "provider",
       "several",
@@ -1945,6 +1946,51 @@
       "requires",
       "speech",
       "voice"
+    ]
+  },
+  {
+    "id": 274,
+    "url": "https://github.com/hatchet-dev/hatchet",
+    "title": "hatchet-dev / hatchet",
+    "summary": "Orchestration engine for background tasks, AI agents, and durable workflows, with queuing, automatic retries, and real-time monitoring.",
+    "category": "other",
+    "tags": [
+      "agents",
+      "automation"
+    ],
+    "placements": [
+      {
+        "branch": "agents",
+        "topic": "Automation & Workflows"
+      }
+    ],
+    "source_file": "",
+    "created": "2027-01-01",
+    "added_at": "2027-01-01",
+    "date_source": "sheet",
+    "notes": "~9.0k stars (8,972), MIT license, Go. Latest full release on GitHub: v0.123.4 (Dec 7, 2026); newer CLI-only release: v0.124.6 (Dec 14, 2026); last commit Jan 1, 2027. Install on macOS, Linux or WSL with `curl -fsSL https://install.hatchet.run/install.sh | bash` (pipes a remote script to a shell), then run `hatchet server start`; Windows can use `npm i -g @hatchet-dev/cli`. SDKs: `pip install hatchet-sdk`, `npm install @hatchet-dev/typescript-sdk`; Go and Ruby are also supported. The CLI local setup requires Docker; embedded mode needs no account, token or Docker. Uses PostgreSQL for durability; the README notes higher resource use than Redis- or RabbitMQ-based queues. Available as pay-as-you-go Hatchet Cloud or self-hosted; SSO and autoscaling are listed as Cloud features. The local `--disable-auth` option makes every request run as an admin and is only for development. Includes an optional local MCP server and CLI skills. Not installed or run.",
+    "kinds": [
+      "cli",
+      "library",
+      "repo"
+    ],
+    "use_when": [
+      "run recurring jobs on a schedule or when an event arrives",
+      "resume long-running processes after a server crash",
+      "move slow processing out of user-facing requests",
+      "limit how many jobs call an external service at once",
+      "delay a process until a person or another system responds"
+    ],
+    "auto_tags": [
+      "automatic",
+      "automation workflows",
+      "cloud",
+      "disable",
+      "docker",
+      "monitoring",
+      "observability",
+      "orchestration",
+      "workflow"
     ]
   },
   {
@@ -3235,11 +3281,11 @@
     "auto_tags": [
       "checks",
       "fixes",
+      "fssl",
       "mistakes",
       "pass",
       "proxy",
       "remote",
-      "rest",
       "test"
     ]
   },
@@ -3719,7 +3765,7 @@
       "agent skill",
       "because",
       "coding agent",
-      "everything",
+      "disable",
       "hidden",
       "later",
       "pack",
@@ -4140,8 +4186,8 @@
     "auto_tags": [
       "bring",
       "coding agent",
+      "collects",
       "diagrams",
-      "integration",
       "macos",
       "reviewing",
       "workspace",
@@ -4514,8 +4560,8 @@
       "comparison",
       "draft",
       "earlier",
-      "edit",
       "english",
+      "newer",
       "writing"
     ]
   },
@@ -4821,11 +4867,11 @@
     ],
     "auto_tags": [
       "automation",
-      "development",
       "diff",
       "environment",
       "isolated",
       "mobile",
+      "monitoring",
       "observability",
       "orchestration",
       "side",
@@ -5006,8 +5052,8 @@
     ],
     "auto_tags": [
       "agent skill",
+      "automatic",
       "debugging",
-      "detection",
       "failure",
       "holds",
       "parent",
@@ -5214,8 +5260,8 @@
       "binaries",
       "coding agent",
       "electron",
-      "gemini cli",
       "locally",
+      "mcp cli",
       "native",
       "websites"
     ]
@@ -6866,10 +6912,10 @@
       "give agents schema context"
     ],
     "auto_tags": [
-      "catalog",
-      "enterprise",
       "exposes",
       "grounded",
+      "mcp cli",
+      "metadata",
       "nvidia",
       "ontology",
       "provenance",
@@ -7270,10 +7316,57 @@
       "implementing",
       "knowledge graph",
       "large",
+      "load",
       "queries",
       "query",
-      "sparql",
-      "standards"
+      "sparql"
+    ]
+  },
+  {
+    "id": 275,
+    "url": "https://github.com/datahub-project/datahub",
+    "title": "datahub-project / datahub",
+    "summary": "Open-source context platform that collects metadata from many sources into a lineage graph and serves it to agents over MCP.",
+    "category": "other",
+    "tags": [
+      "rag-&-knowledge",
+      "rag",
+      "knowledge-graph",
+      "agents",
+      "observability"
+    ],
+    "placements": [
+      {
+        "branch": "rag-&-knowledge",
+        "topic": "Graphs & Ontologies"
+      }
+    ],
+    "source_file": "",
+    "created": "2027-01-01",
+    "added_at": "2027-01-01",
+    "date_source": "sheet",
+    "notes": "~13.2k stars (13,171), Apache-2.0, Python. Latest release v1.10.0 (2026-12-11); last commit Jan 2027. Install with `pip install acryl-datahub`, then run `datahub docker quickstart`; optionally load samples with `datahub docker ingest-sample-data`. On macOS, `brew install datahub-project/tap/datahub` is an alternative. Requires Docker (8 GB RAM) and Python 3.10+; self-hosted DataHub Core includes built-in MCP from v1.10 onwards. The quickstart disables authentication, so keep it local; shared deployments should use Kubernetes. Some features, such as scheduled data quality checks and anomaly detection, are exclusive to the managed DataHub Cloud. Agents can also write changes back to the catalog. Not installed or run.",
+    "kinds": [
+      "cli",
+      "mcp-server",
+      "repo"
+    ],
+    "use_when": [
+      "find out who owns a database table",
+      "see which dashboards break before renaming a column",
+      "investigate why a report stopped updating",
+      "locate sensitive personal information across a warehouse",
+      "choose the freshest dataset for a query"
+    ],
+    "auto_tags": [
+      "agents mcp",
+      "collects",
+      "docker",
+      "graph",
+      "graphs ontologies",
+      "metadata",
+      "ontologies",
+      "sources"
     ]
   },
   {
@@ -8066,8 +8159,8 @@
     "auto_tags": [
       "application",
       "compatible",
-      "evaluation observability",
       "llm applications",
+      "metadata",
       "opentelemetry",
       "outputs",
       "records",
@@ -8874,9 +8967,9 @@
       "fall back to another model"
     ],
     "auto_tags": [
-      "enterprise",
       "gateway",
       "guardrails",
+      "load",
       "provider",
       "serving",
       "serving cost",
@@ -9660,8 +9753,8 @@
     "auto_tags": [
       "active",
       "attack",
-      "auth",
       "authorized",
+      "bounty",
       "chain",
       "cloud",
       "supply",
@@ -9702,12 +9795,12 @@
     "auto_tags": [
       "access",
       "anthropic",
-      "attack",
       "control",
-      "embedded",
+      "deployment",
       "frontier",
       "guardrails",
-      "guardrails access"
+      "guardrails access",
+      "monitoring"
     ]
   },
   {
