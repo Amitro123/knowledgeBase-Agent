@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T18:23:37+00:00",
+  "generated_at": "2027-01-01T23:56:49+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -25,7 +25,7 @@
       "label": "Coding Agents",
       "slug": "coding-agents",
       "about": "Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding.",
-      "count": 71,
+      "count": 72,
       "topic_count": 3
     },
     {
@@ -61,7 +61,7 @@
       "label": "Apps & Tools",
       "slug": "apps-&-tools",
       "about": "Finished AI products for end users and developer tools that aren't AI-specific.",
-      "count": 26,
+      "count": 27,
       "topic_count": 2
     },
     {
@@ -88,7 +88,7 @@
       "label": "skills",
       "branch": "branch:coding-agents",
       "about": "Agent skills: skill libraries and writing, evaluating or optimising skills.",
-      "count": 32
+      "count": 33
     },
     {
       "id": "topic:coding-agents/harness-&-tools",
@@ -123,20 +123,20 @@
       "count": 17
     },
     {
+      "id": "topic:apps-&-tools/dev-utilities",
+      "type": "topic",
+      "label": "dev utilities",
+      "branch": "branch:apps-&-tools",
+      "about": "General developer libraries, frameworks and utilities.",
+      "count": 16
+    },
+    {
       "id": "topic:models-&-infra/serving-&-cost",
       "type": "topic",
       "label": "serving & cost",
       "branch": "branch:models-&-infra",
       "about": "Inference, gateways, caching, batch processing, token and cloud cost, model choice.",
       "count": 16
-    },
-    {
-      "id": "topic:apps-&-tools/dev-utilities",
-      "type": "topic",
-      "label": "dev utilities",
-      "branch": "branch:apps-&-tools",
-      "about": "General developer libraries, frameworks and utilities.",
-      "count": 15
     },
     {
       "id": "topic:rag-&-knowledge/graphs-&-ontologies",
@@ -3488,6 +3488,40 @@
       ]
     },
     {
+      "id": "resource:276",
+      "type": "resource",
+      "label": "multica-ai / andrej-karpathy-skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "github_repo": "multica-ai/andrej-karpathy-skills",
+      "summary": "A single CLAUDE.md instruction file and skill that guides Claude Code toward clarifying assumptions, simple solutions, focused edits, and verifiable goals.",
+      "notes": "~244.5k stars. MIT license stated in the README and plugin manifest; the repo has no LICENSE file, so GitHub detects no license. GitHub reports no programming language; the content is Markdown. No GitHub releases or tags; plugin manifest version 1.0.0. Last commit April 2026. Install in Claude Code with `/plugin marketplace add forrestchang/andrej-karpathy-skills`, then `/plugin install andrej-karpathy-skills@karpathy-skills`. Per project: `curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md`; for an existing project, append instead with `curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md`. These install commands use the repository's former name, forrestchang/andrej-karpathy-skills, which redirects to multica-ai. Also includes a Cursor project rule. The README describes the guidelines as Karpathy-inspired and derived from Andrej Karpathy's observations; it does not state any affiliation with or endorsement by Andrej Karpathy, and the plugin author is forrestchang. Caveats: favors caution over speed, so use judgment on trivial tasks; the new-project download overwrites an existing CLAUDE.md; the README opens by promoting the author's other project, Multica. Not installed or run.",
+      "added_at": "2027-01-01",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "skills"
+      ]
+    },
+    {
+      "id": "resource:277",
+      "type": "resource",
+      "label": "mitmproxy / mitmproxy",
+      "url": "https://github.com/mitmproxy/mitmproxy",
+      "github_repo": "mitmproxy/mitmproxy",
+      "summary": "An interactive, SSL/TLS-capable intercepting proxy for HTTP and WebSocket traffic, available with console, command-line and web interfaces.",
+      "notes": "~48.3k stars, MIT, Python. Latest release v12.3.2 (2026-12-16). Install with `uv tool install mitmproxy` or, on macOS, `brew install --cask mitmproxy`; PyPI package requires Python >=3.12. Decrypting encrypted traffic requires the client to trust its CA certificate; apps using certificate pinning reject that certificate. Native macOS builds no longer support Intel Macs. The blocklist is not a security boundary against an active adversary. Not installed or run.",
+      "added_at": "2027-01-01",
+      "date_source": "sheet",
+      "branches": [
+        "apps-&-tools"
+      ],
+      "topics": [
+        "dev utilities"
+      ]
+    },
+    {
       "id": "resource:28",
       "type": "resource",
       "label": "ngxson / Hugging Face",
@@ -4775,14 +4809,14 @@
       "type": "tag",
       "label": "coding-agent",
       "source": "curated",
-      "count": 89
+      "count": 90
     },
     {
       "id": "tag:coding-agents",
       "type": "tag",
       "label": "coding-agents",
       "source": "curated",
-      "count": 71
+      "count": 72
     },
     {
       "id": "tag:rag",
@@ -4810,7 +4844,7 @@
       "type": "tag",
       "label": "skills",
       "source": "curated",
-      "count": 41
+      "count": 42
     },
     {
       "id": "tag:harness",
@@ -4824,7 +4858,7 @@
       "type": "tag",
       "label": "security",
       "source": "curated",
-      "count": 30
+      "count": 31
     },
     {
       "id": "tag:mcp",
@@ -4834,18 +4868,18 @@
       "count": 28
     },
     {
+      "id": "tag:apps-&-tools",
+      "type": "tag",
+      "label": "apps-&-tools",
+      "source": "curated",
+      "count": 27
+    },
+    {
       "id": "tag:knowledge-graph",
       "type": "tag",
       "label": "knowledge-graph",
       "source": "curated",
       "count": 27
-    },
-    {
-      "id": "tag:apps-&-tools",
-      "type": "tag",
-      "label": "apps-&-tools",
-      "source": "curated",
-      "count": 26
     },
     {
       "id": "tag:memory",
@@ -4876,6 +4910,13 @@
       "count": 21
     },
     {
+      "id": "tag:developer-tools",
+      "type": "tag",
+      "label": "developer-tools",
+      "source": "curated",
+      "count": 20
+    },
+    {
       "id": "tag:evaluation",
       "type": "tag",
       "label": "evaluation",
@@ -4902,13 +4943,6 @@
       "label": "workflow",
       "source": "auto",
       "count": 20
-    },
-    {
-      "id": "tag:developer-tools",
-      "type": "tag",
-      "label": "developer-tools",
-      "source": "curated",
-      "count": 19
     },
     {
       "id": "tag:framework",
@@ -4960,6 +4994,13 @@
       "count": 15
     },
     {
+      "id": "tag:dev-utilities",
+      "type": "tag",
+      "label": "dev utilities",
+      "source": "auto",
+      "count": 14
+    },
+    {
       "id": "tag:microsoft",
       "type": "tag",
       "label": "microsoft",
@@ -4979,13 +5020,6 @@
       "label": "vector",
       "source": "auto",
       "count": 14
-    },
-    {
-      "id": "tag:dev-utilities",
-      "type": "tag",
-      "label": "dev utilities",
-      "source": "auto",
-      "count": 13
     },
     {
       "id": "tag:servers",
@@ -5033,6 +5067,13 @@
       "id": "tag:retrieval",
       "type": "tag",
       "label": "retrieval",
+      "source": "auto",
+      "count": 11
+    },
+    {
+      "id": "tag:utilities",
+      "type": "tag",
+      "label": "utilities",
       "source": "auto",
       "count": 11
     },
@@ -5096,13 +5137,6 @@
       "id": "tag:ontology",
       "type": "tag",
       "label": "ontology",
-      "source": "auto",
-      "count": 10
-    },
-    {
-      "id": "tag:utilities",
-      "type": "tag",
-      "label": "utilities",
       "source": "auto",
       "count": 10
     },
@@ -5212,6 +5246,13 @@
       "count": 8
     },
     {
+      "id": "tag:command",
+      "type": "tag",
+      "label": "command",
+      "source": "auto",
+      "count": 7
+    },
+    {
       "id": "tag:copilot",
       "type": "tag",
       "label": "copilot",
@@ -5236,6 +5277,13 @@
       "id": "tag:failure",
       "type": "tag",
       "label": "failure",
+      "source": "auto",
+      "count": 7
+    },
+    {
+      "id": "tag:interactive",
+      "type": "tag",
+      "label": "interactive",
       "source": "auto",
       "count": 7
     },
@@ -5324,13 +5372,6 @@
       "count": 6
     },
     {
-      "id": "tag:command",
-      "type": "tag",
-      "label": "command",
-      "source": "auto",
-      "count": 6
-    },
-    {
       "id": "tag:covering",
       "type": "tag",
       "label": "covering",
@@ -5383,13 +5424,6 @@
       "id": "tag:integration",
       "type": "tag",
       "label": "integration",
-      "source": "auto",
-      "count": 6
-    },
-    {
-      "id": "tag:interactive",
-      "type": "tag",
-      "label": "interactive",
       "source": "auto",
       "count": 6
     },
@@ -5499,6 +5533,13 @@
       "count": 5
     },
     {
+      "id": "tag:edit",
+      "type": "tag",
+      "label": "edit",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:enterprise",
       "type": "tag",
       "label": "enterprise",
@@ -5534,13 +5575,6 @@
       "count": 5
     },
     {
-      "id": "tag:orchestration",
-      "type": "tag",
-      "label": "orchestration",
-      "source": "auto",
-      "count": 5
-    },
-    {
       "id": "tag:query",
       "type": "tag",
       "label": "query",
@@ -5565,13 +5599,6 @@
       "id": "tag:stack",
       "type": "tag",
       "label": "stack",
-      "source": "auto",
-      "count": 5
-    },
-    {
-      "id": "tag:state",
-      "type": "tag",
-      "label": "state",
       "source": "auto",
       "count": 5
     },
@@ -5779,13 +5806,6 @@
       "count": 4
     },
     {
-      "id": "tag:edit",
-      "type": "tag",
-      "label": "edit",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:evaluating",
       "type": "tag",
       "label": "evaluating",
@@ -5796,6 +5816,13 @@
       "id": "tag:event",
       "type": "tag",
       "label": "event",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:existing",
+      "type": "tag",
+      "label": "existing",
       "source": "auto",
       "count": 4
     },
@@ -5831,6 +5858,13 @@
       "id": "tag:governed",
       "type": "tag",
       "label": "governed",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:guides",
+      "type": "tag",
+      "label": "guides",
       "source": "auto",
       "count": 4
     },
@@ -5926,6 +5960,13 @@
       "count": 4
     },
     {
+      "id": "tag:macos",
+      "type": "tag",
+      "label": "macos",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:metrics",
       "type": "tag",
       "label": "metrics",
@@ -5947,6 +5988,13 @@
       "count": 4
     },
     {
+      "id": "tag:orchestration",
+      "type": "tag",
+      "label": "orchestration",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:past",
       "type": "tag",
       "label": "past",
@@ -5957,6 +6005,13 @@
       "id": "tag:permission",
       "type": "tag",
       "label": "permission",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:proxy",
+      "type": "tag",
+      "label": "proxy",
       "source": "auto",
       "count": 4
     },
@@ -6027,6 +6082,13 @@
       "id": "tag:sqlite",
       "type": "tag",
       "label": "sqlite",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:state",
+      "type": "tag",
+      "label": "state",
       "source": "auto",
       "count": 4
     },
@@ -6248,6 +6310,13 @@
       "count": 3
     },
     {
+      "id": "tag:cask",
+      "type": "tag",
+      "label": "cask",
+      "source": "auto",
+      "count": 3
+    },
+    {
       "id": "tag:catalog",
       "type": "tag",
       "label": "catalog",
@@ -6395,13 +6464,6 @@
       "count": 3
     },
     {
-      "id": "tag:existing",
-      "type": "tag",
-      "label": "existing",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:explorer",
       "type": "tag",
       "label": "explorer",
@@ -6419,13 +6481,6 @@
       "id": "tag:faster",
       "type": "tag",
       "label": "faster",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:fixes",
-      "type": "tag",
-      "label": "fixes",
       "source": "auto",
       "count": 3
     },
@@ -6500,9 +6555,9 @@
       "count": 3
     },
     {
-      "id": "tag:guides",
+      "id": "tag:guidelines",
       "type": "tag",
-      "label": "guides",
+      "label": "guidelines",
       "source": "auto",
       "count": 3
     },
@@ -6629,13 +6684,6 @@
       "id": "tag:machine",
       "type": "tag",
       "label": "machine",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:macos",
-      "type": "tag",
-      "label": "macos",
       "source": "auto",
       "count": 3
     },
@@ -6839,13 +6887,6 @@
       "id": "tag:providing",
       "type": "tag",
       "label": "providing",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:proxy",
-      "type": "tag",
-      "label": "proxy",
       "source": "auto",
       "count": 3
     },
@@ -7109,13 +7150,6 @@
       "count": 3
     },
     {
-      "id": "tag:active",
-      "type": "tag",
-      "label": "active",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:actor",
       "type": "tag",
       "label": "actor",
@@ -7217,6 +7251,13 @@
       "id": "tag:cases",
       "type": "tag",
       "label": "cases",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:caveats",
+      "type": "tag",
+      "label": "caveats",
       "source": "auto",
       "count": 2
     },
@@ -7389,13 +7430,6 @@
       "count": 2
     },
     {
-      "id": "tag:draft",
-      "type": "tag",
-      "label": "draft",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:drive",
       "type": "tag",
       "label": "drive",
@@ -7511,6 +7545,13 @@
       "id": "tag:fine-tuning",
       "type": "tag",
       "label": "fine tuning",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:fixes",
+      "type": "tag",
+      "label": "fixes",
       "source": "auto",
       "count": 2
     },
@@ -7644,6 +7685,13 @@
       "id": "tag:issue",
       "type": "tag",
       "label": "issue",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:karpathy",
+      "type": "tag",
+      "label": "karpathy",
       "source": "auto",
       "count": 2
     },
@@ -7809,6 +7857,13 @@
       "count": 2
     },
     {
+      "id": "tag:opens",
+      "type": "tag",
+      "label": "opens",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:others",
       "type": "tag",
       "label": "others",
@@ -7942,6 +7997,13 @@
       "count": 2
     },
     {
+      "id": "tag:requires",
+      "type": "tag",
+      "label": "requires",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:reusable",
       "type": "tag",
       "label": "reusable",
@@ -8068,13 +8130,6 @@
       "count": 2
     },
     {
-      "id": "tag:specific",
-      "type": "tag",
-      "label": "specific",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:standards-guides",
       "type": "tag",
       "label": "standards guides",
@@ -8178,6 +8233,13 @@
       "label": "week",
       "source": "auto",
       "count": 2
+    },
+    {
+      "id": "tag:active",
+      "type": "tag",
+      "label": "active",
+      "source": "auto",
+      "count": 1
     },
     {
       "id": "tag:adds",
@@ -8288,6 +8350,13 @@
       "id": "tag:domain",
       "type": "tag",
       "label": "domain",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:draft",
+      "type": "tag",
+      "label": "draft",
       "source": "auto",
       "count": 1
     },
@@ -8509,6 +8578,13 @@
       "count": 1
     },
     {
+      "id": "tag:party",
+      "type": "tag",
+      "label": "party",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:placed",
       "type": "tag",
       "label": "placed",
@@ -8547,13 +8623,6 @@
       "id": "tag:remote",
       "type": "tag",
       "label": "remote",
-      "source": "auto",
-      "count": 1
-    },
-    {
-      "id": "tag:requires",
-      "type": "tag",
-      "label": "requires",
       "source": "auto",
       "count": 1
     },
@@ -8638,6 +8707,13 @@
       "id": "tag:specialist",
       "type": "tag",
       "label": "specialist",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:specific",
+      "type": "tag",
+      "label": "specific",
       "source": "auto",
       "count": 1
     },
@@ -8806,13 +8882,13 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 202
+      "count": 204
     },
     {
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
-      "count": 52
+      "count": 53
     },
     {
       "id": "kind:library",
@@ -8821,15 +8897,15 @@
       "count": 45
     },
     {
-      "id": "kind:article",
-      "type": "kind",
-      "label": "article",
-      "count": 44
-    },
-    {
       "id": "kind:skill",
       "type": "kind",
       "label": "skill",
+      "count": 45
+    },
+    {
+      "id": "kind:article",
+      "type": "kind",
+      "label": "article",
       "count": 44
     },
     {
@@ -9506,6 +9582,11 @@
     {
       "source": "topic:coding-agents/skills",
       "target": "resource:257",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/skills",
+      "target": "resource:276",
       "type": "HAS_RESOURCE"
     },
     {
@@ -10304,6 +10385,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:apps-&-tools/dev-utilities",
+      "target": "resource:277",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "resource:99",
       "target": "resource:131",
       "type": "INTEGRATES_WITH"
@@ -11024,6 +11110,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:277",
+      "target": "tag:apps-&-tools",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:3",
       "target": "tag:automation",
       "type": "HAS_TAG"
@@ -11734,6 +11825,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:276",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:16",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
@@ -12089,6 +12185,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:276",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:117",
       "target": "tag:cost",
       "type": "HAS_TAG"
@@ -12305,6 +12406,11 @@
     },
     {
       "source": "resource:273",
+      "target": "tag:developer-tools",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:277",
       "target": "tag:developer-tools",
       "type": "HAS_TAG"
     },
@@ -14254,6 +14360,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:277",
+      "target": "tag:security",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:102",
       "target": "tag:servers",
       "type": "HAS_TAG"
@@ -14514,6 +14625,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:276",
+      "target": "tag:skills",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:1",
       "target": "tag:vector-db",
       "type": "HAS_TAG"
@@ -14620,11 +14736,6 @@
     },
     {
       "source": "resource:218",
-      "target": "tag:active",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:227",
       "target": "tag:active",
       "type": "HAS_TAG"
     },
@@ -15869,6 +15980,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:195",
+      "target": "tag:cask",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:249",
+      "target": "tag:cask",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:277",
+      "target": "tag:cask",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:24",
       "target": "tag:catalog",
       "type": "HAS_TAG"
@@ -15881,6 +16007,16 @@
     {
       "source": "resource:233",
       "target": "tag:catalog",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:caveats",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:276",
+      "target": "tag:caveats",
       "type": "HAS_TAG"
     },
     {
@@ -16299,6 +16435,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:277",
+      "target": "tag:command",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:135",
       "target": "tag:commercial",
       "type": "HAS_TAG"
@@ -16664,7 +16805,7 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:181",
+      "source": "resource:276",
       "target": "tag:curl",
       "type": "HAS_TAG"
     },
@@ -17099,6 +17240,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:277",
+      "target": "tag:dev-utilities",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:46",
       "target": "tag:development",
       "type": "HAS_TAG"
@@ -17249,11 +17395,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:226",
-      "target": "tag:draft",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:146",
       "target": "tag:draws",
       "type": "HAS_TAG"
@@ -17315,6 +17456,11 @@
     },
     {
       "source": "resource:198",
+      "target": "tag:edit",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:276",
       "target": "tag:edit",
       "type": "HAS_TAG"
     },
@@ -17589,6 +17735,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:276",
+      "target": "tag:existing",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:142",
       "target": "tag:exists",
       "type": "HAS_TAG"
@@ -17836,11 +17987,6 @@
     {
       "source": "resource:179",
       "target": "tag:finops",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:137",
-      "target": "tag:fixes",
       "type": "HAS_TAG"
     },
     {
@@ -18564,6 +18710,21 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:54",
+      "target": "tag:guidelines",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:227",
+      "target": "tag:guidelines",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:276",
+      "target": "tag:guidelines",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:2",
       "target": "tag:guides",
       "type": "HAS_TAG"
@@ -18575,6 +18736,11 @@
     },
     {
       "source": "resource:202",
+      "target": "tag:guides",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:276",
       "target": "tag:guides",
       "type": "HAS_TAG"
     },
@@ -19109,6 +19275,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:277",
+      "target": "tag:interactive",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:81",
       "target": "tag:interface",
       "type": "HAS_TAG"
@@ -19186,6 +19357,16 @@
     {
       "source": "resource:141",
       "target": "tag:json",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:17",
+      "target": "tag:karpathy",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:276",
+      "target": "tag:karpathy",
       "type": "HAS_TAG"
     },
     {
@@ -19765,6 +19946,11 @@
     },
     {
       "source": "resource:208",
+      "target": "tag:macos",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:277",
       "target": "tag:macos",
       "type": "HAS_TAG"
     },
@@ -20429,6 +20615,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:137",
+      "target": "tag:opens",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:276",
+      "target": "tag:opens",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:124",
       "target": "tag:opentelemetry",
       "type": "HAS_TAG"
@@ -20510,11 +20706,6 @@
     },
     {
       "source": "resource:95",
-      "target": "tag:orchestration",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:249",
       "target": "tag:orchestration",
       "type": "HAS_TAG"
     },
@@ -20646,6 +20837,11 @@
     {
       "source": "resource:205",
       "target": "tag:parts",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:181",
+      "target": "tag:party",
       "type": "HAS_TAG"
     },
     {
@@ -21149,6 +21345,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:277",
+      "target": "tag:proxy",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:118",
       "target": "tag:public",
       "type": "HAS_TAG"
@@ -21445,6 +21646,11 @@
     },
     {
       "source": "resource:253",
+      "target": "tag:requires",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:277",
       "target": "tag:requires",
       "type": "HAS_TAG"
     },
@@ -22389,11 +22595,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:17",
-      "target": "tag:specific",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:35",
       "target": "tag:specific",
       "type": "HAS_TAG"
@@ -22501,11 +22702,6 @@
     {
       "source": "resource:175",
       "target": "tag:standards-guides",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:16",
-      "target": "tag:state",
       "type": "HAS_TAG"
     },
     {
@@ -23240,6 +23436,11 @@
     },
     {
       "source": "resource:273",
+      "target": "tag:utilities",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:277",
       "target": "tag:utilities",
       "type": "HAS_TAG"
     },
@@ -24299,6 +24500,11 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:277",
+      "target": "kind:cli",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:2",
       "target": "kind:course",
       "type": "HAS_KIND"
@@ -25864,6 +26070,16 @@
       "type": "HAS_KIND"
     },
     {
+      "source": "resource:276",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:277",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
       "source": "resource:75",
       "target": "kind:skill",
       "type": "HAS_KIND"
@@ -26080,6 +26296,11 @@
     },
     {
       "source": "resource:261",
+      "target": "kind:skill",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:276",
       "target": "kind:skill",
       "type": "HAS_KIND"
     }

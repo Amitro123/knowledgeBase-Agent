@@ -225,6 +225,7 @@
     "auto_tags": [
       "bring",
       "framework",
+      "guidelines",
       "llm agents",
       "similar"
     ]
@@ -1127,12 +1128,12 @@
     ],
     "auto_tags": [
       "index",
+      "karpathy",
       "named",
       "operation",
       "personal",
       "query",
       "sources",
-      "specific",
       "wiki"
     ]
   },
@@ -2609,12 +2610,12 @@
       "practice with projects that improve agent reliability"
     ],
     "auto_tags": [
+      "coding agent",
       "designing",
       "environment",
       "instructions",
       "learn",
       "reliable",
-      "state",
       "verification",
       "writing"
     ]
@@ -3280,9 +3281,9 @@
     ],
     "auto_tags": [
       "checks",
-      "fixes",
       "fssl",
       "mistakes",
+      "opens",
       "pass",
       "proxy",
       "remote",
@@ -4059,9 +4060,9 @@
     "auto_tags": [
       "bash",
       "claude codex",
-      "curl",
       "finds",
       "macos",
+      "party",
       "scan",
       "snapshots",
       "worktrees"
@@ -4556,9 +4557,9 @@
     ],
     "auto_tags": [
       "agent skill",
+      "caveats",
       "claude claude",
       "comparison",
-      "draft",
       "earlier",
       "english",
       "newer",
@@ -4601,10 +4602,10 @@
     ],
     "auto_tags": [
       "across",
-      "active",
       "agent skill",
       "assistant",
       "design",
+      "guidelines",
       "product",
       "recommends",
       "tech"
@@ -4867,13 +4868,13 @@
     ],
     "auto_tags": [
       "automation",
+      "cask",
       "diff",
       "environment",
       "isolated",
       "mobile",
       "monitoring",
       "observability",
-      "orchestration",
       "side",
       "worktrees"
     ]
@@ -5059,6 +5060,50 @@
       "parent",
       "state",
       "unrelated"
+    ]
+  },
+  {
+    "id": 276,
+    "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+    "title": "multica-ai / andrej-karpathy-skills",
+    "summary": "A single CLAUDE.md instruction file and skill that guides Claude Code toward clarifying assumptions, simple solutions, focused edits, and verifiable goals.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "skills"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Skills"
+      }
+    ],
+    "source_file": "",
+    "created": "2027-01-01",
+    "added_at": "2027-01-01",
+    "date_source": "sheet",
+    "notes": "~244.5k stars. MIT license stated in the README and plugin manifest; the repo has no LICENSE file, so GitHub detects no license. GitHub reports no programming language; the content is Markdown. No GitHub releases or tags; plugin manifest version 1.0.0. Last commit April 2026. Install in Claude Code with `/plugin marketplace add forrestchang/andrej-karpathy-skills`, then `/plugin install andrej-karpathy-skills@karpathy-skills`. Per project: `curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md`; for an existing project, append instead with `curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md`. These install commands use the repository's former name, forrestchang/andrej-karpathy-skills, which redirects to multica-ai. Also includes a Cursor project rule. The README describes the guidelines as Karpathy-inspired and derived from Andrej Karpathy's observations; it does not state any affiliation with or endorsement by Andrej Karpathy, and the plugin author is forrestchang. Caveats: favors caution over speed, so use judgment on trivial tasks; the new-project download overwrites an existing CLAUDE.md; the README opens by promoting the author's other project, Multica. Not installed or run.",
+    "kinds": [
+      "repo",
+      "skill"
+    ],
+    "use_when": [
+      "stop an AI assistant from rewriting unrelated files",
+      "reduce unnecessary abstractions in generated code",
+      "get the assistant to ask questions when a request is ambiguous",
+      "keep pull requests small",
+      "run tests repeatedly until a feature works"
+    ],
+    "auto_tags": [
+      "caveats",
+      "curl",
+      "edit",
+      "existing",
+      "guidelines",
+      "guides",
+      "karpathy",
+      "opens"
     ]
   },
   {
@@ -8739,6 +8784,7 @@
     ],
     "auto_tags": [
       "brew",
+      "cask",
       "docker",
       "evaluation observability",
       "logs",
@@ -11068,6 +11114,50 @@
       "needed",
       "parsing",
       "sitter",
+      "utilities"
+    ]
+  },
+  {
+    "id": 277,
+    "url": "https://github.com/mitmproxy/mitmproxy",
+    "title": "mitmproxy / mitmproxy",
+    "summary": "An interactive, SSL/TLS-capable intercepting proxy for HTTP and WebSocket traffic, available with console, command-line and web interfaces.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "developer-tools",
+      "security"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "Dev Utilities"
+      }
+    ],
+    "source_file": "",
+    "created": "2027-01-01",
+    "added_at": "2027-01-01",
+    "date_source": "sheet",
+    "notes": "~48.3k stars, MIT, Python. Latest release v12.3.2 (2026-12-16). Install with `uv tool install mitmproxy` or, on macOS, `brew install --cask mitmproxy`; PyPI package requires Python >=3.12. Decrypting encrypted traffic requires the client to trust its CA certificate; apps using certificate pinning reject that certificate. Native macOS builds no longer support Intel Macs. The blocklist is not a security boundary against an active adversary. Not installed or run.",
+    "kinds": [
+      "cli",
+      "repo"
+    ],
+    "use_when": [
+      "see what a mobile app sends to its servers",
+      "decrypt and debug failing API requests",
+      "replay previously recorded requests to reproduce a bug",
+      "change response headers while testing a client",
+      "return local mock files instead of remote content"
+    ],
+    "auto_tags": [
+      "cask",
+      "command",
+      "dev utilities",
+      "interactive",
+      "macos",
+      "proxy",
+      "requires",
       "utilities"
     ]
   }
