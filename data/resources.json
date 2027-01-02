@@ -224,6 +224,8 @@
     ],
     "auto_tags": [
       "bring",
+      "checking",
+      "creating",
       "framework",
       "guidelines",
       "llm agents",
@@ -1717,8 +1719,8 @@
       "automation workflows",
       "checks",
       "coding agent",
+      "connect",
       "enterprise",
-      "failed",
       "human",
       "pull",
       "workflow"
@@ -2826,11 +2828,11 @@
     ],
     "auto_tags": [
       "agent harness",
+      "beta",
       "browser",
       "core",
       "decision",
       "lets",
-      "search",
       "terminal",
       "workflow"
     ]
@@ -3765,8 +3767,8 @@
     "auto_tags": [
       "agent skill",
       "because",
+      "break",
       "coding agent",
-      "disable",
       "hidden",
       "later",
       "pack",
@@ -4557,7 +4559,7 @@
     ],
     "auto_tags": [
       "agent skill",
-      "caveats",
+      "checking",
       "claude claude",
       "comparison",
       "earlier",
@@ -4690,13 +4692,13 @@
     ],
     "auto_tags": [
       "agent skill",
+      "break",
       "coding agent",
       "engineers",
       "fixes",
       "layout",
       "motion",
-      "npx skills",
-      "performance"
+      "npx skills"
     ]
   },
   {
@@ -4735,12 +4737,12 @@
     "auto_tags": [
       "builds",
       "checks",
-      "coding agent",
       "custom",
       "design",
       "machine",
-      "path",
-      "send"
+      "send",
+      "skill coding",
+      "together"
     ]
   },
   {
@@ -4825,12 +4827,12 @@
     "auto_tags": [
       "agent harness",
       "architecture",
+      "compatibility",
       "deepseek",
       "deepseek harness",
       "everything",
       "interface",
-      "recommends",
-      "safety"
+      "recommends"
     ]
   },
   {
@@ -4922,9 +4924,9 @@
       "deployment",
       "gives",
       "gives coding",
-      "login",
       "mcp",
-      "microsoft azure"
+      "microsoft azure",
+      "together"
     ]
   },
   {
@@ -5096,14 +5098,58 @@
       "run tests repeatedly until a feature works"
     ],
     "auto_tags": [
-      "caveats",
       "curl",
+      "download",
       "edit",
       "existing",
       "guidelines",
       "guides",
       "karpathy",
       "opens"
+    ]
+  },
+  {
+    "id": 278,
+    "url": "https://www.theunwindai.com/p/everyone-s-rebuilding-apps-in-blood-your-agent-can-too",
+    "title": "Everyone's rebuilding apps in Blood. Your agent can too. — Shubham Saboo & Gargi Gupta (Unwind AI)",
+    "summary": "Tests six applications written in Blood, a programming language designed for coding agents, and gives a prompt for creating similar small native programs.",
+    "category": "other",
+    "tags": [
+      "coding-agents",
+      "coding-agent",
+      "harness",
+      "developer-tools"
+    ],
+    "placements": [
+      {
+        "branch": "coding-agents",
+        "topic": "Harness & Tools"
+      }
+    ],
+    "source_file": "",
+    "created": "2027-01-02",
+    "added_at": "2027-01-02",
+    "date_source": "sheet",
+    "notes": "Published 2026-12-27 by Shubham Saboo & Gargi Gupta (Unwind AI). Covers Blood (https://github.com/anomalyco/blood), a language by OpenCode that compiles to native programs and includes a skill for coding agents; Blood Browser (https://github.com/context-dot-dev/blood-browser); Napkin Canvas (https://github.com/rassul-red/napkin-canvas); Bloodshot (https://github.com/anomalyco/bloodshot); clot (https://github.com/isthisben/clot); Blood Hex (https://anoma.ly/hex/blood/, https://github.com/anomalyco/hex); Vessel (https://vesseljs.com/). Recommends picking a narrow task and checking agent output against automated tests. Caveats: Blood is pre-alpha and not for production; its safety checker still accepts some unsafe programs and its encryption is unaudited, so avoid passwords, payments and encryption; compiler changes can break existing projects. Author's tests were on a Mac and did not confirm every claimed speedup; only about 500 lines of clot are Blood. Costs vary: Napkin Canvas was reportedly rewritten in under 37 hours, while Blood Browser reportedly cost over $15,000 in tokens. Not installed or run.",
+    "kinds": [
+      "article"
+    ],
+    "use_when": [
+      "migrate existing software between programming languages",
+      "replace a bloated utility with a lightweight executable",
+      "verify AI-generated code against acceptance suites",
+      "assess whether an experimental compiler is safe before deploying",
+      "measure vendor speed claims yourself"
+    ],
+    "auto_tags": [
+      "coding agent",
+      "creating",
+      "gives",
+      "native",
+      "programming",
+      "similar",
+      "test",
+      "written"
     ]
   },
   {
@@ -6021,6 +6067,7 @@
       "convert JSON to a smaller format"
     ],
     "auto_tags": [
+      "creating",
       "embedding",
       "retrieval",
       "retrieval vector",
@@ -6834,12 +6881,12 @@
       "understand RDF, OWL and SHACL for retrieval"
     ],
     "auto_tags": [
+      "business",
       "finds",
       "graph",
       "graphs ontologies",
       "hard",
       "ontologies",
-      "similar",
       "tech",
       "validation"
     ]
@@ -8123,6 +8170,7 @@
       "govern agent usage and spend"
     ],
     "auto_tags": [
+      "connect",
       "governance",
       "quality",
       "serving",
@@ -10522,6 +10570,7 @@
       "adding",
       "dev utilities",
       "mcp",
+      "messaging",
       "offering",
       "official",
       "phone",
@@ -11151,14 +11200,59 @@
       "return local mock files instead of remote content"
     ],
     "auto_tags": [
-      "cask",
       "command",
+      "console",
       "dev utilities",
       "interactive",
       "macos",
       "proxy",
       "requires",
       "utilities"
+    ]
+  },
+  {
+    "id": 279,
+    "url": "https://github.com/sandbox-quantum/switch",
+    "title": "sandbox-quantum / switch",
+    "summary": "Platform that connects existing AI agents to team messaging apps, where multiple agents and people work together with shared context.",
+    "category": "other",
+    "tags": [
+      "apps-&-tools",
+      "ai products",
+      "agents",
+      "automation",
+      "coding-agent"
+    ],
+    "placements": [
+      {
+        "branch": "apps-&-tools",
+        "topic": "AI Products"
+      }
+    ],
+    "source_file": "",
+    "created": "2027-01-02",
+    "added_at": "2027-01-02",
+    "date_source": "sheet",
+    "notes": "~5.6k stars; Apache-2.0 with modified Commons Clause (forbids selling the software or derivatives); Python; latest release switch-console-v0.43.0 (2026-12-23), latest core release switch-v0.33.3 (2026-12-09). Install: download Switch Console for macOS, Windows or Linux from GitHub releases, then choose On this computer, or use Switch Cloud. Development setup: just init-env; uv sync --project core; just gateway-install; just up; just run; just gateway-dev. Caveats: ships no agents or models, so bring your own agents and model provider sign-in or key; Switch Cloud is in beta; anonymous Switch Console telemetry is on by default (opt out via Share usage data), while server telemetry is off by default. Not installed or run.",
+    "kinds": [
+      "product",
+      "repo"
+    ],
+    "use_when": [
+      "discuss a task with colleagues and their bots in one chat",
+      "coordinate several assistants through group conversations",
+      "restrict who can interact with each assistant",
+      "require human approval before deploying a fix"
+    ],
+    "auto_tags": [
+      "connect",
+      "console",
+      "existing",
+      "gateway",
+      "messaging",
+      "people",
+      "sandbox",
+      "together"
     ]
   }
 ]

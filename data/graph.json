@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T23:56:49+00:00",
+  "generated_at": "2027-01-02T12:31:19+00:00",
   "node_types": [
     "branch",
     "topic",
@@ -25,7 +25,7 @@
       "label": "Coding Agents",
       "slug": "coding-agents",
       "about": "Claude Code, Codex, Cursor and other coding agents: harnesses, plugins, skills, code understanding.",
-      "count": 72,
+      "count": 73,
       "topic_count": 3
     },
     {
@@ -61,7 +61,7 @@
       "label": "Apps & Tools",
       "slug": "apps-&-tools",
       "about": "Finished AI products for end users and developer tools that aren't AI-specific.",
-      "count": 27,
+      "count": 28,
       "topic_count": 2
     },
     {
@@ -96,7 +96,7 @@
       "label": "harness & tools",
       "branch": "branch:coding-agents",
       "about": "Harnesses, plugins, CLIs and templates that run or extend coding agents.",
-      "count": 29
+      "count": 30
     },
     {
       "id": "topic:agents/frameworks",
@@ -155,19 +155,19 @@
       "count": 14
     },
     {
-      "id": "topic:agents/automation-&-workflows",
-      "type": "topic",
-      "label": "automation & workflows",
-      "branch": "branch:agents",
-      "about": "Scheduled, triggered or browser-driven automations and workflow engines.",
-      "count": 11
-    },
-    {
       "id": "topic:apps-&-tools/ai-products",
       "type": "topic",
       "label": "ai products",
       "branch": "branch:apps-&-tools",
       "about": "AI products and builders an end user works with directly.",
+      "count": 12
+    },
+    {
+      "id": "topic:agents/automation-&-workflows",
+      "type": "topic",
+      "label": "automation & workflows",
+      "branch": "branch:agents",
+      "about": "Scheduled, triggered or browser-driven automations and workflow engines.",
       "count": 11
     },
     {
@@ -3522,6 +3522,40 @@
       ]
     },
     {
+      "id": "resource:278",
+      "type": "resource",
+      "label": "Everyone's rebuilding apps in Blood. Your agent can too. — Shubham Saboo & Gargi Gupta (Unwind AI)",
+      "url": "https://www.theunwindai.com/p/everyone-s-rebuilding-apps-in-blood-your-agent-can-too",
+      "github_repo": null,
+      "summary": "Tests six applications written in Blood, a programming language designed for coding agents, and gives a prompt for creating similar small native programs.",
+      "notes": "Published 2026-12-27 by Shubham Saboo & Gargi Gupta (Unwind AI). Covers Blood (https://github.com/anomalyco/blood), a language by OpenCode that compiles to native programs and includes a skill for coding agents; Blood Browser (https://github.com/context-dot-dev/blood-browser); Napkin Canvas (https://github.com/rassul-red/napkin-canvas); Bloodshot (https://github.com/anomalyco/bloodshot); clot (https://github.com/isthisben/clot); Blood Hex (https://anoma.ly/hex/blood/, https://github.com/anomalyco/hex); Vessel (https://vesseljs.com/). Recommends picking a narrow task and checking agent output against automated tests. Caveats: Blood is pre-alpha and not for production; its safety checker still accepts some unsafe programs and its encryption is unaudited, so avoid passwords, payments and encryption; compiler changes can break existing projects. Author's tests were on a Mac and did not confirm every claimed speedup; only about 500 lines of clot are Blood. Costs vary: Napkin Canvas was reportedly rewritten in under 37 hours, while Blood Browser reportedly cost over $15,000 in tokens. Not installed or run.",
+      "added_at": "2027-01-02",
+      "date_source": "sheet",
+      "branches": [
+        "coding-agents"
+      ],
+      "topics": [
+        "harness & tools"
+      ]
+    },
+    {
+      "id": "resource:279",
+      "type": "resource",
+      "label": "sandbox-quantum / switch",
+      "url": "https://github.com/sandbox-quantum/switch",
+      "github_repo": "sandbox-quantum/switch",
+      "summary": "Platform that connects existing AI agents to team messaging apps, where multiple agents and people work together with shared context.",
+      "notes": "~5.6k stars; Apache-2.0 with modified Commons Clause (forbids selling the software or derivatives); Python; latest release switch-console-v0.43.0 (2026-12-23), latest core release switch-v0.33.3 (2026-12-09). Install: download Switch Console for macOS, Windows or Linux from GitHub releases, then choose On this computer, or use Switch Cloud. Development setup: just init-env; uv sync --project core; just gateway-install; just up; just run; just gateway-dev. Caveats: ships no agents or models, so bring your own agents and model provider sign-in or key; Switch Cloud is in beta; anonymous Switch Console telemetry is on by default (opt out via Share usage data), while server telemetry is off by default. Not installed or run.",
+      "added_at": "2027-01-02",
+      "date_source": "sheet",
+      "branches": [
+        "apps-&-tools"
+      ],
+      "topics": [
+        "ai products"
+      ]
+    },
+    {
       "id": "resource:28",
       "type": "resource",
       "label": "ngxson / Hugging Face",
@@ -4802,21 +4836,21 @@
       "type": "tag",
       "label": "agents",
       "source": "curated",
-      "count": 95
+      "count": 96
     },
     {
       "id": "tag:coding-agent",
       "type": "tag",
       "label": "coding-agent",
       "source": "curated",
-      "count": 90
+      "count": 92
     },
     {
       "id": "tag:coding-agents",
       "type": "tag",
       "label": "coding-agents",
       "source": "curated",
-      "count": 72
+      "count": 73
     },
     {
       "id": "tag:rag",
@@ -4851,7 +4885,7 @@
       "type": "tag",
       "label": "harness",
       "source": "curated",
-      "count": 35
+      "count": 36
     },
     {
       "id": "tag:security",
@@ -4861,18 +4895,18 @@
       "count": 31
     },
     {
+      "id": "tag:apps-&-tools",
+      "type": "tag",
+      "label": "apps-&-tools",
+      "source": "curated",
+      "count": 28
+    },
+    {
       "id": "tag:mcp",
       "type": "tag",
       "label": "mcp",
       "source": "curated",
       "count": 28
-    },
-    {
-      "id": "tag:apps-&-tools",
-      "type": "tag",
-      "label": "apps-&-tools",
-      "source": "curated",
-      "count": 27
     },
     {
       "id": "tag:knowledge-graph",
@@ -4882,18 +4916,18 @@
       "count": 27
     },
     {
+      "id": "tag:automation",
+      "type": "tag",
+      "label": "automation",
+      "source": "curated",
+      "count": 25
+    },
+    {
       "id": "tag:memory",
       "type": "tag",
       "label": "memory",
       "source": "curated",
       "count": 25
-    },
-    {
-      "id": "tag:automation",
-      "type": "tag",
-      "label": "automation",
-      "source": "curated",
-      "count": 24
     },
     {
       "id": "tag:agent-skill",
@@ -4903,18 +4937,18 @@
       "count": 23
     },
     {
+      "id": "tag:developer-tools",
+      "type": "tag",
+      "label": "developer-tools",
+      "source": "curated",
+      "count": 21
+    },
+    {
       "id": "tag:observability",
       "type": "tag",
       "label": "observability",
       "source": "curated",
       "count": 21
-    },
-    {
-      "id": "tag:developer-tools",
-      "type": "tag",
-      "label": "developer-tools",
-      "source": "curated",
-      "count": 20
     },
     {
       "id": "tag:evaluation",
@@ -4973,17 +5007,17 @@
       "count": 16
     },
     {
-      "id": "tag:search",
-      "type": "tag",
-      "label": "search",
-      "source": "auto",
-      "count": 16
-    },
-    {
       "id": "tag:data-ingestion",
       "type": "tag",
       "label": "data-ingestion",
       "source": "curated",
+      "count": 15
+    },
+    {
+      "id": "tag:search",
+      "type": "tag",
+      "label": "search",
+      "source": "auto",
       "count": 15
     },
     {
@@ -5036,18 +5070,18 @@
       "count": 13
     },
     {
+      "id": "tag:ai-products",
+      "type": "tag",
+      "label": "ai products",
+      "source": "curated",
+      "count": 12
+    },
+    {
       "id": "tag:product",
       "type": "tag",
       "label": "product",
       "source": "auto",
       "count": 12
-    },
-    {
-      "id": "tag:ai-products",
-      "type": "tag",
-      "label": "ai products",
-      "source": "curated",
-      "count": 11
     },
     {
       "id": "tag:guardrails",
@@ -5246,6 +5280,13 @@
       "count": 8
     },
     {
+      "id": "tag:test",
+      "type": "tag",
+      "label": "test",
+      "source": "auto",
+      "count": 8
+    },
+    {
       "id": "tag:command",
       "type": "tag",
       "label": "command",
@@ -5337,13 +5378,6 @@
       "count": 7
     },
     {
-      "id": "tag:test",
-      "type": "tag",
-      "label": "test",
-      "source": "auto",
-      "count": 7
-    },
-    {
       "id": "tag:turns",
       "type": "tag",
       "label": "turns",
@@ -5368,6 +5402,13 @@
       "id": "tag:apis",
       "type": "tag",
       "label": "apis",
+      "source": "auto",
+      "count": 6
+    },
+    {
+      "id": "tag:connect",
+      "type": "tag",
+      "label": "connect",
       "source": "auto",
       "count": 6
     },
@@ -5505,6 +5546,13 @@
       "count": 5
     },
     {
+      "id": "tag:business",
+      "type": "tag",
+      "label": "business",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:chat",
       "type": "tag",
       "label": "chat",
@@ -5547,10 +5595,24 @@
       "count": 5
     },
     {
+      "id": "tag:existing",
+      "type": "tag",
+      "label": "existing",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:finops",
       "type": "tag",
       "label": "finops",
       "source": "curated",
+      "count": 5
+    },
+    {
+      "id": "tag:gives",
+      "type": "tag",
+      "label": "gives",
+      "source": "auto",
       "count": 5
     },
     {
@@ -5652,6 +5714,13 @@
       "count": 5
     },
     {
+      "id": "tag:written",
+      "type": "tag",
+      "label": "written",
+      "source": "auto",
+      "count": 5
+    },
+    {
       "id": "tag:agent-memory",
       "type": "tag",
       "label": "agent memory",
@@ -5704,13 +5773,6 @@
       "id": "tag:builds",
       "type": "tag",
       "label": "builds",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:business",
-      "type": "tag",
-      "label": "business",
       "source": "auto",
       "count": 4
     },
@@ -5820,13 +5882,6 @@
       "count": 4
     },
     {
-      "id": "tag:existing",
-      "type": "tag",
-      "label": "existing",
-      "source": "auto",
-      "count": 4
-    },
-    {
       "id": "tag:face",
       "type": "tag",
       "label": "face",
@@ -5841,9 +5896,9 @@
       "count": 4
     },
     {
-      "id": "tag:gives",
+      "id": "tag:gateway",
       "type": "tag",
-      "label": "gives",
+      "label": "gateway",
       "source": "auto",
       "count": 4
     },
@@ -5981,6 +6036,13 @@
       "count": 4
     },
     {
+      "id": "tag:native",
+      "type": "tag",
+      "label": "native",
+      "source": "auto",
+      "count": 4
+    },
+    {
       "id": "tag:node",
       "type": "tag",
       "label": "node",
@@ -6005,6 +6067,13 @@
       "id": "tag:permission",
       "type": "tag",
       "label": "permission",
+      "source": "auto",
+      "count": 4
+    },
+    {
+      "id": "tag:programming",
+      "type": "tag",
+      "label": "programming",
       "source": "auto",
       "count": 4
     },
@@ -6138,13 +6207,6 @@
       "id": "tag:writing",
       "type": "tag",
       "label": "writing",
-      "source": "auto",
-      "count": 4
-    },
-    {
-      "id": "tag:written",
-      "type": "tag",
-      "label": "written",
       "source": "auto",
       "count": 4
     },
@@ -6310,13 +6372,6 @@
       "count": 3
     },
     {
-      "id": "tag:cask",
-      "type": "tag",
-      "label": "cask",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:catalog",
       "type": "tag",
       "label": "catalog",
@@ -6380,16 +6435,16 @@
       "count": 3
     },
     {
-      "id": "tag:configs",
+      "id": "tag:compatibility",
       "type": "tag",
-      "label": "configs",
+      "label": "compatibility",
       "source": "auto",
       "count": 3
     },
     {
-      "id": "tag:connect",
+      "id": "tag:configs",
       "type": "tag",
-      "label": "connect",
+      "label": "configs",
       "source": "auto",
       "count": 3
     },
@@ -6411,6 +6466,13 @@
       "id": "tag:crash",
       "type": "tag",
       "label": "crash",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:creating",
+      "type": "tag",
+      "label": "creating",
       "source": "auto",
       "count": 3
     },
@@ -6495,13 +6557,6 @@
       "id": "tag:frontier",
       "type": "tag",
       "label": "frontier",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:gateway",
-      "type": "tag",
-      "label": "gateway",
       "source": "auto",
       "count": 3
     },
@@ -6751,13 +6806,6 @@
       "count": 3
     },
     {
-      "id": "tag:native",
-      "type": "tag",
-      "label": "native",
-      "source": "auto",
-      "count": 3
-    },
-    {
       "id": "tag:needed",
       "type": "tag",
       "label": "needed",
@@ -6821,9 +6869,9 @@
       "count": 3
     },
     {
-      "id": "tag:path",
+      "id": "tag:people",
       "type": "tag",
-      "label": "path",
+      "label": "people",
       "source": "auto",
       "count": 3
     },
@@ -6873,13 +6921,6 @@
       "id": "tag:processing",
       "type": "tag",
       "label": "processing",
-      "source": "auto",
-      "count": 3
-    },
-    {
-      "id": "tag:programming",
-      "type": "tag",
-      "label": "programming",
       "source": "auto",
       "count": 3
     },
@@ -7055,6 +7096,13 @@
       "id": "tag:supporting",
       "type": "tag",
       "label": "supporting",
+      "source": "auto",
+      "count": 3
+    },
+    {
+      "id": "tag:together",
+      "type": "tag",
+      "label": "together",
       "source": "auto",
       "count": 3
     },
@@ -7241,6 +7289,13 @@
       "count": 2
     },
     {
+      "id": "tag:break",
+      "type": "tag",
+      "label": "break",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:bring",
       "type": "tag",
       "label": "bring",
@@ -7255,9 +7310,16 @@
       "count": 2
     },
     {
-      "id": "tag:caveats",
+      "id": "tag:cask",
       "type": "tag",
-      "label": "caveats",
+      "label": "cask",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:checking",
+      "type": "tag",
+      "label": "checking",
       "source": "auto",
       "count": 2
     },
@@ -7311,13 +7373,6 @@
       "count": 2
     },
     {
-      "id": "tag:compatibility",
-      "type": "tag",
-      "label": "compatibility",
-      "source": "auto",
-      "count": 2
-    },
-    {
       "id": "tag:compatible",
       "type": "tag",
       "label": "compatible",
@@ -7335,6 +7390,13 @@
       "id": "tag:computer",
       "type": "tag",
       "label": "computer",
+      "source": "auto",
+      "count": 2
+    },
+    {
+      "id": "tag:console",
+      "type": "tag",
+      "label": "console",
       "source": "auto",
       "count": 2
     },
@@ -7405,13 +7467,6 @@
       "id": "tag:devops",
       "type": "tag",
       "label": "devops",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:disable",
-      "type": "tag",
-      "label": "disable",
       "source": "auto",
       "count": 2
     },
@@ -7524,13 +7579,6 @@
       "id": "tag:extraction",
       "type": "tag",
       "label": "extraction",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:failed",
-      "type": "tag",
-      "label": "failed",
       "source": "auto",
       "count": 2
     },
@@ -7794,6 +7842,13 @@
       "count": 2
     },
     {
+      "id": "tag:messaging",
+      "type": "tag",
+      "label": "messaging",
+      "source": "auto",
+      "count": 2
+    },
+    {
       "id": "tag:meta",
       "type": "tag",
       "label": "meta",
@@ -7899,16 +7954,9 @@
       "count": 2
     },
     {
-      "id": "tag:people",
+      "id": "tag:path",
       "type": "tag",
-      "label": "people",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:performance",
-      "type": "tag",
-      "label": "performance",
+      "label": "path",
       "source": "auto",
       "count": 2
     },
@@ -8028,13 +8076,6 @@
       "id": "tag:rows",
       "type": "tag",
       "label": "rows",
-      "source": "auto",
-      "count": 2
-    },
-    {
-      "id": "tag:safety",
-      "type": "tag",
-      "label": "safety",
       "source": "auto",
       "count": 2
     },
@@ -8284,6 +8325,13 @@
       "count": 1
     },
     {
+      "id": "tag:beta",
+      "type": "tag",
+      "label": "beta",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:binary",
       "type": "tag",
       "label": "binary",
@@ -8347,9 +8395,23 @@
       "count": 1
     },
     {
+      "id": "tag:disable",
+      "type": "tag",
+      "label": "disable",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:domain",
       "type": "tag",
       "label": "domain",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:download",
+      "type": "tag",
+      "label": "download",
       "source": "auto",
       "count": 1
     },
@@ -8378,6 +8440,13 @@
       "id": "tag:exists",
       "type": "tag",
       "label": "exists",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:failed",
+      "type": "tag",
+      "label": "failed",
       "source": "auto",
       "count": 1
     },
@@ -8515,13 +8584,6 @@
       "count": 1
     },
     {
-      "id": "tag:login",
-      "type": "tag",
-      "label": "login",
-      "source": "auto",
-      "count": 1
-    },
-    {
       "id": "tag:named",
       "type": "tag",
       "label": "named",
@@ -8585,6 +8647,13 @@
       "count": 1
     },
     {
+      "id": "tag:performance",
+      "type": "tag",
+      "label": "performance",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:placed",
       "type": "tag",
       "label": "placed",
@@ -8634,6 +8703,20 @@
       "count": 1
     },
     {
+      "id": "tag:safety",
+      "type": "tag",
+      "label": "safety",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:sandbox",
+      "type": "tag",
+      "label": "sandbox",
+      "source": "auto",
+      "count": 1
+    },
+    {
       "id": "tag:secrets",
       "type": "tag",
       "label": "secrets",
@@ -8665,6 +8748,13 @@
       "id": "tag:sitter",
       "type": "tag",
       "label": "sitter",
+      "source": "auto",
+      "count": 1
+    },
+    {
+      "id": "tag:skill-coding",
+      "type": "tag",
+      "label": "skill coding",
       "source": "auto",
       "count": 1
     },
@@ -8882,13 +8972,19 @@
       "id": "kind:repo",
       "type": "kind",
       "label": "repo",
-      "count": 204
+      "count": 205
     },
     {
       "id": "kind:cli",
       "type": "kind",
       "label": "cli",
       "count": 53
+    },
+    {
+      "id": "kind:article",
+      "type": "kind",
+      "label": "article",
+      "count": 45
     },
     {
       "id": "kind:library",
@@ -8903,12 +8999,6 @@
       "count": 45
     },
     {
-      "id": "kind:article",
-      "type": "kind",
-      "label": "article",
-      "count": 44
-    },
-    {
       "id": "kind:mcp-server",
       "type": "kind",
       "label": "mcp-server",
@@ -8918,7 +9008,7 @@
       "id": "kind:product",
       "type": "kind",
       "label": "product",
-      "count": 21
+      "count": 22
     },
     {
       "id": "kind:course",
@@ -9587,6 +9677,11 @@
     {
       "source": "topic:coding-agents/skills",
       "target": "resource:276",
+      "type": "HAS_RESOURCE"
+    },
+    {
+      "source": "topic:coding-agents/harness-&-tools",
+      "target": "resource:278",
       "type": "HAS_RESOURCE"
     },
     {
@@ -10390,6 +10485,11 @@
       "type": "HAS_RESOURCE"
     },
     {
+      "source": "topic:apps-&-tools/ai-products",
+      "target": "resource:279",
+      "type": "HAS_RESOURCE"
+    },
+    {
       "source": "resource:99",
       "target": "resource:131",
       "type": "INTEGRATES_WITH"
@@ -10925,6 +11025,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:279",
+      "target": "tag:agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:8",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
@@ -10976,6 +11081,11 @@
     },
     {
       "source": "resource:252",
+      "target": "tag:ai-products",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:279",
       "target": "tag:ai-products",
       "type": "HAS_TAG"
     },
@@ -11115,6 +11225,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:279",
+      "target": "tag:apps-&-tools",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:3",
       "target": "tag:automation",
       "type": "HAS_TAG"
@@ -11231,6 +11346,11 @@
     },
     {
       "source": "resource:274",
+      "target": "tag:automation",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:279",
       "target": "tag:automation",
       "type": "HAS_TAG"
     },
@@ -11830,6 +11950,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:278",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:279",
+      "target": "tag:coding-agent",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:16",
       "target": "tag:coding-agents",
       "type": "HAS_TAG"
@@ -12190,6 +12320,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:278",
+      "target": "tag:coding-agents",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:117",
       "target": "tag:cost",
       "type": "HAS_TAG"
@@ -12411,6 +12546,11 @@
     },
     {
       "source": "resource:277",
+      "target": "tag:developer-tools",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:278",
       "target": "tag:developer-tools",
       "type": "HAS_TAG"
     },
@@ -12811,6 +12951,11 @@
     },
     {
       "source": "resource:257",
+      "target": "tag:harness",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:278",
       "target": "tag:harness",
       "type": "HAS_TAG"
     },
@@ -15705,6 +15850,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:184",
+      "target": "tag:beta",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:96",
       "target": "tag:binaries",
       "type": "HAS_TAG"
@@ -15817,6 +15967,16 @@
     {
       "source": "resource:250",
       "target": "tag:bounty",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:161",
+      "target": "tag:break",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:229",
+      "target": "tag:break",
       "type": "HAS_TAG"
     },
     {
@@ -15935,6 +16095,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:20",
+      "target": "tag:business",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:24",
       "target": "tag:business",
       "type": "HAS_TAG"
@@ -15990,11 +16155,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:277",
-      "target": "tag:cask",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:24",
       "target": "tag:catalog",
       "type": "HAS_TAG"
@@ -16007,16 +16167,6 @@
     {
       "source": "resource:233",
       "target": "tag:catalog",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:226",
-      "target": "tag:caveats",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:276",
-      "target": "tag:caveats",
       "type": "HAS_TAG"
     },
     {
@@ -16107,6 +16257,16 @@
     {
       "source": "resource:242",
       "target": "tag:chatgpt",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:54",
+      "target": "tag:checking",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:226",
+      "target": "tag:checking",
       "type": "HAS_TAG"
     },
     {
@@ -16520,6 +16680,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:248",
+      "target": "tag:compatibility",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:105",
       "target": "tag:compatible",
       "type": "HAS_TAG"
@@ -16575,8 +16740,33 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:117",
+      "target": "tag:connect",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:194",
       "target": "tag:connect",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:216",
+      "target": "tag:connect",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:279",
+      "target": "tag:connect",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:277",
+      "target": "tag:console",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:279",
+      "target": "tag:console",
       "type": "HAS_TAG"
     },
     {
@@ -16772,6 +16962,21 @@
     {
       "source": "resource:235",
       "target": "tag:crash",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:54",
+      "target": "tag:creating",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:239",
+      "target": "tag:creating",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:278",
+      "target": "tag:creating",
       "type": "HAS_TAG"
     },
     {
@@ -17310,11 +17515,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:161",
-      "target": "tag:disable",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:274",
       "target": "tag:disable",
       "type": "HAS_TAG"
@@ -17387,6 +17587,11 @@
     {
       "source": "resource:199",
       "target": "tag:domain",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:276",
+      "target": "tag:download",
       "type": "HAS_TAG"
     },
     {
@@ -17740,6 +17945,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:279",
+      "target": "tag:existing",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:142",
       "target": "tag:exists",
       "type": "HAS_TAG"
@@ -17852,11 +18062,6 @@
     {
       "source": "resource:243",
       "target": "tag:face",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:216",
-      "target": "tag:failed",
       "type": "HAS_TAG"
     },
     {
@@ -18185,6 +18390,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:279",
+      "target": "tag:gateway",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:5",
       "target": "tag:gemini",
       "type": "HAS_TAG"
@@ -18241,6 +18451,11 @@
     },
     {
       "source": "resource:254",
+      "target": "tag:gives",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:278",
       "target": "tag:gives",
       "type": "HAS_TAG"
     },
@@ -19880,11 +20095,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:254",
-      "target": "tag:login",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:51",
       "target": "tag:logs",
       "type": "HAS_TAG"
@@ -20105,6 +20315,16 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:123",
+      "target": "tag:messaging",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:279",
+      "target": "tag:messaging",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:88",
       "target": "tag:meta",
       "type": "HAS_TAG"
@@ -20321,6 +20541,11 @@
     },
     {
       "source": "resource:122",
+      "target": "tag:native",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:278",
       "target": "tag:native",
       "type": "HAS_TAG"
     },
@@ -20885,11 +21110,6 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:230",
-      "target": "tag:path",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:234",
       "target": "tag:path",
       "type": "HAS_TAG"
@@ -20905,8 +21125,8 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:229",
-      "target": "tag:performance",
+      "source": "resource:279",
+      "target": "tag:people",
       "type": "HAS_TAG"
     },
     {
@@ -21221,6 +21441,11 @@
     },
     {
       "source": "resource:245",
+      "target": "tag:programming",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:278",
       "target": "tag:programming",
       "type": "HAS_TAG"
     },
@@ -21890,8 +22115,8 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:248",
-      "target": "tag:safety",
+      "source": "resource:279",
+      "target": "tag:sandbox",
       "type": "HAS_TAG"
     },
     {
@@ -22081,11 +22306,6 @@
     },
     {
       "source": "resource:120",
-      "target": "tag:search",
-      "type": "HAS_TAG"
-    },
-    {
-      "source": "resource:184",
       "target": "tag:search",
       "type": "HAS_TAG"
     },
@@ -22445,17 +22665,17 @@
       "type": "HAS_TAG"
     },
     {
-      "source": "resource:20",
-      "target": "tag:similar",
-      "type": "HAS_TAG"
-    },
-    {
       "source": "resource:54",
       "target": "tag:similar",
       "type": "HAS_TAG"
     },
     {
       "source": "resource:155",
+      "target": "tag:similar",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:278",
       "target": "tag:similar",
       "type": "HAS_TAG"
     },
@@ -22497,6 +22717,11 @@
     {
       "source": "resource:193",
       "target": "tag:skill-claude",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
+      "target": "tag:skill-coding",
       "type": "HAS_TAG"
     },
     {
@@ -23100,6 +23325,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:278",
+      "target": "tag:test",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:180",
       "target": "tag:tested",
       "type": "HAS_TAG"
@@ -23107,6 +23337,21 @@
     {
       "source": "resource:222",
       "target": "tag:those",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:230",
+      "target": "tag:together",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:254",
+      "target": "tag:together",
+      "type": "HAS_TAG"
+    },
+    {
+      "source": "resource:279",
+      "target": "tag:together",
       "type": "HAS_TAG"
     },
     {
@@ -24005,6 +24250,11 @@
       "type": "HAS_TAG"
     },
     {
+      "source": "resource:278",
+      "target": "tag:written",
+      "type": "HAS_TAG"
+    },
+    {
       "source": "resource:95",
       "target": "tag:yaml",
       "type": "HAS_TAG"
@@ -24236,6 +24486,11 @@
     },
     {
       "source": "resource:266",
+      "target": "kind:article",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:278",
       "target": "kind:article",
       "type": "HAS_KIND"
     },
@@ -25056,6 +25311,11 @@
     },
     {
       "source": "resource:265",
+      "target": "kind:product",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:279",
       "target": "kind:product",
       "type": "HAS_KIND"
     },
@@ -26076,6 +26336,11 @@
     },
     {
       "source": "resource:277",
+      "target": "kind:repo",
+      "type": "HAS_KIND"
+    },
+    {
+      "source": "resource:279",
       "target": "kind:repo",
       "type": "HAS_KIND"
     },
